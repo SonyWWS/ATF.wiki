@@ -1,0 +1,283 @@
+= Overview =
+Open Sound Control (OSC) is a high-level communication protocol that allows for name/value pairs to be sent back and forth between different applications or devices. Using a 3rd party application called Lemur, on the iPad and PC, game designers can construct their own user-interfaces and macros, which then allows the iPad to run commands or edit objects in an ATF-app. The underlying network protocol is UDP packets. Guerrilla prepared this 6 minute video that nicely describes how they are using OSC. (There’s nothing proprietary in the video and we have permission to distribute it widely within Sony.)
+{link-window:http://wiki.ship.scea.com/confluence/download/attachments/144316548/ATF-OSC_Demo3_1280x720.mp4|type=popup|width=1280px|height=735px} [[images/http://wiki.ship.scea.com/confluence/download/attachments/144316548/Guerrilla-StartButton.png]]{link-window}
+
+{toc}
+
+= Authoring Tools Framework support of Open Sound Control =
+
+=== Current status ===
+
+# Guerrilla Games' CoreText Editor has ATF's OscService integrated and working. Anton Woldhek, a senior sound designer at Guerrilla, has created a compelling 6 minute video that demonstrates the use of the Lemur app on the iPad with the CoreText Editor. We have permission to show this video anywhere. [[Video|http://wiki.ship.scea.com/confluence/download/attachments/166364787/OSC_DEMO4_barenonder.mp4]]
+# I have the CoreText Editor doing two-way communication with Liine Lemur.
+[[images/Liine Lemur with CTE.jpg|thumbnail,border=1]]
+# I use CoreText Editor's NodeTypePaletteItem from the DomNodeTypes to populate the OSC addresses and then I filter the properties in various ways. This is all client-side.
+[[images/CoreTextEditor1.png|thumbnail,border=1]]
+# I have two-way communication between the ATF 3 Level Editor and Liine Lemur.
+# I have a new OscService component:
+## Can be programmatically given the associations between OSC addresses and properties on C# classes.
+## Makes use of other ATF 3 interfaces to track the current selection.
+## Uses one thread to receive incoming OSC Messages and the main GUI thread to consume them. This should solve any issues with commands being executed in the app at the same time as changes are made with the OSC input device. Also, this two-thread approach was necessary because it can be easy for an OSC input device, like a knob or slider, to send too many updates to the ATF sample app. There's a queue used (a dictionary, actually) so that only the most recent value from an OSC input device is used if a previous value hasn't been consumed yet.
+# I was using the ATF 3 TargetEnumerationService and a couple of associated components to persist, edit, and display the IP endpoints of the connections. (I'm using UDP under the hood though.) I removed this because it's not very user-friendly if all you need to do is communicate with one device. For connecting multiple iPads, though, I'll probably want to bring this back.
+# I have a 3rd-party OSC library named [Bespoke,|http://www.bespokesoftware.org] with acceptable license terms, integrated into ATF.
+# Added an "OSC Info" command to the File menu which I think will be useful for diagnosing problems and for configuring OSC input devices.
+# Undo/redo support is in, for changes caused by the OSC input device. The undo/redo commands that are added are reasonably low-frequency.
+# Hundreds or thousands of objects can be selected and be modified by OSC input devices with good performance as long as the current context can be adapted to an ITransactionContext (which is normal for an ATF 3 app).
+# When the user switches between documents in an ATF app, the OSC input devices are updated correctly.
+# Certain characters are illegal in the OSC addresses, like spaces. I followed Liine Lemur on this, and I made CoreText Editor remove spaces (and other illegal characters) from the property name and palette name that make up the OSC address. For example, "/SoundMixResource/User1 Volume" becomes "/SoundMixResource/User1Volume" like in Liine Lemur.
+# Currently, each Control update is in a separate UDP message because of some kind of bug with Liine Lemur. Maybe I could bundle 5 or 10 updates per message, to cut down on the overhead of generating lots of network traffic. Update: I'm bundling 16 messages now and that seems to work OK for Lemur. 32 was too much.
+# Refactored OscService and moved Liine Lemur specific work-arounds into a new derived class, LemurOscService. CoreText Editor now uses this new class.
+
+=== Remaining tasks and open bugs ===
+# CoreText Editor:
+## The list of latest selected resources, and the ability to send an OSC message to the editor that selects that resource.  For instance, I could have an interface on the lemur that shows me the last 10 resources I have had selected, when I select one it sends a message to the editor that then flicks to the correct coretext file and the correct resource in that coretext file. If that file is no longer open, it should open that file.
+## Select from a list. For instance to make the the relative mix resource complete we’d be able to select the mixergroup from within lemur too.  I have added the menu for this already in the RelativesoundmixResource interface.
+## “Property xExists or not flag” for interface for dynamic properties, that way I can turn on the visual for it in the interface dynamically.  For the relativemix this would look like /RelativeSoundMixResource/Faders/0/Active. Then when it is selected this would get send a 1. (might need to think about this one a bit more)
+## Ideally, the category names that are exposed as OSC addresses should be customizable by the end-user.
+## even more ideal would be if you could right click on a property in a resource then expose that property in the osc service. (either globally for all resources of that type or for that specific resource"). The name of the OSC address can still be hard coded and that's fine (maybe even wanted because it will leave the names very organized)
+## The Curve Editor seems to be buggy. It doesn't update the DOM right away. So, OSC messages aren't sent to Lemur when changes are made in the Curve Editor.
+# OSC Info dialog box could use some usability improvements:
+## Tab order through controls in OSC Info command is incorrect
+## "I think it will be helpful if an entire row is selectable, to highlight what address/property name/data type/class go together (currently only the item under the OSC Address column is highlighted)" &ndash; Matt Mahony
+## Make the columns sortable in Open Sound Control Info dialog box.
+## Allow for right-click copy text command in OSC Info dialog box.
+## "Allow for user editing of OSC addresses in the Open Sound Control Info dialog box -> map them to new properties" &ndash; Anton
+# "Resource specific OSC mapping: a property of a specific instance of resource in a specific file has its own OSC address that overrides the global osc address for a type of resources property. For example, to map OSC of a specific soundmix directly so I can create a Lemur interface that always changes this specific resource." &ndash; Anton
+# Do we need additional ways of making these associations between OSC addresses (e.g., "/1/fader1") and properties on C# classes? Possibilities:
+## I could create a new C# attribute that could be added to properties on classes of objects that may be selected. OscService could look for this attribute.
+## OscService could look for an interface on classes of objects that are selected. The interface System.ComponentModel.ICustomTypeDescriptor seems like the right one. It has the method GetPropertyDescriptors() which returns a PropertyDescriptorCollection.
+
+=== Done ===
+
+# -I'm only currently supporting IPv4. The original request was for IPv6. I read that routers for LANs always assign IPv4 addresses. How important is IPv6? It might add a day or two of work, but I'm not sure.- {color:#ff0000}Anton: Im not sure who requested ipv6, its not part of my needs at least.{color} {color:#339966}Ron: Must be my mistake. Good\!{color}
+# -What about undo/redo? I'm thinking that all changes from the OSC input device need to be wrapped as commands that can be undone.- -This might be hard to get right, because I have no "mouse down" or "mouse up" event to indicate the start and end of a transaction, so I might have to use a timer-. {color:#ff0000}Anton: I think that might be unintuitive because you might undo something you dont want to undo. In Nuendo it is not possible to undo mix changes. Of course that is a limited example since we wont just be controlling the mixer with it (although it will definantly be our first test scenario). {color}{color:#339966}Ron: T{color}{color:#339966}his was easy to do and was actually required to do in order to support efficiently changing hundreds of selected objects. I needed to use an ITransactionContext and usually, there is also an IHistoryContext and IValidationContext which get used for undo/redo.{color}
+# Is it important to support OSC address patterns? These are the '?' and ''''' wildcards. Currently, I'm not. For example, if an OSC input device says that "/1/fader?" (the '?' is a single-character wildcard) should be set to 0.5, should all matching OSC addressable properties (e.g., "/1/fader1", "/1/fader2", "/1/fader3", etc.) be set? {color:#ff0000}Anton: not sure what you mean, fader2 would be a different fader so would control most something else and not be set with fader1.{color} {color:#339966}Ron: I edited my original text to try to explain this better. I'm referring to the wildcard characters '?' and ''''' in the OSC specification. One use case would be if one slider on the OSC input device should be able to set multiple sliders in the ATF app.{color}{color:#ff0000}Anton: Not necesarry for our usage. And even if we did want to do something like that we could easily script it in Lemur. If its not an easy thing, my vote is for nice to have.{color}
+# Does there need to be type conversion support for the values of these addressable properties? Currently, I'm requiring the data to be directly compatible, like a float in the OSC message needs to match a C# property that is a float. {color:#ff0000}Anton: I think a nice to have, the most likely candidates for multitouch control are numerical based. {color} Update: with the new support for PropertyDescriptors, the client app can supply a property descriptor that has a type converter that knows how to do the conversion.
+# Send the network messages on separate thread. If the network connection goes down, the app freezes currently.
+# There could be multiple local IP addresses. There should be a way for the user to pick the correct one. For example, if a laptop is connected to a LAN but needs to communicate with an iPad on a local wi-fi hotspot (like by using a phone as a tethering device) then OscService may pick the wrong one.
+# KeyCommands bind not only to "ctr-s" but also to something like /File/Save so that we can control opening and saving of documents or anything that is currently exposed to the keybindings with OSC. Ron wrote: All commands can be exposed now, whether or not they use keyboard shortcuts.
+# Certain things that get send thru that are not properties but for example command via gamelink. I(Anton) will detail it out more, but i wanted to flag it as something here for when we get around to it. One example would be the frame# counter that runs with the sequence view. if we can get OSC to transmit this then we could connect a ton more applciations, for instance Nuendo, to create in sync sound with the game. Very useful for cut scenes. Ron wrote: All commands that are known to the ATF command service can be triggered by using OSC. Use the File -> OSC Info command to see the OSC addresses.
+# Fixed in CTE:
+## Dynamic Resources, that have a variable number of child objects, can now be controlled. The OSC addresses have a # in them and look like:
+/RelativeSoundMixResource/Faders/0/FaderVolume
+/RelativeSoundMixResource/Faders/1/FaderVolume
+/RelativeSoundMixResource/Faders/2/FaderVolume
+Currently, I'm making CTE programmatically create 8 OSC addresses for these child properties, numbered 0 to 7. If you need more, it's simple to increment the constant in that CoreEdOsc class.
+## Have a name collision resolver, so if two properties have the same name but are in different categories, they generate different OSC addresses. Maybe we can simply append a number. For example, ReverbPresetResource has 2 properties there called DecayTime.
+## Add in boolean support like Locked and Is Dominant and Is Super Dominant.
+## Send the Liine Lemur user interface screen name when the selected object changes. The protocol is to use the OSC address "/interface" with the value being the interface name. Currently, the interface name must match the palette name of the object.
+## Anton wrote: "When switching between graphsound resources, not all the properties get pushed to the device. For instance, /GraphSoundResource/MinDist does get pushed over but /GraphSoundResource/WetMinRange does not." Ron wrote: for some reason, I can only get one-way communication, from Liine Lemur to CTE, to work for the SoundResource interface in Liine Lemur.
+## The 'Name' property of a selected object is now an OSC addressable property.
+## Objects from the "PostProcessing" category are now included, in addition to the "Sound" category. This exposes DepthOfFieldSettingsResource and ColorizeSettings.
+## Bug: "If you add a new fader to a RelativeSoundMixResource it is not sending or receiving OSC until you click away from the resource and back." This general problem should be fixed. Properties that have lists of child objects were not causing updates to be sent when child objects were added or removed.
+## The problem with sending the Name property many times should be fixed now. I made our OSC support aware of DomNodes and DomNodeTypes and DOM-related property descriptors.
+## Bug: RelativeMixResource properties no longer respond (fader volume, isDominant/channellock).
+## Bug - Name properties do not get send anymore.
+## Bug - Most of the GraphSoundResource properties nolonger work. (PressureLevel, Volume etc) Only WetSendMax still seems work, as far as i have seen sofar.
+## CurveResource, from the Resource category, is now exposed, but the dynamic child properties are not yet. Anton wrote "An interesting dynamic property to add would be the CurveResource, used by a lot of different departments, including mine so I would vote for it besides demoing purposes." The Points property is a list of 2D points. The Tangents property is a list of integers. How many of each should be exposed as properties? I guess the OSC addresses could be expanded dynamically.
+## [[images/newsoundmix.png|thumbnail,border=1]]  Make the new SoundMixResource work.
+
+=== Instructions for integrating into client code ===
+
+# Add the following components to your MEF TypeCatalog. 'CustomOsc' is a class derived from the new OscService.
+{code}
+// Open Sound Control support
+typeof(CustomOsc),         // allows Open Sound Control compliant devices to get/set properties on C# objects
+typeof(OscCommands),       // provides a GUI for configuring OSC support and to diagnose problems
+{code}
+# You may need to provide your own class derived from OscService. Below is what I did for the ATF 3 Level Editor.
+## The OscService needs to be fed the associations of OSC addresses (e.g., "/1/fader1") to C# properties. There are two ways of doing this: 1) Provide the string name of a C# property and the class that has this property or the System.Reflection.PropertyInfo. 2) Provide a property descriptor that knows how to get and set values on a particular type. This has the advantage of being able to do type conversion plus you probably already have these sitting around for property editing. I was able to get the PropertyDescriptorCollection as a tag on the DomNodeType.
+## The ATF app's ISelectionContext and IObservableContext are used to know what selected objects should be set and to know when an observable object changes. It should be easy to allow the app to directly tell the OscService when an object's property has changed. That could be more efficient.
+## OscService needs to match objects from IObservableContext to those from ISelectionContext and vice-versa. I ran into this problem with the ATF 3 Level Editor. So, you might need to override ObservableToCommon and SelectedToCommon. See below.
+{code}
+	[[Export(typeof(CustomOsc))]]
+	[[Export(typeof(IOscService))]]
+	[[Export(typeof(IInitializable))]]
+        private class CustomOsc : OscService
+        {
+            public override void Initialize()
+            {
+                base.Initialize();
+
+                // Find DomNodeTypes that can be represented on the palette
+                foreach (DomNodeType nodeType in GameEditor.s_schemaLoader.GetNodeTypes())
+                {
+                    // Let's only allow editing of objects that came from the palette, so that we can have
+                    //  readable names for them, rather than the schema names.
+                    var paletteItem = nodeType.GetTag<NodeTypePaletteItem>();
+                    if (paletteItem != null)
+                    {
+                        var descriptorCollection = nodeType.GetTag<PropertyDescriptorCollection>();
+                        if (descriptorCollection != null)
+                        {
+                            foreach (System.ComponentModel.PropertyDescriptor descriptor in descriptorCollection)
+                            {
+                                var attrDesc = descriptor as AttributePropertyDescriptor;
+                                if (attrDesc != null)
+                                {
+                                    // Only integer or float based ones?
+                                    Type propertyType = attrDesc.PropertyType;
+                                    if (typeof(int).IsAssignableFrom(propertyType) ||
+                                        typeof(float).IsAssignableFrom(propertyType))
+                                    {
+                                        // Should we include descriptor.Category?
+                                        AddPropertyAddress(attrDesc, '/' + paletteItem.Name + '/' + descriptor.DisplayName);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            /// <summary>
+            /// Converts a type of object reported by an event in the IObservableContext into a type
+            /// of object that is compatible with an object in the selection context (after passing
+            /// through SelectedToCommon). The default is to assume that no conversion is necessary.</summary>
+            /// <param name="observable">The object from an IObservableContext event</param>
+            /// <returns>The equivalent object that will match SelectedToCommon</returns>
+            protected override object ObservableToCommon(object observable)
+            {
+                return observable.As<DomNode>();
+            }
+
+            /// <summary>
+            /// Converts a type of object from an ISelectionContext into a type of object that is
+            /// compatible with an object from IObservableContext (after passing through
+            /// ObservableToCommon). The default is to assume that no conversion is necessary.</summary>
+            /// <param name="selected">The object from an ISelectionContext</param>
+            /// <returns>The equivalent object that will match ObservableToCommon</returns>
+            protected override object SelectedToCommon(object selected)
+            {
+                return selected.As<DomNode>();
+            }
+        }
+    }
+{code}
+
+=== Instructions for the end-user ===
+
+# Use the File -> OSC Info command. Set the receiving port #, the destination IP address, and the destination port #. For communicating with Liine Lemur, the destination port # should be 8000. If you are not using an OSC device, you can set the destination IP address to 255.255.255.255 to improve performance.
+[[images/OSC Info 1.png|thumbnail,border=1]]
+[[images/OSC Info 4.png|thumbnail,border=1]]
+# Configure your OSC input device (e.g., the iPad's Liine Lemur app) to communicate with your PC. You can use the OSC Info command to know the IP address or host name of your computer. Some OSC input devices have a network protocol option. If it does have this option, it must be set to UDP. Liine Lemur uses UDP.
+# Configure your OSC input device to specify the OSC address on each control (fader, slider, knob, etc.) you want to use. The OSC address is the identifier of the control and is the identifier of the corresponding property in the ATF app. To see the OSC addresses that the ATF app knows about, use the File -> OSC Info command. The "To clipboard" button will dump the list with tab-delineated columns to the clipboard, so you can paste it in a document or spreadsheet. You can also right-click on a property in the property editor and choose "Copy OSC Address" in the context menu.
+[[images/Copy OSC Address.png]]
+# Firewalls need to permit sending and receiving UDP packets on port 8000. If you are using Lemur Editor on the PC, ports 8001 and 8002 should also be open (I think for TCP/IP packets).
+# Use the Lemur Editor to create virtual control arrangements. Name the interface screens using the palette names from CTE, like ReverbPresetResource or SoundMixResource.
+# To create a button in Lemur that can execute commands in the ATF-using app:
+## Make the button's behavior mode be "Pad".
+## Set the OSC address to be the command name, which usually looks something like "/File/Save". If the command name has spaces in it, remove the spaces.
+## Set the trigger condition to be when the value goes from 0 to positive. This prevents the command from being executed twice on each button click.
+[[images/Creating Command Buttons in Lemur.png|thumbnail,border=1]]
+
+=== How should the OSC messages be routed inside the ATF app? ===
+
+Option 1: '''Talk to the Data''' I've implemented this model.
+OSC input device <==> Internet <==> OscService (in the ATF app) <==> C# property of currently selected objects in the current context or document, using ATF interfaces ISelectionContext and IObservableContext.
+Pros:
+* No new interfaces are required. OscService can work with existing ATF 3 framework and existing ATF 3 apps, like CoreText Editor.
+* OscService would be decoupled from the actual GUI implementation, and so would work just as well with WinForms as with WPF.
+* Property editing controls could be changed without breaking the OSC support.
+* C# properties can be edited even if there is no property editing control associated with that property.
+
+Cons:
+* This might be more work than is otherwise necessary for very simple apps that don't have a way of observing changes to the data outside of the property editing controls. Those ATF 3 interfaces, ISelectionContext and IObservableContext, are very simple and should be easy to implement. There are .Net interfaces, IObservable and IObserver, that OscService could support, too.
+
+Option 2: '''Talk to the Control'''
+OSC input device <==> Internet <==> OscService (in the ATF app) <==> currently visible WinForms Control that implements some new interface, IObservableControl.
+Pros:
+* It's elegant in the sense that it will work with the control in any circumstances or for apps that don't have a DOM or any other way of observing data.
+
+Cons:
+* It would require customizing all editing controls that need to work with OSC. This is very intrusive, for both ATF and potentially for clients. If I go this route, I would create an OSC-independent interface, like IObservableControl, that could be implemented by the property editing controls. IObservableControl would probably make available the property descriptor (for value conversions and for getting the name and category) along with an event for when the Control's value had changed. I haven't looked into this option very carefully.
+
+I'm currently pursuing the "talk to the data" option, but we could eventually support both.
+
+=== Other questions and comments ===
+
+* We need some kind of OSC-compliant input device or piece of software for development purposes.
+** Consider using Liine Lemur ($50) for iPad.
+** Consider using TouchOSC ($5) for iPad. Does Liine Lemur use Bonjour? TouchOSC uses Bonjour to broadcast to the subnet.
+** TouchOSC for Android is free.
+** Bespoke has two sample apps that work on Windows. They're both console apps. One receives messages and prints out the OSC property's address and the IP address. The other app broadcasts a message.
+** OSControl 1.1 has an app that can display various knobs and sliders and buttons within a Form. Each of these Controls has an "address pattern" (the OSC property's URL-style address). The Form has the specified destination IP address that the OSC messages are broadcast to, the specified transport type (TCP or UDP), the destination port, a separate listening port.
+* Figure out what software is needed on Windows to receive OSC messages and to make them available to a C# app. I'm using Bespoke currently and it seems to work well and to be well-written.
+** Bespoke has a C# library: [[http://bespokeosc.codeplex.com/]] It looks clean, small, and easy-to-use so far. It has a good license (the Microsoft Public License or MS-PL).
+** Osc.net is cited by Bespoke and was written in 2006. [[http://opensoundcontrol.org/implementation/osc-net-v1-2]]
+** Oscpack uses Bespoke, has a GUI tool for creating virtual controls, and is written in C++: [[http://sourceforge.net/projects/oscontrol/]] It's not clear to me that the Controls it creates are re-usable, but at least for testing purposes, it seems useful, since Bespoke's sample apps are console apps only.
+** OpenSound Control Kit is a C+\+ library for receiving and sending OSC messages. [[http://code.google.com/p/oscpack/]]
+
+''The following description and specification was written by Guerrilla, by Anton Woldhek.''
+
+= Guerrilla's description and design goals of Open Sound Control =
+
+Open Sound Control (OSC) is a network protocol that allows for software & hardware to communicate. Originally designed as a successor to MIDI to control audio devices & software it now also is used outside of audio as a general purpose “input device” protocol. This document summarizes what ATF support is needed and gives a few examples of practical applications.
+
+=== 1.1 What would the ATF-OSC support contain? ===
+
+* Support OSC connectivity
+** Specify IPv4 address and port number of incoming & outgoing OSC data.
+** Show if this connection is alive.
+* A way to create connection between a property of a type and an OSC message
+** This is 2 way communication. When the property gets updated in the tool it is send to all OSC clients When the editor receives relevant messages it should update that property accordingly.
+* A way to store this
+The way I see this working is that in a settings menu you define the target IP addresses and ports for OSC. Then in the editor you right click on a property of a type and assign a OSC message to that type. That information is stored in a config file which you could email to a co-worker for example. A great example of OSC implementation is in the Liine’s Lemur App for iOs ([[http://liine.net]].) I am currently using this to control some of sound design software (Native Instruments Reaktor for example) and have created some examples of how an interface build with Lemur would work. These examples are geared towards some of our specific types for Guerrilla but obviously others using the ATF framework could equally benefit from this technology. Lemur also comes with an editor tool which you use to build your own UI’s with. And to set which OSC messages it uses. An OSC message can look something like this /Mixer/Fader1/x Where x is the variable for this address. When you have a connection setup with an IP that transmits messages that are defined for a certain property, this would then get updated. The other way around, when a property is changed in the editor this is then send to the IP:ports that we have targeted. More technical information can be found in the OSC specification. [[http://opensoundcontrol.org/spec-1_0]]
+
+Examples:
+
+=== 1.2 Mixer ===
+
+The Sound team spends a lot of team mixing the game. The goal of the mix is to create an interesting balance between groups of sounds in such a way that it sounds good on a wide range of systems. The film equivalent of this type of work is done something like this:
+
+[[images/OSC.jpg]]
+''Lots of buttons to tweak.''
+In this case so many you need a few people to handle it. The reason mixing desks are used is because they allow you to use all your fingers at once. This creates fast ways to make sounds different. Currently we mix our game like this.
+
+[[images/mixer property editor.jpg]]
+
+Even just setting the first faders to random values took me ages. The proposal would be that OSC would allow us to use other interfaces to control this preset. In this case, we would want to use an iPad app called Liine Lemur to build a custom UI (multitouch) to quickly set it to this:
+
+[[images/Lemur-Liine.jpg]]
+
+Of course when you select another resource, that resource's values should be sent over OSC so the interface can update. The same goes when the mouse or keyboard is used to adjust parameters of the resource. And when you send a new value to the resource, that should immediately be displayed in that resource. The Guerrilla Engine ties in directly to the coretext editor, so these changes will also be immediately audible in the game. And that’s where the power lies.
+
+=== 1.3 Reverb Preset ===
+
+[[images/Reverb property editing.jpg]]
+
+Here’s how we currently create the reverberation settings. Its actually pretty much the same type of sliders as the mix resource. But we create a totally different UI for it (done by the sound designers themselves) that is very particular to the way they work
+
+[[images/Guerrilla multiball.jpg]]
+
+The balls in the square are touch objects, each of which has an x & y axis that transmits to different OSC messages. (the alvues of which are displayed ollong the top x and right y axis. When you are creating reverb presets its very useful to be able to trigger sounds in the world at the same time. These 5 balls allow you to control all the important reverb settings with one hand. That means that you can trigger guns or walk around whilst tweaking the reverberation. Again increasing interation speed tremendously.
+
+=== 1.4 Custom Hardware/Color Correcting. ===
+
+The previous examples where made for Liine’s Lemur app but OSC can be used by a lot of different tools. Or you could even create your own custom hardware. Take the color editor for example. A lot of back and forth between the editor and the tool is going on here. A simple 3 way touch interface could be built using existing hardware.
+
+[[images/Guerrilla color correcting.jpg]]
+
+The 3 discs are the main tools. Now if you put a few touchpads in a box and connect it up to Arduino you could have a great custom tool. Arduino is one of those platforms that supports OSC.
+
+=== 1.5 The list goes on ===
+
+Of course there are so many things that could have beter interfaces then a mouse and keys.
+* Animation/Cutscene department could use it to scrub sequences.
+* Or if you wnt to go a bit out of the box, build a custom doll that you use to do keyframe
+animation.
+* (Weapon) Design could setup GUIs to tweak damage curves, firerate, rumble.
+* Lighting could tweak color values.
+* Etc
+
+=== 1.6 Further Reading ===
+
+[[http://en.wikipedia.org/wiki/Open_Sound_Control]]
+[[http://opensoundcontrol.org/]]
+[[http://opensoundcontrol.org/spec-1_0-example]]
+[[http://opensoundcontrol.org/files/osc-best-practices-final.pdf]]
+[[http://liine.net]]
+[[http://www.arduino.cc/]]
+not with OSC but an interesting example using a mixing console for mixing a game:
+[[http://designingsound.org/2009/11/rob-bridgett-special-scarface-the-world-is-yours/]]
+Ron added: The OSC 1.1 standard can be downloaded from here: http://cnmat.berkeley.edu/publication/features_and_future_open_sound_control_version_1_1_nime  Note that we're not supporting the extended features of OSC 1.1 at the moment, like "//" as a wildcard of paths in the OSC Address. We're not even supporting all of the features of OSC 1.0.
