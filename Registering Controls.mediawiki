@@ -1,0 +1,85 @@
+__TOC__
+
+
+The <code>ControlHostService</code> component registers controls, which makes them available in the user interface. You only need to register top-level controls, although all the controls in your application must either be registered or have a registered control as a parent.
+
+In addition to information about the control, you specify a control client that is notified when the control is activated, deactivated, or requested to close. For details, see [[Creating Control Clients]].
+
+
+== IControlHostService ==
+
+<code>ControlHostService</code> implements <code>IControlHostService</code>. There are different versions of this component and interface for WinForms and WPF, but both offer similar capabilities.
+
+<code>IControlHostService</code> contains these methods:
+
+
+* <code>RegisterControl()</code>: Register the control, using the information in either a <code>ControlInfo</code> for WinForms or <code>ControlDef</code> for WPF, and also specify the control client. Several <code>RegisterControl()</code> versions are offered as extension methods with parameters to get control information directly, rather than through a <code>ControlInfo</code> or <code>ControlDef</code> object.
+* <code>UnregisterControl()</code> (WinForms) or <code>UnregisterContent()</code> (WPF): Unregister the control and its contents, that is, any child controls or other content.
+* <code>Show()</code>: Make the control visible.
+
+== Registering Controls ==
+
+You need to provide the following (or equivalent information) to register a control:
+
+* <code>Control</code>: Control to be registered.
+* <code>ControlInfo</code> or <code>ControlDef</code>: Describe the control's appearance in the UI, as described in [[ControlInfo and ControlDef Classes]]. This information may also be specified in parameters in <code>RegisterControl()</code>.
+* <code>IControlHostClient</code>: Client to be notified for activation, deactivation, and close events. To learn more, see [[Creating Control Clients]].
+
+<code>IControlHostService</code> provides several <code>RegisterControl()</code> methods, including convenience methods with parameters containing the information <code>ControlInfo</code> or <code>ControlDef</code> provides, so you don't need to explicitly create a <code>ControlInfo</code> or <code>ControlDef</code> object.
+
+The order in which <code>RegisterControl()</code> is called in your application determines the order in which controls and groups of controls appear in the dock.???
+
+The simplest registration method for WinForms is:
+
+```cs
+void RegisterControl(Control control, ControlInfo controlInfo, IControlHostClient client);
+```
+
+and for WPF:
+
+```cs
+IControlInfo RegisterControl(ControlDef definition, object control, IControlHostClient client);
+```
+
+This line from the [[ATF Simple DOM Editor Sample]] registers a <code>ListView</code> control:
+
+```cs
+m_controlHostService.RegisterControl(context.ListView, controlInfo, this);
+```
+
+The field <code>m_controlHostService</code> is an <code>IControlHostService</code> instance, which is imported using MEF. The argument <code>controlInfo</code> is a <code>ControlInfo</code> object containing the control's UI description. The <code>Editor</code> class containing this code not only registers this control, but provides an implementation of the control client, because it implements <code>IControlHostClient</code>. In the line above, <code>this</code> provides the required <code>IControlHostClient</code> parameter.
+
+This longer call in the <code>PaletteService</code> component specifies the control information parameters and control client for a palette control:
+
+```cs
+m_controlInfo = m_controlHostService.RegisterControl(
+    new PaletteContent(this),
+    "Palette",
+    "Creates new instances",
+    Sce.Atf.Applications.StandardControlGroup.Left,
+    s_paletteControl.ToString(), this);
+```
+
+This example in the WPF <code>OutputService</code> component specifies the control information parameters, including an ID, and the control client for an output control:
+
+```cs
+ControlHostService.RegisterControl(
+    m_view,
+    "Output".Localize(),
+    "View errors, warnings, and informative messages".Localize(),
+    Sce.Atf.Applications.StandardControlGroup.Bottom,
+    kId.ToString(),
+    this);
+```
+
+
+== Topics in this section ==
+* [[Using Controls in ATF]]
+* [[ControlInfo and ControlDef Classes]]
+* [[ATF Control Groups]]
+* '''[[Registering Controls]]'''
+* [[Creating Control Clients]]
+* [[Using WinForms Controls in WPF]]
+* [[Adaptable Controls]]
+* [[ATF Custom Controls]]
+* [[ATF Custom Dialogs]]

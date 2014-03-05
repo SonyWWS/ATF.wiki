@@ -1,0 +1,80 @@
+__TOC__
+
+
+Begin the process of transforming the sample into your application.
+
+
+== Fix Up .sln File ==
+
+Rename the solution file to something more appropriate for your development, such as <code>ATFProjects.vs2010.sln</code>.
+
+Open the solution in Visual Studio and edit the project appropriately in the '''Solution Explorer''' pane:
+
+* Remove the ATF assembly projects you don't need.
+* Remove the ATF sample projects, except for the sample you are copying, "SimpleDomEditor" in this case.
+* Rename the "SimpleDomEditor" project "LandscapeGuide.vs2010".
+
+Change all the namespace statements in the source <code>.cs</code> files to something appropriate. In this case, they are changed to:
+
+```cpp
+namespace LandscapeGuide
+```
+
+When you change the namespace, also change it in the '''Project settings > Application''' page's '''Default namespace''' field. Change '''Assembly name''' on this page appropriately, too.
+
+In <code>SchemaLoader.cs</code>, you must also change the name of the namespace:
+
+```cpp
+SchemaResolver = new ResourceStreamResolver(Assembly.GetExecutingAssembly(),
+    "LandscapeGuide/schemas");
+Load("eventSequence.xsd");
+```
+
+If you don't change '''Default namespace''' for the project, when you run, you get an unhandled exception of type <code>System.ComponentModel.Composition.CompositionException</code> in <code>Atf.Core.dll</code>. This results from a problem with the above lines in <code>SchemaLoader.cs</code>. Because the default namespace is not set properly, the schema address is not resolved, so <code>Load()</code> fails. Note that "LandscapeGuide/schemas" is the namespace in the code above.
+
+Build the slightly modified project again and verify that it still runs properly, making changes as needed.
+
+== Remove Code ==
+
+If you have not already done so, you should become familiar with the code in the sample you're renovating. After doing this, you can figure out what code you don't need.
+
+You can start by removing files from the project that aren't relevant. In <code>SimpleDomEditor</code>, these files are not required for <code>LandscapeGuide</code>:
+
+* <code>ResourceListEditor.cs</code>: component that adds the '''Resources''' pane, which <code>LandscapeGuide</code> doesn't have.
+* <code>DomNodeNameSearchControl.cs</code>: provides the '''Search and Replace - DomNode Names''' pane.
+* <code>DomNodeNameSearchService.cs</code>: provides the '''Search and Replace''' pane.
+* <code>DomNodeAdapters/Resource.cs</code>: DomNode adapter for the "Animation" and "Geometry" resources, which are not used in <code>LandscapeGuide</code>.
+* <code>EventContext.cs</code>: Editing context that provides a context for updating the views of the '''Resources''' pane.
+
+== Remove MEF Components ==
+
+In <code>Program.cs</code>, you can remove the following components from the MEF catalog, because their capabilities are not used in <code>LandscapeGuide</code> and their corresponding files have already been removed:
+
+* <code>DomNodeNameSearchService</code>
+* <code>DomNodePropertySearchService</code>
+* <code>ResourceListEditor</code>
+
+Rebuild the project again and verify that it still runs, making changes as needed. (You need to remove a reference to <code>EventContext</code> in <code>SchemaLoader.cs</code> to build.) The panes created by the removed components are now gone, but the rest of the application should still function.
+
+== Modify Resources ==
+
+Remove resources you don't need, such as graphics files. Remove references to these resources in the <code>Resources</code> class in the <code>Resources.cs</code> file also.
+
+Modify the <code>About.rtf</code> file to describe your new application. Change <code>HelpAboutCommand.cs</code> to suit the new application, as in:
+
+```cpp
+using (AboutDialog dialog = new AboutDialog(
+    Localizer.Localize("Landscape Guide"), appURL, richTextBox, null, null, true))
+```
+
+Once you make these changes, though, the original application won't run properly, because it is missing resources. This gets fixed in subsequent steps.
+
+
+== Topics in this section ==
+* [[Choose ATF Sample to Base Application On]]
+* [[Copy ATF Sample and Run It]]
+* '''[[Start Customizing Your Application Software]]'''
+* [[Define Your Application's New Data Model]]
+* [[Modify Your Application's Existing Software]]
+* [[Add New Code and Parts to Your Application]]
+* [[Build, Run, and Debug Your Application]]

@@ -1,0 +1,23 @@
+{hidden-data}
+ATF Videos, ATF Video Tutorials, ATF Video, Authoring Tools Framework Videos, Authoring Tools Framework Video Tutorials
+{hidden-data}
+
+[[[[images/view_in_jp.gif]]|Videos_j]]
+
+=== ATF Overview ===
+An introduction by Ron Little to the great features and options in ATF:
+
+<br/>{link-window:http://wiki.ship.scea.com/confluence/download/attachments/144316548/ATF-Promo01-720p.mp4|type=popup|width=1280px|height=735px} [[images/http://wiki.ship.scea.com/confluence/download/attachments/144316548/ATF_Overview-StartButton.png]]{link-window}
+
+<br/>=== iPad OSC Demo by Guerrilla Games ===
+Anton Woldhek, Sound Designer at Guerrilla Games, shows how they use an iPad with Open Sound Control in their ATF based CoreText Editor:
+
+<br/>{link-window:http://wiki.ship.scea.com/confluence/download/attachments/144316548/ATF-OSC_Demo3_1280x720.mp4|type=popup|width=1280px|height=735px} [[images/http://wiki.ship.scea.com/confluence/download/attachments/144316548/Guerrilla-StartButton.png]]{link-window}
+
+<br/>=== ATF 3 Design and Features ===
+In this video, Bill Budge gets into details of ATF 3 design, functions, features, and improvements. About 3/4 of the way into the video, he digs into the code to show you how to easily adjust the new adaptable controls: 
+
+<br/>{link-window:http://wiki.ship.scea.com/confluence/download/attachments/144316548/ATF3-Features_v2.mp4|type=popup|width=640px|height=495px} [[images/http://wiki.ship.scea.com/confluence/download/attachments/144316548/ATF3-Start_Button-240x180.png]]{link-window}
+
+
+<br/><br/>\\

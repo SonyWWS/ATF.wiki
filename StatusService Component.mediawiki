@@ -1,0 +1,28 @@
+<code>StatusService</code> provides a global status text panel on the far left side of the Application's StatusBar. It also adds a display to show an operation's progress.
+
+<code>StatusService</code> implements the <code>IStatusService</code> interface. There are versions of <code>StatusService</code> and <code>IStatusService</code> for both WinForms and WPF. Both <code>IStatusService</code> interfaces offer similar capabilities, but with a different API. In addition, the WinForms version allows adding an extra text item and an image to the status panel.
+
+This component, or one like it, is useful to any application that wants to show status messages and is used by most of the ATF samples. To use it, add <code>StatusService</code> to the MEF <code>TypeCatalog</code> of the application.
+
+In WinForms, <code>StatusService</code> is required by <code>CommandService</code>.
+
+== Showing a Status Message ==
+
+To show a message, you have to acquire a <code>StatusService</code> object using a MEF import. The section [[SettingsService Component#wiki-Getting_a_SettingsService_Object|Getting a SettingsService Object]] describes getting a <code>SettingService</code> object, and the process is similar for getting a <code>StatusService</code> object. For more details on MEF importing, see [[How MEF is Used in ATF#wiki-MEF_Attributes|MEF Attributes]].
+
+After a <code>StatusService</code> object is obtained, simply invoke <code>ShowStatus()</code> with the message, as in this line:
+
+```cs
+if (m_statusService != null)
+    m_statusService.ShowStatus(Localizer.Localize("Rename Event"));
+```
+
+
+== Topics in this section ==
+* [[WinForms Application]]
+* [[WPF Application]]
+* [[ControlHostService Component]]
+* [[CommandService Component]]
+* [[SettingsService Component]]
+* '''[[StatusService Component]]'''
+* [[Other ATF Services]]

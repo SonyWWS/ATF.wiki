@@ -1,0 +1,93 @@
+__TOC__
+
+
+Context menus display a list of commands, typically in response to mouse clicks on a control.
+
+For WinForms, the <code>ICommandService</code> interface provides this method to display a context menu for commands, given a collection of commands:
+
+```cs
+void RunContextMenu(IEnumerable<object> commandTags, Point screenPoint);
+```
+
+This section discusses how to get the command list and display it in a context menu.
+
+
+== Getting a Command List ==
+
+The <code>IContextMenuCommandProvider</code> interface contains the following method to collect commands appropriate for a context:
+
+```cs
+IEnumerable<object> GetCommands(object context, object target);
+```
+
+The parameter <code>target</code> is the object clicked on, and <code>context</code> is the context containing <code>target</code>.
+
+Thus any class implementing <code>IContextMenuCommandProvider</code> can provide a collection of commands for a given context.
+
+=== Implementing a Command List Provider ===
+
+This example from <code>StandardEditCommands</code> provides a list of commands, if the provided context is a selection and instancing context and thus appropriate for editing:
+
+```cs
+IEnumerable<object> IContextMenuCommandProvider.GetCommands(object context, object clicked)
+{
+    ISelectionContext selectionContext = context.As<ISelectionContext>();
+    IInstancingContext instancingContext = context.As<IInstancingContext>();
+    if ((selectionContext != null) && (instancingContext != null))
+    {
+        return new object[]
+            {
+                StandardCommand.EditCut,
+                StandardCommand.EditCopy,
+                StandardCommand.EditPaste,
+                StandardCommand.EditDelete,
+            };
+    }
+
+    return EmptyEnumerable<object>.Instance;
+}
+```
+
+=== Importing a Command List ===
+
+The <code>ControlHostService</code> for WinForms has the following import:
+
+```cs
+[ImportMany]
+private IEnumerable<Lazy<IContextMenuCommandProvider>> m_contextMenuCommandProviders;
+```
+
+This allows the component to get a collection of objects on which it can call <code>IContextMenuCommandProvider.GetCommands()</code> to get a list of commands appropriate to the context. A variety of components export <code>IContextMenuCommandProvider</code>, including several that create standard commands, such as <code>StandardEditCommands</code> shown previously and <code>DefaultTabCommands</code>.
+
+== Displaying the Context Menu ==
+
+<code>ControlHostService</code> for WinForms uses the collection <code>contextMenuCommandProviders</code> it imported, as shown previously, to implement this method that displays a context menu in response to a right-click event:
+
+```cs
+private void dockPaneStrip_MouseUp(object sender, MouseEventArgs e)
+{
+    if (e.Button == MouseButtons.Right)
+    {
+        DockPaneStripBase dockPaneStrip = sender as DockPaneStripBase;
+
+        ControlInfo info = FindControlInfo(m_activeDockContent.Controls[0]);
+        IEnumerable<object> commands =
+            m_contextMenuCommandProviders.GetCommands(null, info);
+
+        Point screenPoint = dockPaneStrip.PointToScreen(new Point(e.X, e.Y));
+
+        m_commandService.RunContextMenu(commands, screenPoint);
+    }
+}
+```
+
+
+== Topics in this section ==
+* [[Using Commands in ATF]]
+* [[CommandInfo and CommandDef Classes]]
+* [[ATF Command Groups]]
+* [[Using Standard Command Components]]
+* [[Registering Menus and Commands]]
+* [[Creating Command Clients]]
+* [[Using WinForms Commands in WPF]]
+* '''[[Using Context Menus]]'''

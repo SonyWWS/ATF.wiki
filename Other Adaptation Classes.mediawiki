@@ -1,0 +1,72 @@
+These classes provide a variety of adaptations. Some of these types of adaptation, as in <code>CommandServiceAdapter</code>, differ from the adaptation of one class to another previously discussed.
+
+{|
+! style="text-align:left;"| Adapter class 
+! Derives from, Implements 
+! Description 
+|-
+| <code>CollectionAdapter<T, U></code> 
+| <code>ICollection<U></code> 
+| Wrap an <code>ICollection</code> of one type to implement an <code>ICollection</code> of another type. This adapter class can be used to simulate interface covariance, where an <code>ICollection</code> of <code>Type1</code> can be made to implement an <code>ICollection</code> of <code>Type2</code>, as long as <code>Type1</code> implements or can be adapted to <code>Type2</code>. To observe changes to the underlying collection, consider passing in an <code>ObservableCollection</code> of type <code>T</code>. 
+|-
+| <code>CommandServiceAdapter</code> 
+| <code>Sce.Atf.Applications.ICommandService</code> 
+| Present commands in menu and toolbar controls. This class adapts <code>Sce.Atf.Wpf.Applications.ICommandService</code> to <code>Sce.Atf.Applications.ICommandService</code>. This allows legacy code to run in a WPF based application. For more information, see [[Using WinForms Commands in WPF]]. 
+|-
+| <code>ControlHostServiceAdapter</code> 
+| <code>Sce.Atf.Applications.IControlHostService</code> 
+| Provide control host services. Class to adapt <code>Sce.Atf.Wpf.Applications.IControlHostService</code> to <code>Sce.Atf.Applications.IControlHostService</code>. This allows WinForms-based applications to run in a WPF based application. For more information, see [[Using WinForms Commands in WPF]]. 
+|-
+| <code>CustomTypeDescriptorNodeAdapter</code> 
+| <code>DomNodeAdapter</code> <br/><code>ICustomTypeDescriptor</code> 
+| Node adapter to get <code>PropertyDescriptor</code>s from a <code>DomNodeType</code> and other metadata. This is very useful for metadata-driven property editing in property editors. For more details, see [[General Adaptation Classes #wiki-AdapterCreator_Class
+|AdapterCreator Class]]. 
+|-
+| <code>DomNodeListAdapter<T></code> 
+| <code>IList<T></code> 
+| Wrapper that adapts a node child list to a list of <code>T</code> items. The adapted list item type <code>T</code> adapts a <code>DomNode</code> or is a <code>DomNode</code> and should implement <code>IAdaptable</code>. Examples include <code>DomNodeAdapter</code>, <code>DomNode</code>, and <code>IAdapter</code>. For more information on this class, see the [[''ATF Programmer’s Guide: Document Object Model (DOM)''
+|ATF Documentation^ATF_DOM-Programmer_Guide.pdf]]. 
+|-
+| <code>ListAdapter<T, U></code> 
+| <code>CollectionAdapter<T, U></code> <br/><code>IList<U></code> 
+| Wrap an <code>IList</code> of one type to implement an <code>IList</code> of another type. This adapter class can be used to simulate interface covariance, where an <code>IList</code> of <code>Type1</code> can be made to implement an <code>IList</code> of <code>Type2</code>, as long as <code>Type1</code> implements or can be adapted to <code>Type2</code>. 
+|-
+| <code>ListViewAdapter</code> 
+| 
+| Adapter that adapts a <code>System.Windows.Forms.ListView</code> control to an <code>IListView</code>. For more information, see [[File Explorer Programming Discussion#wiki-ListViewAdapter_Class
+|ListViewAdapter Class]] in [[File Explorer Programming Discussion]]. 
+|-
+| <code>MainFormAdapter</code> 
+| <code>IMainWindow</code> 
+| Class to adapt a <code>System.Windows.Forms.Form</code> to <code>IMainWindow</code>. This class can be used as a lightweight adapter for components that need to support both <code>System.Windows.Forms.Form</code> and <code>IMainWindow</code> for backwards compatibility. 
+|-
+| <code>MainWindowAdapter</code> 
+| <code>IMainWindow</code>, <code>IInitializable</code> 
+| Component to manage lifetime and notifications for the main window. For an example of its use, see [[Using WinForms Controls in WPF]]. 
+|-
+| <code>RetrieveVirtualNodeAdapter</code> 
+| <code>EventArgs</code> 
+| Wrapper around <code>ListView</code>'s <code>RetrieveVirtualItem</code> to allow client code to supply adapted user data. This is used when the underlying <code>TreeListView</code>'s style is set to <code>VirtualList</code> and the underlying <code>ListView</code> is requesting an item that it doesn't know about. It makes a data query of the <code>TreeListView</code>, which then queries the <code>TreeListViewAdapter</code> for the data. 
+|-
+| <code>StatusServiceAdapter</code> 
+| <code>Sce.Atf.Applications.IStatusService</code> 
+| Component that manages a status display. Class to adapt <code>Sce.Atf.Wpf.Applications.IStatusService</code> to <code>Sce.Atf.Applications.IStatusService</code>. This allows WinForms-based applications to be run in a WPF based application. 
+|-
+| <code>TreeControlAdapter</code> 
+| 
+| Class to adapt a <code>TreeControl</code> to a data context that implements <code>ITreeView</code>. For more information, see [[File Explorer Programming Discussion#wiki-TreeControlAdapter_Class
+|TreeControlAdapter Class]] in [[File Explorer Programming Discussion]]. The following optional interfaces may also be used by a context: <br/># <code>IItemView</code> is used to determine the item's label, icon, small icon, whether it's checked, and so on. <br/># <code>IObservableContext</code> is used to keep the <code>TreeControl</code> nodes in sync with the data. <br/># <code>IValidationContext</code> is used to defer updates until the data becomes stable. This allows more efficient updates of the <code>TreeControl</code> and saves <code>IObservableContext</code> implementations the trouble of calculating indices for <code>ItemInserted</code> and <code>ItemRemoved</code> events. These may be set to -1 in this case, and the <code>TreeControl</code> can still update itself correctly. 
+|-
+| <code>TreeListViewAdapter</code> 
+| 
+| Wrap a <code>TreeListView</code> and allow a user to supply data to the <code>TreeListView</code> through the <code>ITreeListView</code> interface and the <code>View</code> property of the <code>TreeListViewAdapter</code>. The [[ATF Tree List Editor Sample]] uses <code>TreeListViewAdapter</code>. 
+|}
+
+
+== Topics in this section ==
+* [[What is Adaptation?]]
+* [[General Adaptation Interfaces]]
+* [[General Adaptation Classes]]
+* [[Control Adapters]]
+* '''[[Other Adaptation Classes]]'''
+* [[Adapting to All Available Interfaces]]

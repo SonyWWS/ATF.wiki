@@ -1,0 +1,105 @@
+__TOC__
+
+
+The <code>SettingsService</code> component manages user-editable settings (preferences) and the persistence of these application settings. You can specify which settings to persist, and they are saved in an XML file. <code>SettingsService</code> implements the <code>ISettingsService</code> interface.
+
+This component, or one like it, is useful to any application with preferences and is used by nearly all the ATF samples. To use it, add <code>SettingsService</code> to the MEF <code>TypeCatalog</code> of the application. Applications also need to add the <code>CommandService</code> component, because <code>SettingsService</code> imports <code>ICommandService</code>. After <code>SettingsService</code> is added, you can specify settings you want saved.
+
+<code>SettingsService</code> is required by other components in the Application Shell: <code>ControlHostService</code> and <code>CommandService</code>. <code>ControlHostService</code> uses it to save the state of the dock panel and whether the UI is locked. <code>CommandService</code> saves keyboard shortcuts and the command icon size.
+
+<code>SettingsService</code> does not interact with the rest of an application's GUI, so it can be used with both WinForms and WPF. It does present a dialog allowing a user to edit preferences.
+
+
+== ISettingsService Interface ==
+
+The <code>ISettingsService</code> interface allows registering the settings you want to preserve and present them to the user with these methods:
+
+* <code>RegisterSettings()</code>: Register all the settings you want to preserve, including user-editable ones.
+* <code>RegisterUserSettings()</code>: Register the settings you allow a user to change.
+* <code>PresentUserSettings()</code>: Present the settings to a user for editing.
+
+Each setting is described by a <code>PropertyDescriptor</code>, and the registration methods take a <code>PropertyDescriptor</code> array parameter.
+
+Note the following:
+
+* Registering a setting ''adds'' it to the saved settings; it does ''not replace'' the existing set.
+* Calling <code>RegisterUserSettings()</code> only indicates that the setting is to be user-visible; you must call <code>RegisterSettings()</code> for this setting to persist it.
+
+
+
+== Getting a SettingsService Object ==
+
+You need a <code>SettingsService</code> object on which to invoke the <code>ISettingsService</code> methods to register settings. You get this by using MEF to import the <code>SettingsService</code> component you added to the application.
+
+For example, the [[ATF Timeline Editor Sample]] uses an <code>[[ImportingConstructor]]</code> attribute to import the <code>SettingsService</code> object in the constructor parameter <code>settingsService</code>, which is then saved in the field <code>m_settingsService</code>:
+
+```cs
+[ImportingConstructor]
+public TimelineEditor(
+    IControlHostService controlHostService,
+    ICommandService commandService,
+    IContextRegistry contextRegistry,
+    IDocumentRegistry documentRegistry,
+    IDocumentService documentService,
+    IPaletteService paletteService,
+    ISettingsService settingsService)
+{
+    ...
+    m_settingsService = settingsService;
+```
+
+For more information on using MEF exporting and importing, see [[How MEF is Used in ATF#wiki-MEF_Attributes|MEF Attributes]].
+
+== Specifying Saved Settings ==
+
+This example from the [[ATF Timeline Editor Sample]] creates property descriptors for the settings to be saved, and then registers these settings.
+
+```cs
+var settings = new BoundPropertyDescriptor[] {
+    new BoundPropertyDescriptor(typeof(D2dTimelineRenderer),
+        () => D2dTimelineRenderer.GlobalHeaderWidth,
+        "Header Width", "Appearance", "Width of Group/Track Header"),
+    new BoundPropertyDescriptor(typeof(D2dTimelineRenderer),
+        () => D2dTimelineRenderer.GlobalKeySize, "Key Size", "Appearance", "Size of Keys"),
+    new BoundPropertyDescriptor(typeof(D2dTimelineRenderer),
+        () => D2dTimelineRenderer.GlobalMajorTickSpacing, "Major Tick Spacing", "Appearance", "Pixels between major ticks"),
+    new BoundPropertyDescriptor(typeof(D2dTimelineRenderer),
+        () => D2dTimelineRenderer.GlobalPickTolerance, "Pick Tolerance", "Behavior", "Picking tolerance, in pixels"),
+    new BoundPropertyDescriptor(typeof(D2dTimelineRenderer),
+        () => D2dTimelineRenderer.GlobalTrackHeight, "Track Height", "Appearance", "Height of track, relative to units of time"),
+
+    //manipulator settings
+    new BoundPropertyDescriptor(typeof(D2dSnapManipulator), () => D2dSnapManipulator.SnapTolerance, "Snap Tolerance", "Behavior",
+        "The maximum number of pixels that a selected object will be snapped"),
+    new BoundPropertyDescriptor(typeof(D2dSnapManipulator), () => D2dSnapManipulator.Color, "Snap Indicator Color", "Appearance",
+        "The color of the indicator to show that a snap will take place"),
+    new BoundPropertyDescriptor(typeof(D2dScaleManipulator), () => D2dScaleManipulator.Color, "Scale Manipulator Color", "Appearance",
+        "The color of the scale manipulator")            };
+m_settingsService.RegisterUserSettings("Timeline Editor", settings);
+m_settingsService.RegisterSettings(this, settings);
+```
+
+Note that the <code>BoundPropertyDescriptor</code> array is used as a parameter in both <code>RegisterUserSettings()</code> and <code>RegisterSettings()</code> calls. The <code>m_settingsService</code> field was set to a <code>SettingsService</code> object as shown previously in [[SettingsService Component#wiki-Getting_a_SettingsService_Object|Getting a SettingsService Object]].
+
+This shorter example from the <code>ControlHostService</code> component illustrates that you can call <code>RegisterSettings()</code> repeatedly to add settings:
+
+```cs
+m_settingsService.RegisterSettings(this,
+    new BoundPropertyDescriptor(this, () => DockPanelState, "DockPanelState", null, null));
+m_settingsService.RegisterSettings(this,
+    new BoundPropertyDescriptor(this, () => UILocked, "UILocked", null, null));
+```
+
+== Displaying User Settings ==
+
+<code>SettingService</code> implements the <code>PresentUserSettings()</code> method to show the settings to a user for editing. In addition, it registers and implements a command to display the dialog. The command is activated by the '''Edit > Preferences''' menu item. Preferences are displayed in a tree list editor.
+
+
+== Topics in this section ==
+* [[WinForms Application]]
+* [[WPF Application]]
+* [[ControlHostService Component]]
+* [[CommandService Component]]
+* '''[[SettingsService Component]]'''
+* [[StatusService Component]]
+* [[Other ATF Services]]

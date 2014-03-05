@@ -1,0 +1,19 @@
+__TOC__
+
+
+A ''graph'' is a collection of nodes with connecting edges. For example, this figure shows the [[ATF Fsm Editor Sample]] application window, which contains a simple state machine. In this graph, states are the nodes and transitions are the connecting edges:
+
+[[images/http://wiki.ship.scea.com/confluence/download/attachments/143661949/FsmEditor.png]]
+
+ATF supports a variety of graphs and demonstrates them in samples: basic graphs in [[ATF Fsm Editor Sample]], statecharts in [[ATF State Chart Editor Sample]], and circuits in [[ATF Circuit Editor Sample]]. Graph support resides in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace, split across two assemblies:
+
+* <code>Atf.Gui</code>: Graph element classes and interfaces that are UI-platform-agnostic (such as Windows Forms or WPF).
+* <code>Atf.Gui.WinForms</code>: Classes for working with graph elements, including adapters, renderers, documents, and validators, that are dependent on the Windows Forms UI platform. (There are no WPF counterparts yet).
+
+Each of these assemblies has a folder for classes dedicated to circuit graphs, which have especially rich support in ATF:
+
+* <code>wws_atf\Framework\Atf.Gui\Controls\Adaptable\Graphs\Circuit</code>
+* <code>wws_atf\Framework\Atf.Gui.WinForms\Controls\Adaptable\Graphs\Circuit</code>
+
+You can also see these folders in Visual Studio's Solution Explorer pane under these assemblies.
+

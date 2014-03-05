@@ -1,0 +1,505 @@
+__TOC__
+
+''DOM adapters derive from'' <code>{''}DomNodeAdapter{''</code>} ''and allow you to adapt'' <code>{''}DomNode{''</code>}{''}s of a given type to other types of objects so you can easily manipulate the underlying application data and also monitor'' <code>{''}DomNode{''</code>} ''changes for validation and synchronization.''
+
+
+''DOM extensions'' are classes that "extend" a <code>DomNode</code>'s capabilities. Extensions have two basic functions: adapting a <code>DomNode</code>'s data type to another type, and listening to events on nodes and their children.
+
+With DOM extensions, you don't need to handle the data or even the <code>DomNode</code> tree directly. Instead, you implement DOM extensions and define them for types in the data model. The application then accesses data in the <code>DomNode</code> tree through these DOM extensions and processes it.
+
+DOM extensions are nearly always derived from the <code>DomNodeAdapter</code> class, and such extensions are called ''DOM adapters''. The <code>DomNodeAdapter</code> class provides a useful infrastructure for DOM adapters, and there is no reason to create a DOM extension that is not a DOM adapter. DOM adapter is the term used here, because all DOM extensions are DOM adapters, practically speaking, and that's the case in the ATF samples. The term ''adapter'' is often used to refer to a DOM adapter, for short.
+
+In a DOM adapter, you can:
+
+* Provide an API for data in the <code>DomNode</code>, such as wrapping attributes in properties. You treat the <code>DomNode</code> as an instance of the DOM adapter class.
+* Provide initialization behavior when the adapter is created or when it is initialized for its underlying <code>DomNode</code>.
+* Manage changes to data in the <code>DomNode</code> tree, both for this type and related types, including child node types, by listening to events on DOM nodes and their children.
+
+DOM adapters are the most powerful feature of the DOM.
+
+
+
+== DomNodeAdapter Class ==
+
+The <code>DomNodeAdapter</code> class provides an infrastructure for DOM adapters, as well as many useful methods and properties for adapters. In ATF, many classes derive from <code>DomNodeAdapter</code>, including the general purpose editing context <code>Sce.Atf.Dom.EditingContext</code>. (For more information on this widely used context, see [[Context Classes#wiki-Sce.Atf.Dom.EditingContext_Class|Sce.Atf.Dom.EditingContext Class]].)
+
+The <code>DomNodeAdapter</code> base class includes these features:
+
+* Implementation of the <code>IAdapter</code>, <code>IAdaptable</code>, and <code>IDecorator</code> interfaces to provide adaptation for the DOM node. For more information on these interfaces, see [[General Adaptation Interfaces]] under [[Adaptation in ATF]].
+* <code>DomNode</code> property to access the adapter's underlying DOM node.
+* <code>OnNodeSet()</code> method, which is invoked when the adapter is initialized for the node. The adapter must be initialized before using it. <code>OnNodeSet()</code> is called only once per node for each adapter. Override this method in the DOM adapter class. For a discussion of what this method can do, see [[DOM Adapters#wiki-OnNodeSet()_Method|OnNodeSet() Method]].
+* Methods to test for the existence of a DOM adapter and for getting a DOM adapter. For information on these methods, see [[DOM Adapters#wiki-Adaptation_methods|Adaptation methods]].
+* Utility methods to manipulate child and parent data of the DOM node, to get and set attributes of the node, and to manage references between DOM nodes. For more information, see [[DOM Adapters#wiki-Other_Important_Methods|Other Important Methods]].
+
+=== Adaptation methods ===
+
+These methods perform adaptation for a <code>DomNode</code>:
+
+* <code>Is<T>()</code>: Determine whether a DOM adapter is available for <code>T</code>.
+* <code>As<T>()</code>: Return a DOM adapter for <code>T</code>; return <code>null</code> if no adapter is available.
+* <code>Cast<T>()</code>: Return a DOM adapter for <code>T</code>; raise an exception if no adapter is available.
+
+These are all extension methods in the <code>Sce.Atf.Adaptation.Adapters</code> class. For information on how these methods are used in the DOM, see [[#Initializing DOM Adapters] and [DOM Adapters Adapt|#wiki-Initializing_DOM_Adapters|Initializing DOM Adapters]] in this section. For details on what these methods do and how they work, see [[General Adaptation Classes]] in the [[Adaptation in ATF]] section.
+
+=== OnNodeSet() Method ===
+
+When a DOM adapter is initialized, the <code>DomNodeAdapter.OnNodeSet()</code> method is called. For information on how to initialize them, see [[DOM Adapters#wiki-Initializing_DOM_Adapters|Initializing DOM Adapters]].
+
+Use <code>OnNodeSet()</code> to perform initialization or synchronization tasks you want performed whenever a DOM adapter is initialized for a <code>DomNode</code>. <code>OnNodeSet()</code> is called once: the first time an adapter is initialized for a node. The <code>Is<T>()</code>, <code>As<T>()</code>, and <code>Cast<T>()</code> methods all call <code>OnNodeSet()</code>.
+
+When overriding <code>OnNodeSet()</code>, you should always call <code>base.OnNodeSet()</code> to ensure that any code in the base class <code>DomNodeAdapter</code> is invoked.
+
+Common tasks for <code>OnNodeSet()</code> include:
+
+* Updating any data in the adapter and the node that can get out of sync, for example, positions, bounding boxes, or internal state properties (hidden, locked, and so on).
+* Calling <code>As<T>()</code> to initialize the <code>DomNode</code> for some other adapter and then assign the returned adapter to a field. Multiple DOM adapters defined on the same type frequently operate in conjunction with each other on the same DOM data.
+* Subscribing to events to track changes to data in the <code>DomNode</code>.
+
+For example, this <code>OnNodeSet()</code> method is from the <code>Fsm</code> class in the [[ATF Fsm Editor Sample]]. The <code>Fsm</code> class is a DOM adapter that adapts <code>DomNode</code>s of the root type "fsmType". The <code>Fsm</code> class contains lists of <code>State</code>, <code>Transition</code>, and <code>Annotation</code> (text comment) objects in a state machine. Its <code>OnNodeSet()</code> method uses the <code>DomNodeListAdapter</code> class to get a list of DOM adapters for the various types of children of a node:
+
+```csharp
+protected override void OnNodeSet()
+{
+    m_states = new DomNodeListAdapter<State>(DomNode,
+        Schema.fsmType.stateChild);
+    m_transitions = new DomNodeListAdapter<Transition>(DomNode,
+        Schema.fsmType.transitionChild);
+    m_annotations = new DomNodeListAdapter<Annotation>(DomNode,
+        Schema.fsmType.annotationChild);
+}
+```
+
+<code>DomNodeListAdapter<T>()</code> adapts a node child list to a list of <code>T</code> items, where <code>T</code> is typically a DOM adapter class that is defined on the type of the child nodes, as in the example above.
+
+=== Other Important Methods ===
+
+<code>DomNodeAdapter</code> provides methods that are widely used in DOM adapters, especially <code>GetAttribute<T>()</code> and <code>SetAttribute()</code>:
+
+* <code>T GetAttribute<T>(AttributeInfo attributeInfo)</code>: Get the value of the attribute, cast to type <code>T</code>.
+* <code>void SetAttribute(AttributeInfo attributeInfo, object value)</code>: Set the value of the adapted <code>DomNode</code>'s attribute.
+* <code>T GetChild<T>(ChildInfo childInfo)</code>: Get the child described by the given <code>ChildInfo</code> metadata, cast to type <code>T</code>.
+* <code>void SetChild(ChildInfo childInfo, IAdaptable value)</code>: Set the child of an adapted <code>DomNode</code> to a <code>DomNode</code>.
+* <code>IList<T> GetChildList<T>(ChildInfo childInfo)</code>: Get the children of an adapted <code>DomNode</code>.
+
+
+== Defining DOM Adapters for Types ==
+
+A DOM adapter is specified by defining an adapter for a type of <code>DomNode</code>, that is, for a <code>DomNodeType</code>.
+
+''Once you have defined a DOM adapter for a type, any'' <code>{''}DomNode{''</code>} ''of this type can be adapted to the class of the DOM adapter.''
+
+You can define as many adapters as you want for each type. After this, ''a'' <code>{''}DomNode{''</code>} ''of that type can be adapted to any interface that any of the DOM adapters defined on that type have implemented.'' For details, see [[Adapting to All Available Interfaces]].
+
+Typically, DOM adapters are defined in the schema loader's <code>OnSchemaSetLoaded()</code> method.
+
+You use the <code>DomNodeType.Define()</code> method to define a DOM adapter for a type:
+
+```csharp
+public void Define(ExtensionInfo extensionInfo)
+```
+
+As mentioned previously, <code>ExtensionInfo</code> derives from <code>FieldMetadata</code> and is used to represent a DOM adapter.
+
+For example, here is the [[ATF Using Dom Sample]]'s <code>OnSchemaSetLoaded()</code> method:
+
+```csharp
+protected override void OnSchemaSetLoaded(XmlSchemaSet schemaSet)
+{
+    foreach (XmlSchemaTypeCollection typeCollection in GetTypeCollections())
+    {
+        m_namespace = typeCollection.TargetNamespace;
+        m_typeCollection = typeCollection;
+        GameSchema.Initialize(typeCollection);
+
+        // register extensions
+        GameSchema.gameType.Type.Define(new ExtensionInfo<Game>());
+        GameSchema.gameType.Type.Define(new ExtensionInfo<ReferenceValidator>());
+        GameSchema.gameType.Type.Define(new ExtensionInfo<UniqueIdValidator>());
+
+        GameSchema.gameObjectType.Type.Define(new ExtensionInfo<GameObject>());
+        GameSchema.dwarfType.Type.Define(new ExtensionInfo<Dwarf>());
+        GameSchema.ogreType.Type.Define(new ExtensionInfo<Ogre>());
+        break;
+    }
+}
+```
+
+<code>GameSchema</code> is the sample's schema class defining the various metadata classes for the types, described in [[Type Loaders#wiki-Using_the_DomGen_Utility_to_Create_a_Schema_Class|Using the DomGen Utility to Create a Schema Class]]. <code>GameSchema.gameType.Type</code> is the <code>DomNodeType</code> for "gameType", and several DOM adapters are defined for this type. Once these DOM adapters have been defined, they can be used to adapt DOM nodes and also monitor events on the nodes.
+
+In particular, you can define adapters for the type of the DOM tree's root <code>DomNode</code>, which allows you to listen to events on ''all'' <code>DomNode</code>s. Such a DOM adapter class could be a viewing context, an editing context, a document, or a validator for DOM data. The ATF samples show many examples of this, including the above example where DOM adapters are defined on the root element's type "gameType".
+
+When you define an adapter for a type, the adapter is also defined for any types based on that type in the XML Schema. For instance, the Using Dom sample's XML Schema defines "ogreType" as based on "gameObjectType":
+
+```xml
+<xs:complexType name="ogreType">
+  <xs:complexContent>
+    <xs:extension base="gameObjectType">
+      <xs:attribute name="size" type="xs:integer"/>
+      <xs:attribute name="strength" type="xs:integer"/>
+    </xs:extension>
+  </xs:complexContent>
+</xs:complexType>
+```
+
+As seen above, the <code>GameObject</code> DOM adapter is defined on "gameObjectType", so <code>GameObject</code> is also defined for "ogreType".
+
+The Using DOM sample is useful for understanding DOM adapters and DOM concepts in general. For more details on this sample, see [[Using Dom Programming Discussion]].
+
+
+== Initializing DOM Adapters ==
+
+DOM adapters actually operate on individual <code>DomNode</code>s or subtrees of <code>DomNode</code>s. You define a DOM adapter for a <code>DomNodeType</code>, but you initialize a DOM adapter for a specific <code>DomNode</code> of that <code>DomNodeType</code>. You must initialize the DOM adapter before it is used.
+
+For a given <code>DomNode</code>, you initialize a DOM adapter defined for that <code>DomNode</code>'s <code>DomNodeType</code>. You can initialize a single <code>DomNode</code> with one of the casting functions <code>As<T>()</code> and <code>Cast<T>()</code> and then use the resulting value as if it were an object of the adapter's type. Calling the method <code>Is<T>()</code> also initializes the DOM adapter for the node it is invoked on.
+
+For example, [[DOM Adapters#wiki-Defining_DOM_Adapters_for_Types|Defining DOM Adapters for Types]] previously showed defining the DOM adapter <code>Game</code> on the type "gameType". This code creates a new <code>DomNode</code> of "gameType" and then gets an instance of the <code>Game</code> DOM adapter for that node:
+
+```csharp
+DomNode root = new DomNode(GameSchema.gameType.Type, GameSchema.gameRootElement);
+Game game = root.As<Game>();
+```
+
+The DOM adapter <code>Game</code> is now initialized for the <code>DomNode</code> <code>root</code>, and the variable <code>game</code> can be used as if it were a <code>Game</code> object, even though it is actually the root <code>DomNode</code>.
+
+DOM adapters are also used to monitor events on <code>DomNode</code>s. The <code>DomNode</code> does not need to be cast to initialize a DOM adapter, because in this case, an object of the DOM adapter's type is not used to monitor events. In such a case, you can initialize a whole subtree of DOM nodes with the <code>DomNode.InitializeExtensions()</code> method, which initializes all the DOM adapters defined for that <code>DomNode</code>'s type.
+
+Several samples have a line like this, where <code>node</code> is the root <code>DomNode</code>:
+
+```csharp
+// Initialize Dom extensions now that the data is complete
+node.InitializeExtensions();
+```
+
+This initializes all DOM adapters that are defined for the type of the root <code>DomNode</code>. This allows listening to all <code>DomNode</code>s in the tree.
+
+
+== DOM Adapters Adapt ==
+
+''Adaptation'' is the process of allowing an object of one type to behave like an object of another type. You can think of adaptation as dynamic casting. For general information about adaptation, see the [[Adaptation in ATF]] section.
+
+When you adapt a <code>DomNode</code> to a DOM adapter, the <code>DomNode</code> is dynamically cast to the DOM adapter class's type. As a result, all the adapter class's methods, properties, and events are available to manipulate the data represented by the DOM node, just as if the DOM node were an instance of that class. In other words, adapters provide an API for an application to manipulate DOM data. You can design the adapter with an API that is convenient for you to work with and makes it easier to change the data in response to user editing actions.
+
+Either the <code>As<T>()</code> or <code>Cast<T>()</code> method, mentioned in [[DOM Adapters#wiki-Adaptation_methods|Adaptation methods]], is called to get the adapted <code>DomNode</code>. This also initializes the DOM adapter, as previously mentioned. This code creates a new <code>DomNode</code> for a prototype and then gets the <code>Prototype</code> DOM adapter for that node:
+
+```csharp
+DomNode node = new DomNode(Schema.prototypeType.Type);
+Prototype prototype = node.As<Prototype>();
+```
+
+Often nodes are created and their corresponding adapters retrieved at the same time, as in this line adapting a <code>DomNode</code> to the <code>Pin</code> DOM adapter:
+
+```csharp
+Pin pin = new DomNode(Schema.pinType.Type).As<Pin>();
+```
+
+You can now use all the <code>Pin</code> class's methods, properties and events with <code>pin</code>, even though <code>pin</code> is actually a <code>DomNode</code> object, not a <code>Pin</code> object.
+
+
+== Wrapping Attributes and Elements in Properties ==
+
+One of the advantages of using a DOM adapter for adaptation is that a type's attributes and other data can easily be mapped to C# properties. Properties enable you to provide an object model for attributes and data in the underlying <code>DomNode</code>.
+
+The [[ATF Using Dom Sample]] demonstrates creating DOM adapters that have properties corresponding to the data model types' attributes. The "gameObjectType" type has just one attribute, "name". This sample defines the DOM adapter <code>GameObject</code> for the "gameObjectType" type, which has one property, <code>Name</code>:
+
+```csharp
+public class GameObject : DomNodeAdapter
+{
+    /// <summary>
+    /// Gets or sets game object name</summary>
+    public string Name
+    {
+        get { return GetAttribute<string>(GameSchema.gameObjectType.nameAttribute); }
+        set { SetAttribute(GameSchema.gameObjectType.nameAttribute, value); }
+    }
+}
+```
+
+<code>GameObject</code>'s <code>Name</code> property uses the <code>DomNodeAdapter</code> methods <code>GetAttribute<T>()</code> and <code>SetAttribute()</code> on <code>nameAttribute</code> for the property's getter and setter. For further details on this sample's DOM adapters, see [[Using Dom Programming Discussion#wiki-DOM_Adapters_in_Using_Dom|DOM Adapters in Using Dom]].
+
+
+== DOM Adapters Listen ==
+
+Besides adaptation, DOM adapters can listen for events on <code>DomNode</code>s. The <code>DomNode</code> class has a set of events, noted in [[DomNodes and DOM Metadata Classes#wiki-DomNode_Class|DomNode Class]].
+
+DOM adapters that listen to <code>DomNode</code> events can perform a variety of operations, such as validating data as it changes. Such adapters subscribe to events of interest and perform their processing in the event handlers. For instance, validator adapters can listen to <code>AttributeChanging</code> events and check that new attribute values are valid. For a discussion of DOM validation, see [[DOM Adapters#wiki-DOM_Adapters_Validate|DOM Adapters Validate]].
+
+This technique also allows adapters to keep the DOM tree structure fully in sync with the underlying data on which adapters operate. As the user changes data in the application's user interface, the DOM adapter can make the corresponding changes to DOM data through the DOM adapter.
+
+
+It is useful to define listening DOM adapters on the type of the root DOM node. This allows the DOM adapter to listen for events on ''all'' <code>DomNode</code>s.
+
+
+== DOM Adapters Validate ==
+
+ATF provides additional support for DOM adapters that listen to events, so they can perform automatic validation of DOM data as it changes. Such adapters are known as ''DOM validators''.
+
+DOM validators listen to node events and are typically defined on the type of the <code>DomNode</code> tree's root, so they can check all nodes in the tree.
+
+Some validators are automatically provided if you specify constraints in an XML Schema. There are also some standard ATF validators that make common checks, such as for unique ID attributes. You can also customize validation by either creating your own validation rules or your own DOM validators.
+
+=== IValidationContext and Validation ===
+
+DOM validation must take place inside the validation context <code>IValidationContext</code>, which is an interface for contexts that perform validation. In this context, validations occur within a transaction. When validations occur within transactions and the change is invalid, the change can be rolled back. The <code>Sce.Atf.Dom.EditingContext</code> class can provide such a context, because <code>IValidationContext</code> is implemented by a class <code>EditingContext</code> derives from. <code>IValidationContext</code> must be implemented by at least one DOM adapter defined for a type that a validator is defined for, so it is available to all the DOM adapters defined for that type. For a further explanation, see [[DOM Adapters#wiki-Implementing_Interfaces_for_DOM_Adapters|Implementing Interfaces for DOM Adapters]].
+
+=== Built in Validators ===
+
+If you use XML schema for your data definition language, some validation rules are created automatically when your schema is loaded by <code>XmlSchemaTypeLoader</code>, such as checking the range of a DOM node attribute's value. To use such validators, define the appropriate restrictions in your XML Schema and define the <code>DataValidator</code> DOM adapter for your root <code>DomNode</code>'s type.
+
+For example, this XML Schema defines a simple type "boundedInt" and then uses it as the type for the "duration" attribute of the complex type "eventType":
+
+```xml
+<xs:simpleType name="boundedInt">
+  <xs:restriction base="xs:integer">
+    <xs:minInclusive value="1"/>
+    <xs:maxInclusive value="100"/>
+  </xs:restriction>
+</xs:simpleType>
+...
+<!--Event, with name, start time, duration and a list of resources-->
+<xs:complexType name ="eventType">
+  <xs:sequence>
+    <xs:element name="resource" type="resourceType" maxOccurs="unbounded"/>
+  </xs:sequence>
+  <xs:attribute name="name" type="xs:string"/>
+  <xs:attribute name="time" type="xs:integer"/>
+  <xs:attribute name="duration" type="boundedInt"/>
+</xs:complexType>
+```
+
+Data validation is enabled by defining the <code>DataValidator</code> DOM adapter for the type of the root element "eventSequenceType":
+
+```csharp
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<DataValidator>());
+```
+
+The value of an event's duration is now restricted to these bounds, with no further effort.
+
+If you use a different type definition language than XML Schema and so you have created your own type loader, you need to convert your data restrictions into DOM validation rules and add them to the attribute and child metadata for your types. For information on adding rule restrictions to these metadata classes, see [[DOM Adapters#wiki-Using_Rule_Classes_with_DataValidator|Using Rule Classes with DataValidator]].
+
+=== ATF DOM Validators ===
+
+ATF provides a set of DOM validators. For instance, <code>UniqueIdValidator</code> checks that ID attributes are unique across all the <code>DomNode</code>s. Another DOM validator, <code>DataValidator</code>, allows you to use rule classes to validate application data. For example, the classes <code>NumericMinRule</code> and <code>NumericMaxRule</code> are rule classes that check that the value of a type attribute is between a minimum and maximum value. To learn how to define and use rule classes, see [[DOM Adapters#wiki-Using_Rule_Classes_with_DataValidator|Using Rule Classes with DataValidator]].
+
+The following table shows the standard validation classes ATF offers. The most commonly used ones are <code>DataValidator</code>, <code>UniqueIdValidator</code>, and <code>ReferenceValidator</code>.
+
+{|
+! style="text-align:left;"| Validator class 
+! Purpose 
+! Derives from 
+|-
+| <code>Validator</code> 
+| Abstract base class for DOM validators. Derive from this class to create your own validator. 
+| <code>Observer</code>, which derives from <code>DomNodeAdapter</code> 
+|-
+| <code>DataValidator</code> 
+| Validator for attribute and child rules, such as ones defined in the data model. For more information, see [[DOM Adapters#wiki-Using_Rule_Classes_with_DataValidator
+|Using Rule Classes with DataValidator]]. 
+| <code>Validator</code> 
+|-
+| <code>DependencyValidator</code> 
+| Tracks dependencies between DOM nodes. 
+| <code>Validator</code> 
+|-
+| <code>ReferenceValidator</code> 
+| Validates internal references between DOM nodes and references to external resources. 
+| <code>Validator</code> 
+|-
+| <code>LockingValidator</code> 
+| Validates  locked data in DOM nodes. Requires an adapter that implements <code>ILockingContext</code>, that is, <code>ILockingContext</code> should be implemented by at least one DOM adapter defined for a type the validator is also defined for. 
+| <code>Validator</code> 
+|-
+| <code>IdValidator</code> 
+| Abstract base class to validate ID attributes. 
+| <code>Validator</code> 
+|-
+| <code>UniqueIdValidator</code> 
+| Ensure that each DOM node has a unique ID. 
+| <code>IdValidator</code> 
+|-
+| <code>UniquePathIdValidator</code> 
+| Ensure that each DOM node has a unique path in the DOM node tree. 
+| <code>IdValidator</code> 
+|}
+
+It's easy to use these validators:
+
+* Define them for the type of the root <code>DomNode</code>.
+* Initialize them by calling <code>DomNode.InitializeExtensions()</code> on the root <code>DomNode</code>. Because they are DOM adapters, they must be initialized to operate.
+
+=== Using Rule Classes with DataValidator ===
+
+The <code>DataValidator</code> class allows you to use rule classes &mdash; existing or new &mdash; to validate application data. Rule information resides in the type metadata classes discussed in [[DomNodes and DOM Metadata Classes]]. <code>DataValidator</code> performs validation by calling the <code>Validate()</code> method of the <code>AttributeInfo</code> and <code>ChildInfo</code> metadata classes.
+
+==== ATF Rule Classes ====
+
+This table describes the rule classes ATF provides. If you use an XML Schema for your type definition, these rules are automatically created from any XML Schema restrictions and added to the type metadata classes' objects when <code>XmlSchemaTypeLoader</code> loads the type definition file.
+
+{|
+! style="text-align:left;"| Rule class 
+! Purpose 
+! Derives from 
+|-
+| <code>AttributeRule</code> 
+| Abstract base class for validator rules to restrict attributes. Extend this to create restrictions on attributes. 
+| None 
+|-
+| <code>NumericMinRule</code> 
+| Rule for attribute minimum value. 
+| <code>AttributeRule</code> 
+|-
+| <code>NumericMaxRule</code> 
+| Rule for attribute maximum value. 
+| <code>AttributeRule</code> 
+|-
+| <code>StringEnumRule</code> 
+| Rule for attribute enumeration of string values. 
+| <code>AttributeRule</code> 
+|-
+| <code>ChildRule</code> 
+| Abstract base class for validator rules describing child restrictions. Extend this to create child restraints. 
+| None 
+|-
+| <code>ChildCountRule</code> 
+| Rule for number of children. 
+| <code>ChildRule</code> 
+|}
+
+==== Creating and Using New Rule Classes ====
+
+Validation rules are simple classes, and it is easy to create your own if you use your own data model or type definition language. Simply extend the <code>AttributeRule</code> or <code>ChildRule</code> base class and implement the new class's <code>Validate()</code> method to create your own data validation rule. For examples, see the existing rule classes listed above.
+
+Follow these steps to create and add a new rule:
+
+# Create a new rule class by extending the <code>AttributeRule</code> or <code>ChildRule</code> base class. Put the restrictions you want in this new rule class's <code>Validate()</code> method.
+# Call the <code>AddRule()</code> method with the new rule on the <code>AttributeInfo</code> or <code>ChildInfo</code> instance to add the rule. The schema loader is a good place to do this.
+# Define <code>DataValidator</code> on a type, nearly always the type of the root <code>DomNode</code>, which results in <code>Validate()</code> being called on <code>AttributeInfo</code> and <code>ChildInfo</code> instances.
+# Initialize the <code>DataValidator</code> DOM adapter for <code>DomNode</code>s by calling the <code>DomNode.InitializeExtensions()</code> method on a <code>DomNode</code> of the type you defined <code>DataValidator</code> on. This is usually the root <code>DomNode</code>'s type.
+
+Here is an example of code that could be added to the [[ATF Fsm Editor Sample]]'s <code>SchemaLoader.OnSchemaSetLoaded()</code> method to restrict the size of a "stateType" object:
+
+
+```csharp
+Schema.fsmType.Type.Define(new ExtensionInfo<DataValidator>());
+Schema.stateType.sizeAttribute.AddRule(new NumericMaxRule(100, true));
+```
+
+The first line defines a <code>DataValidator</code> DOM adapter on "fsmType", which is the type of the root DOM node in the data model, so the validator can listen to change events in all nodes, including nodes of "stateType". In addition, <code>DataValidator</code> requires that validation takes place inside the validation context <code>IValidationContext</code>, and "fsmType" has another DOM adapter defined that implements <code>IValidationContext</code>, so this requirement is met. The second line adds a rule to the <code>AttributeInfo</code> <code>Schema.stateType.sizeAttribute</code>, which represents the size of a "stateType" object in the Fsm Editor. The rule class <code>NumericMaxRule</code> restricts the maximum value of an attribute, to less than or equal to 100, in this case. If you are running the Fsm editor and attempt to enter a size greater than 100 for a selected state object, an error message displays, warning you an invalid attribute value was entered. A new rule class could also have been defined that placed more complex restrictions on size values.
+
+To learn more, examine the <code>Validate()</code> method in some of the rule classes, such as <code>NumericMinRule</code>. Also, look at the <code>AddRule()</code> method in the <code>AttributeInfo</code> and <code>ChildInfo</code> classes.
+
+=== Implementing Custom Validators ===
+
+You can also define custom DOM validator classes on your data types to check data automatically as it changes.
+
+If existing ATF validator classes do not suit your needs or creating rules would not work, create your own validator classes by extending the abstract base class <code>Validator</code> or a class that already extends <code>Validator</code>. <code>Validator</code> includes a set of common transaction methods that allow you to watch specific events in the DOM and, when validation transactions occur, to check the DOM data as it changes.
+
+<code>Validator</code> extends <code>Observer</code>, which is a DOM adapter that monitors changes to the <code>DomNode</code> tree by subscribing to <code>DomNode</code> events. <code>Observer</code> provides a set of methods that can be overridden to perform special processing in response to <code>DomNode</code> tree changes.
+
+Recall that DOM validation must take place inside the validation context <code>IValidationContext</code>. For information on how to do this, see [[#IValidationContext and Validation]. <code>Validator</code> overrides some <code>Observer</code> methods to provide an <code>IValidationContext</code>. For details on using validators within an <code>IValidationContext</code>, see [Implementing Interfaces for DOM Adapters|#wiki-IValidationContext_and_Validation|IValidationContext and Validation]].
+
+Override the methods for events you want to follow in the <code>Validator</code> class or a class that extends <code>Validator</code>. This table summarizes the available methods in <code>Validator</code> and the methods' parameters.
+
+{|
+! style="text-align:left;"| Method 
+! Purpose 
+! Arguments 
+|-
+| <code>AddNode()</code> 
+| Perform custom actions for a <code>DomNode</code> (a new node or a child node) added to the tree. 
+| * Added <code>DomNode</code> 
+|-
+| <code>RemoveNode()</code> 
+| Perform custom actions for any node removed from the tree. 
+| * Removed <code>DomNode</code> 
+| <code>OnAttributeChanged()</code> | Called when an attribute in a <code>DomNode</code> in the tree has changed. Overriding this method is the same as listening to the <code>DomNode.AttributeChanged</code> event. | * <code>DomNode</code> at root of tree
+* <code>AttributeEventArgs</code> |
+| <code>OnBeginning()</code> | Called at the start of a validation transaction. | * <code>IValidationContext</code> <code>object</code>
+* <code>System.EventArgs</code> |
+| <code>OnCancelled()</code> | Called if the validation was cancelled. | * <code>IValidationContext</code> <code>object</code>
+* <code>System.EventArgs</code> |
+| <code>OnEnding()</code> | Called just before the validation transaction ends. | * <code>IValidationContext</code> <code>object</code>
+* <code>System.EventArgs</code> |
+| <code>OnEnded()</code> | Called after validation has ended. | * <code>IValidationContext</code> <code>object</code>
+* <code>System.EventArgs</code> |
+|}
+
+These methods use the <code>AttributeEventArgs</code> and <code>System.EventArgs</code> classes to provide event information, such as the changed <code>DomNode</code> and <code>AttributeInfo</code>. For more about <code>DomNode</code> events, see [[DomNodes and DOM Metadata Classes#wiki-DomNode_Class|DomNode Class]].
+
+The <code>Validator</code> class includes the <code>Validating</code> property, which is <code>true</code> when a validation context is active, indicating a validation is currently in progress. <code>Validating</code> is <code>true</code> after <code>OnBeginning()</code> is called and <code>false</code> after <code>OnCancelled()</code> or <code>OnEnding()</code> is called. Use the <code>Validating</code> property in the DOM event methods to ensure that a validation transaction is taking place, as in this example:
+
+```csharp
+protected virtual void OnAttributeChanged(object sender,
+    AttributeEventArgs e)
+{
+    if (Validating)
+    {
+        m_locked = m_lockingContext.IsLocked(e.DomNode);
+    }
+}
+```
+
+If data the validator is testing fails to meet your criteria during a transaction, throw the <code>InvalidTransactionException</code> exception. This ensures that the transaction can be rolled back and all the original DOM data preserved.
+
+In this next example, the [[ATF Timeline Editor Sample]] uses a validator to ensure that:
+
+* Timeline event start times are greater than or equal to 0 and snap to the nearest integer.
+* Interval lengths are greater than or equal to 1 and snap to the nearest integer.
+
+Both tests are made in the <code>OnAttributeChanged()</code> method in the <code>TimelineValidator</code> class, which derives from <code>Validator</code>. Only the test for the timeline event start time is shown here:
+
+```csharp
+protected override void OnAttributeChanged(object sender,
+    AttributeEventArgs e)
+{
+    BaseEvent _event = e.DomNode.As<BaseEvent>();
+    if (_event != null && Validating)
+    {
+        if (e.AttributeInfo.Equivalent(Schema.eventType.startAttribute))
+        {
+            float value = (float)e.NewValue;
+            float constrained = Math.Max(value, 0);                 // >= 0
+            constrained = (float)MathUtil.Snap(constrained, 1.0);   // snapped to nearest integral frame number
+            if (constrained != value)
+                throw new InvalidTransactionException(Localizer.Localize(
+                    "Timeline events must have a positive integer start time"));
+            return;
+        }
+
+        Interval interval = _event.As<Interval>();
+        if (interval != null)
+        {
+            // further validation for intervals
+            ...
+        }
+    }
+}
+```
+
+If the conditions are not met, the <code>InvalidTransactionException</code> exception is thrown.
+
+Custom validators are demonstrated in the [[ATF Circuit Editor Sample]], the [[ATF DOM Tree Editor Sample]], the [[ATF Fsm Editor Sample]], and the [[ATF Timeline Editor Sample]]. For ideas on writing your own validators, see the code in these samples. For instance, <code>TransitionRouter</code> is a custom validator class (deriving from <code>Validator</code>) in the Fsm Editor that tracks changes to transitions between states and updates their routing during validation.
+
+
+== Implementing Interfaces for DOM Adapters ==
+
+Some DOM adapters require certain interfaces to be implemented to operate properly.
+
+For example, the <code>DataValidator</code> DOM adapter needs <code>IValidationContext</code>. This need is satisfied if the type that <code>DataValidator</code> is defined on has another DOM adapter that implements <code>IValidationContext</code> defined on that type. The validator and DOM adapter implementing <code>IValidationContext</code> must also be initialized for the same <code>DomNode</code>, which can be done by calling <code>DomNode.InitializeExtensions()</code> on this node. The net result is that the adapted <code>DomNode</code> can also be adapted to <code>IValidationContext</code>.
+
+For an explanation of why an interface implemented by a DOM adapter defined on a type is available to ''all'' DOM adapters defined on that type, see [[Adapting to All Available Interfaces]].
+
+Normally, the root <code>DomNode</code> is adapted to validators and to DOM adapters providing context interfaces. This way, DOM adapters can use ''any'' interface implemented by ''any'' DOM adapter initialized for the root <code>DomNode</code>. In addition, DOM adapters initialized on the root <code>DomNode</code> can listen to events on ''all'' <code>DomNode</code>s in the tree.
+
+
+
+== Topics in this section ==
+* [[What is the DOM For?]]
+* [[It All Starts With Data]]
+* [[DomNodes and DOM Metadata Classes]]
+* [[Type Loaders]]
+* '''[[DOM Adapters]]'''
+* [[DOM Property Descriptors]]
+* [[Using DOM Metadata for Palettes and Other Items]]
+* [[DOM Persistence]]
+* [[DOM Debugging]]
+* [[DOM Use in Simple DOM Editor]]

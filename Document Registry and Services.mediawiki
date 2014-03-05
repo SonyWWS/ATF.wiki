@@ -1,0 +1,60 @@
+__TOC__
+
+
+ATF provides services for documents and also has a registry to keep track of documents.
+
+
+
+== IDocumentRegistry Interface and DocumentRegistry Component ==
+
+The ''document registry'''s purpose is to keep track of all the documents an application has open. A document in this context is any object implementing <code>IDocument</code>.
+
+
+The <code>IDocumentRegistry</code> provides the following properties:
+
+* <code>ActiveDocument</code>: get or set the active <code>IDocument</code> object.
+* <code>Documents</code>: get an enumeration of all active <code>IDocument</code> objects.
+
+A document is typically some kind of object, so the following methods are useful:
+
+* <code>GetActiveDocument<T>()</code>: get the active document as a type <code>T</code>, if possible.
+* <code>GetMostRecentDocument<T>()</code>: get the most recently active document of type <code>T</code>, which may not be the same as the currently active document.
+* <code>GetDocument()</code>: get the document specified by a given URI.
+
+Finally, these events track active document changes:
+
+* <code>ActiveDocumentChanging</code>: active document is about to change.
+* <code>ActiveDocumentChanged</code>: active document has changed.
+* <code>DocumentAdded</code>: a document was added to the document registry's collection.
+* <code>DocumentRemoved</code>: a document was removed from the document registry's collection.
+
+The <code>DocumentRegistry</code> component implements <code>IDocumentRegistry</code> to track open documents. All you need to do to use this component is to add it to your application's MEF catalog. Nearly all the ATF samples use <code>DocumentRegistry</code>.
+
+
+
+== IDocumentService Interface ==
+
+The <code>IDocumentService</code> interface provides a way to handle the UI for document handling: opening, saving, and closing documents. Its methods, which do exactly what they say, include:
+
+* <code>OpenNewDocument()</code>
+* <code>OpenExistingDocument()</code>
+* <code>Save()</code>
+* <code>SaveAs()</code>
+* <code>SaveAll()</code>
+* <code>Close()</code>
+* <code>CloseAll()</code>
+
+<code>IDocumentService</code> also contains the accompanying events for documents being saved, closed, and opened.
+
+The <code>IDocumentClient</code> interface also provides <code>Save()</code> and <code>Close()</code> methods. What's the difference between these and the <code>IDocumentService</code> methods of the same name?
+
+A document service provider implementing <code>IDocumentService</code>, such as <code>StandardFileCommands</code>, can deal with or provide the user interface, such as a menu item to close a document, and directly interacts with a user. When asked to close a document, the <code>IDocumentService</code> figures out which document is involved and calls the <code>Close()</code> method in the appropriate document client implementing <code>IDocumentClient</code>. The document client then does everything needed to actually close the document.
+
+The <code>StandardFileCommands</code> component implements the <code>IDocumentService</code> interface. For details, see [[Document Handling Components#wiki-DocumentRegistry_Component|DocumentRegistry Component]].
+
+
+== Topics in this section ==
+* [[What is a Document in ATF?]]
+* '''[[Document Registry and Services]]'''
+* [[Document Handling Components]]
+* [[Implementing a Document and Its Client]]

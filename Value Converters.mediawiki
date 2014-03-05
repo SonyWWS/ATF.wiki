@@ -1,0 +1,229 @@
+__TOC__
+
+
+A ''value converter'' converts a property value between its internal data representation in a value editor and a form that appears in a value editing control.
+
+For instance, a value converter for an integer value in a value editor would convert back and forth between an <code>int</code> value and a string representation of the integer that can be displayed in a value editing control. A color converter could convert color stored as an ARGB <code>int</code> value to or from color or string types.
+
+Similarly to a value editor, a value converter is specified in the property descriptor with the <code>Converter</code> property. A given value editor usually has an associated value converter. The value converter must also work for the value editing control the value editor uses.
+
+
+== TypeConverter Class ==
+
+The <code>System.ComponentModel.TypeConverter</code> class provides a unified way of converting types of values to other types. ATF value converters derive from <code>TypeConverter</code>. <code>TypeConverter</code> contains a large variety of methods, but it is not necessary to implement all of them in a value converter. The most useful methods indicate whether a conversion is possible to or from a given type in a given context &mdash; and perform such a conversion.
+
+The <code>System.ComponentModel.TypeDescriptor</code> class provides information about the characteristics for a component, such as its attributes, properties, and events. This class provides the <code>GetConverter()</code> class method to get a <code>TypeConverter</code> for a given object. This <code>TypeConverter</code> may be useful for some converters, as shown for <code>IntColorConverter</code> in one of the examples in [[Value Converters#wiki-Writing_a_Value_Converter|Writing a Value Converter]] below.
+
+
+== Defining Converters for Property Descriptors ==
+
+Converters can be defined in a property descriptor by constructors or XML Schema annotations.
+
+=== Property Descriptor Constructors ===
+
+Property descriptors can be created with constructors, as described in [[Property Descriptors#wiki-Constructing_Property_Descriptors|Constructing Property Descriptors]].
+
+For example, the [[ATF DOM Tree Editor Sample]] defines a property descriptor with the value editor <code>NumericTupleEditor</code> and the value converter <code>FloatArrayConverter</code> in <code>SchemaLoader.cs</code>:
+
+```cs
+UISchema.UIControlType.Type.SetTag(
+    new PropertyDescriptorCollection(
+        new PropertyDescriptor[]
+    {
+        new ChildAttributePropertyDescriptor(
+            Localizer.Localize("Translation"),
+            UISchema.UITransformType.TranslateAttribute,
+            UISchema.UIControlType.TransformChild,
+            null,
+            Localizer.Localize("Item position"),
+            false,
+            new NumericTupleEditor(typeof(float), new string[] { "X", "Y", "Z" }),
+            new FloatArrayConverter()),
+            ...
+```
+
+=== XML Schema Annotations ===
+
+Property descriptors can also be created from XML Schema annotations, as described in [[Property Descriptors#wiki-Creating_Property_Descriptors_with_XML_Schema_Annotations|Creating Property Descriptors with XML Schema Annotations]].
+
+For instance, the [[ATF Timeline Editor Sample]] specifies the color converter <code>IntColorConverter</code> for the color editor <code>ColorEditor</code> in an annotation defining a property descriptor in <code>timeline.xsd</code>:
+
+```xml
+<scea.dom.editors.attribute name="color" displayName="Color" description="Display Color"
+  editor="Sce.Atf.Controls.PropertyEditing.ColorEditor,Atf.Gui"
+  converter="Sce.Atf.Controls.PropertyEditing.IntColorConverter" />
+```
+
+
+
+=== IAnnotatedParams Interface ===
+
+Value converters, like value editors, can have parameters specified in annotations in an XML Schema.
+
+If a value converter can have parameters in an XML Schema annotation, the value editor must implement <code>IAnnotatedParams</code>. This interface gets the parameters from the schema annotation and initializes the value converter for those parameters.
+
+For example, <code>BoundedIntConverter</code>,  which does conversion for the <code>BoundedIntEditor</code> value editor, can have parameters specifying the minimum and maximum values the converter handles. <code>BoundedIntConverter</code> implements <code>IAnnotatedParams:Initialize()</code> to obtain these limits and set its <code>m_min</code> and <code>m_max</code> fields:
+
+```cs
+public void Initialize( string[] parameters )
+{
+    if (parameters.Length < 2)
+        throw new ArgumentException("Can't parse bounds");
+
+    try
+    {
+        if (parameters[0].Length > 0)
+            m_min = Int32.Parse(parameters[0]);
+        if (parameters[1].Length > 0)
+            m_max = Int32.Parse(parameters[1]);
+    }
+    catch
+    {
+        throw new ArgumentException("Can't parse bounds");
+    }
+
+    if (m_min.HasValue && m_max.HasValue && m_min.Value >= m_max.Value)
+        throw new ArgumentException("Max must be > min");
+}
+```
+
+For a description of how value editors use the <code>IAnnotatedParams</code> interface, see [[Value Editors#wiki-IAnnotatedParams_Interface|IAnnotatedParams Interface]].
+
+
+== ATF Value Converters ==
+
+This table describes value converters associated with value editors.
+
+{|
+! style="text-align:left;"| Value Editor Class 
+! Value Converter Class 
+! Implements <br/>IAnnotatedParams 
+! Description 
+|-
+| <code>BoundedFloatEditor</code> 
+| <code>BoundedFloatConverter</code> 
+| Yes 
+| Convert <code>float</code> values to a specified range. First argument, if not empty, is the minimum; second, if not empty, is the maximum. 
+|-
+| <code>BoundedIntEditor</code> 
+| <code>BoundedIntConverter</code> 
+| Yes 
+| Convert parsed <code>int</code> values to a specified range. First argument, if not empty, is the minimum; second, if not empty, is the maximum. 
+|-
+| <code>ColorEditor</code> 
+| <code>IntColorConverter</code> 
+| No 
+| Convert color stored as an ARGB <code>int</code> to or from <code>Color</code> or <code>string</code> types. Used in [[ATF Timeline Editor Sample]]. 
+|-
+| <code>EnumUITypeEditor</code> 
+| <code>EnumTypeConverter</code> <br/><code>ExclusiveEnumTypeConverter</code> 
+| Yes 
+| Value converters for use with enum editors. Convert integers to strings. In ATF property editors. The user can enter any string, even if it doesn't match the list of names. Used in several samples, such as [[ATF Simple DOM Editor Sample]]. 
+|-
+| <code>FlagsUITypeEditor</code> 
+| <code>FlagsTypeConverter</code> 
+| Yes 
+| Convert <code>int</code> flags to or from a <code>string</code>. 
+|-
+| Various 
+| <code>FloatArrayConverter</code> 
+| No 
+| Convert <code>float\[]</code> to or from a string of the form "c1,c2,...,cN". Used in [[ATF DOM Tree Editor Sample]]. 
+|-
+| Various 
+| <code>ReadOnlyConverter</code> 
+| No 
+| Converter for values that are not directly editable by the user. Used in [[ATF Timeline Editor Sample]]. 
+|-
+| Various 
+| <code>UniformFloatArrayConverter</code> 
+| No 
+| Convert a uniform <code>float\[]</code> to or from a string of the form "c1,c2,...,cN". This is useful for uniform scale vectors, for example. 
+|}
+
+
+
+== Writing a Value Converter ==
+
+Consider what parameters the converter needs, based on the value editor it serves. You can provide these parameters in an XML Schema and implement <code>IAnnotatedParams</code>. Or you can provide these parameters in the converter's constructor. You can also do both. For instance, <code>EnumTypeConverter</code> provides several constructors with and without parameters, in addition to implementing <code>IAnnotatedParams</code>:
+
+```cs
+public EnumTypeConverter();
+public EnumTypeConverter(string[] names);
+public EnumTypeConverter(string[] names, int[] values);
+```
+
+The first constructor is used when the enumeration data is provided in the XML Schema. Enumeration data can also be passed to the converter in the constructors' parameters.
+
+If the converter implements <code>IAnnotatedParams</code>, implement <code>IAnnotatedParams.Initialize()</code> to get the data from the XML Schema and convert it to the right data type, as shown in [[Value Converters#wiki-IAnnotatedParams_Interface|IAnnotatedParams Interface]].
+
+Implement at least one conversion method in <code>System.ComponentModel.TypeConverter</code>. For example, <code>BoundedFloatConverter</code> implements only this method (in addition to <code>IAnnotatedParams.Initialize()</code>):
+
+```cs
+public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+{
+    float floatValue = (float) base.ConvertFrom(context, culture, value);
+    if (m_min.HasValue)
+        floatValue = Math.Max(floatValue, m_min.Value);
+    if (m_max.HasValue)
+        floatValue = Math.Min(floatValue, m_max.Value);
+    return floatValue;
+}
+```
+
+The method converts the value and then checks it against the bounds. This converter is one way: from a <code>string</code> representing a floating point number to its <code>float</code> value.
+
+
+By contrast, <code>IntColorConverter</code> implements these methods: <code>CanConvertFrom()</code>, <code>CanConvertTo()</code>, <code>ConvertFrom()</code>, and <code>ConvertTo()</code>. Here is <code>CanConvertTo()</code>:
+
+```cs
+public override bool CanConvertTo(ITypeDescriptorContext context, Type destType)
+{
+    return (destType == typeof(string) ||
+            destType == typeof(Color));
+}
+```
+
+This particular method is independent of context. Here is the corresponding <code>ConvertTo()</code> method:
+
+```cs
+public override object ConvertTo(ITypeDescriptorContext context,
+        CultureInfo culture,
+        object value,
+        Type destType)
+{
+    if (value == null)
+        return null;
+
+    if (value is Color)
+        value = ((Color)value).ToArgb();
+
+    if (value is int && destType == typeof(string))
+    {
+        // ARGB int -> string
+        Color color = Color.FromArgb((int) value);
+        TypeConverter colorConverter = TypeDescriptor.GetConverter(typeof(Color));
+        return colorConverter.ConvertTo(context, culture, color, destType);
+    }
+    else if (value is int && destType == typeof(Color))
+    {
+        // ARGB int -> Color
+        return Color.FromArgb((int) value);
+    }
+
+    return base.ConvertTo(context, culture, value, destType);
+}
+```
+
+Note that this method calls <code>TypeConverter.GetConverter()</code> to get a converter from an ARGB <code>int</code> to a <code>string</code>, which uses the context. It also calls the base method <code>TypeConverter.ConvertTo()</code> to complete the conversion in some cases.
+
+
+== Topics in this section ==
+* [[Using Properties in ATF]]
+* [[Selection Property Editing Context]]
+* [[Property Descriptors]]
+* [[Value Editors]]
+* [[Value Editors and Value Editing Controls]]
+* '''[[Value Converters]]'''
+* [[Property Editor Components]]
+* [[Implementing a Property Editor]]

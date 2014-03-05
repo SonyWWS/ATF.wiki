@@ -1,0 +1,208 @@
+__TOC__
+
+
+This section reviews how a document and its client are implemented, as demonstrated in the [[ATF Simple DOM Editor Sample]].
+
+
+
+== Implementing IDocument ==
+
+Simple DOM Editor implements <code>IDocument</code> in its <code>EventSequenceDocument</code> class by deriving from <code>DomDocument</code>, which implements <code>IDocument</code>.
+
+Here are the properties:
+
+```cs
+public virtual bool IsReadOnly
+{
+    get { return false; }
+}
+...
+public virtual bool Dirty
+{
+    get
+    {
+        return m_dirty;
+    }
+    set
+    {
+        if (value != m_dirty)
+        {
+            m_dirty = value;
+
+            OnDirtyChanged(EventArgs.Empty);
+        }
+    }
+}
+```
+
+And here is the event handler that raises the event:
+
+```cs
+protected virtual void OnDirtyChanged(EventArgs e)
+{
+    DirtyChanged.Raise(this, e);
+}
+```
+
+
+
+
+== Implementing a Document Client ==
+
+The document client handles the details of how file contents are retrieved and turned into a document, and vice versa. The items in this interface, discussed in [[What is a Document in ATF#wiki-IDocumentClient_Interface|IDocumentClient Interface]] are implemented in the <code>Editor</code> class of the Simple DOM Editor sample.
+
+
+=== DocumentClientInfo Property ===
+
+First, the implementation of the <code>DocumentClientInfo</code> property is straightforward:
+
+```cs
+public DocumentClientInfo Info
+{
+    get { return DocumentClientInfo; }
+}
+...
+public static DocumentClientInfo DocumentClientInfo = new DocumentClientInfo(
+    Localizer.Localize("Event Sequence"),
+    new string[] { ".xml", ".esq" },
+    Sce.Atf.Resources.DocumentImage,
+    Sce.Atf.Resources.FolderImage,
+    true);
+```
+
+This indicates the application can open files with extensions of ".xml" and ".esq", and multiple documents can be open at once. Icons are also provided for the UI.
+
+=== CanOpen() Method ===
+
+The <code>CanOpen()</code> method uses <code>DocumentClientInfo.IsCompatibleUri()</code> to determine if the file's extension is one of the ones set up in the <code>DocumentClientInfo</code>:
+
+```cs
+public bool CanOpen(Uri uri)
+{
+    return DocumentClientInfo.IsCompatibleUri(uri);
+}
+```
+
+=== Open() Method ===
+
+Simple DOM Editor uses the ATF DOM for its application data. The ATF DOM supports saving its data to XML using the <code>DomXmlWriter</code> class and reading it with <code>DomXmlReader</code>, and Simple DOM Editor takes full advantage of this.
+
+The <code>Open()</code> method uses <code>DomXmlReader</code> if the file exists, and otherwise creates a new document. The <code>DomNode</code>, <code>node</code>, is the root node of the <code>DomNode</code> tree.
+
+Through adaptation, a <code>DomNode</code> can be dynamically cast to many different kinds of objects. In this method, the root <code>DomNode</code> is cast to both an <code>EventSequenceDocument</code> and an <code>EventSequenceContext</code>. This can be done, because both <code>EventSequenceDocument</code> and <code>EventSequenceContext</code> are DOM node adapters: both ultimately derive from the <code>DomNodeAdapter</code> class. For more information about adaptation, see [[Adaptation in ATF]] and the ''ATF Programmer’s Guide: Document Object Model (DOM)''.
+
+The second part of this method creates an <code>EventSequenceDocument</code>, <code>document</code>, which derives from <code>DomDocument</code>. The method casts the root <code>DomNode</code> <code>node</code> as an <code>EventSequenceDocument</code> object. It goes on to set various properties for the <code>EventSequenceDocument</code> object.
+
+The document is displayed in a <code>ListView</code> control, which is part of the <code>EventSequenceContext</code> that is also cast from the root <code>DomNode</code>. The method sets up a <code>ControlInfo</code> for this control and also registers it.
+
+This shows that the object implementing the <code>IDocument</code> interface can be adapted to various classes, as needed.
+
+```cs
+public IDocument Open(Uri uri)
+{
+    DomNode node = null;
+    string filePath = uri.LocalPath;
+    string fileName = Path.GetFileName(filePath);
+
+    if (File.Exists(filePath))
+    {
+        // read existing document using standard XML reader
+        using (FileStream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read))
+        {
+            DomXmlReader reader = new DomXmlReader(m_schemaLoader);
+            node = reader.Read(stream, uri);
+        }
+    }
+    else
+    {
+        // create new document by creating a Dom node of the root type defined by the schema
+        node = new DomNode(Schema.eventSequenceType.Type, Schema.eventSequenceRootElement);
+    }
+
+    EventSequenceDocument document = null;
+    if (node != null)
+    {
+        // Initialize Dom extensions now that the data is complete
+        node.InitializeExtensions();
+
+        EventSequenceContext context = node.As<EventSequenceContext>();
+
+        ControlInfo controlInfo = new ControlInfo(fileName, filePath, StandardControlGroup.Center);
+        context.ControlInfo = controlInfo;
+
+        // set document URI
+        document = node.As<EventSequenceDocument>();
+        document.Uri = uri;
+
+    // set document GUIs for search and replace
+    document.SearchUI = new DomNodeSearchToolStrip();
+    document.ReplaceUI = new DomNodeReplaceToolStrip();
+    document.ResultsUI = new DomNodeSearchResultsListView(m_contextRegistry);
+
+    context.ListView.Tag = document;
+
+        // show the ListView control
+        m_controlHostService.RegisterControl(context.ListView, controlInfo, this);
+    }
+
+    return document;
+}
+```
+
+=== Show() Method ===
+
+<code>Show()</code> uses an <code>EventSequenceContext</code> object, which it also casts from the <code>EventSequenceDocument</code>, <code>document</code>. The method then uses the <code>ControlHostService</code> object to show the document, which is displayed in a <code>ListView</code> in the context:
+
+```cs
+public void Show(IDocument document)
+{
+    EventSequenceContext context = Adapters.As<EventSequenceContext>(document);
+    m_controlHostService.Show(context.ListView);
+}
+```
+
+=== Save() Method ===
+
+To complete the symmetry of the <code>Open()</code> method, <code>Save()</code> uses the <code>DomXmlWriter</code> class to write the document to an XML file. The <code>DomXmlWriter.Write()</code> method needs a <code>DomNode</code>, so the document is adapted to one:
+
+```cs
+public void Save(IDocument document, Uri uri)
+{
+    string filePath = uri.LocalPath;
+    FileMode fileMode = File.Exists(filePath) ? FileMode.Truncate : FileMode.OpenOrCreate;
+    using (FileStream stream = new FileStream(filePath, fileMode))
+    {
+        DomXmlWriter writer = new DomXmlWriter(m_schemaLoader.TypeCollection);
+        EventSequenceDocument eventSequenceDocument = (EventSequenceDocument)document;
+        writer.Write(eventSequenceDocument.DomNode, stream, uri);
+    }
+}
+```
+
+=== Close Method ===
+
+To close this <code>DocumentClientInfo</code> interface implementation discussion, <code>Close()</code> again adapts the document to an <code>EventSequenceContext</code>. It gets the <code>ListView</code> control from the context and unregisters it using the <code>ControlHostService</code> object. It performs various context clean up. Finally, it uses the <code>DocumentRegistry</code> object to invoke the <code>Remove()</code> method to remove the document from the document registry.
+
+```cs
+public void Close(IDocument document)
+{
+    EventSequenceContext context = Adapters.As<EventSequenceContext>(document);
+    m_controlHostService.UnregisterControl(context.ListView);
+    context.ControlInfo = null;
+
+    // close all active EditingContexts in the document
+    foreach (DomNode node in context.DomNode.Subtree)
+        foreach (EditingContext editingContext in node.AsAll<EditingContext>())
+            m_contextRegistry.RemoveContext(editingContext);
+
+    // close the document
+    m_documentRegistry.Remove(document);
+}
+```
+
+
+== Topics in this section ==
+* [[What is a Document in ATF?]]
+* [[Document Registry and Services]]
+* [[Document Handling Components]]
+* '''[[Implementing a Document and Its Client]]'''

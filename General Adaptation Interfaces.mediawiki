@@ -1,0 +1,58 @@
+__TOC__
+
+
+The namespace <code>Sce.Atf.Adaptation</code> contains several general purpose, simple interfaces for adaptation.
+
+== IAdaptable Interface ==
+
+<code>IAdaptable</code> is implemented by every class that wants to be adaptable, that is, have adapters to extend its reach. Its method comes right to the point:
+
+```csharp
+object GetAdapter(Type type);
+```
+
+
+
+This method returns the adapter for the given type. Note that the object returned is of the type specified, so by definition, it provides the desired interface for its type. Only one adapter is returned. The <code>IDecoratable</code> interface can be used to get a collection of adapters. Also, the <code>Adapters.AsAll()</code> method returns all adapters for a type. For information on this class, see [[General Adaptation Classes#wiki-Adapters_Class|Adapters Class]].
+
+== IDecoratable Interface ==
+
+This interface's job is to get all decorators for a type:
+
+```csharp
+IEnumerable<object> GetDecorators(Type type);
+```
+
+In this case, decorator means adapter, so this method returns all adapters of the given type. <code>IDecoratable</code> complements <code>IAdaptable</code>, whose <code>GetAdapter()</code> returns a single adapter.
+
+== IAdapter Interface ==
+
+<code>IAdapter</code> is implemented by adapters, which adapt an adaptee. <code>IAdapter</code>'s declaration indicates it implements two other interfaces:
+
+```csharp
+public interface IAdapter : IAdaptable, IDecoratable
+```
+
+That this interface also implements <code>IAdaptable</code> underscores the fact that an adapter is also an adaptee. Its one property, <code>Adaptee</code>, gets and sets the adaptee for the adapter.
+
+The <code>Adapter</code> class implements <code>IAdapter</code>.
+
+== IAdapterCreator Interface ==
+
+<code>IAdapterCreator</code> works for adapter creators and is used to build adapter factories with its methods:
+
+* <code>bool CanAdapt(object adaptee, Type type)</code>: can an adapter of the desired type be created for this potential adaptee?
+* <code>object GetAdapter(object adaptee, Type type)</code>: get an adapter of the given type for the adaptee or <code>null</code> if none is available.
+
+The <code>AdapterCreator</code> class implements <code>IAdapterCreator</code>. <code>AdapterCreator</code> can be used to make property editors show the attributes listed in property descriptor definitions. For more information, see [[WinForms Application#wiki-Metadata-Driven_Property_Editing|Metadata-Driven Property Editing]]. 
+
+The class <code>Sce.Atf.Dom.TypeAdapterCreator<T></code> implements <code>IAdapterCreator</code> for <code>DomNode</code>s. 
+
+
+== Topics in this section ==
+* [[What is Adaptation?]]
+* '''[[General Adaptation Interfaces]]'''
+* [[General Adaptation Classes]]
+* [[Control Adapters]]
+* [[Other Adaptation Classes]]
+* [[Adapting to All Available Interfaces]]

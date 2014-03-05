@@ -1,0 +1,54 @@
+__TOC__
+
+
+== Document Services ==
+
+ATF offers a ''Document Framework'' that supports using documents for application data.
+
+=== Interfaces ===
+
+These interfaces handle document services:
+
+* <code>IDocument</code>: provide read-only and dirty properties.
+* <code>IDocumentService</code>: provide document commands, such as Open, Close, Save, and Save As. These commands use the <code>IDocumentClient</code> implementation for a particular client to handle documents. Notifications allow tracking what the user is doing with the document.
+* <code>IDocumentRegistry</code>: interface for the document registry, which holds documents, provides notifications when a document is added or removed, tracks the most recently active document and the open document contexts, and filters by document type.
+* <code>IDocumentClient</code>: perform the actual open, close, and display methods for a client. Applications should implement a document client implementing <code>IDocumentClient</code> for every document type they handle.
+
+
+=== Components ===
+
+The following components provide menus, a document registry, and other services:
+
+* <code>StandardFileCommands</code>: implement '''File''' menu commands that modify the document registry: '''New''', '''Open''', Save, '''SaveAs''', '''Save All''', and '''Close'''.
+* <code>AutoDocumentService</code>: open documents from the previous application session or create an empty document when an application starts.
+* <code>RecentDocumentCommands</code>: add recently opened documents to the application’s '''File > Recent Documents''' submenu.
+* <code>DocumentRegistry</code>: track open documents in an application. It can retrieve the active document or most recently active document of a given type.
+* <code>MainWindowTitleService</code>: update the main dialog’s title to reflect the current document and its state, that is, modified or not.
+
+For more information, see [[Documents in ATF]].
+
+== File Dialog Service ==
+
+The <code>FileDialogService</code> component implements <code>IFileDialogService</code>, which contains methods to manage standard file dialogs. <code>FileDialogService</code> has file dialogs &mdash; for single and multiple files &mdash; and a save dialog. The dialog methods support standard file filtering and return the file path in a reference parameter.
+
+If you use the <code>StandardFileCommands</code> component, you don't need to use <code>FileDialogService</code> directly. <code>StandardFileCommands</code> calls the <code>IFileDialogService</code> methods for these dialogs. However, you must include <code>FileDialogService</code> or a component that implements <code>IFileDialogService</code> in the MEF catalog, because <code>StandardFileCommands</code> imports <code>IFileDialogService</code>.
+
+== Help ==
+
+Applications create their own component deriving from the ATF <code>HelpAboutCommand</code> component to display a Help dialog with a rich text message. Override the <code>ShowHelpAbout()</code> to customize it for the application information. Also modify the RTF file that <code>ShowHelpAbout()</code> uses, typically named <code>About.rtf</code>.
+
+See any of the [[ATF Code Samples]] that use <code>HelpAboutCommand</code> for an example, such as [[ATF Simple DOM Editor Sample]].
+
+== Resources ==
+
+The <code>Resources</code> class contains a variety of image resources for standard images. You can use these images for command icons, cursors, and so on. You only need to reference the image resource to have it automatically embedded in your application's resources by the <code>ResourceUtil</code> class.
+
+
+== Topics in this section ==
+* [[WinForms Application]]
+* [[WPF Application]]
+* [[ControlHostService Component]]
+* [[CommandService Component]]
+* [[SettingsService Component]]
+* [[StatusService Component]]
+* '''[[Other ATF Services]]'''

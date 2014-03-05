@@ -1,0 +1,613 @@
+__TOC__
+
+
+Games contain graphic models of game objects, such as characters and vehicles. The [[ATF Model Viewer Sample]] renders 3D models of objects in ATGI and Collada format files, with <code>.atgi</code> and <code>.dae</code> extensions. The model can be rendered in variety of ways, as a wireframe, for instance.
+
+Besides rendering model data, this sample illustrates handling documents, commands, and controls in ATF. Although this application does not have its own data model or edit data, it still makes use of the ATF DOM by treating the model data as a tree of DOM nodes.
+
+== Programming Overview ==
+
+The page briefly touches on ATGI and Collada, providing references for each. While largely routine, the MEF initialization for Model Viewer uses the Component Model API to get an exported component.
+
+Although Model Viewer does not edit data, it makes use of the ATGI and Collada data models expressed in their XML Schema. It uses the <code>AtgiResolver</code> and <code>ColladaResolver</code> components, which implement <code>IResourceResolver</code> to both load the schema files and to load model files, creating <code>DomNode</code> trees from their data.
+
+Model viewer treats the loaded data as a document. Its <code>ModelDocument</code> implements <code>IDocument</code> and its document client class <code>ModelViewer</code> implements <code>IDocumentClient</code>.
+
+<code>RenderView</code> registers a <code>DesignControl</code> to display a 3D scene from the active document. The <code>RenderCommands</code> component works with <code>RenderView</code> to change the rendering mode. <code>RenderView</code> builds a scene graph from the model's <code>DomNode</code> tree. A <code>DesignControl</code> traverses the scene graph to render the model: each <code>IRenderObject</code> object in the scene graph is traversed to create a <code>TraverseNode</code> instance and add it to the traverse list. This results in the <code>Traverse()</code> method in the DOM adapters <code>RenderTransform</code> and <code>RenderPrimitive</code> being called for each <code>IRenderObject</code>. <code>RenderTransform</code> transforms model objects properly, and <code>RenderPrimitives</code> does the lowest level rendering using OpenGL. OpenGL is not discussed here, because it is distinct from ATF and well-documented elsewhere.
+
+
+
+== ATGI and Collada File Formats ==
+
+ATGI and Collada offer formats for exchanging digital assets among graphics software applications. ATGI is a Sony intermediate file format for game art data. COLLADA (from collaborative design activity) defines an open standard format.
+
+Both provide XML schema defining the formats' types. Collada model files have the extension <code>.dae</code> (digital asset exchange). ATGI model files have the <code>.atgi</code> extension.
+
+For details on Collada, see the [[Collada page|http://collada.org]]. For more information about ATGI, see the [[ATGI project page|http://wiki.ship.scea.com/confluence/display/WWSATGI/ATGI]]. There is a [[MayaToAtgi SDK component|http://wiki.ship.scea.com/confluence/display/WWSATGI/MayaToAtgi]] for a Maya exporter for the ATGI file format.
+
+
+
+
+== MEF Initialization ==
+
+Model Viewer creates a MEF <code>TypeCatalog</code> as many samples do and uses many of the common components, such as <code>ControlHostService</code> and <code>StandardFileCommands</code>. It uses several standard components to open model files:
+
+* <code>AtgiResolver</code>: resource resolver for ATGI files.
+* <code>ColladaResolver</code>: resolves COLLADA resource files.
+
+Model Viewer also adds several components of its own:
+
+* <code>ModelViewer</code>: document client for 3D model files, opening model files.
+* <code>RenderView</code>: registers a <code>DesignControl</code> to display a 3D scene from a model document.
+* <code>RenderCommands</code>: provides user commands related to change the view of the model.
+
+After the usual <code>CompositionContainer</code>, <code>CompositionBatch</code>, and <code>MainForm</code> creation and handling, the sample application determines which menu items appear under the '''File''' menu, just '''Open''' in this case. This must be set before component initialization, which immediately follows:
+
+```cs
+StandardFileCommands stdfile = container.GetExportedValue<StandardFileCommands>();
+stdfile.RegisterCommands = StandardFileCommands.CommandRegister.FileOpen;
+
+// Initialize components
+foreach (IInitializable initializable in container.GetExportedValues<IInitializable>())
+    initializable.Initialize();
+```
+
+The <code>ExportProvider.GetExportedValue<T>()</code> method gets the exported value for the <code>StandardFileCommands</code> component and sets its <code>RegisterCommands</code> property, which contains a mask for the '''File''' menu items that are used. This property must be set before <code>StandardFileCommands</code> is initialized.
+
+After this, the sample directly initializes the components by calling <code>Initialize()</code> for every component in the <code>CompositionContainer</code> object, but it could just as well have used the <code>IInitializable.InitializeAll()</code> extension method like this, which is what most samples do:
+
+```cs
+container.InitializeAll();
+```
+
+The advantage of this latter method is that it first instantiates the components, because components are loaded in a lazy fashion otherwise, only created when required to satisfy another component's import.
+
+
+
+== Model Data Handling ==
+
+Model Viewer can view two different kinds of model data: from ATGI and from Collada. Although these two data models are different, they can both be specified in the XML Schema Definition Language (XSD), also known as XML Schemas. The data model defines a set of data types that describe the data in a model file. ATF includes two type definition files in this format, "atgi.xsd" and "collada.xsd".
+
+The ATF DOM can use XML Schemas for its data models, and many of the ATF DOM's facilities are used in the Model Viewer sample. For details, see the ''ATF Programmer’s Guide: Document Object Model (DOM)'', downloadable at [[ATF Documentation]].
+
+
+
+=== Resource Resolvers ===
+
+How does the Model Viewer use the XML Schema for ATGI and Collada? It imports the available <code>IResourceResolver</code> objects, the <code>AtgiResolver</code> and <code>ColladaResolver</code> components. These resolvers do two things:
+
+* Load the schema file for model data.
+* Provide a <code>Resolve()</code> method to load a model file from a given URI.
+
+
+
+==== Loading Schema File ====
+
+The <code>Initialize()</code> method for each resolver component loads the model schema. Here is <code>Initialize()</code> for <code>AtgiResolver</code>:
+
+```cs
+public void Initialize()
+{
+    if (m_initialized)
+        return;
+
+    m_initialized = true;
+
+    Assembly assembly = Assembly.GetExecutingAssembly();
+    m_loader.SchemaResolver = new ResourceStreamResolver(assembly, assembly.GetName().Name + "/schemas");
+    m_loader.Load("atgi.xsd");
+}
+```
+
+The <code>m_loader</code> field is initialized this way:
+
+```cs
+private AtgiSchemaTypeLoader m_loader = new AtgiSchemaTypeLoader();
+```
+
+<code>AtgiSchemaTypeLoader</code> derives from <code>XmlSchemaTypeLoader</code>, which can load schema files with its <code>Load()</code> method. <code>AtgiSchemaTypeLoader</code> uses this load method to load the ATGI schema file "atgi.xsd" after resolving its URI.
+
+<code>ColladaResolver</code> uses the <code>ColladaSchemaTypeLoader</code>, also derived from <code>XmlSchemaTypeLoader</code>, to load the Collada schema.
+
+Both ATGI and Collada schema files are loaded when the <code>AtgiSchemaTypeLoader</code> and <code>ColladaResolver</code> components are initialized while the application starts up. These schema definitions provide the information needed to parse and view model files governed by the data models defined in the schemas.
+
+
+
+==== IResourceResolver.Resolve() Method ====
+
+Once the schema describing model files has been loaded into the application, Model Viewer can load model files.
+
+The <code>IResourceResolver.Resolve()</code> method loads a file from a given URI and produces an object implementing <code>IResource</code>, a resource with a type and unique URI.
+
+The <code>DomNode</code> class represents an object of one of the types described in the data model for ATGI or Collada. The <code>Resolve()</code> method creates a tree of <code>DomNode</code> objects representing all the data in the model file. <code>Resolve()</code> returns a <code>DomNode</code> that is the root of the <code>DomNode</code> tree.
+
+The returned <code>DomNode</code> is adapted to <code>IResource</code>, as this code for <code>ColladaResolver.Resolve()</code> demonstrates:
+
+```cs
+public IResource Resolve(Uri uri)
+{
+    string fileName = PathUtil.GetCanonicalPath(uri);
+    if (!fileName.EndsWith(".dae"))
+        return null;
+
+    DomNode domNode = null;
+    try
+    {
+        using (Stream stream = File.OpenRead(fileName))
+        {
+            var persister = new ColladaXmlPersister(m_loader);
+            domNode = persister.Read(stream, uri);
+        }
+    }
+    catch (IOException e)
+    {
+        Outputs.WriteLine(OutputMessageType.Warning, "Could not load resource: " + e.Message);
+    }
+
+    IResource resource = Adapters.As<IResource>(domNode);
+    if (resource != null)
+        resource.Uri = uri;
+
+    return resource;
+}
+```
+
+<code>Resolve()</code> does the following:
+
+# Checks that the file extension is "dae".
+# Creates a <code>DomNode</code>.
+# Reads file data with a <code>Stream</code>.
+# Creates a <code>ColladaXmlPersister</code>, which derives from <code>DomXmlReader</code>, using the <code>ColladaSchemaTypeLoader</code> object. This loader has the information from the Collada schema.
+# Call <code>ColladaXmlPersister.Read()</code> to convert the stream data into a tree of <code>DomNode</code> objects, with a <code>DomNode</code> at the root. The <code>ColladaXmlPersister</code> has the information to do this from the <code>ColladaSchemaTypeLoader</code> that loaded the Collada schema.
+# Adapts the root <code>DomNode</code> to an <code>IResource</code> and returns it.
+
+The <code>AtgiResolver.Resolve()</code> method performs similarly.
+
+Loading the model file's data creates a tree of <code>DomNode</code> objects that the application can work with to render the model file's data.
+
+
+
+=== ATGI and Collada Schema Classes ===
+
+In addition to the type definition files, each model provides a <code>Schema</code> class, generated by the ATF DomGen utility from the XML schema definitions for the ATGI and Collada data models. DomGen creates a metadata class, such as <code>DomNodeType</code>, for every type in the schema definition file and provides a convenient way to reference the types in the two different data models. In particular, each <code>DomNode</code> has a <code>DomNodeType</code> metadata object associated with it, describing the node's type.
+
+These metadata classes in the <code>Schema</code> classes are used when the application starts up by the document client component, <code>ModelViewer</code>, as part of its initialization. For details, see [[Model Viewer Programming Discussion#wiki-ModelViewer_Class|ModelViewer Class]].
+
+
+
+== Document Handling ==
+
+Model Viewer implements <code>IDocument</code> and <code>IDocumentClient</code> to handle documents in a class and a component. For general information about documents, see [[Documents in ATF]].
+
+
+
+=== ModelDocument Class ===
+
+In Model Viewer, the <code>ModelDocument</code> class implements <code>IDocument</code> and holds the model data in a file. <code>ModelDocument</code>'s constructor takes parameters for a <code>DomNode</code> and a URI:
+
+```cs
+public ModelDocument(DomNode node, Uri ur);
+```
+
+The <code>DomNode</code> here is the root of a tree of <code>DomNode</code> objects, because model data in the document is treated as a tree of DOM nodes, just as in the ATF DOM. This is discussed in [[Model Viewer Programming Discussion#wiki-Model_Data_Handling|Model Data Handling]].
+
+The <code>ModelDocument</code> constructor sets the <code>RootNode</code> property to this root <code>DomNode</code>, and this property is referenced wherever the model data is needed.
+
+Model Viewer only reads documents and does not edit them, so these properties are set accordingly:
+
+```cs
+public bool IsReadOnly
+{
+    get { return true; }
+}
+...
+public bool Dirty
+{
+    get { return false; }
+    set { throw new InvalidOperationException(); }
+}
+```
+
+<code>IDocument</code> derives from <code>IResource</code>, so it also defines the <code>Type</code> property to indicate the document type:
+
+```cs
+public string Type
+{
+    get { return "3D Model"; }
+}
+```
+
+
+
+=== ModelViewer Class ===
+
+The <code>ModelViewer</code> component is a document client, implementing <code>IDocumentClient</code>. Its constructor creates a <code>DocumentClientInfo</code>, obtained from the <code>IDocumentClient.Info</code> property. This determines the document type and extensions the application handles:
+
+```cs
+public ModelViewer()
+{
+    string[] exts = { ".atgi", ".dae" };
+    m_info = new DocumentClientInfo("3D Model", exts, null, null, false);
+}
+...
+DocumentClientInfo IDocumentClient.Info
+{
+    get { return m_info; }
+}
+```
+
+
+
+==== ModelViewer Initialization ====
+
+The <code>ModelViewer</code> component's initialization defines DOM extensions used for various <code>DomNode</code> types:
+
+```cs
+void IInitializable.Initialize()
+{
+    // Register ATGI and Collada nodes
+    Register<RenderTransform>(Sce.Atf.Atgi.Schema.nodeType.Type);
+    Register<RenderPrimitives>(Sce.Atf.Atgi.Schema.vertexArray_primitives.Type);
+
+    Register<RenderTransform>(Sce.Atf.Collada.Schema.node.Type);
+    Register<RenderPrimitives>(Sce.Atf.Collada.Schema.polylist.Type);
+    Register<RenderPrimitives>(Sce.Atf.Collada.Schema.triangles.Type);
+    Register<RenderPrimitives>(Sce.Atf.Collada.Schema.trifans.Type);
+    Register<RenderPrimitives>(Sce.Atf.Collada.Schema.tristrips.Type);
+
+    if (m_scriptingService != null)
+        m_scriptingService.SetVariable("viewer", this);
+}
+...
+private static void Register<T>(DomNodeType nodeType) where T : new()
+{
+    nodeType.Define(new ExtensionInfo<T>());
+}
+```
+
+Defining a DOM extension on a type allows <code>DomNode</code> objects of this type to be adapted to other objects, whose API is more suitable to the task at hand. The classes here, <code>RenderTransform</code> and <code>RenderPrimitives</code>, are known as ''DOM adapters'', and are discussed in [[Model Viewer Programming Discussion#wiki-Rendering_DOM_Adapters|Rendering DOM Adapters]].
+
+In most of the samples, DOM extensions are defined in the application's Schema loader. However, Model Viewer has no Schema loader, since it doesn't define its own data model. Instead, it uses the schemas defined for ATGI and Collada data. In particular, it uses metadata classes like <code>Sce.Atf.Atgi.Schema.nodeType.Type</code>, as shown in the <code>IInitializable.Initialize()</code> above. These metadata classes are in the <code>Schema</code> classes generated by DomGen, as discussed in [[Model Viewer Programming Discussion#wiki-ATGI_and_Collada_Schema_Classes|ATGI and Collada Schema Classes]].
+
+
+
+==== ModelViewer CanOpen() and Open() Methods ====
+
+Model Viewer only views model data; it doesn't change it, so the document client doesn't need to save data to a file or even close the file. Only open functions are needed; all the other methods in <code>IDocumentClient</code> do nothing.
+
+<code>CanOpen()</code> simply checks that the file extension is appropriate:
+
+```cs
+bool IDocumentClient.CanOpen(Uri uri)
+{
+    return m_info.IsCompatibleUri(uri);
+}
+```
+
+The <code>Open()</code> method creates a <code>ModelDocument</code>:
+
+```cs
+IDocument IDocumentClient.Open(Uri uri)
+{
+    foreach (IResourceResolver resolver in m_resolvers)
+    {
+        DomResource res = resolver.Resolve(uri) as DomResource;
+        if (res != null)
+        {
+            return new ModelDocument(res.DomNode, uri);
+        }
+    }
+
+    return null;
+}
+```
+
+This <code>Open()</code> method, though also brief, requires some explanation.
+
+First, the <code>IResourceResolver</code> objects are iterated from the field <code>m_resolvers</code>, which is imported from all components exporting <code>IResourceResolver</code>:
+
+```cs
+[ImportMany]
+private IEnumerable<IResourceResolver> m_resolvers;
+```
+
+Model Viewer has two such <code>IResourceResolver</code> exporters: <code>AtgiResolver</code> and <code>ColladaResolver</code>, discussed in the [[Model Viewer Programming Discussion#wiki-Resource_Resolvers|Resource Resolvers]] section.
+
+The loop attempts to resolve the URI using all the <code>IResourceResolver</code> objects it has. It calls <code>Resolve()</code> for each resolver and sees if it gets a non-<code>null</code> result, indicating resolution succeeded. <code>Resolve()</code> creates a tree of <code>DomNode</code> objects from the data in the model file. This tree is used to render the model into a 3D drawing.
+
+<code>Open()</code> constructs a new <code>ModelDocument</code> using the URI and the <code>DomNode</code> tree's root, and then returns the <code>ModelDocument</code>.
+
+
+
+== Rendering Components ==
+
+The resource resolver components <code>AtgiResolver</code> and <code>ColladaResolver</code> load a model file and create a tree of <code>DomNode</code> objects. Each <code>DomNode</code> represents an object that can be rendered. During the rendering process, these ?<code>DomNode</code> objects are adapted to various interfaces, such as <code>IRenderObject</code>, through which rendering ultimately occurs.
+
+Two Model Viewer components facilitate model rendering.
+
+
+
+=== RenderView Component ===
+
+<code>RenderView</code> registers a <code>DesignControl</code> that is used to display a 3D scene from the active document.
+
+Several classes are used to render objects. <code>SceneNode</code> objects hold all the render objects and constraints that are associated with an object being rendered. <code>SceneNode</code> objects are arranged in a graph that determines which objects to render, and in what order nodes are traversed during rendering. <code>Scene</code> derives from <code>SceneNode</code> and holds the root <code>SceneNode</code> of the scene graph.
+
+<code>SceneGraphBuilder</code> builds a scene graph from a root source object, typically a <code>DomNode</code>. In the Model Viewer application, the scene graph is built from the <code>DomNode</code> tree. A <code>SceneNode</code> object holds a reference to its underlying source object, the <code>DomNode</code>.
+
+The <code>RenderView</code> constructor creates two objects:
+
+```cs
+public RenderView()
+{
+    m_scene = new Scene();
+    m_designControl = new DesignControl(m_scene);
+}
+```
+
+<code>DesignControl</code> extends <code>CanvasControl3D</code> to provide scene graph rendering and picking, using the scene graph provided in its constructor's <code>Scene</code> parameter. <code>DesignControl</code> is the canvas on which model objects are drawn.
+
+The <code>IInitializable.Initialize()</code> method for the <code>RenderView</code> component registers the <code>DesignControl</code> and subscribes to the active document changed event:
+
+```cs
+void IInitializable.Initialize()
+{
+    ControlInfo cinfo = new ControlInfo("3D View", "3d viewer", StandardControlGroup.CenterPermanent);
+    m_controlHostService.RegisterControl(m_designControl, cinfo, null);
+
+    m_documentRegistry.ActiveDocumentChanged += (sender, e) =>
+    {
+        ClearRenderGraph(m_context);
+        m_context = null;
+
+        ModelDocument doc = m_documentRegistry.GetActiveDocument<ModelDocument>();
+        if (doc != null)
+        {
+            m_context = doc.RootNode;
+            SceneGraphBuilder builder = new SceneGraphBuilder(typeof(IRenderThumbnail));
+            builder.Build(doc.RootNode, m_scene);
+            Fit();                                                    
+        }
+    };
+
+}
+```
+
+A lambda expression is used for the event handler. In this expression, <code>ClearRenderGraph()</code> clears the <code>DesignControl</code> canvas, because a model is going to be rendered for the new active document. The handler creates a <code>ModelDocument</code> for the active document.
+
+If the new document is valid, the lambda expression constructs a <code>SceneGraphBuilder</code> that builds a scene graph from the specified type of <code>IRenderObject</code> objects. In this case, objects to render must implement <code>IRenderThumbnail</code>, which is an interface for objects that can generate thumbnails. The <code>IRenderThumbnail</code> interface is empty, so this is not much of a restriction.
+
+<code>IRenderObject</code> is an interface for renderable objects. <code>IRenderObject</code> extends <code>IBuildSceneNode</code>, which enables scene graph building for a DOM object. The nodes in the model's <code>DomNode</code> tree are adapted to <code>IRenderObject</code> in the process of rendering.
+
+The <code>SceneGraphBuilder.Build()</code> method creates a scene graph from the <code>DomNode</code> tree. This scene graph is used for rendering a document's model in the <code>DesignControl</code> as long as that document is active.
+
+The <code>Fit()</code> method fits the rendered object in the <code>DesignControl</code> window. It changes the settings of <code>DesignControl</code>'s <code>Camera</code> to fit the object.
+
+
+
+=== RenderCommands Component ===
+
+The <code>RenderCommands</code> component provides user commands related to the <code>RenderView</code> component to change rendering mode.
+
+Its <code>IInitializable.Initialize()</code> method registers commands with the <code>CommandService</code> component, which it imported into the <code>m_commandService</code> field:
+
+```cs
+public virtual void Initialize()
+{
+    m_commandService.RegisterCommand(
+        Command.Fit,
+        StandardMenu.View,
+        CommandGroup,
+        "Fit",
+        "Fit All",
+        Keys.F,
+        null,
+        CommandVisibility.Menu,
+        this);
+    m_commandService.RegisterCommand(
+        Command.RenderSmooth,
+        StandardMenu.View,
+        CommandGroup,
+        "Smooth",
+        "Smooth shading",
+        Keys.None,
+        Resources.SmoothImage,
+        CommandVisibility.All,
+        this);
+    ...
+    m_commandService.RegisterCommand(
+        Command.RenderCycle,
+        StandardMenu.View,
+        CommandGroup,
+        "CycleRenderModes",
+        "Cycle render modes",
+        Keys.Space,
+        null,
+        CommandVisibility.Menu,
+        this);
+```
+
+Commands are triggered by a menu item and/or a tool button, depending on the setting of the <code>CommandVisibility</code> parameter. Icons for menu items and tool buttons are specified in the icon parameter, which references items like <code>Resources.SmoothImage</code>. All these image resources are in the <code>Resources</code> class, which provides several sizes of each image so the right size can be used for a menu item or tool button.
+
+<code>RenderCommands</code> implements <code>ICommandClient</code>, whose methods determine whether commands can be performed and performs them. <code>CanDoCommand()</code> returns true when the <code>DesignControl</code> exists.
+
+The <code>DoCommand()</code> method performs all the registered commands:
+
+```cs
+public void DoCommand(object commandTag)
+{
+    if (commandTag is Command)
+    {
+        DesignControl control = m_renderView.ViewControl;
+        switch ((Command)commandTag)
+        {
+            case Command.Fit:
+                m_renderView.Fit();
+                break;
+
+            case Command.RenderSmooth:
+                control.RenderState.RenderMode &= ~RenderMode.Wireframe;
+                control.RenderState.RenderMode |= (RenderMode.Smooth | RenderMode.SolidColor |
+                    RenderMode.Lit | RenderMode.CullBackFace | RenderMode.Textured);
+                control.Invalidate();
+                break;
+```
+
+In the <code>Command.Fit</code> case, the <code>Fit()</code> method fits the rendered object in the canvas.
+
+Most of the other commands, such as <code>Command.RenderSmooth</code>, change how the model is rendered. <code>RenderState</code> is a platform-independent representation of a GPU render state. It uses the <code>RenderMode</code> enum, which corresponds to various rendering modes, such as wireframe. The commands here set a new <code>RenderState</code> for the control and then call <code>Invalidate()</code> to trigger repainting the model object in the <code>DesignControl</code>, which is discussed in [[Model Viewer Programming Discussion#wiki-DesignControl_Operation|DesignControl Operation]].
+
+Finally, the <code>UpdateCommand()</code> method updates the UI appearance based on the current rendering state. This results in the appropriate menu item being checked and tool button highlighted.
+
+
+
+== DesignControl Operation ==
+
+After the scene graph is built, it is traversed by <code>DesignControl</code> to render the model. The actual rendering is done by methods called in the DOM adapters, <code>RenderTransform</code> and <code>RenderPrimitives</code>, discussed in [[Model Viewer Programming Discussion#wiki-Rendering_DOM_Adapters|Rendering DOM Adapters]].
+
+<code>DesignControl</code>'s constructor sets up several objects to assist in the rendering process:
+
+```cs
+public DesignControl(Scene scene)
+{
+    m_scene = scene;
+
+    m_renderAction = new RenderAction(RenderStateGuardian);
+    m_pickAction = new PickAction(RenderStateGuardian);
+
+    // default render states. These correspond to the state of the toggles on the toolbar,
+    //  like wireframe on/off, lighting on/off, backface culling on/off, and textures on/off.
+    m_renderState.RenderMode = RenderMode.Smooth | RenderMode.CullBackFace | RenderMode.Textured | RenderMode.Lit | RenderMode.Alpha;
+    m_renderState.WireframeColor = new Vec4F(0, 0.015f, 0.376f, 1.0f);
+    m_renderState.SolidColor = new Vec4F(1,1,1, 1.0f);
+}
+```
+
+A <code>RenderAction</code> is created and default values for a <code>RenderState</code> object <code>m_renderState</code> are set. <code>RenderAction</code> implements <code>IRenderAction</code>, which features methods to build a traverse list from the scene graph and dispatch the list for rendering.
+
+When a <code>Paint</code> event occurs for the <code>DesignControl</code>, such as when the view is invalidated, it calls its <code>Render()</code> method:
+
+```cs
+protected override void OnPaint(PaintEventArgs e)
+{
+    Render(m_renderAction, false, false);
+    m_invalidated = false;
+}
+```
+
+<code>Render()</code> calls <code>RenderAction.Dispatch()</code>, which calls <code>BuildTraverseList()</code> to build a traverse list of <code>TraverseNode</code> objects. <code>TraverseNode</code> is a class for encapsulating the rendering state for each <code>IRenderObject</code> object. <code>BuildTraverseList()</code> calls the <code>IRenderObject.Traverse()</code> method for each <code>IRenderObject</code> object in the scene graph to create a <code>TraverseNode</code> instance and add it to the traverse list, if the object is to be rendered. This results in the <code>Traverse()</code> method in <code>RenderTransform</code> and <code>RenderPrimitive</code> being called for each <code>IRenderObject</code>, as seen in [[Model Viewer Programming Discussion#wiki-Rendering_DOM_Adapters|Rendering DOM Adapters]].
+
+After creating the traverse list, <code>RenderAction.Dispatch()</code> calls <code>RenderPass()</code> to render the traverse list. This results in the <code>Render()</code> method in <code>RenderPrimitive</code> being called for each <code>IRenderObject</code>, so each node is rendered, which is commented on in [[Model Viewer Programming Discussion#wiki-RenderPrimitives_DOM_Adapter|RenderPrimitives DOM Adapter]].
+
+<code>DesignControl</code> uses a <code>Camera</code> object with default settings to display rendered objects.
+
+
+
+== Rendering DOM Adapters ==
+
+Recall that the <code>ModelViewer</code> component's initialization defines DOM extensions for some <code>DomNode</code> types, as shown in [[Model Viewer Programming Discussion#wiki-ModelViewer_Initialization|ModelViewer Initialization]]. DOM extensions for ATGI types are seen here:
+
+```cs
+void IInitializable.Initialize()
+{
+    // Register ATGI and Collada nodes
+    Register<RenderTransform>(Sce.Atf.Atgi.Schema.nodeType.Type);
+    Register<RenderPrimitives>(Sce.Atf.Atgi.Schema.vertexArray_primitives.Type);
+    ...
+```
+
+The result of these definitions is to allow <code>DomNode</code> objects to be adapted to another class. From the second definition above, for instance, a <code>DomNode</code> of type <code>Sce.Atf.Atgi.Schema.vertexArray_primitives.Type</code> is adapted to <code>RenderPrimitives</code>, a DOM adapter class. This means that all the methods and properties of <code>RenderPrimitives</code> can be used on this type's <code>DomNode</code>.
+
+The Model Viewer application defines two DOM adapters, <code>RenderTransform</code> and <code>RenderPrimitives</code>. Note that:
+
+* Both these DOM adapters derive from <code>RenderObject</code> and thus implement <code>IRenderObject</code>. Thus, a <code>DomNode</code> object of any type for which these DOM extensions are defined implements <code>IRenderObject</code>. This is a prerequisite for being rendered, as mentioned in [[Model Viewer Programming Discussion#wiki-Rendering_Components|Rendering Components]].
+* Both implement <code>IRenderThumbnail</code>, so <code>SceneGraphBuilder</code> can build a scene graph using any <code>DomNode</code> of types for which DOM extensions are defined. For details on <code>SceneGraphBuilder</code> and <code>IRenderThumbnail</code>, see [[Model Viewer Programming Discussion#wiki-RenderView_Component|RenderView Component]].
+
+
+
+=== RenderTransform DOM Adapter ===
+
+This DOM adapter is used for "node" types in both ATGI and Collada that contain other nodes.
+
+<code>RenderTransform</code> implements <code>ISetsLocalTransform</code>:
+
+```cs
+public class RenderTransform : RenderObject, IRenderThumbnail, ISetsLocalTransform
+```
+
+<code>ISetsLocalTransform</code> is an interface for <code>IRenderObject</code> objects that sets the local transform matrix (the transform from the parent to this render object) by calling <code>IRenderAction.PushMatrix()</code> in the <code>Traverse()</code> method.
+
+The <code>Traverse()</code> method has this call:
+
+```cs
+action.PushMatrix(m_node.Transform, true);
+```
+
+The <code>m_node</code> field is set from the original <code>DomNode</code>, adapted to <code>ITransformable</code>, an interface for objects that maintain 3D transformation information:
+
+```cs
+m_node = this.Cast<ITransformable>();
+```
+
+<code>m_node</code> is a node with transformation information obtained from its <code>Transform</code> property, which contains a local transformation matrix. This transformation information comes from the original <code>DomNode</code>.
+
+This node basically specifies that any of its child node renderable objects??? should be transformed using the given matrix.
+
+To demonstrate what this means, this figure shows a model drawn using the transformations performed by this DOM adapter:
+
+[[images/seymourplane.jpg]]
+
+Now, suppose that this line is removed from the <code>ModelViewer</code> component defining the DOM extensions, so the transform doesn't occur:
+
+```cs
+Register<RenderTransform>(Sce.Atf.Collada.Schema.node.Type);
+```
+
+Here is the resulting model:
+
+[[images/seymourplaneNoTransform.jpg]]
+
+The propellor is now in the cockpit, which is very bad news for the pilot\! This group of renderable objects was not transformed properly.
+
+This change to the transformation matrix is undone in <code>PostTraverse()</code>, which is called after post visiting the <code>SceneNode</code> specified by the graph path, so the original transformation matrix state is restored:
+
+```cs
+action.PopMatrix();
+```
+
+
+
+=== RenderPrimitives DOM Adapter ===
+
+This adapter actually does the work of rendering the model, using OpenGL. This class also derives from <code>RenderObject</code> and implements <code>IRenderThumbnail</code>, but not <code>ISetsLocalTransform</code> because it does not change the transformation matrix:
+
+```cs
+public class RenderPrimitives : RenderObject, IRenderPick, IRenderThumbnail
+```
+
+The <code>RenderPrimitives.Traverse()</code> method is simpler than the version for <code>RenderTransform</code>. It mainly calls the base <code>Traverse()</code> method that creates a <code>TraverseNode</code> instance and adds it to the traverse list.
+
+The <code>Init()</code> method initializes the render object, which happens once, when <code>SceneGraphBuilder</code> builds a scene graph in its <code>Build()</code> method, as described in [[Model Viewer Programming Discussion#wiki-RenderView_Component|RenderView Component]].
+
+The <code>RenderPrimitives.Render()</code> method is called to render the object.
+
+Both <code>Init()</code> and <code>RenderPrimitives.Render()</code> actually use OpenGL to perform the rendering. OpenGL's operation is beyond the scope of this discussion.
+
+
+== Topics in this section ==
+* [[Circuit Editor Programming Discussion]]
+* [[Code Editor Programming Discussion]]
+* [[Diagram Editor Programming Discussion]]
+* [[DOM Property Editor Programming Discussion]]
+* [[DOM Tree Editor Programming Discussion]]
+* [[File Explorer Programming Discussion]]
+* [[FSM Editor Programming Discussion]]
+* '''[[Model Viewer Programming Discussion]]'''
+* [[Simple DOM Editor Programming Discussion]]
+* [[Simple DOM No XML Editor Programming Discussion]]
+* [[State Chart Editor Programming Discussion]]
+* [[Target Manager Programming Discussion]]
+* [[Timeline Editor Programming Discussion]]
+* [[Tree List Editor Programming Discussion]]
+* [[Using Dom Programming Discussion]]
+* [[WinForms and WPF Apps Programming Discussion]]

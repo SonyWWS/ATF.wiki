@@ -1,0 +1,121 @@
+__TOC__
+
+
+Several editors are MEF components. They are built on top of other controls to provide their capabilities.
+
+
+
+== Property Editor Containers ==
+
+Several components encapsulate value editing controls. Many of the samples, such as [[ATF Timeline Editor Sample]], use both of these components, described below, to show different views of properties.
+
+
+
+=== GridPropertyEditor Component ===
+
+The <code>GridPropertyEditor</code> component displays items with properties in a spreadsheet type control, allowing you to see the properties of all selected items. On the other hand, you can't see categories or child properties with this control, because there is only one line per property.
+
+
+Like the [[Property Editor Components#wiki-ListViewEditor_Component|ListViewEditor Component]], <code>GridPropertyEditor</code> provides a <code>Configure()</code> method to set up the component and can be overridden to configure the control differently, such as with a different kind of grid control:
+
+```cs
+protected virtual void Configure(out GridControl gridControl, out ControlInfo controlInfo)
+{
+    gridControl = new GridControl();
+    controlInfo = new ControlInfo(
+        "Grid Property Editor".Localize(),
+        "Edits selected object properties".Localize(),
+        StandardControlGroup.Bottom);
+}
+```
+
+<code>GridPropertyEditor</code> is built on top of the <code>GridControl</code> class, which is a wrapper for the spreadsheet-style <code>GridView</code> control class, combining it with a toolbar. You can use <code>GridControl</code> as a replacement for the .NET <code>System.Windows.Forms.DataGridView</code> control.
+
+<code>GridView</code> is a spreadsheet-like control for displaying properties of many objects simultaneously. Only properties that are in common with all selected objects are displayed.
+
+<code>GridView</code> is the real work horse of the <code>GridPropertyEditor</code> component, providing most of its functionality. <code>GridView</code> derives from [[Property Editor Components#wiki-PropertyView|PropertyView]], which also provides capabilities.
+
+
+
+=== PropertyEditor Component ===
+
+The <code>PropertyEditor</code> component displays items with properties in a two-column control, so you can see the properties of only one selected item. On the other hand, you can see categories and child properties with this control, because it is a multi-line control.
+
+Like <code>ListViewEditor</code> and <code>GridPropertyEditor</code>, <code>PropertyEditor</code> provides a <code>Configure()</code> method to set up the component and can be overridden to configure the control differently, such as with a different kind of property grid control:
+
+```cs
+protected virtual void Configure(out PropertyGrid propertyGrid, out ControlInfo controlInfo)
+{
+    propertyGrid = new PropertyGrid();
+    controlInfo = new ControlInfo(
+        "Property Editor".Localize(),
+        "Edits selected object properties".Localize(),
+        StandardControlGroup.Right);
+}
+```
+
+<code>PropertyEditor</code> is built on top of <code>PropertyGrid</code>, which is a wrapper for the two-column <code>PropertyGridView</code> control class, combining it with a toolbar. You can use <code>PropertyGrid</code> as a replacement for the .NET <code>System.Windows.Forms.PropertyGrid</code> control.
+
+<code>PropertyGridView</code> is a control for displaying properties in a two column grid, with property names on the left and property values on the right. Properties with associated <code>IPropertyEditor</code> instances can embed controls into the right column, while all other properties are edited in a standard .NET way with a <code>PropertyEditingControl</code>.
+
+<code>PropertyEditingControl</code> is a universal property editing control that can be embedded in complex property editing controls. It uses <code>TypeConverter</code> and <code>UITypeEditor</code> objects to provide a GUI for every kind of .NET property. It is used by default if no custom value editing control is provided.
+
+<code>PropertyGridView</code> does most of the work of the <code>PropertyEditor</code> component. <code>PropertyGridView</code> derives from [[Property Editor Components#wiki-PropertyView|PropertyView]], which also provides capabilities.
+
+
+
+=== PropertyView Class ===
+
+The <code>GridView</code> and <code>PropertyGridView</code> classes are the underlying controls that provide most of the functionality of the <code>GridPropertyEditor</code> and <code>PropertyEditor</code> components. Both derive from the abstract class <code>PropertyView</code>, which also provides fundamental capabilities.
+
+<code>PropertyView</code> is a class for embedding complex property editing controls. It provides formats, fonts, data binding, property sorting, persistent settings of property editor layouts, and category/property information.
+
+<code>PropertyView</code> helps handle the selection of items with properties in the application, tracking the active context. In response to selection events, <code>PropertyView</code> builds property descriptor lists of the common properties of selected items. It gets the value editor and value editing control for a property descriptor in the list of descriptors.
+
+Property changes occur in a <code>ITransactionContext</code> in <code>PropertyView</code>, so that property changes can be undone and redone.
+
+
+
+== CurveEditor Component ==
+
+You can use this component to edit curves. It integrates <code>CurveEditingControl</code> with <code>ControlHostService</code> and adds event handling. You can easily use some other curve editing control with <code>CurveEditor</code>.
+
+For an example of using it, see the [[ATF DOM Tree Editor Sample]], whose curve editing window is shown in this illustration:
+
+[[images/CurveEditor.jpg]]
+
+
+
+== ListViewEditor Component ==
+
+<code>ListViewEditor</code> serves as a base class for list editors. It is not abstract, so it can be used as a generic list editor.
+
+It creates a <code>System.Windows.Forms.ListView</code> control as its list view. It also creates a <code>ListViewAdapter</code> to adapt the <code>ListView</code> to an <code>IListView</code> interface, which enumerates objects that can be used in each row of the <code>ListView</code>.
+
+Like the [[#GridPropertyEditorComponent] and [PropertyEditor|#wiki-GridPropertyEditor|GridPropertyEditor]] components, its <code>Configure()</code> method sets up the component and can be overridden to configure the list differently, such as with a different kind of list control or adapter:
+
+```cs
+protected virtual void Configure(
+    out ListView listView,
+    out ListViewAdapter listViewAdapter)
+{
+    listView = new ListView();
+    listView.SmallImageList = ResourceUtil.GetImageList16();
+    listView.LargeImageList = ResourceUtil.GetImageList32();
+
+    listViewAdapter = new ListViewAdapter(listView);
+}
+```
+
+<code>ListViewEditor</code> offers a variety of other services to the control, such as setting up event handling and persistence for the list layout.
+
+
+== Topics in this section ==
+* [[Using Properties in ATF]]
+* [[Selection Property Editing Context]]
+* [[Property Descriptors]]
+* [[Value Editors]]
+* [[Value Editors and Value Editing Controls]]
+* [[Value Converters]]
+* '''[[Property Editor Components]]'''
+* [[Implementing a Property Editor]]

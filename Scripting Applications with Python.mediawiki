@@ -1,0 +1,127 @@
+__TOC__
+
+Python scripting support is furnished by the <code>BasicPythonService</code> and <code>PythonService</code> components. You can use either one, but <code>PythonService</code> derives from <code>BasicPythonService</code> and also offers a scripting console.
+
+These components are used in ATF applications to make them scriptable. They allow you to run scripts from another process, such as a test application, to access the ATF application's objects. For details on how such test applications are built, see [[ATF Test Code]].
+
+== BasicPythonService Component ==
+
+<code>BasicPythonService</code> sets up the Python scripting engine and imports many common .NET and ATF types into the Python namespace. <code>BasicPythonService</code> is derived from <code>ScriptingService</code>, so it provides a scripting service for Python.
+
+
+
+You can use <code>BasicPythonService</code> by itself. However, consider using <code>ScriptConsole</code> and <code>AtfScriptVariables</code> as additional MEF components to provide a console and set script variables for common ATF services. For information on these components, see [[General ATF Scripting Support]].
+
+<code>BasicPythonService</code> overrides <code>ImportAllTypes()</code> and <code>ImportType()</code> to perform these methods for Python.
+
+<code>BasicPythonService</code>'s constructor is:
+
+```csharp
+[ImportingConstructor]
+public BasicPythonService()
+{
+    ScriptEngine engine = CreateEngine();
+    SetEngine(engine);
+    Initialize();
+}
+```
+
+<code>CreateEngine()</code> gets the <code>ScriptEngine</code> by calling <code>IronPython.Hosting.Python.CreateEngine()</code>. <code>ScriptingService.SetEngine()</code> then sets the <code>ScriptEngine</code>.
+
+<code>Initialize()</code> initializes the Python engine with some common assembly imports. It does so by creating a string with a list of Python import statements, such as the following:
+
+```python
+from Sce.Atf.Dom import *
+```
+
+It then calls <code>ScriptingService.ExecuteStatements()</code> to execute these Python statements that perform the import. The following namespaces have all their types imported:
+
+* <code>System</code>
+* <code>System.Drawing</code>
+* <code>System.Collections.Generic</code>
+* <code>System.Collections.ObjectModel</code>
+* <code>System.Windows.Forms</code>
+* <code>System.Text</code>
+* <code>System.IO</code>
+* <code>System.Xml.Schema</code>
+* <code>System.Xml.XPath</code>
+* <code>System.Xml.Serialization</code>
+* <code>Sce.Atf</code>
+* <code>Sce.Atf.Applications</code>
+* <code>Sce.Atf.VectorMath</code>
+* <code>Sce.Atf.Adaptation</code>
+* <code>Sce.Atf.Dom</code>
+
+<code>Initialize()</code> also looks through the list of all assemblies loaded in the current <code>AppDomain</code> and conditionally imports types from additional namespaces based on that list. <code>Initialize()</code> examines the full assembly name and does the following:
+
+{|
+! style="text-align:left;"| If full assembly name begins with... 
+! Then... 
+|-
+| "Atf." or "Scea." 
+| Load the assembly by calling <code>ScriptingService.LoadAssembly()</code> so all its namespaces are in the script domain 
+|-
+| "Atf.Gui.WinForms" 
+| Import all types from the namespaces "Sce.Atf.Controls" and "Sce.Atf.Controls.Adaptable" 
+|-
+| "Scea.Core" 
+| Import all types from the namespace "Scea.Editors.Host.Internal" 
+|-
+| "Scea.Dom" 
+| Import all types from the namespace "Scea.Dom" 
+|}
+
+
+== PythonService Component ==
+
+<code>PythonService</code> provides a dockable command console for entering Python statements. If no command console is needed, use the BasicPythonService MEF component.
+
+<code>PythonService</code> derives from <code>BasicPythonService</code>, so if you use <code>PythonService</code>, you don't need to import <code>BasicPythonService</code>, too. You can also use <code>BasicPythonService</code> without <code>PythonService</code>. However, all the samples import <code>PythonService</code> for the convenience of having a script command console.
+
+<code>PythonService</code> tries to import <code>ScriptConsole</code>, and if none was imported, it instantiates a new <code>ScriptConsole</code>.
+
+For greatest flexibility, you should also import:
+
+* <code>ScriptConsole</code>
+* <code>AtfScriptVariables</code>
+* <code>AutomationService</code>
+
+All the samples that use MEF import all of these, as noted in [[General ATF Scripting Support#wiki-Scripting_Components|Scripting Components]].
+
+
+== Using Python Scripts ==
+
+To use Python scripts with your application, do the following:
+
+# Import the scripting components into your application. As previously noted, it is easiest to import all the scripting components described in [[General ATF Scripting Support#wiki-Scripting_Components|Scripting Components]].
+# Import <code>ScriptingService</code> wherever you want to expose variables, as in this code from the [[ATF Simple DOM Editor Sample]]:
+```csharp
+[Import(AllowDefault = true)]
+private ScriptingService m_scriptingService = null;
+```
+# Call the appropriate <code>ScriptingService</code> methods to access application objects from scripts. For example, the [[ATF Simple DOM Editor Sample]] sample does this in its <code>Editor</code> component:
+```csharp
+if (m_scriptingService != null)
+{
+    // load this assembly into script domain.
+    m_scriptingService.LoadAssembly(GetType().Assembly);
+    m_scriptingService.ImportAllTypes("SimpleDomEditorSample");
+    m_scriptingService.SetVariable("editor", this);
+}
+```
+Calling <code>LoadAssembly()</code> adds the assembly's namespaces to the script domain. One of these namespaces is <code>SimpleDomEditorSample</code>, and the next line imports all its types. Finally, the variable <code>editor</code> is set to correspond to <code>this</code>, the <code>Editor</code> class, so all its methods and properties are exposed to the script with this variable. You can also add commonly used variables by importing the <code>AtfScriptVariables</code> component; for details, see [[General ATF Scripting Support#wiki-AtfScriptVariables_Component|AtfScriptVariables Component]].
+# Write Python scripts using the available variables for the objects you want to access.
+
+For information on how Python is used to test applications, see [[ATF Test Code#wiki-Python_Functional_Tests|Python Functional Tests]]. For details on script creation, see [[Writing Python Scripts for ATF Applications]].
+
+
+
+== Topics in this section ==
+* [[Debugging the DOM with Visual Studio]]
+* [[Visual Studio Debugger Display Attributes and Other Features]]
+* [[Using DomExplorer]]
+* [[Using the DomRecorder Component]]
+* [[General ATF Scripting Support]]
+* '''[[Scripting Applications with Python]]'''
+* [[ATF Test Code]]
+* [[Writing Python Scripts for ATF Applications]]

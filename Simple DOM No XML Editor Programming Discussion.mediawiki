@@ -1,0 +1,344 @@
+__TOC__
+
+
+The [[ATF Simple DOM No XML Editor Sample]] is almost exactly the same as the [[ATF Simple DOM Editor Sample]], except for a few things:
+
+* It doesn't offer <code>DomNode</code> searching.
+* It doesn't use an XML Schema for its data model.
+* It doesn't persist application data in XML.
+
+Other than this, the samples have exactly the same kind of data: sequences of events with the same attributes, including resources. When running, the applications look alike.
+
+The key difference is not using XML, so this sample demonstrates two things different from Simple DOM Editor:
+
+* Defining data types without an XML schema.
+* Saving and reading document data from a non-XML file.
+
+Note that these are quite different things: using an XML Schema does not require saving application data to XML, nor vice versa. Using an XML Schema does make it easier to persist data in XML, however.
+
+It's also worth noting that even though this sample does not use an XML Schema, it still uses the ATF DOM: DOM adapters, for instance. The ATF DOM does not require using an XML Schema.
+
+Other than these differences, both samples' source is very similar, some files being nearly identical. To explore capabilities like using documents, DOM adapters, contexts, a palette, or editing data &mdash; common to these two samples &mdash; see [[Simple DOM Editor Programming Discussion]].
+
+== Programming Overview ==
+
+Instead of an XML Schema, this sample's <code>DomTypes</code> class defines its types. Its data model is exactly the same as [[ATF Simple DOM Editor Sample]], so it defines the same data types using its own metadata classes, and <code>DomTypes</code> somewhat resembles the <code>Schema</code> class in Simple DOM Editor. Simple DOM No XML Editor uses the same DOM adapters as the Simple DOM Editor sample, and they are defined in almost the same way in <code>DomTypes</code>'s constructor. The <code>DomTypes</code> constructor also calls <code>NamedMetadata.SetTag()</code> to add information to the type metadata objects for palette types and property descriptors.
+
+Simple DOM No XML Editor uses a simple format to store application data in a text file. Its <code>EventSequenceDocument</code> class contains methods to read and write these text files, which parse and format strings. The <code>Editor</code> class reads and saves event sequence documents using these read and write methods.
+
+== Defining Data Model Without an XML Schema ==
+
+This sample defines a data model without an XML Schema, doing all the work that other samples' schema files, and <code>Schema</code> and <code>SchemaLoader</code> classes do.
+
+=== Type Definitions ===
+
+If you use an XML Schema, you define your data model's types in the XML Schema Definition (XSD) language. You can then use the ATF utility DomGen to create a <code>Schema</code> class that defines metadata classes for all the types. Without this facility, you have to create all these type definitions some other way.
+
+Although this sample does not use an XML Schema, it does use the ATF DOM and defines metadata classes for all its types and attributes &mdash; very similarly to how it is done in the <code>Schema</code> class in the Simple DOM Editor sample. And both applications deal with exactly the same event sequence data, so their data model is the same, even though it's realized differently.
+
+
+Consider how to define the "Event" type. It has the attributes "Name", "Time", and "Duration", and can have any number of "Resource" type children.
+
+Simple DOM No XML Editor creates a <code>DomTypes</code> class for all its type definitions. Here's its definition of the "Event" type, starting with a comment containing the XML Schema definition of the type from the Simple DOM Editor sample's XML Schema:
+
+```cs
+//Schema equivalent:
+//<!--Event, with name, start time, duration and a list of resources-->
+//<xs:complexType name ="eventType">
+//  <xs:sequence>
+//    <xs:element name="resource" type="resourceType" maxOccurs="unbounded"/>
+//  </xs:sequence>
+//  <xs:attribute name="name" type="xs:string"/>
+//  <xs:attribute name="time" type="xs:integer"/>
+//  <xs:attribute name="duration" type="xs:integer"/>
+//</xs:complexType>
+/// <summary>
+/// Event type</summary>
+public static class eventType
+{
+    static eventType()
+    {
+        Type.Define(nameAttribute);
+        Type.Define(timeAttribute);
+        Type.Define(durationAttribute);
+        Type.Define(resourceChild);
+        resourceChild.AddRule(new ChildCountRule(1, int.MaxValue));
+    }
+
+    public readonly static DomNodeType Type = new DomNodeType("eventType");
+    public readonly static AttributeInfo nameAttribute =
+        new AttributeInfo("name", new AttributeType(AttributeTypes.String.ToString(), typeof(string)));
+    public readonly static AttributeInfo timeAttribute =
+        new AttributeInfo("time", new AttributeType(AttributeTypes.Int32.ToString(), typeof(int)));
+    public readonly static AttributeInfo durationAttribute =
+        new AttributeInfo("duration", new AttributeType(AttributeTypes.Int32.ToString(), typeof(int)));
+    public readonly static ChildInfo resourceChild = new ChildInfo("resource", Type, true);
+}
+```
+
+The initial calls to <code>DomNodeType.Define()</code>, like <code>Type.Define(nameAttribute)</code>, create attributes for the type, which the XML Schema definition also does.
+
+The attribute metadata class members, such as <code>nameAttribute</code>, are explicitly constructed:
+
+```cs
+public readonly static AttributeInfo nameAttribute =
+    new AttributeInfo("name", new AttributeType(AttributeTypes.String.ToString(), typeof(string)));
+```
+
+The constructor for <code>AttributeInfo</code> here is
+
+```cs
+public AttributeInfo(string name, AttributeType type)
+```
+
+and the constructor for <code>AttributeType</code> used there is
+
+```cs
+public AttributeType(string name, Type type)
+```
+
+<code>AttributeTypes</code> is an enumeration for an attribute's primitive types.
+
+This assignment for <code>nameAttribute</code> above spells out that the "Event" type's "name" attribute is a <code>string</code>, just as the XML Schema definition specified.
+
+Similarly, the "Resource" type children of this type are specified in the <code>ChildInfo</code> constructor:
+
+```cs
+public readonly static ChildInfo resourceChild = new ChildInfo("resource", Type, true);
+```
+
+As the constructor for <code>ChildInfo</code> indicates, the event's resources are in a list of <code>DomNode</code>s:
+
+```cs
+public ChildInfo(string name, DomNodeType type, bool isList)
+```
+
+Here's the corresponding class for the "Event" type from the Simple DOM Editor sample's <code>Schema</code> file:
+
+```cs
+public static class eventType
+{
+    public static DomNodeType Type;
+    public static AttributeInfo nameAttribute;
+    public static AttributeInfo timeAttribute;
+    public static AttributeInfo durationAttribute;
+    public static ChildInfo resourceChild;
+}
+```
+
+The <code>eventType</code> classes in the two samples have exactly the same fields of the same metadata types: both have a <code>Type</code> member that's a <code>DomNodeType</code>, and so forth.
+
+Here's how the class for events is initialized in <code>Schema.Initialize()</code> in Simple DOM Editor:
+
+
+```cs
+eventType.Type = typeCollection.GetNodeType("eventType");
+eventType.nameAttribute = eventType.Type.GetAttributeInfo("name");
+eventType.timeAttribute = eventType.Type.GetAttributeInfo("time");
+eventType.durationAttribute = eventType.Type.GetAttributeInfo("duration");
+eventType.resourceChild = eventType.Type.GetChildInfo("resource");
+```
+
+The fields also end up being initialized to the same values. For instance, this line in <code>DomTyes</code>
+
+```cs
+public readonly static DomNodeType Type = new DomNodeType("eventType");
+```
+
+produces the same result as this one in <code>Schema</code>:
+
+```cs
+eventType.Type = typeCollection.GetNodeType("eventType");
+```
+
+Restrictions on types must also be handled. For example, the <code>eventType</code> definition in <code>DomTyes</code> above added a rule to the <code>resourceChild</code>'s <code>ChildInfo</code>:
+
+```cs
+resourceChild.AddRule(new ChildCountRule(1, int.MaxValue));
+```
+
+This rule's constructor specifies the minimum and maximum child count:
+
+```cs
+public ChildCountRule(int min, int max)
+```
+
+=== Defining DOM Adapters ===
+
+Simple DOM No XML Editor uses the same DOM adapters as the Simple DOM Editor sample, and they are defined in almost the same way. In Simple DOM Editor, DOM adapters are defined in <code>SchemaLoader</code>; in Simple DOM No XML Editor, they are defined in <code>DomTypes</code>'s constructor:
+
+```cs
+static DomTypes()
+{
+    // register extensions
+    eventSequenceType.Type.Define(new ExtensionInfo<EventSequenceDocument>());
+    eventSequenceType.Type.Define(new ExtensionInfo<EventSequenceContext>());
+    eventSequenceType.Type.Define(new ExtensionInfo<MultipleHistoryContext>());
+    eventSequenceType.Type.Define(new ExtensionInfo<EventSequence>());
+    eventSequenceType.Type.Define(new ExtensionInfo<ReferenceValidator>());
+    eventSequenceType.Type.Define(new ExtensionInfo<UniqueIdValidator>());
+    eventSequenceType.Type.Define(new ExtensionInfo<DomNodeQueryable>());
+
+    eventType.Type.Define(new ExtensionInfo<Event>());
+    eventType.Type.Define(new ExtensionInfo<EventContext>());
+
+    resourceType.Type.Define(new ExtensionInfo<Resource>());
+
+    // Enable metadata driven property editing for events and resources
+    AdapterCreator<CustomTypeDescriptorNodeAdapter> creator =
+        new AdapterCreator<CustomTypeDescriptorNodeAdapter>();
+    eventType.Type.AddAdapterCreator(creator);
+    resourceType.Type.AddAdapterCreator(creator);
+```
+
+The only difference between these definitions and the ones in <code>SchemaLoader</code> are the type names, since these types are defined in <code>DomTypes</code> rather than <code>Schema</code>.
+
+An <code>AdapterCreator</code> is used here just as in Simple DOM Editor for the same reason: to make the property editors conform to the data in the property descriptors, defined next.
+
+=== Adding Type Metadata Information ===
+
+The <code>DomTypes</code> constructor carries out another task that the <code>SchemaLoader</code> in Simple DOM Editor did: calling <code>NamedMetadata.SetTag()</code> to add information to the type metadata objects. This information is used later for palette types and property descriptors.
+
+
+This sample adds the same kind of information that Simple DOM Editor did. First, for palette types:
+
+```cs
+eventType.Type.SetTag(
+    new NodeTypePaletteItem(
+        eventType.Type,
+        Localizer.Localize("Event"),
+        Localizer.Localize("Event in a sequence"),
+        Resources.EventImage));
+```
+
+The other use for the tag information is for property descriptors. These are used by property editors to determine which attributes, that is, properties, appear in the property editors for each type.
+
+```cs
+eventType.Type.SetTag(
+    new PropertyDescriptorCollection(
+        new Sce.Atf.Dom.PropertyDescriptor[] {
+                new AttributePropertyDescriptor(
+                    Localizer.Localize("Name"),
+                    eventType.nameAttribute,
+                    null,
+                    Localizer.Localize("Event name"),
+                    false),
+        ...
+```
+
+Again, these statements are almost identical to the equivalent ones in <code>SchemaLoader</code>; only the type names differ.
+
+
+== Persisting Data ==
+
+Simple DOM No XML Editor uses a very simple format to store application data in a text file with the extension <code>.SimpleDomTxt</code>. Consider the following data, with two events, as displayed in the application:
+
+[[images/SimpleDOMNoXMLEditorData.jpg]]
+
+This is the corresponding data in the saved file:
+
+{source}
+eventSequence
+event name="Event1", time=5, duration=5
+resource type="animationResourceType", name="Animation1", compressed=true
+resource type="geometryResourceType", name="Geometry1"
+event name="Event2", time=7, duration=4
+resource type="animationResourceType", name="Animation"
+resource type="geometryResourceType", name="Geometry"
+{source}
+
+The file's first line shows that it's a file with event sequences. Each event is listed on one line with its name and any other attributes, followed by its resources and their attributes, one line per resource.
+
+=== EventSequenceDocument Class Read() and Write() Methods ===
+
+The <code>EventSequenceDocument</code> class contains methods to read and write <code>.SimpleDomTxt</code> files:
+
+* <code>Read()</code>: Read the <code>.SimpleDomTxt</code> file from a <code>Stream</code>, creating an <code>EventSequenceDocument</code>, which is the adapted root of a <code>DomNode</code> tree.
+* <code>Write()</code>: Write an <code>EventSequenceDocument</code> to a <code>Stream</code>.
+
+These methods perform a similar function to the <code>DomXmlReader.Read()</code> and <code>DomXmlWriter.Write()</code> methods, which read and write application data from and to a <code>DomNode</code> tree. The <code>EventSequenceDocument</code> read and write methods mainly handle text, converting strings back and forth that embody the information in the tree's <code>DomNode</code>s. For instance, here's <code>Write()</code>:
+
+```cs
+public static void Write(EventSequenceDocument document, Stream stream)
+{
+    using (StreamWriter writer = new StreamWriter(stream))
+    {
+        writer.WriteLine("eventSequence");
+
+        DomNode root = document.DomNode;
+        foreach (DomNode eventNode in root.GetChildren(DomTypes.eventSequenceType.eventChild))
+            WriteEvent(eventNode, writer);
+    }
+}
+```
+
+The method gets the root <code>DomNode</code> from the document and iterates through all its children. It writes all the event data for each child event with <code>WriteEvent()</code>:
+
+```cs
+private static void WriteEvent(DomNode eventNode, StreamWriter writer)
+{
+    StringBuilder lineBuilder = new StringBuilder(
+        "event name=\"" + eventNode.GetAttribute(DomTypes.eventType.nameAttribute) + "\"");
+    WriteAttribute(eventNode, "time", lineBuilder);
+    WriteAttribute(eventNode, "duration", lineBuilder);
+    writer.WriteLine(lineBuilder.ToString());
+
+    foreach (DomNode resourceNode in eventNode.GetChildren(DomTypes.eventType.resourceChild))
+        WriteResource(resourceNode, writer);
+}
+```
+
+<code>WriteEvent()</code> uses a <code>StringBuilder</code> to format text for each event, writing a line for the event itself plus all its attributes that it obtains with <code>DomNode.GetAttribute()</code>. After that, it gets all the child attributes for the resources and writes a line for each one with <code>WriteResource()</code>. <code>WriteResource()</code> operates similarly to <code>WriteEvent()</code>, obtaining all the "Resource" type attributes and formatting them for output.
+
+The <code>EventSequenceDocument.Read()</code> method functions similarly, reading the <code>.SimpleDomTxt</code> file, parsing its data, and creating <code>DomNode</code>s with the right attributes.
+
+=== Editor Class Open() and Save() Methods ===
+
+The <code>Editor</code> class for both the Simple DOM Editor and Simple DOM No XML Editor samples create and save event sequence documents in practically the same way.
+
+The <code>Open()</code> method of Simple DOM Editor reads application data from a stream this way:
+
+```cs
+DomXmlReader reader = new DomXmlReader(m_schemaLoader);
+node = reader.Read(stream, uri);
+```
+
+and Simple DOM No XML Editor does this:
+
+```cs
+node = EventSequenceDocument.Read(stream).DomNode;
+```
+
+Similarly, for saving a document in the <code>Save()</code> method, here's Simple DOM Editor's way:
+
+```cs
+DomXmlWriter writer = new DomXmlWriter(m_schemaLoader.TypeCollection);
+EventSequenceDocument eventSequenceDocument = (EventSequenceDocument)document;
+writer.Write(eventSequenceDocument.DomNode, stream, uri);
+```
+
+and Simple DOM No XML Editor:
+
+```cs
+EventSequenceDocument eventSequenceDocument = (EventSequenceDocument)document;
+EventSequenceDocument.Write(eventSequenceDocument, stream);
+```
+
+
+== Topics in this section ==
+* [[Circuit Editor Programming Discussion]]
+* [[Code Editor Programming Discussion]]
+* [[Diagram Editor Programming Discussion]]
+* [[DOM Property Editor Programming Discussion]]
+* [[DOM Tree Editor Programming Discussion]]
+* [[File Explorer Programming Discussion]]
+* [[FSM Editor Programming Discussion]]
+* [[Model Viewer Programming Discussion]]
+* [[Simple DOM Editor Programming Discussion]]
+* '''[[Simple DOM No XML Editor Programming Discussion]]'''
+* [[State Chart Editor Programming Discussion]]
+* [[Target Manager Programming Discussion]]
+* [[Timeline Editor Programming Discussion]]
+* [[Tree List Editor Programming Discussion]]
+* [[Using Dom Programming Discussion]]
+* [[WinForms and WPF Apps Programming Discussion]]

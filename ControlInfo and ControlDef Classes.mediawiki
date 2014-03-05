@@ -1,0 +1,63 @@
+__TOC__
+
+
+The <code>ControlInfo</code> and <code>ControlDef</code> classes describe a control's appearance and location in the UI. WinForms uses <code>ControlInfo</code>; WPF uses <code>ControlDef</code>. Both have similar information. Information in these classes is needed to register a control.
+
+
+== ControlInfo Class ==
+
+<code>ControlInfo</code> offers a variety of constructors with varying information. This one has all the options:
+
+```cs
+public ControlInfo(string name, string description, StandardControlGroup group, Image image)
+{
+    m_name = name;
+    m_description = description;
+    m_group = group;
+    m_image = image;
+}
+```
+
+These parameters are:
+
+* <code>name</code>: Control name, which may be displayed as the title of a hosting control or form.
+* <code>description</code>: Control description, which may be displayed as a tooltip.
+* <code>group</code>: <code>StandardControlGroup</code> for initial control hosting group. For details, see [[ATF Control Groups]].
+* <code>image</code>: Optional control image, which can be displayed on a hosting control tab or form.
+
+== ControlDef Class ==
+
+<code>ControlDef</code> does not provide a constructor with parameters, but has the following gettable and settable properties:
+
+* <code>Name</code>: Control's name, which may be displayed as the title of a hosting control tab or form.
+* <code>Description</code>: Description, which may be displayed as a tooltip.
+* <code>Group</code>: <code>StandardControlGroup</code> indicating where controls are initially docked. For details, see [[ATF Control Groups]].
+* <code>ImageSourceKey</code>: Optional control image, which may be displayed on a hosting control or form.
+* <code>Id</code>: Unique ID for control.
+
+This information is the same as in <code>ControlInfo</code> except for the additional <code>ID</code>.
+
+This line, from the [[ATF Model Viewer Sample]], shows instantiating a <code>ControlInfo</code> for a 3D rendering control:
+
+```cs
+ControlInfo cinfo = new ControlInfo("3D View", "3d viewer", StandardControlGroup.CenterPermanent);
+```
+
+This example, from the <code>IControlHostService</code> interface for WPF, shows instantiating a <code>ControlDef</code>:
+
+```cs
+var def = new ControlDef() { Name = name, Description = description, Group = group, Id = id,
+    ImageSourceKey = imageSourceKey };
+```
+
+
+== Topics in this section ==
+* [[Using Controls in ATF]]
+* '''[[ControlInfo and ControlDef Classes]]'''
+* [[ATF Control Groups]]
+* [[Registering Controls]]
+* [[Creating Control Clients]]
+* [[Using WinForms Controls in WPF]]
+* [[Adaptable Controls]]
+* [[ATF Custom Controls]]
+* [[ATF Custom Dialogs]]

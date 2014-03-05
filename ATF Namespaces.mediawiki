@@ -1,0 +1,29 @@
+ATF is organized under a single namespace, <code>Sce.Atf</code>, which contains numerous nested namespaces.
+
+Each namespace has an emphasis, although this is not rigid. Key namespaces are described below. Those marked * are especially important.
+
+Some namespaces, such as <code>Sce.Atf</code> and <code>Sce.Atf.Applications</code>, are in more than one assembly. Others, such as <code>Sce.Atf.Wpf</code>, are in a single assembly (<code>Atf.Gui.Wpf</code>).
+
+* \*<code>Sce.Atf</code>: Provide a variety of components, utilities, and interfaces. For example, it contains general purpose file dialogs, loggers, file utilities, GDI utilities, Windows interoperability functions, LINQ (Language Integrated Query) classes, and math utilities. It contains major interfaces, such as <code>IDocument</code>, <code>IInitializable</code>, and the context interfaces <code>IValidationContext</code>, <code>IObservableContext</code>, <code>ITransactionContext</code>, and <code>ILockingContext</code>.
+* \*<code>Sce.Atf.Adaptation</code>: Classes that specialize in adapting objects to other types. It contains the interfaces <code>IAdaptable</code> and the key extension methods <code>As<T>()</code> and <code>Cast<T>()</code>. The Adaptation framework resides in this and the <code>Sce.Atf.Controls.Adaptable</code> namespace, so these namespaces provide adaptation support in ATF.
+* \*<code>Sce.Atf.Applications</code>: This is the key namespace. Many key ATF components and interfaces reside here. This namespace provides a great variety of services, including many MEF components you can easily incorporate into applications.
+* <code>Sce.Atf.Controls</code>: Many of ATF’s controls are here, including special purpose dialogs and various tree related controls. This namespace provides many controls not in standard .NET Windows Forms, including controls for editing numbers and file paths, a canvas, and tree controls. <code>Sce.Atf.Controls.Adaptable</code> and <code>Sce.Atf.Controls.Adaptable.Graphs</code> also contain many controls.
+'''* \'''<code>Sce.Atf.Controls.Adaptable</code>: Controls with adapters, including the fundamental <code>AdaptableControl</code>. The Adaptation framework resides in this and the <code>Sce.Atf.Adaptation</code> namespace, so these namespaces provide adaptation support in ATF.
+** <code>Sce.Atf.Controls.Adaptable.Graphs</code>: Many classes that work with graphs, various controls using Direct2D. For more details, see [[Graphs in ATF]].
+** <code>Sce.Atf.Controls.PropertyEditing</code>: Property editor controls and associated classes to edit many kinds of data.
+** <code>Sce.Atf.Controls.Timelines</code>: Timeline classes and interfaces that are UI-platform-agnostic (such as Windows Forms or WPF).
+** <code>Sce.Atf.Controls.Timelines.Direct2D</code>: Classes for working with timeline elements, including a renderer, control, and manipulators, that are dependent on the Windows Forms UI platform and use Direct2D to render timeline objects.
+* \*<code>Sce.Atf.Dom</code>: Classes that allow you to use a DOM for application data, including the very important <code>DomNode</code>, <code>DomNodeAdapter</code>, and <code>DomNodeType</code>. The Document Object Model (DOM) framework is defined here.
+* <code>Sce.Atf.Rendering</code>: Facilities for rendering 3D graphics. These are used by the Level Editor tool in the WWS SDK.
+** <code>Sce.Atf.Rendering.Dom</code>: Classes that render data typically stored in a DOM, such as a 3D Scene. These are used by the Level Editor tool in the WWS SDK.
+* \*<code>Sce.Atf.Wpf</code>: This and its nested namespaces provide WPF facilities.
+** <code>Sce.Atf.Wpf.Applications</code>: Variety of classes, components, and utilities for WPF. This namespace provides the Application Shell framework components used for WPF.
+** <code>Sce.Atf.Wpf.Behaviors</code>: Classes to adapt WPF behavior to ATF.
+** <code>Sce.Atf.Wpf.Models</code>: Provide services to manage controls that use the Model-View-Controller (MVC) design pattern in WPF. With the MVC control framework, you attach data controls to an underlying data model (usually the DOM) through adapter client classes that you define. The adapter client exposes, filters, and presents the data model in a way the control understands.
+
+
+== Topics in this section ==
+* [[ATF Frameworks]]
+* '''[[ATF Namespaces]]'''
+* [[ATF Assemblies]]
+* [[ATF Functional Areas]]

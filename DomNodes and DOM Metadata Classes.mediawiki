@@ -1,0 +1,112 @@
+__TOC__
+
+''The fundamental'' <code>{''}DomNode{''</code>} ''class represents an individual tree node containing application data, and related classes like'' <code>{''}DomNodeType{''</code>} ''describe node metadata.''
+
+
+Note that ''all'' application data is contained in <code>DomNode</code>s. This means that much of the application's data handling can be done by working with <code>DomNode</code>s.
+
+<code>DomNodeType</code> represents the type associated with a <code>DomNode</code>, and every <code>DomNode</code> has a <code>DomNodeType</code> associated with it.
+
+The <code>DomNode</code> and <code>DomNodeType</code> classes provide basic functionality for managing the tree and nodes within that tree, including event management, unique node naming, reference tracking, transactions, and synchronization with underlying documents that store application data persistently. <code>DomNodeType</code> serves as a repository of information about the node type, such as palette or property information associated with it.
+
+
+
+== DomNode Class ==
+
+Each <code>DomNode</code> object represents one node in a tree, one piece of data. The term ''node'' is also used for a <code>DomNode</code>.
+
+=== Creating DomNodes ===
+
+Because a <code>DomNode</code> represents application data, you can create new application data by creating a <code>DomNode</code>. In its constructor, you specify a <code>DomNode</code>'s type as a <code>DomNodeType</code> object. For more information, see [[DomNodes and DOM Metadata Classes#wiki-DomNodeType_Class|DomNodeType Class]].
+
+You can use a <code>DomXmlReader</code> object to create a tree of <code>DomNode</code>s with the appropriate types from XML data, so your application doesn't need to construct all the <code>DomNode</code>s itself. For details on writing and reading <code>DomNode</code>s to and from storage, see [[DOM Persistence]].
+
+=== DomNode Children ===
+
+A child of a <code>DomNode</code> can be a single <code>DomNode</code> or a list of <code>DomNode</code>s, that is, <code>IList<DomNode></code>, and a <code>DomNode</code> can have multiple children of both kinds. Each child <code>DomNode</code> is described by a <code>ChildInfo</code> object, which is metadata about a child of a <code>DomNode</code>, such as its name and <code>DomNodeType</code>. For more information on <code>ChildInfo</code>, see [[DomNodes and DOM Metadata Classes#wiki-DomNodeType_and_Other_Metadata_Classes|DomNodeType and Other Metadata Classes]].
+
+<code>ChildInfo</code> has the attribute <code>IsList</code> indicating whether that child is in a list or not. Children that are in a list and that have the same <code>ChildInfo</code> are all in the same list that is a child of the <code>DomNode</code>. Thus, if a child that is a list of <code>DomNode</code>s with a given <code>ChildInfo</code> already exists, you add a new node with that kind of <code>ChildInfo</code> to that list, just as for any collection.
+
+=== DomNode Methods ===
+
+Because <code>DomNode</code>s are tree nodes, the <code>DomNode</code> class has properties and methods to allow you to manipulate a tree, such as these:
+
+* <code>DomNode Parent</code>: Get the parent <code>DomNode</code>, or <code>null</code> if the node is a root.
+* <code>DomNode GetRoot()</code>: Get the root <code>DomNode</code> of this <code>DomNode</code>'s subtree.
+* <code>IEnumerable<DomNode> Children</code>: Get an enumeration of this node's children.
+* <code>SetChild(ChildInfo childInfo, DomNode child)</code>: Set the child corresponding to the child metadata <code>ChildInfo</code> when the child is not in a list.
+* <code>DomNode GetChild(ChildInfo childInfo)</code>: Get the child corresponding to the given child metadata <code>ChildInfo</code> when the child is not in a list.
+* <code>RemoveFromParent()</code>: Remove the <code>DomNode</code> from its parent. The <code>DomNode</code> as a child of its parent can be in a list or not.
+* <code>DomNode GetLowestCommonAncestor(DomNode node1, DomNode node2)</code>: Get the lowest common ancestor (LCA) of a pair of DOM nodes. The LCA is the common ancestor of the two nodes that is furthest from the root node.
+
+As application data changes, you can modify <code>DomNode</code>s to keep in sync with the changes. For example, if new data is added, you can add <code>DomNode</code>s at appropriate places in the tree.
+
+=== DomNode Events ===
+
+<code>DomNode</code> also defines a set of events indicating tree changes. These events are raised if the <code>DomNode</code> or any <code>DomNode</code> of its subtree changes:
+
+* <code>AttributeChanging</code>: Raised ''before'' an attribute is changed to a new value.
+* <code>AttributeChanged</code>: Raised ''after'' an attribute is changed to a new value.
+* <code>ChildInserting</code>: Raised ''before'' a child is inserted into a child list or added as a child to a node.
+* <code>ChildInserted</code>: Raised ''after'' a child is inserted into a child list or added as a child to a node.
+* <code>ChildRemoving</code>: Raised ''before'' a child is removed from a child list or removed as a child from a node.
+* <code>ChildRemoved</code>: Raised ''after'' a child is removed from a child list or removed as a child from a node.
+
+These events use the <code>AttributeEventArgs</code> and <code>ChildEventArgs</code> classes to provide event information.
+
+Note that if the root <code>DomNode</code> subscribes to any of these events, the event occurs if ''any'' <code>DomNode</code> changes.
+
+=== DomNodeDebugger Class ===
+
+<code>DomNodeDebugger</code> is a private subclass of <code>DomNode</code> devoted to helping debug the DOM. For a full description of how this class aids debugging DOM code, see [[Debugging the DOM with Visual Studio]]. For DOM debugging topics, see [[DomNodes and DOM Metadata Classes#wiki-DOM_Debugging|DOM Debugging]].
+
+
+== DomNodeType and Other Metadata Classes ==
+
+These metadata classes contain the information provided in the type definition, as well as other information.
+
+=== DomNodeType Class ===
+
+A <code>DomNodeType</code> object specifies the type of a <code>DomNode</code> and holds all the information about the type. A <code>DomNodeType</code> can contain attributes, child node types (types of children of a node of this type), and DOM adapters. A <code>DomNodeType</code> is constructed from the name of the type:
+
+```csharp
+DomNodeType(string name)
+```
+
+<code>DomNodeType</code> derives from <code>NamedMetadata</code>, which is the general class for type metadata. <code>NamedMetadata</code> has a very useful method:
+
+```csharp
+SetTag(object key, object value)
+```
+
+You can use <code>SetTag()</code> to add any kind of metadata to a <code>DomNodeType</code> object, such as palette information. For examples, see [[Using DOM Metadata for Palettes and Other Items]] and [[DOM Property Descriptors#wiki-Specifying_Property_Descriptors_in_Constructors|Specifying Property Descriptors in Constructors]].
+
+Use the <code>DomNodeType.Define()</code> method to define DOM adapters for the types to which they apply. For details on how to do this, see [[DOM Adapters#wiki-Defining_DOM_Adapters_for_Types|Defining DOM Adapters for Types]].
+
+=== DomNodeType.BaseOfAllTypes ===
+
+<code>DomNodeType.BaseOfAllTypes</code> is the node type from which all node types ultimately derive. This type is useful to define general-purpose DOM adapters that apply to all types of <code>DomNode</code>s.
+
+In particular, <code>DomNodeType.BaseOfAllTypes</code> is used to enable metadata driven property editing for the DOM. For more details, see [[WinForms Application#wiki-Metadata-Driven_Property_Editing|Metadata-Driven Property Editing]] and [[Adapting to All Available Interfaces#wiki-AddAdapterCreator()_Method|AddAdapterCreator() Method]].
+
+=== Other Metadata Classes ===
+
+The general class of metadata, <code>FieldMetadata</code>, describes the fields inside a <code>DomNodeType</code>. These classes all derive from <code>FieldMetadata</code>:
+
+* <code>AttributeInfo</code>: Metadata about a <code>DomNodeType</code>’s attributes, which include the attribute type <code>AttributeType</code>, any restrictions the attribute was defined with, such as its maximum value, and any additional restriction rules defined. <code>AttributeType</code> describes a <code>DomNode</code> attribute's type, which can be a primitive value or an array of primitive values.
+* <code>ChildInfo</code>: Metadata about a child of a <code>DomNode</code>. Child information includes an identifying name, the child’s <code>DomNodeType</code> and whether the child is a list of nodes, as mentioned in [[DomNodes and DOM Metadata Classes#wiki-DomNode_Children|DomNode Children]]. <code>ChildInfo</code> contains any restriction rules, such as limits on the number of children. <code>ChildInfo</code> can serve as an identifier for the type of a node's child. Typically, every <code>DomNode</code> has a <code>ChildInfo</code> associated with it, even the type of the root <code>DomNode</code>. In fact, the root <code>DomNode</code> must have an associated <code>ChildInfo</code> for the application data persistence mechanism of ATF to work.
+* <code>ExtensionInfo</code>: A DOM extension defined for this type, which is nearly always a DOM adapter. For information on what DOM adapters can do, see [[DOM Adapters]].
+
+
+
+== Topics in this section ==
+* [[What is the DOM For?]]
+* [[It All Starts With Data]]
+* '''[[DomNodes and DOM Metadata Classes]]'''
+* [[Type Loaders]]
+* [[DOM Adapters]]
+* [[DOM Property Descriptors]]
+* [[Using DOM Metadata for Palettes and Other Items]]
+* [[DOM Persistence]]
+* [[DOM Debugging]]
+* [[DOM Use in Simple DOM Editor]]

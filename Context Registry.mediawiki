@@ -1,0 +1,208 @@
+__TOC__
+
+
+The context registry tracks all context interface or class objects in an application, maintaining a collection of contexts. In particular, the registry tracks the active context, which is usually determined by the currently active control. The <code>IContextRegistry</code> interface provides the framework to do all of this.
+
+
+== IContextRegistry Interface ==
+
+<code>IContextRegistry</code> contains the following items that help an application keep track of contexts, including the active one:
+
+* <code>Contexts</code> property: Get an enumeration of all open contexts, that is, all objects that implement context interfaces and have been added to the context registry.
+* <code>ActiveContext</code> property: Get or set the active context.
+* <code>GetActiveContext<T>()</code>: Get the active context as the given type.
+* <code>GetMostRecentContext<T>()</code>: Get the most recently active context of the given type, which may not be the same as <code>ActiveContext</code>.
+* <code>RemoveContext()</code>: Remove the given context from the registry.
+* <code>ActiveContextChanging</code> and <code>ActiveContextChanged</code>: Events before and after the active context changes.
+* <code>ContextAdded</code> and <code>ContextRemoved</code>: Events to indicate a context has been added to or removed from the registry.
+
+Setting the <code>ActiveContext</code> property also adds the context to the registry; there is no method to simply add a context to the registry.
+
+== ContextRegistry Component ==
+
+ATF’s <code>ContextRegistry</code> component implements the <code>IContextRegistry</code> interface. Most applications need to use this component or one like it, so they can determine what operations are meaningful in any given context. You can create your own <code>ContextRegistry</code> component by implementing the <code>IContextRegistry</code> interface.
+
+<code>ContextRegistry</code> uses <code>AdaptableActiveCollection</code>, an extension of <code>ActiveCollection</code>, as a container for contexts. <code>ActiveCollection</code> handles the collection per se. <code>AdaptableActiveCollection</code> allows adapting contexts to other types, because a given context object may implement several context interfaces.
+
+
+The <code>ContextRegistry</code> is often passed as one of the parameters in the <code>ImportingConstructor</code> of components used in an application. The constructor can then save this instance for later use. The <code>ContextRegistry</code> object can also be obtained other ways, as with the <code>System.ComponentModel.Composition.Hosting.ExportProvider</code> class, discussed in [[How MEF is Used in ATF]].
+
+== Adding Contexts ==
+
+As previously mentioned, <code>IContextRegistry</code> doesn't have a method to add contexts to the registry; setting the active context adds that context to the registry.
+
+
+For instance, the <code>Editor</code> class of the [[ATF Simple DOM Editor Sample]] creates and saves documents that contain sequences of events. <code>Editor</code> also serves as the control host client for the <code>ListView</code> control that displays document data. When the <code>ListView</code> is activated by the user clicking on it, the control's <code>Activate()</code> method is called:
+
+```cs
+void IControlHostClient.Activate(Control control)
+{
+    EventSequenceDocument document = control.Tag as EventSequenceDocument;
+    if (document != null)
+    {
+        m_documentRegistry.ActiveDocument = document;
+
+        EventSequenceContext context = document.As<EventSequenceContext>();
+        m_contextRegistry.ActiveContext = context;
+    }
+}
+```
+
+This method adapts the <code>EventSequenceDocument</code> <code>document</code> to a context for the event sequence, <code>EventSequenceContext</code>, and then sets the <code>IContextRegistry.ActiveContext</code> property to this context to make it the active context. If this context is not already in the context registry, it is added.
+
+A control becoming active is a common way to set the active context
+
+== Removing Contexts ==
+
+When a context is no longer needed, it should be removed from the registry. For instance, a context associated with a document may be removed from the registry once the document is closed. The <code>Editor</code> class in the [[ATF Simple DOM Editor Sample]] does precisely that when the document successfully closes:
+
+```cs
+bool IControlHostClient.Close(Control control)
+{
+    bool closed = true;
+
+    EventSequenceDocument document = control.Tag as EventSequenceDocument;
+    if (document != null)
+    {
+        closed = m_documentService.Close(document);
+        if (closed)
+            m_contextRegistry.RemoveContext(document);
+    }
+
+    return closed;
+}
+```
+
+== Subscribing to IContextRegistry Events ==
+
+An application often needs to track context changes, so it subscribes to <code>IContextRegistry</code> events. A component's constructor or <code>IInitializable.Initialize()</code> method could subscribe to events in <code>IContextRegistry</code>.
+
+The <code>EventListEditor</code> component of the [[ATF Simple DOM Editor Sample]] tracks contexts and also handles drag and drop and right-click context menus for a <code>ListView</code> control. In this sample, the component subscribes to several <code>IContextRegistry</code> events in its constructor:
+
+```cs
+public EventListEditor(
+    IControlHostService controlHostService,
+    ICommandService commandService,
+    IContextRegistry contextRegistry)
+{
+    m_controlHostService = controlHostService;
+    m_commandService = commandService;
+    m_contextRegistry = contextRegistry;
+
+    m_contextRegistry.ActiveContextChanged += new EventHandler(contextRegistry_ActiveContextChanged);
+    m_contextRegistry.ContextAdded += new EventHandler<ItemInsertedEventArgs<object>>(contextRegistry_ContextAdded);
+    m_contextRegistry.ContextRemoved += new EventHandler<ItemRemovedEventArgs<object>>(contextRegistry_ContextRemoved);
+}
+...
+private void contextRegistry_ContextAdded(object sender, ItemInsertedEventArgs<object> e)
+{
+    EventSequenceContext context = Adapters.As<EventSequenceContext>(e.Item);
+    if (context != null)
+    {
+        context.ListView.DragOver += new DragEventHandler(listView_DragOver);
+        context.ListView.DragDrop += new DragEventHandler(listView_DragDrop);
+        context.ListView.MouseUp += new MouseEventHandler(listView_MouseUp);
+
+        context.ListViewAdapter.LabelEdited +=
+            new EventHandler<LabelEditedEventArgs<object>>(listViewAdapter_LabelEdited);
+    }
+}
+```
+
+In this case, the <code>ContextAdded</code> event handler, <code>contextRegistry_ContextAdded</code>, takes the opportunity to subscribe to various events on the <code>ListView</code> control associated with the context. The <code>ContextRemoved</code> handling method unsubscribes from these events.
+
+For more information on context handling in this sample, see [[Simple DOM Editor Programming Discussion]].
+
+In the following example, the <code>DomRecorder</code> component initially obtains the <code>ContextRegistry</code> instance using a MEF import:
+
+```cs
+[Import(AllowDefault = true)]
+public IContextRegistry ContextRegistry
+{
+    get { return m_contextRegistry; }
+    set
+    {
+        if (m_contextRegistry != null)
+            m_contextRegistry.ActiveContextChanged -= m_contextRegistry_ActiveContextChanged;
+
+        m_contextRegistry = value;
+
+        if (m_contextRegistry != null)
+            m_contextRegistry.ActiveContextChanged += m_contextRegistry_ActiveContextChanged;
+    }
+}
+...
+private void m_contextRegistry_ActiveContextChanged(object sender, EventArgs e)
+{
+    ValidationContext = m_contextRegistry.ActiveContext.As<IValidationContext>();
+}
+```
+
+After the active context changes, the handler <code>m_contextRegistry_ActiveContextChanged</code> sets the <code>ValidationContext</code> property to the active context, adapted to an <code>IValidationContext</code>. Instead of using the <code>ActiveContext</code> property, this event handler could also have called <code>GetActiveContext<IValidationContext>()</code>.
+
+
+== Testing For Contexts ==
+
+It is useful to determine whether the active context supports a given context interface, so the application can determine what operations are meaningful in the current context. For example, the <code>RenameCommand</code> component tests whether it can perform a rename command by checking the available context interfaces:
+
+```cs
+bool ICommandClient.CanDoCommand(object commandTag)
+{
+    // The dialog box is modal and not dockable, so only allow it to pop up if it can be used.
+    bool canDo = false;
+    if (Command.Rename.Equals(commandTag))
+    {
+        // Note that the ITransactionContext can be null, so we don't need to check it here.
+        var selectionContext = m_contextRegistry.GetActiveContext<ISelectionContext>();
+        var namingContext = m_contextRegistry.GetActiveContext<INamingContext>();
+
+        if (selectionContext != null &&
+            namingContext != null)
+        {
+            foreach (object item in selectionContext.Selection)
+            {
+                if (namingContext.CanSetName(item))
+                {
+                    canDo = true;
+                    break;
+                }
+            }
+        }
+    }
+    return canDo;
+}
+```
+
+This method calls <code>GetActiveContext()</code> to adapt the active context to selection and naming context interfaces. It checks that both these contexts be non-<code>null</code> to be able to rename objects, which is a sensible requirement.
+
+In this example from the <code>StandardEditCommands</code> component, <code>GetActiveContext()</code> returns an <code>IInstancingContext</code> interface object, which is then adapted to an <code>ITransactionContext</code>, so that context interface is required, too:
+
+```cs
+public void Paste()
+{
+    IInstancingContext instancingContext = m_contextRegistry.GetActiveContext<IInstancingContext>();
+    if (instancingContext != null &&
+        instancingContext.CanInsert(Clipboard))
+    {
+        ITransactionContext transactionContext = instancingContext.As<ITransactionContext>();
+        transactionContext.DoTransaction(
+            delegate
+            {
+                instancingContext.Insert(Clipboard);
+            }, CommandInfo.EditPaste.MenuText);
+
+        OnPasted(EventArgs.Empty);
+    }
+}
+```
+
+Note that <code>GetActiveContext()</code> returns the actual context object. It is first adapted to an <code>IInstancingContext</code> and then adapted to <code>ITransactionContext</code>. The object's underlying class must therefore implement <code>ITransactionContext</code> for this to work.
+
+
+== Topics in this section ==
+* [[What is a Context?]]
+* '''[[Context Registry]]'''
+* [[Context Interfaces]]
+* [[Context Classes]]
+* [[Context Related Classes]]
+* [[Implementing a Context Interface]]

@@ -1,0 +1,405 @@
+__TOC__
+
+You can write Python scripts to test your application or perform other tasks that require access to the internal state of the application, such as its classes' methods and properties.
+
+Python tests for the [[ATF Circuit Editor Sample]] illustrate these scripts and what's required to use them. This section shows some of these Python test scripts and associated code in the sample that supports scripting. For details on the programming in this sample, see [[Circuit Editor Programming Discussion]].
+
+
+== Setting Up Scripting ==
+
+=== Importing Components ===
+
+First, the application must import the appropriate ATF components to support scripting. As mentioned in [[General ATF Scripting Support#wiki-Scripting_Components|Scripting Components]], you should generally import these components:
+
+* <code>PythonService</code>
+* <code>ScriptConsole</code>
+* <code>AtfScriptVariables</code>
+* <code>AutomationService</code>
+
+
+
+=== Calling On ScriptingService to Access Application Data ===
+
+Once imported, use <code>ScriptingService</code>'s API to get access to all the application types you need. For example, the [[ATF Circuit Editor Sample]] imports types and sets up variables in its <code>Editor</code> component's <code>IInitializable.Initialize()</code> method, called after all components are imported:
+
+```csharp
+void IInitializable.Initialize()
+{
+    if (m_scriptingService != null)
+    {
+        // load this assembly into script domain.
+        m_scriptingService.LoadAssembly(GetType().Assembly);
+        m_scriptingService.ImportAllTypes("CircuitEditorSample");
+        m_scriptingService.ImportAllTypes("Sce.Atf.Controls.Adaptable.Graphs");
+
+        m_scriptingService.SetVariable("editor", this);
+        m_scriptingService.SetVariable("schemaLoader", m_schemaLoader);
+        m_scriptingService.SetVariable("layerLister", m_layerLister);
+
+        m_contextRegistry.ActiveContextChanged += delegate
+        {
+            var editingContext = m_contextRegistry.GetActiveContext<CircuitEditingContext>();
+            ViewingContext viewContext = m_contextRegistry.GetActiveContext<ViewingContext>();
+            IHistoryContext hist = m_contextRegistry.GetActiveContext<IHistoryContext>();
+            m_scriptingService.SetVariable("editingContext", editingContext);
+            m_scriptingService.SetVariable("circuitContainer", editingContext != null ? editingContext.CircuitContainer : null);
+            m_scriptingService.SetVariable("view", viewContext);
+            m_scriptingService.SetVariable("hist", hist);
+        };
+    }
+...
+```
+
+First, the method calls <code>ScriptingService.LoadAssembly()</code> with the assembly's type to add all the namespaces in the assembly to the script domain. This allows importing all types from the "CircuitEditorSample" namespace with <code>ScriptingService.ImportAllTypes()</code> in the next line. Circuit Editor uses the "CircuitEditorSample" namespace for all its code. It also imports the types from the "Sce.Atf.Controls.Adaptable.Graphs" namespace, because Circuit Editor makes heavy use of the graph classes in that namespace.
+
+Finally, variables are set for objects it's useful to manipulate from scripts. The variable <code>editor</code> is set to the <code>Editor</code> object by calling the <code>ScriptingService.SetVariable()</code> method. The variable <code>schemaLoader</code> is set to the <code>SchemaLoader</code> object, and <code>layerLister</code> to the <code>LayerLister</code> object.
+
+When the active context changes, the delegate defined here sets variables for other useful objects whose value changes when the context changes. This includes <code>editingContext</code> for the <code>CircuitEditingContext</code> object and <code>circuitContainer</code> for the <code>CircuitEditingContext</code>'s <code>CircuitContainer</code> property.
+
+=== AtfScriptVariables Component ===
+
+The <code>AtfScriptVariables</code>'s purpose is to set variables for objects commonly found in ATF applications. In particular, it adds the variable <code>atfDocService</code> for the object implementing <code>IDocumentService</code>.
+
+For the full list of variables, see [[General ATF Scripting Support #wiki-AtfScriptVariables_Component|AtfScriptVariables Component]].
+
+
+== Creating Test Fixtures ==
+
+Using <code>NUnit</code> in C#, you can call all test methods that have the appropriate attributes, as shown in [[ATF Test Code#wiki-C#_Unit_Tests|C# Unit Tests]] and [[ATF Test Code#wiki-Python_Functional_Tests|Python Functional Tests]]. This includes setting up the <code>Main()</code> function to run all tests. You also need to create C# test classes showing the Python scripts you want to run.
+
+For example, here's part of the <code>CircuitEditorTests</code> class, which specifies the tests for the [[ATF Circuit Editor Sample]]. The class has the <code>NUnit</code> <code>[[TestFixture]]</code> attribute, and individual test methods have the <code>[[Test]]</code> attribute:
+
+```csharp
+[TestFixture]
+public class CircuitEditorTests : TestBase
+{
+    protected override string GetAppName()
+    {
+        return "CircuitEditor";
+    }
+
+    [Test]
+    [Category(Consts.SmokeTestCategory)]
+    public void CreateNewDocument()
+    {
+        string scriptPath = Path.GetFullPath(Path.Combine(@".\CommonTestScripts", "CreateNewDocument.py"));
+        ExecuteFullTest(scriptPath);
+    }
+
+    [Test]
+    public void AddAllItems()
+    {
+        ExecuteFullTest(ConstructScriptPath());
+    }
+
+    [Test]
+    [Category(Consts.SmokeTestCategory)]
+    public void EditSaveCloseAndReopen()
+    {
+        ExecuteFullTest(ConstructScriptPath());
+    }
+
+    [Test]
+    public void TestLayers()
+    {
+        ExecuteFullTest(ConstructScriptPath());
+    }
+...
+```
+
+Most of methods here are like <code>AddAllItems()</code>. As previously noted, <code>FunctionalTestBase.ConstructScriptPath()</code> formats a Python script path name from the calling method's name. <code>FunctionalTestBase.ExecuteFullTest()</code> then takes a series of steps that results in running the specified Python script.
+
+The rest of this section describes some of the tests in <code>CircuitEditorTests</code>.
+
+
+== Python Script AddAllItems ==
+
+The script file <code>AddAllItems.py</code> adds items to a circuit canvas and verifies they are added correctly. Analyzing this script shows how you can access the Circuit Editor's objects to check its operation.
+
+=== Imports ===
+
+The script begins with imports:
+
+```python
+import sys
+sys.path.append("./CommonTestScripts")
+import System
+
+import Test
+import CircuitEditorUtil
+```
+
+The operation <code>sys.path.append</code> adds the <code>CommonTestScripts</code> folder to the <code>sys.path</code> list of search paths that the Python interpreter searches for modules. This allows importing  the <code>Test</code> and <code>CircuitEditorUtil</code> modules in that folder, done by the last two <code>import</code> statements. These modules contain utility functions that can be used in any module. <code>CircuitEditorUtil</code> is useful for testing Circuit Editor; <code>Test</code> is more general. For more details on what methods are available in <code>Test</code>, see [[Writing Python Scripts for ATF Applications#wiki-Test_Module|Test Module]].
+
+=== Opening a Document ===
+
+Tests often open a new document to manipulate with scripts:
+
+```python
+doc = atfDocService.OpenNewDocument(editor)
+CircuitEditorUtil.SetGlobals(schemaLoader, Schema)
+```
+
+The script opens a document by using the <code>atfDocService</code> variable (set up by <code>AtfScriptVariables</code>) holding the <code>IDocumentService</code> implementer. It calls <code>IDocumentService.OpenNewDocument()</code> which has this form:
+
+```csharp
+IDocument OpenNewDocument(IDocumentClient client);
+```
+
+In the Circuit Editor, the <code>IDocumentClient</code> implementer is the <code>Editor</code> class, so <code>OpenNewDocument()</code> is appropriately passed the <code>editor</code> variable (set by <code>IInitializable.Initialize()</code>) holding the <code>Editor</code> object.
+
+The script calls the Python function <code>SetGlobals()</code> in the <code>CircuitEditorUtil</code> module to set a couple of <code>global</code> variables:
+
+```python
+def SetGlobals(schemaLoader, schema):
+    global SchemaLoader
+    global Schema
+    SchemaLoader = schemaLoader
+    Schema = schema
+    return
+```
+
+<code>SetGlobals()</code> sets two global variables that are used in the <code>CircuitEditorUtil</code> module for the <code>SchemaLoader</code> and <code>Schema</code> classes. The variables used as parameters in the <code>SetGlobals()</code> call are already set to the appropriate objects:
+
+* <code>schemaLoader</code> is set in the <code>Editor</code> class, as described in [[Writing Python Scripts for ATF Applications#wiki-Calling_On_ScriptingService_to_Access_Application_Data|Calling On ScriptingService to Access Application Data]].
+* <code>Schema</code> is also set in <code>Editor</code> when it imports all the types from the "CircuitEditorSample" namespace, because the <code>Schema</code> class is in "CircuitEditorSample".
+
+After opening a new document, the script verifies that various counts in the new circuit are zero:
+
+```python
+Test.Equal(0, Test.GetEnumerableCount(editingContext.Items), "Verify no items at beginning")
+Test.Equal(0, circuitContainer.Elements.Count, "Verify no modules at beginning")
+Test.Equal(0, circuitContainer.Wires.Count, "Verify no connections at beginning")
+Test.Equal(0, circuitContainer.Annotations.Count, "Verify no annotations at beginning")
+```
+
+The first statement checks that the item count in the current <code>CircuitEditingContext</code> is zero. Recall that <code>editingContext</code> is set to the <code>CircuitEditingContext</code> object. This statement uses two functions in the <code>Test</code> module:
+
+* <code>Equal()</code> tests that two variables are equal.
+* <code>GetEnumerableCount()</code> counts the number of items in an enumerable object by enumerating them.
+
+The property <code>CircuitEditingContext.Items</code> gets an enumeration of all the items in this context, whose objects are then counted by <code>GetEnumerableCount()</code>.
+
+The script also checks that the object counts are zero in the circuit container, using the properties of the <code>CircuitEditingContext</code>'s <code>CircuitContainer</code> property, held in the <code>circuitContainer</code> variable. The <code>ICircuitContainer.Elements</code> property, for instance, is the modifiable list of circuit elements and circuit group elements that are contained within this <code>ICircuitContainer</code> object in the <code>CircuitContainer</code> property.
+
+=== Adding Objects to the Circuit ===
+
+The script now adds circuit items to the circuit and makes sure the values of various properties are what is expected:
+
+```python
+btn = editingContext.Insert[Module](CircuitEditorUtil.CreateModuleNode("buttonType", "benjamin button"), 100, 100)
+Test.Equal(1, circuitContainer.Elements.Count, "Verify module count after adding a button")
+Test.Equal(circuitContainer.Elements[0].Name, "benjamin button", "Verify name")
+```
+
+The first statement creates a button and inserts it in the circuit. It does so by calling the <code>CircuitEditingContext.Insert<T>()</code> method:
+
+```csharp
+/// <summary>
+/// Adds new object of given type to circuit using a transaction. Called by automated scripts.</summary>
+...
+public T Insert<T>(DomNode domNode, int xPos, int yPos) where T : class
+```
+
+The interesting thing here is that <code>Insert<T>()</code> is a generic method. In Iron Python, a generic parameter is bounded by square brackets: <code>Insert\[[T\]]()</code>, as seen in the first statement above. In this case, the type is <code>Module</code>, because a button is of that type.
+
+Note also that <code>Insert<T>()</code> is called only by scripts, as its comment indicates. You can also create methods in your applications that are called by scripts.
+
+The button is created by a function in <code>CircuitEditorUtil</code>:
+
+```python
+def CreateModuleNode(nodeType, name):
+    domNodeType = SchemaLoader.GetNodeType(Schema.NS + ":" + nodeType)
+    domNode = Sce.Atf.Dom.DomNode(domNodeType)
+    domNode.SetAttribute(Schema.moduleType.nameAttribute, nodeType)
+    domNode.SetAttribute(Schema.moduleType.labelAttribute, name)
+```
+
+This function's first line uses the <code>global</code> variables <code>SchemaLoader</code> and <code>Schema</code>, which were set by the <code>SetGlobals()</code> function, discussed in [[Writing Python Scripts for ATF Applications#wiki-Opening_a_Document|Opening a Document]]. It obtains the schema namespace with <code>Schema.NS</code>, which is used to compose the fully qualified node type name. It calls <code>XmlSchemaTypeLoader.GetNodeType()</code> with this fully qualified name to get the <code>DomNodeType</code> for a given type:
+
+```csharp
+public DomNodeType GetNodeType(string name)
+```
+
+As noted in [[Scripting Applications with Python #wiki-BasicPythonService_Component|BasicPythonService Component]], <code>BasicPythonService</code>'s <code>Initialize()</code> method imports all the types from a list of namespaces, including "Sce.Atf.Dom". Thus the constructor for <code>DomNode</code> is available to create a <code>DomNode</code> object, as in the second statement.
+
+
+The last two script statements set the <code>DomNode</code>'s attributes, invoking the <code>DomNode.SetAttribute()</code> method on the new <code>DomNode</code>:
+
+```csharp
+public void SetAttribute(AttributeInfo attributeInfo, object value)
+```
+
+The <code>Schema</code> <code>global</code> variable is used to obtain schema information for the <code>SetAttribute()</code> parameters.
+
+After the button is created, the <code>ICircuitContainer.Elements</code> property is checked again to make sure that the <code>Elements</code> count is one and the new element has the correct name.
+
+The lines in <code>AddAllItems</code> following these also add items and make similar checks.
+
+=== Adding Connections to the Circuit ===
+
+After adding items, the script adds connections between items:
+
+```python
+print "Adding connections"
+btnToLight = editingContext.Connect(btn, btn.Type.Outputs[0], light, light.Type.Inputs[0], None)
+Test.Equal(1, circuitContainer.Wires.Count, "Verify connection count after adding a connection")
+btnToLight.Label = "button to light"
+```
+
+This code connects the items <code>btn</code> and <code>light</code>, using the <code>IEditableGraph<Element, Wire, ICircuitPin>.Connect()</code> method, which is implemented in <code>CircuitEditingContext</code>:
+
+```csharp
+Wire IEditableGraph<Element, Wire, ICircuitPin>.Connect(
+    Element fromNode, ICircuitPin fromRoute, Element toNode, ICircuitPin toRoute, Wire existingEdge)
+```
+
+The objects <code>btn</code> and <code>light</code> serve as the <code>Element</code> parameters, but <code>ICircuitPin</code> parameters are also required to indicate which pins are connected. The <code>Element.Type</code> property is a <code>ICircuitElementType</code>, the circuit element type. The <code>Outputs</code> and <code>Inputs</code> properties in <code>ICircuitElementType</code> are of type <code>IList<ICircuitPin></code>, designating lists of output and input pins. Thus, <code>btn.Type.Outputs\[[0]]</code> is the first output pin on <code>btn</code>.
+
+Note that the final <code>Wire</code> parameter is <code>None</code>, the Python equivalent to <code>null</code>.
+
+The <code>ICircuitContainer.Wires</code> property is the modifiable list of wires that are completely contained within this circuit container. The script checks that its <code>Count</code> property equals 1 after adding the connection.
+
+The last line sets the connection's <code>Label</code> property.
+
+The subsequent lines add more connections and test the number of wires.
+
+== Python Script CopyPaste ==
+
+The script <code>CopyPaste.py</code> begins similarly to <code>AddAllItems.py</code>:
+
+```python
+import sys
+sys.path.append("./CommonTestScripts")
+import System
+import Test
+import CircuitEditorUtil
+
+CircuitEditorUtil.SetGlobals(schemaLoader, Schema)
+doc = atfDocService.OpenNewDocument(editor)
+
+#Add a button and verify
+btn1 = editingContext.Insert[Module](CircuitEditorUtil.CreateModuleNode("buttonType", "button 1"), 50, 75)
+Test.Equal(1, circuitContainer.Elements.Count, "verify 1 button added")
+
+#Copy/paste the button and verify
+atfEdit.Copy()
+atfEdit.Paste()
+Test.Equal(2, circuitContainer.Elements.Count, "verify 1st button copy/pasted")
+```
+
+This script imports, opens a new document, adds a button element and verifies it, just like <code>AddAllItems</code>.
+
+The last group of lines test something else: copying and pasting. The <code>atfEdit</code> variable is set to a <code>StandardEditCommands</code> object by the <code>AtfScriptVariables</code> component, as shown in [[General ATF Scripting Support #wiki-AtfScriptVariables_Component|AtfScriptVariables Component]].
+
+The last added object should be selected, so <code>StandardEditCommands.Copy()</code> should copy it to the clipboard. <code>StandardEditCommands.Paste()</code> should paste that copy onto the circuit. The script checks that the <code>Count</code> property of the <code>ICircuitContainer.Elements</code> property is now 2 to reflect the pasted copy.
+
+
+== Python Script DeleteLayers ==
+
+The <code>DeleteLayers.py</code> script also adds elements to the circuit and connects them. It then attempts to create layers from elements:
+
+```python
+print "Create layers"
+Test.Equal(0, layerLister.LayeringContext.Layers.Count, "Verify no layers at the beginning")
+
+inputs = [btn1, btn2, btn3, btn4, btn5]
+layerInputs = layerLister.LayeringContext.InsertAuto(None, inputs)
+layerInputs.Name = "inputs"
+
+logic = [btn2, btn3, btn4, btn5, and1, or1, or2]
+layerLogic = layerLister.LayeringContext.InsertAuto(None, logic)
+layerLogic.Name = "logic"
+
+outputs = [speaker, light]
+layerOutputs = layerLister.LayeringContext.InsertAuto(None, outputs)
+layerOutputs.Name = "outputs"
+```
+
+The variable <code>layerLister</code> is set in the <code>Editor</code> class's initialization to the <code>LayerLister</code> object, as described in [[Writing Python Scripts for ATF Applications#wiki-Calling_On_ScriptingService_to_Access_Application_Data|Calling On ScriptingService to Access Application Data]]. The script uses this variable to access the <code>LayeringContext</code> and <code>Layers</code> properties needed to verify there are no layers in the circuit to begin with.
+
+After creating the <code>inputs</code> array of buttons, it passes it to the <code>LayeringContext.InsertAuto()</code> method (in <code>Sce.Atf.Controls.Adaptable.Graphs</code>) to create a layer:
+
+
+```csharp
+public LayerFolder InsertAuto(object parent, object objectToInsert)
+{
+    DataObject dataObject = null;
+    if (objectToInsert is IEnumerable)
+        ...
+```
+
+<code>InsertAuto()</code> checks whether the parameter <code>objectToInsert</code> is enumerable, so an enumerable object like an array is admissible. <code>InsertAuto()</code> is used only by scripts.
+
+Two more layers are created in a similar fashion. Next, the layers' visibility is tested:
+
+```python
+print "Enable/disable layers and verify visibility"
+for module in circuitContainer.Elements:
+    Test.True(module.Visible, "Verifying all modules are visible at beginning: " + module.Name)
+
+layerLister.ShowLayer(layerOutputs, False)
+for module in outputs:
+    Test.False(module.Visible, "Verify outputs are not visible after disabling outputs layer")
+```
+
+First, it checks the <code>Visible</code> property of each <code>Element</code> in the circuit to make sure it is visible. Next, <code>LayerLister.ShowLayer()</code> is called to make the layer invisible, and that method has this signature:
+
+```csharp
+public void ShowLayer(object layer, bool show)
+```
+
+The variable <code>layerOutputs</code> contains the <code>LayerFolder</code> object returned by <code>LayeringContext.InsertAuto()</code> after the layer is created.
+
+After hiding the layer, the script checks the <code>Visible</code> property of all elements in the hidden layer (in <code>outputs</code>) to verify they are invisible.
+
+The remainder of the <code>DeleteLayers</code> script uses the <code>LayerLister</code> and <code>LayeringContext</code> objects to verify that elements are visible after deleting layers and that the layer counts are consistent.
+
+
+== Test Module ==
+
+The <code>Test.py</code> module contains test utility functions you can use in your scripts:
+
+* <code>Equal()</code>: Test if two variables are equal.
+* <code>NotEqual()</code>: Test if two variables are unequal.
+* <code>True()</code>: Test if a variable is <code>true</code>.
+* <code>False()</code>: Test if a variable is <code>false</code>.
+* <code>NotNull()</code>: Test if a variable is not <code>None</code>.
+* <code>GreaterThan()</code>: Test if one variable's string value is greater than another's.
+* <code>FuzzyCompare()</code>: Test if two numbers are approximately equal for a given threshold.
+* <code>GetOutputDir()</code>: Define a common output folder.
+* <code>GetNewFilePath()</code>: Construct a file path based on the input name and standard folder.
+* <code>GetEnumerableCount()</code>: Return the number of objects in some enumerable object.
+* <code>ConstructArray()</code>: For a given Python array, return the same array as a C# array.
+
+
+== Main Scripting Points ==
+
+Here are some things to keep in mind when writing scripts that interact with ATF applications.
+
+In the application:
+
+* Add the namespaces you need to the script domain from the appropriate assemblies using <code>ScriptingService.LoadAssembly()</code>. <code>ScriptingService</code> does some of this for you (in its <code>LoadDefaultAssemblies()</code> method, called by <code>SetEngine()</code> when the scripting engine is set &mdash; which should always happen).
+* Import the types you want from namespaces using <code>ScriptingService.ImportType()</code> and <code>ScriptingService.ImportAllTypes()</code>.
+* Create the variables needed from objects in appropriate places, as shown in [[Writing Python Scripts for ATF Applications#wiki-Calling_On_ScriptingService_to_Access_Application_Data|Calling On ScriptingService to Access Application Data]]. You may need to change these variables when a context changes. The <code>AtfScriptVariables</code> component creates variable for some objects common to ATF applications, such as <code>StandardFileCommands</code> and the <code>IDocumentService</code> implementer.
+* Create functions to call if existing functions don't provide what the script needs, such as the <code>CircuitEditingContext.Insert<T>()</code> method discussed in [[Writing Python Scripts for ATF Applications#wiki-Adding_Objects_to_the_Circuit|Adding Objects to the Circuit]]. These should use the application's facilities though, so you are not simply testing this added function\!
+
+In the Python scripts:
+* Append search paths for modules you need, as in <code>sys.path.append("./CommonTestScripts")</code>, for instance.
+* Import modules you need, as in <code>import Test</code>.
+* Use the variables created for the objects. Use them like C# objects, calling their methods and accessing their properties.
+* Pass appropriate Python parameters to methods: <code>False</code> for <code>false</code>, <code>None</code> for <code>null</code>, and so on. You can pass a Python array for an enumerable object, as demonstrated in [[Writing Python Scripts for ATF Applications#wiki-Python_Script_DeleteLayers|Python Script DeleteLayers]].
+* For generic methods, put the appropriate type in square brackets, as shown in [[Writing Python Scripts for ATF Applications#wiki-Adding_Objects_to_the_Circuit|Adding Objects to the Circuit]].
+* Write your own utility functions and place them in a common module &mdash; or use existing functions, such as the ones described in [[Writing Python Scripts for ATF Applications#wiki-Test_Module|Test Module]]. Check out the utility modules in ATF in <code>Test\FunctionalTests\CommonTestScripts</code>.
+
+
+
+== Topics in this section ==
+* [[Debugging the DOM with Visual Studio]]
+* [[Visual Studio Debugger Display Attributes and Other Features]]
+* [[Using DomExplorer]]
+* [[Using the DomRecorder Component]]
+* [[General ATF Scripting Support]]
+* [[Scripting Applications with Python]]
+* [[ATF Test Code]]
+* '''[[Writing Python Scripts for ATF Applications]]'''

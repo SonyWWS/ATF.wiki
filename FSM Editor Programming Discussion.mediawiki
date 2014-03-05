@@ -1,0 +1,533 @@
+__TOC__
+
+The [[ATF Fsm Editor Sample]] shows how to use the ATF graph facilities to create a finite state machine (FSM) editor, so it has some similarities to the [[ATF Circuit Editor Sample]], which is described in [[Circuit Editor Programming Discussion]]. You can drag states from a palette onto a canvas and then connect them with transitions. You can also drag comment windows onto the canvas to enter explanatory text. You can copy items and paste them onto the '''Prototypes''' window for later reuse by dragging them back onto the canvas.
+
+For information on a fully functional state machine tool based on ATF, see the [[StateMachine Home Page|http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/StateMachine]].
+
+== Programming Overview ==
+
+FSM Editor is a graph editor, so it employs the various ATF graph handling mechanisms; for details see [[Graphs in ATF]]. ATF does not offer special support for the simple graphs that FSM Editor uses, so see [[General Graph Support]] as well.
+
+The data model is quite simple with no extension of data types and only a few data types to describe the limited number of state machine items.
+
+Most of the classes in FSM Editor are DOM adapters, and they handle graph adaptation, documents, contexts, and graph validation.
+
+The <code>Editor</code> component provides state machine display and editing, setting up the <code>D2dAdaptableControl</code> in which the state machine appears. It sets up control adapters for the <code>D2dAdaptableControl</code> in a very similar fashion to the [[ATF Circuit Editor Sample]]. You can also print state machines from the canvas, handled by the <code>PrintableDocument</code> class.
+
+Contexts in FSM Editor handle editing contexts in the canvas as well as the '''Prototypes''' window. Prototypes are handled almost identically to the [[ATF Circuit Editor Sample]]. The <code>ViewingContext</code> provides viewing functions for the finite state machine on the canvas and also enables printing it.
+
+Validation of the state machine is primarily to ensure than transition arrows between the same pairs of states don't overlap and is handled by <code>TransitionRouter</code>.
+
+== Graphs and State Machines ==
+
+A state machine is a graph, and so this sample uses the graphical classes in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace.
+
+In the most general form, ATF supports graphs using nodes, edges, and routes in its <code>IGraph<IGraphNode, IGraphEdge<IGraphNode, IEdgeRoute>, IEdgeRoute></code> interface:
+
+```csharp
+public interface IGraph<out TNode, out TEdge, out TEdgeRoute>
+    where TNode : class, IGraphNode
+    where TEdge : class, IGraphEdge<TNode, TEdgeRoute>
+    where TEdgeRoute : class, IEdgeRoute
+```
+
+where the elements are:
+
+* <code>IGraphNode</code>: Interface for a node in a graph; nodes are connected by edges.
+* <code>IGraphEdge<TNode, TEdgeRoute></code>: Interface for routed edges that connect nodes and have a defined source and destination route from and to the nodes.
+* <code>IEdgeRoute</code>: Interface for edge routes, which act as sources and destinations for graph edges.
+
+The FSM Editor's <code>Fsm</code> class, derived from <code>DomNodeAdapter</code>, uses its own <code>IGraph</code> variant:
+
+```csharp
+public class Fsm : DomNodeAdapter, IGraph<State, Transition, NumberedRoute>, IAnnotatedDiagram
+```
+
+The parameters in the <code>IGraph<State, Transition, NumberedRoute></code> interface are:
+
+* <code>State</code>: DOM adapter for states.
+* <code>Transition</code>: DOM adapter for transitions in the state machine.
+* <code>NumberedRoute</code>: Route for directed graph edges, so that multiple edges do not overlap on the canvas.
+
+For more information about <code>IGraph</code> and other graph interfaces, see [[ATF Graph Interfaces]]. For details on the <code>Fsm</code> class, see [[FSM Editor Programming Discussion#wiki-Fsm_Class_Graph_Adapter|Fsm Class Graph Adapter]].
+
+
+== FSM Editor Data Model ==
+
+Like most of the samples, this one defines a data model using an XML Schema. The main design is in the file <code>FSM.xsd</code>, which defines these types:
+
+* stateType: a state in the state machine.
+* transitionType: a transition from one state to another.
+* annotationType: a comment.
+* prototypeType: a set of states and transitions.
+* prototypeFolderType: a collection of prototypes and prototype folders.
+* fsmType: the state machine itself, consisting of all its states, transitions, annotations, and prototype folders.
+
+<code>FSM.xsd</code> is augmented by the file <code>FSM_customized.xsd</code>, which adds extra attributes for state and transition types using a <code>redefine</code> element.
+
+This schema is simple; no types are based on other types. Some types can have child types. In this figure from the Visual Studio XML Schema Explorer of the schema files, the parent types' nodes are opened to show their child types:
+
+[[images/FSMEditorDataModel.jpg]]
+
+FSM Editor uses the <code>GenSchemaDef.bat</code> command file for DomGen to create the <code>Schema</code> class (containing type metadata classes) from the XML Schema files.
+
+FSM Editor has a <code>SchemaLoader</code> class derived from <code>XmlSchemaTypeLoader</code> as usual. Its overridden <code>OnSchemaSetLoaded()</code> also performs the typical tasks of associating data with the <code>Schema</code> class's metadata classes:
+
+* Defining DOM adapters on types. For details, see [[FSM Editor Programming Discussion#wiki-FSM_Editor_DOM_Adapters|FSM Editor DOM Adapters]].
+* Adding <code>NodeTypePaletteItem</code> objects for palette items. This implementation is very similar to others in the samples, such as the one in [[ATF Simple DOM Editor Sample]]. For details, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]].
+* Defining property descriptors for type attributes. Again, these descriptors are defined very similarly to ones in other samples. For an example, see [[Simple DOM Editor Programming Discussion#wiki-Create_Property_Descriptors|Create Property Descriptors]].
+
+
+
+
+== FSM Editor DOM Adapters ==
+
+Many of the classes in FSM Editor are DOM adapters, and they perform a wide variety of functions, including handling basic types, providing contexts, and displaying and editing state machines.
+
+=== FsmType DOM Adapters ===
+
+Most of the DOM adapters are defined for the "fsmType" type, which represents the whole state machine. The root element of the <code>DomNode</code> tree is of "fsmType". Such adapters fall in these general categories:
+
+* Graph handler. For more information, see [[FSM Editor Programming Discussion#wiki-Fsm_Class_Graph_Adapter|Fsm Class Graph Adapter]].
+* Document handling. For more information, see [[FSM Editor Programming Discussion#wiki-FSM_Editor_Documents|FSM Editor Documents]].
+* Context handling. For details, see [[FSM Editor Programming Discussion#wiki-FSM_Editor_Contexts|FSM Editor Contexts]].
+* Validation. For details, see [[FSM Editor Programming Discussion#wiki-Validating_State_Machines|Validating State Machines]].
+
+=== FSM Editor Types DOM Adapters ===
+
+Each of the types in the data model, such as "stateType" and "transitionType", has a DOM adapter defined for it.
+
+==== Annotation DOM Adapter ====
+
+The adapter <code>Annotation</code> implements <code>IAnnotation</code>, the interface for an annotation on a diagram. It is similar to the <code>Sce.Atf.Controls.Adaptable.Graphs.Annotation</code> class used by [[ATF Circuit Editor Sample]].
+
+<code>Annotation</code> defines properties for the annotation attributes that are saved in the application data:
+
+* <code>Text</code>: Get or set annotation text as a <code>string</code>.
+* <code>Location</code>: Get or set annotation center point as a <code>Point</code>. The rectangle size does not persist; the rectangle is sized to fit the data.
+
+Only the <code>Text</code> property is in <code>IAnnotation</code>. Note that <code>Text</code> implements a setter, even though this is not in <code>IAnnotation</code>.
+
+<code>IAnnotation</code> also has a <code>Bounds</code> property to set annotation bounds and a <code>SetTextSize()</code> method to set the size of the annotation's text, measured using the annotation font. The <code>Bounds</code> property gets and sets <code>Location</code> for its own <code>get</code> and <code>set</code>.
+
+Its <code>OnNodeSet()</code> method sets the comment text to the default value "Comment", so that appears in the comment when you drag a Comment item from the palette onto the canvas:
+
+```csharp
+protected override void OnNodeSet()
+{
+    base.OnNodeSet();
+    if (string.IsNullOrEmpty(Text))
+        Text = "Comment";
+}
+```
+
+The text is set only when there is no text already set.
+
+==== Prototype and PrototypeFolder DOM Adapters ====
+
+These adapters simply get and set attributes of the <code>Schema</code> metadata classes for these two types. For instance, <code>Prototype</code> gets and sets the prototype name with the <code>DomNode.GetAttribute()</code> and <code>DomNode.SetAttribute()</code> methods. <code>Prototype</code>'s <code>States</code> and <code>Transitions</code> properties gets a list of states and transitions, using the <code>DomNodeAdapter.GetChildList()</code> method.
+
+<code>PrototypeFolder</code> folder does something similar with its <code>Folders</code> and <code>Prototypes</code> properties.
+
+These DOM adapters are used in the prototyping context. For details, see [[FSM Editor Programming Discussion#wiki-PrototypingContext_Class|PrototypingContext Class]].
+
+==== State DOM Adapter ====
+
+<code>State</code> implements <code>IGraphNode</code>, a simple interface with the properties <code>Name</code> and <code>Bounds</code> for the name and bounding rectangle of the state. In addition, <code>State</code> has properties whose values are attributes of "stateType", so they are accessed with the <code>DomNode.GetAttribute()</code> and <code>DomNode.SetAttribute()</code> methods:
+
+* <code>Position</code>: Get or set center <code>Point</code> of state.
+* <code>Size</code>: Get or set diameter of state circle.
+* <code>Hidden</code>: Get or set visibility of state.
+
+==== Transition DOM Adapter ====
+
+A transition connects states directionally, so it is a graph edge, and thus <code>Transition</code> implements <code>IGraphEdge<State, NumberedRoute></code>, the interface for routed edges in a graph. This interface in turn implements <code>IGraphEdge<State></code>.
+
+<code>Transition</code> also implements the application data properties <code>FromState</code>, <code>ToState</code>, and <code>Label</code>, which simply get and set the appropriate attributes for "stateType". <code>IGraphEdge<State></code> contains the properties <code>FromNode</code>, <code>ToNode</code>, and <code>Label</code>. These properties simply get the value of the <code>FromState</code>, <code>ToState</code>, and <code>Label</code> properties.
+
+<code>IGraphEdge<State, NumberedRoute></code> has properties for the routes' "from" and "to" states <code>FromRoute</code> and <code>ToRoute</code>, which both get the same <code>NumberedRoute</code> object.
+
+
+
+
+== Fsm Class Graph Adapter ==
+
+The <code>Fsm</code> class is a DOM adapter for the entire state machine and adapts the state machine to a graph. It is defined on "fsmType", which is the type of the root <code>DomNode</code> of the tree representing the state machine. As previously mentioned, it implements <code>IGraph<State, Transition, NumberedRoute></code> and <code>IAnnotatedDiagram</code>.
+
+<code>IGraph</code>'s properties, <code>Nodes</code> and <code>Edges</code>, get lists of these items. <code>Fsm</code> has properties that get an <code>IList</code> of various state machine entities: <code>States</code>, <code>Transitions</code>, and <code>Annotations</code>.
+
+<code>IAnnotatedDiagram</code> simply gets a list of annotations, which <code>Fsm</code> provides with its <code>Annotations</code> property.
+
+For more information about <code>IGraph</code> and other graph interfaces, see [[ATF Graph Interfaces]].
+
+
+
+
+== FSM Editor Documents ==
+
+FSM Editor implements both document and document client interfaces. For a general discussion of documents, see [[Implementing a Document and Its Client]].
+
+=== Document Class ===
+
+<code>Document</code>, a DOM adapter defined for the "fsmType", derives from <code>DomDocument</code> that implements <code>IDocument</code>.
+
+<code>Document</code> is a minimal class, simply providing the document <code>Type</code> and handling URI and dirty changed events.
+
+=== Editor Component ===
+
+<code>Editor</code> is both the document client and control host client for the control that holds the state machine graph, so it implements <code>IDocumentClient</code> and <code>IControlHostClient</code>.
+
+==== Document Client ====
+
+Much of what <code>Document</code> does as a document client is common to other samples and is well described in [[Implementing a Document and Its Client]].
+
+The main method of interest here is <code>Open()</code>, which creates a <code>D2dAdaptableControl</code> to display the state machine graph. The process of creating and setting up control adapters for the <code>D2dAdaptableControl</code> has much in common with the [[ATF Circuit Editor Sample]] and is discussed in [[Circuit Editor Programming Discussion#wiki-Circuit_Document_Display_and_Control_Adapters|Circuit Document Display and Control Adapters]].
+
+===== Adapters =====
+
+A few control adapters deserve special mention:
+
+```csharp
+var fsmAdapter = // adapt control to allow binding to graph data
+    new D2dGraphAdapter<State, Transition, NumberedRoute>(m_fsmRenderer, transformAdapter);
+
+var fsmStateEditAdapter = // adapt control to allow state editing
+    new D2dGraphNodeEditAdapter<State, Transition, NumberedRoute>(m_fsmRenderer, fsmAdapter, transformAdapter);
+
+var fsmTransitionEditAdapter = // adapt control to allow transition
+    new D2dGraphEdgeEditAdapter<State, Transition, NumberedRoute>(m_fsmRenderer, fsmAdapter, transformAdapter);
+
+var mouseLayoutManipulator = new MouseLayoutManipulator(transformAdapter);
+```
+
+Note that several of these adapters take a renderer <code>m_fsmRenderer</code>, which is constructed in this way:
+
+```csharp
+m_theme = new D2dDiagramTheme();
+m_fsmRenderer = new D2dDigraphRenderer<State, Transition>(m_theme);
+```
+
+<code>D2dDigraphRenderer</code> is a general graph rendering class; for more information, see [[General Graph Support#wiki-Direct2D_Renderers|Direct2D Renderers]]. It takes a <code>D2dDiagramTheme</code>, a diagram rendering theme class for Direct2D rendering. Its constructor configures a variety of graphic objects to set the theme for drawing the graph:
+
+```csharp
+public D2dDiagramTheme(string fontFamilyName, float fontSize)
+{
+    m_d2dTextFormat = D2dFactory.CreateTextFormat(fontFamilyName, fontSize);
+    m_fillBrush = D2dFactory.CreateSolidBrush(SystemColors.Window);
+    m_textBrush = D2dFactory.CreateSolidBrush(SystemColors.WindowText);
+    m_outlineBrush = D2dFactory.CreateSolidBrush(SystemColors.ControlDark);
+    ...
+    int fontHeight = (int)TextFormat.FontHeight;
+    m_rowSpacing = fontHeight + PinMargin;
+    m_pinOffset = (fontHeight - m_pinSize) / 2;
+
+    D2dGradientStop[] gradstops =
+    {
+        new D2dGradientStop(Color.White, 0),
+        new D2dGradientStop(Color.LightSteelBlue, 1.0f),
+    };
+    m_fillLinearGradientBrush = D2dFactory.CreateLinearGradientBrush(gradstops);
+    StrokeWidth = 2;
+}
+```
+
+Getting back to the control adapters, <code>D2dGraphAdapter</code> adapts a control to displaying a graph. For more information on this adapter, see [[General Graph Support#wiki-D2dGraphAdapter_Class|D2dGraphAdapter Class]] and [[Control Adapters]].
+
+<code>D2dGraphNodeEditAdapter</code> adds graph node dragging capabilities to an adapted control. In FSM Editor, this allows you to reposition states on the canvas by dragging them. For more details on this adapter, see [[General Graph Support#wiki-D2dGraphNodeEditAdapter_Class|D2dGraphNodeEditAdapter Class]] and [[Control Adapters]].
+
+<code>D2dGraphEdgeEditAdapter</code> provides graph edge dragging capabilities to an adapted control. For more details on this adapter, see [[General Graph Support#wiki-D2dGraphEdgeEditAdapter_Class|D2dGraphEdgeEditAdapter Class]] and [[Control Adapters]].
+
+The [[ATF Circuit Editor Sample]] also uses these adapters, and its usage is described in [[Circuit Editor Programming Discussion#wiki-Circuit_Document_Display_and_Control_Adapters|Circuit Document Display and Control Adapters]].
+
+<code>MouseLayoutManipulator</code> marks a state as selected. For more information, see [[Control Adapters]].
+
+<code>HoverAdapter</code> is used to display information about states when the cursor hovers over them. For a discussion of how to use this adapter, see [[State Chart Editor Programming Discussion#wiki-Hover_Adapter|Hover Adapter]].
+
+===== Finishing Up =====
+
+After calling <code>control.Adapt()</code> to set all the control adapters, <code>Open()</code> performs a few housekeeping tasks:
+
+```csharp
+// associate the control with the viewing context; other adapters use this
+//  adapter for viewing, layout and calculating bounds.
+ViewingContext viewingContext = node.Cast<ViewingContext>();
+viewingContext.Control = control;
+
+// set document URI
+document = node.As<Document>();
+ControlInfo controlInfo = new ControlInfo(fileName, filePath, StandardControlGroup.Center);
+
+//Set IsDocument to true to prevent exception in command service if two files with the
+//  same name, but in different directories, are opened.
+controlInfo.IsDocument = true;
+
+document.ControlInfo = controlInfo;
+document.Uri = uri;
+
+// now that the data is complete, initialize the rest of the extensions to the Dom data;
+//  this is needed for adapters such as validators, which may not be referenced anywhere
+//  but still need to be initialized.
+node.InitializeExtensions();
+
+// set control's context to main editing context
+EditingContext editingContext = node.Cast<EditingContext>();
+control.Context = editingContext;
+```
+
+These final tasks consist of adapting the root <code>DomNode</code> to various objects. The root <code>DomNode</code> is of type "fsmType", and so it can be adapted to <code>ViewingContext</code>, <code>Document</code>, and <code>EditingContext</code>, because all of these DOM adapters are defined on "fsmType".
+
+The adapted objects are used to store information. For example, the adapted <code>ViewingContext</code>'s <code>Control</code> property is set to the <code>D2dAdaptableControl</code>. The adapted <code>Document</code> has its <code>ControlInfo</code> and <code>Uri</code> properties set. And the <code>D2dAdaptableControl</code>'s <code>Context</code> property is set to the adapted <code>EditingContext</code>.
+
+The last thing the <code>Open()</code> method does is to register the <code>D2dAdaptableControl</code> it just constructed with the control host service:
+
+```csharp
+m_controlHostService.RegisterControl(control, controlInfo, this);
+```
+
+==== Control Host Client ====
+
+This client also behaves very similarly to other samples' control host clients. Its <code>Activate()</code> method sets the active context and document. <code>Close()</code> tries to close the active document and gives the user a chance to save it if it has changed.
+
+For further discussion, see [[Creating Control Clients]].
+
+=== PrintableDocument Class ===
+
+<code>PrintableDocument</code> confers the ability to print the canvas with its implementation of <code>IPrintableDocument</code>. The <code>IPrintableDocument.GetPrintDocument()</code> gets a <code>PrintDocument</code> that can be printed and works with the standard Windows print dialogs.
+
+This <code>PrintDocument</code> object is actually a <code>FsmPrintDocument</code> deriving from <code>CanvasPrintDocument</code>, the abstract base class for printing a canvas. <code>FsmPrintDocument</code> overrides methods to get "page" bounds for the various <code>PrintRange</code> values, as well as the <code>Render()</code> method to actually render the canvas to a printed page:
+
+```csharp
+protected override void Render(RectangleF sourceBounds, Matrix transform, Graphics g)
+{
+    g.SmoothingMode = SmoothingMode.AntiAlias;
+    g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+
+    g.Transform = transform;
+    sourceBounds.Inflate(1, 1); // allow for pen widths
+    g.SetClip(sourceBounds);
+
+    foreach (IPrintingAdapter printingAdapter in m_viewingContext.Control.AsAll<IPrintingAdapter>())
+        printingAdapter.Print(this, g);
+}
+```
+
+The printing operation is done by the <code>ViewingContext</code> (in <code>m_viewingContext</code>) that is adapted to an <code>IPrintingAdapter</code>, which has a <code>Print()</code> method to render the canvas to a GDI <code>Graphics</code> object. For the discussion of FSM Editor's <code>ViewingContext</code>, see [[FSM Editor Programming Discussion#wiki-ViewingContext_Class|ViewingContext Class]].
+
+
+
+
+== FSM Editor Contexts ==
+
+FMS Editor context classes provide several different kinds of capabilities.
+
+
+
+=== EditingContext Class ===
+
+This context governs editing the state machine on the canvas. Like several samples, the <code>EditingContext</code> derives from <code>Sce.Atf.Dom.EditingContext</code>:
+
+```csharp
+public class EditingContext : Sce.Atf.Dom.EditingContext,
+    IEnumerableContext,
+    IObservableContext,
+    INamingContext,
+    IInstancingContext,
+    IEditableGraph<State, Transition, NumberedRoute>
+```
+
+There may be several of these <code>EditingContext</code>s in a document, and <code>PrototypingContext</code> also derives from <code>EditingContext</code>. For more information on this useful context, see [[Context Classes#wiki-Sce.Atf.Dom.EditingContext_Class|Sce.Atf.Dom.EditingContext Class]].
+
+There are several interfaces implemented that many other editing contexts in the samples implement:
+
+* <code>IEnumerableContext</code>: Enumerate items in the state machine.
+* <code>IObservableContext</code>: Events for states being added or removed. This is required so the state machine can be refreshed after it changes.
+* <code>INamingContext</code>: Name states.
+* <code>IInstancingContext</code>: Handle copy and paste of selected state and transition items.
+
+For an example of how circuit graphs use interfaces like this, see [[Circuit Graph Support#wiki-CircuitEditingContext_Class|CircuitEditingContext Class]].
+
+<code>IInstancingContext</code> requires the most work to implement. Some of the methods in this interface are very similar to other <code>IInstancingContext</code> implementations. Both <code>CanCopy()</code> and <code>CanDelete()</code>, for instance, simply check that <code>Selection.Count > 0</code>, that is, that something is selected. <code>Copy()</code> iterates through the selection, copying whichever <code>DomNode</code>s are adapted to <code>State</code>, <code>Transition</code>, and <code>Annotation</code>. <code>Insert()</code> uses a <code>DragDropAdapter</code> to find the insertion location for the object. It then copies the list of inserted objects and adapts it to an enumeration of <code>DomNode</code>s, which are then adapted to an appropriate list, such as <code>List<State></code>, and added to the list of such items in the state machine.
+
+<code>EditingContext</code> also uses the interface <code>IEditableGraph<State, Transition, NumberedRoute></code> to edit transitions between states. This interface includes methods to determine whether connections can be made or undone, and to make or break the connection: <code>CanConnect</code>, <code>Connect</code>, <code>CanDisconnect</code>, and <code>Disconnect</code>. Making a transition means adding a "transitionType" object, which adds a <code>DomNode</code> of that type to the <code>DomNode</code> tree:
+
+```csharp
+Transition IEditableGraph<State, Transition, NumberedRoute>.Connect(
+    State fromNode, NumberedRoute fromRoute, State toNode, NumberedRoute toRoute, Transition existingEdge)
+{
+    DomNode domNode = new DomNode(Schema.transitionType.Type);
+    Transition transition = domNode.As<Transition>();
+
+    transition.FromState = fromNode as State;
+    transition.ToState = toNode as State;
+    // we set the route after the logical operation completes
+
+    if (existingEdge != null)
+        transition.Label = existingEdge.Label;
+
+    m_fsm.Transitions.Add(transition);
+    return transition;
+}
+```
+
+Note that the new <code>Transition</code> object, a <code>DomNode</code> adapted to <code>Transition</code>, has its <code>FromState</code> and <code>ToState</code> properties set to the appropriate <code>DomNode</code>s adapted to <code>State</code>.
+
+
+
+=== PrototypingContext Class ===
+
+This context is for editing the '''Protoypes''' window's prototype list, which is created by the <code>PrototypeLister</code> component. This component requires an <code>IPrototypingContext</code> to be viewed and edited by the user, so <code>PrototypingContext</code> implements <code>IPrototypingContext</code>.
+
+Like <code>EditingContext</code>, <code>PrototypingContext</code> derives from <code>Sce.Atf.Dom.EditingContext</code>. <code>PrototypingContext</code> also implements several of the interfaces that <code>EditingContext</code> does, such as <code>IObservableContext</code>, and they serve much the same purposes, although in the context of a prototype list.
+
+<code>IPrototypingContext</code> itself requires <code>ITreeView</code> and <code>IItemView</code>, so <code>PrototypingContext</code> implements them as well. For more information on these interfaces, see [[File Explorer Programming Discussion#wiki-ITreeView_Interface|ITreeView Interface]] and [[File Explorer Programming Discussion#wiki-IItemView_Interface|IItemView Interface]].
+
+Because <code>PrototypingContext</code> is a separate context from <code>EditingContext</code> and also that the <code>MultipleHistoryContext</code> DOM adapter for multiple history contexts is defined for the root type "fsmType", the undo/redo history stacks for these two contexts is distinct. That is, you can undo and redo on the main canvas and the '''Prototypes''' window separately.
+
+This context is almost identical to <code>Sce.Atf.Controls.Adaptable.Graphs.PrototypingContext</code>. For more information, see [[Circuit Graph Support#wiki-PrototypingContext_Class|PrototypingContext Class]].
+
+
+
+=== ViewingContext Class ===
+
+<code>ViewingContext</code> is a DOM adapter that provides viewing functions for the finite state machine on the canvas. It contains a reference to the <code>D2dAdaptableControl</code> so it can update the control's canvas bounds during validation. <code>PrintableDocument</code> also requires a <code>ViewingContext</code>. It implements <code>ILayoutContext</code> and <code>IViewingContext</code>:
+
+```csharp
+public class ViewingContext : Validator, ILayoutContext, IViewingContext
+```
+
+<code>IViewingContext</code> allows framing items in the canvas and ensuring their visibility.
+
+<code>ILayoutContext</code> works with the bounds of canvas items. <code>GetBounds()</code>, for instance, attempts to adapt the item as either a <code>State</code> or <code>Annotation</code> and, if successful, returns the <code>Bounds</code> property:
+
+```csharp
+BoundsSpecified ILayoutContext.GetBounds(object item, out Rectangle bounds)
+{
+    State state = Adapters.As<State>(item);
+    if (state != null)
+    {
+        bounds = state.Bounds;
+        return BoundsSpecified.All;
+    }
+
+    Annotation annotation = Adapters.As<Annotation>(item);
+    if (annotation != null)
+    {
+        bounds = annotation.Bounds;
+        return BoundsSpecified.All;
+    }
+
+    bounds = new Rectangle();
+    return BoundsSpecified.None;
+}
+```
+
+A <code>Transition</code> is not bounded, per se, because a transition's location is determined by its "from" and "to" states. Drawing it requires no bounds information.
+
+Both the <code>IViewingContext</code> and <code>ILayoutContext</code> interfaces are discussed further in [[Context Interfaces]].
+
+
+
+
+== Validating State Machines ==
+
+The <code>SchemaLoader</code> defines a few validating DOM adapters on the "fsmType" type:
+
+```csharp
+Schema.fsmType.Type.Define(new ExtensionInfo<TransitionRouter>());
+...
+Schema.fsmType.Type.Define(new ExtensionInfo<ReferenceValidator>());
+Schema.fsmType.Type.Define(new ExtensionInfo<UniqueIdValidator>());
+```
+
+=== UniqueIdValidator Class ===
+
+The <code>UniqueIdValidator</code> DOM adapter ensures that every DOM node in the subtree has a unique ID. The "stateType" has an ID ("xs:ID") that "transitionType" references for the "from" and "to" states, as seen in the XML Schema definition:
+
+```xml
+<xs:complexType name="stateType">
+  <xs:attribute name="name" type="xs:ID" use="required" />
+  <xs:attribute name="label" type="xs:string" />
+  <xs:attribute name="x" type="xs:int" use="required" />
+  <xs:attribute name="y" type="xs:int" use="required" />
+  <xs:attribute name="size" type="xs:int" />
+  <xs:attribute name="hidden" type="xs:boolean" />
+  <xs:attribute name="start" type="xs:boolean" />
+</xs:complexType>
+...
+<xs:complexType name="transitionType">
+  <xs:attribute name="label" type="xs:string" />
+  <xs:attribute name="source" type="xs:IDREF" use="required" />
+  <xs:attribute name="destination" type="xs:IDREF" use="required" />
+</xs:complexType>
+```
+
+These IDs must therefore be checked for uniqueness.
+
+=== ReferenceValidator Class ===
+
+As just seen, the type "transitionType" references IDs for the "from" and "to" states in the "transitionType", so these references must be validated whenever the graph changes. <code>ReferenceValidator</code> tracks references and reference holders to ensure reference integrity within DOM data. Checks are only made within validations, which are signaled by <code>IValidationContext</code>s. This adapter should be defined on the DOM's root node type, and it is: on "fsmType". This adapter does the following:
+
+# Track all <code>DomNode</code> references in the subtree.
+# Raise notifications if external <code>DomNode</code> references are added or removed.
+# After validating, raise notification events if referents have been removed, leaving dangling references.
+
+=== TransitionRouter Class ===
+
+This validator is summoned when making transitions. Its purpose is to track changes to transitions and update their routing, so that the transition arrows don't overlap on the canvas.
+
+When a transition is drawn and the user releases the mouse, <code>OnEnded()</code> is called, which calls <code>RouteTransitions()</code>:
+
+```csharp
+private void RouteTransitions()
+{
+    Dictionary<Pair<State, State>, int> routesByPair = new Dictionary<Pair<State, State>, int>();
+    foreach (Transition transition in m_fsm.Transitions)
+    {
+        Pair<State, State> states = new Pair<State, State>(transition.FromState, transition.ToState);
+        int routes;
+        if (!routesByPair.TryGetValue(states, out routes))
+        {
+            // start routes at 0 if there are no connections in the opposite direction,
+            //  otherwise, start at 1
+            if (routesByPair.ContainsKey(new Pair<State, State>(transition.ToState, transition.FromState)))
+                routes = 1;
+            routesByPair.Add(states, routes);
+        }
+
+        transition.Route = routes++;
+        routesByPair[states] = routes;
+    }
+}
+```
+
+This method creates a dictionary of all the transition from-to state pairs as the key, with the number of routes between this pair as the value. The dictionary is created while iterating through all the transitions in the state machine. Each transition's <code>Route</code> property is set each loop iteration so it is set to a unique value:
+
+```csharp
+transition.Route = routes++;
+```
+
+This allows the <code>NumberedRoute</code>s to be set up so the transition arrows don't overlap.
+
+
+== Palette Operations ==
+
+FSM Editor creates and uses a palette with its <code>PaletteClient</code> class and palette data set up, described in [[#FSMEditorDataModel]. Palette implementation is very similar to the [[ATF Simple DOM Editor Sample]]. For details on setting up a palette, see [Using a Palette|Simple DOM Editor Programming Discussion#wiki-FSM_Editor_Data_Model|FSM Editor Data Model]] in [[Simple DOM Editor Programming Discussion]].
+
+
+== Topics in this section ==
+* [[Circuit Editor Programming Discussion]]
+* [[Code Editor Programming Discussion]]
+* [[Diagram Editor Programming Discussion]]
+* [[DOM Property Editor Programming Discussion]]
+* [[DOM Tree Editor Programming Discussion]]
+* [[File Explorer Programming Discussion]]
+* '''[[FSM Editor Programming Discussion]]'''
+* [[Model Viewer Programming Discussion]]
+* [[Simple DOM Editor Programming Discussion]]
+* [[Simple DOM No XML Editor Programming Discussion]]
+* [[State Chart Editor Programming Discussion]]
+* [[Target Manager Programming Discussion]]
+* [[Timeline Editor Programming Discussion]]
+* [[Tree List Editor Programming Discussion]]
+* [[Using Dom Programming Discussion]]
+* [[WinForms and WPF Apps Programming Discussion]]

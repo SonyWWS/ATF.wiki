@@ -1,0 +1,48 @@
+You can use WinForms-based command components in a WPF based application. This is made possible by the <code>CommandServiceAdapter</code> component, which implements the WinForms <code>ICommandService</code> so it works in a WPF environment. In other words, it adapts <code>Sce.Atf.Wpf.Applications.ICommandService</code> to <code>Sce.Atf.Applications.ICommandService</code>.
+
+The <code>CommandServiceAdapter</code> component exports <code>Sce.Atf.Applications.ICommandService</code>. If this component is included in an application, the WinForms-based components that need <code>ICommandService</code> import it from <code>CommandServiceAdapter</code>, rather than the WinForms-based <code>CommandService</code> component. This allows the components to function with the WPF application. The application would ''not'' include the WinForms-based <code>CommandService</code> component in its MEF catalog in this case.
+
+<code>CommandServiceAdapter</code> also creates an object of the <code>CommandClientAdapter</code> class, which adapts the <code>ICommandClient</code> interface for WinForms-based command clients to WPF. This allows command clients implementing <code>Sce.Atf.Applications.ICommandClient</code> to operate properly in WPF.
+
+The <code>StandardInteropParts</code> class includes the <code>CommandServiceAdapter</code> component in a MEF <code>TypeCatalog</code>:
+
+
+```cs
+public class StandardInteropParts
+{
+    /// <summary>
+    /// Gets type catalog for all components</summary>
+    public static ComposablePartCatalog Catalog
+    {
+        get
+        {
+            return new TypeCatalog(
+                typeof(MainWindowAdapter),
+                typeof(CommandServiceAdapter),
+                typeof(ContextMenuService),
+                typeof(DialogService),
+                typeof(ControlHostServiceAdapter)
+            );
+        }
+    }
+}
+```
+
+This catalog can be included in an <code>AggregateCatalog</code>, as in this line from the [[ATF Wpf App Sample]]:
+
+```cs
+return new AggregateCatalog(typeCatalog, StandardInteropParts.Catalog, StandardViewModels.Catalog);
+```
+
+After this, the WPF application can use the WinForms-based commands component &mdash; with no additional support from the application.
+
+
+== Topics in this section ==
+* [[Using Commands in ATF]]
+* [[CommandInfo and CommandDef Classes]]
+* [[ATF Command Groups]]
+* [[Using Standard Command Components]]
+* [[Registering Menus and Commands]]
+* [[Creating Command Clients]]
+* '''[[Using WinForms Commands in WPF]]'''
+* [[Using Context Menus]]

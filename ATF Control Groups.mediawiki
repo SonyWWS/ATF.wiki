@@ -1,0 +1,45 @@
+__TOC__
+
+
+== Control Groups ==
+
+The control group is the initial position for a top-level control within the application's main form or dock. All the control group identifiers are listed in the <code>StandardControlGroup</code> enumeration.
+
+You can specify a control's group when:
+* You create a <code>ControlInfo</code> or <code>ControlDef</code> object, as described in [[ControlInfo and ControlDef Classes]].
+* You register a control. For more information, see [[Registering Controls]].
+
+Controls that are registered with a control group on the perimeter of the application window (<code>Left</code>, <code>Right</code>, <code>Top</code>, <code>Bottom</code>, <code>Floating</code>) are displayed as docked (pinned) windows that can be unpinned, floated, or hidden. Multiple controls in the same positions are overlapped and tabbed. Palettes, item listers, and property editing controls are most often registered as perimeter controls.
+
+Centered controls (<code>Center</code> and <code>CenterPermanent</code>) are displayed in the middle of the application as overlapping tabbed windows. Even single center controls are displayed with a tab.
+
+All controls except for those registered as <code>CenterPermanent</code> can be undocked, unpinned, or hidden by the user at run time. Controls registered as <code>CenterPermanent</code> are anchored in place and cannot be moved, hidden, or closed.
+
+This example creates a <code>ControlInfo</code> object for a control in the left position (<code>StandardControlGroup.Left</code>):
+
+```cs
+ControlInfo controlInfo = new ControlInfo("Items", "Property Editing Sample List", StandardControlGroup.Left);
+```
+
+Controls are given tabs if they are centered (<code>Center</code> or <code>CenterPermanent</code>) or if there are multiple controls docked in the same perimeter position. By default, the tab is given a text label (the <code>Name</code> property for the control, if specified, or "(Untitled)").
+
+
+== Tab Icons on Centered Controls ==
+
+You can also define an image icon for a control, which is displayed on the control's tab. The icon appears on the tab, in addition to the name.
+
+Use the optional image argument in <code>ControlInfo</code>, <code>ControlDef</code>, or <code>RegisterControl()</code> to add an icon to a tab. The icon is a <code>System.Drawing.Image</code> object.
+
+You can use your own image or get a standard image with one of the <code>ResourceUtil.GetImage()</code> methods.
+
+
+== Topics in this section ==
+* [[Using Controls in ATF]]
+* [[ControlInfo and ControlDef Classes]]
+* '''[[ATF Control Groups]]'''
+* [[Registering Controls]]
+* [[Creating Control Clients]]
+* [[Using WinForms Controls in WPF]]
+* [[Adaptable Controls]]
+* [[ATF Custom Controls]]
+* [[ATF Custom Dialogs]]

@@ -1,0 +1,78 @@
+__TOC__
+
+The [[ATF Diagram Editor Sample]] serves as a great example of how powerful MEF component composition can be. This sample simply puts the MEF components used in the other graph samples in its <code>TypeCatalog</code> to produce an application that has nearly all the capabilities of the individual graph samples:
+
+* [[ATF Circuit Editor Sample]], described in [[Circuit Editor Programming Discussion]].
+* [[ATF Fsm Editor Sample]], described in [[FSM Editor Programming Discussion]].
+* [[ATF State Chart Editor Sample]], described in [[State Chart Editor Programming Discussion]].
+
+Thus Diagram Editor can edit circuits, simple state machines, and statecharts.
+
+
+
+== Programming Overview ==
+
+Diagram Editor provides all of its capabilities by adding graph components from the graph samples to its MEF <code>TypeCatalog</code>. Everything else that is needed is included by referencing it, such as XML Schema files from <code>SchemaLoader</code> classes. The <code>TypeCatalog</code> includes (almost) a superset of the components in the three graph editor samples, so Diagram Editor provides all the capabilities those components do.
+
+== Common Components ==
+
+The only file in this sample of any substance is <code>Program.cs</code>. Its <code>Main()</code> function sets up the MEF components in a typical fashion. The MEF components it uses are a superset of the components used in the other three graph samples, with the few exceptions noted.
+
+Some of these components are the ones most samples include: <code>CommandService</code>, <code>ControlHostService</code>, and <code>WindowLayoutService</code>. <code>PaletteService</code> is used in about half the samples and is needed here, because all the graph samples use palettes and have palette clients. A few are ones that are common to the graph samples, but not the other samples, such as <code>PrototypeLister</code>.
+
+== Graph Components ==
+
+Diagram Editor must also include the key graph components in the graph samples. Here are the editor components listed for these samples:
+
+```csharp
+// Editors
+typeof(StatechartEditorSample.Editor),          // sample statechart editor
+typeof(StatechartEditorSample.SchemaLoader),    // loads statechart schema and extends types
+typeof(StatechartEditorSample.PaletteClient),   // component which adds palette items
+
+typeof(CircuitEditorSample.Editor),             // sample circuit editor
+typeof(CircuitEditorSample.SchemaLoader),       // loads circuit schema and extends types
+typeof(GroupingCommands),                       // circuit group/ungroup commands
+typeof(CircuitControlRegistry),                 // circuit controls management
+typeof(MasteringCommands),                      // circuit master/unmaster commands
+typeof(CircuitEditorSample.ModulePlugin),       // component that defines circuit module types
+typeof(LayeringCommands),                       // "Add Layer" context menu command for the Layer Lister
+
+typeof(FsmEditorSample.Editor),                 // editor which manages FSM documents and controls
+typeof(FsmEditorSample.PaletteClient),          // component which adds palette items
+typeof(FsmEditorSample.SchemaLoader),           // loads FSM schema and extends types
+```
+
+There are three components that are common to all the samples:
+
+* <code>SchemaLoader</code>: Schema loader, derived from <code>XmlSchemaTypeLoader</code>, that loads the schema file describing the sample's data model. All the graph samples use the ATF DOM and define their data model with an XML Schema.
+* <code>Editor</code>: Editor that opens and closes documents and manages the document editing controls. This is both a document and control host client, implementing <code>IDocumentClient</code> and <code>IControlHostClient</code>. These components perform in a similar way in the different samples. For more details of what they do, see [[FSM Editor Programming Discussion#wiki-Editor_Component|Editor Component]] in Fsm Editor and [[Circuit Editor Programming Discussion#wiki-Circuit_Document_Display_and_Editing|Circuit Document Display and Editing]] in Circuit Editor.
+* <code>PaletteClient</code>: Palette client that populates the palette with the items that can be dragged onto a canvas. The Circuit Editor sample's palette client class is called <code>ModulePlugin</code>. Note that the application handles multiple palettes smoothly, combining them in one pane, with individual palette items separated by headers. In addition, you can only drag items onto a canvas of the proper type. You can't drag circuit items onto a statechart canvas, for example. For more details on palettes, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]].
+
+Note that though Diagram Editor itself has only a few files associated directly with it, it depends on classes and files in other samples. For instance, the <code>SchemaLoader</code> classes all need to load their XML Schema <code>.xsd</code> files. <code>SchemaLoader</code> also depends on the type metadata classes in the <code>Schema</code> class for each sample. Diagram Editor is built out of much more than appears in its project.
+
+
+For Fsm Editor and State Chart Editor, these three components above are the only ones needed, because they are the only components implemented in those samples.
+
+Circuit Editor, however, has several more listed that provide important capabilities. <code>GroupingCommands</code>, for example, is used for commands to group and ungroup modules and the connections between them. <code>LayerLister</code> is also used only by Circuit Editor, even though it is not grouped with the other components.
+
+Some of the components in Circuit Editor are not listed in Diagram Editor, such as <code>GraphViewCommands</code> or any of the template related components like <code>TemplateLister</code>. This means that Diagram Editor doesn't have the commands to increase or decrease the magnification of the graph using zoom presets, because <code>GraphViewCommands</code> provides that. Nor does it have templates. These absences also demonstrate how capabilities can be easily removed from (or added to) applications by encapsulating them in components.
+
+
+== Topics in this section ==
+* [[Circuit Editor Programming Discussion]]
+* [[Code Editor Programming Discussion]]
+* '''[[Diagram Editor Programming Discussion]]'''
+* [[DOM Property Editor Programming Discussion]]
+* [[DOM Tree Editor Programming Discussion]]
+* [[File Explorer Programming Discussion]]
+* [[FSM Editor Programming Discussion]]
+* [[Model Viewer Programming Discussion]]
+* [[Simple DOM Editor Programming Discussion]]
+* [[Simple DOM No XML Editor Programming Discussion]]
+* [[State Chart Editor Programming Discussion]]
+* [[Target Manager Programming Discussion]]
+* [[Timeline Editor Programming Discussion]]
+* [[Tree List Editor Programming Discussion]]
+* [[Using Dom Programming Discussion]]
+* [[WinForms and WPF Apps Programming Discussion]]

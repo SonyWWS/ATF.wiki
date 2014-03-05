@@ -1,0 +1,48 @@
+[[[[images/view_in_jp.gif]]|ATF Wpf App Sample_j]]
+== Description ==
+
+WpfApp is a a basic WPF sample application. It illustrates how to compose a WPF application with ATF components using MEF. It is a starting point for an application, such as an editor, though WpfApp does not offer any editing capabilities.
+
+The WpfApp sample shares much code with the WinFormsApp sample, so the two provide a similar set of capabilities. In fact, the two applications differ by only a few files; the bulk of the application code is in common. This demonstrates the ease of developing an ATF application and converting it from WinForms to WPF or vice versa.
+
+For details on programming in the sample, see [[WinForms and WPF Apps Programming Discussion]].
+
+== ATF Features Demonstrated by WpfApp ==
+
+* Use of Managed Extensibility Framework (MEF) to put applications together.
+* Use of the application shell framework, including <code>CommandService</code>, <code>SettingsService</code>, <code>ControlHostService</code> and <code>WindowLayoutService</code>.
+* Show loading a schema with <code>SchemaLoader</code>.
+
+== Run WpfApp ==
+
+# Double-click the <code>WpfApp.exe</code> in <code>ATF\Samples\WpfApp\bin\Release</code>.
+# A dialog appears with a list box for application data.
+
+[[images/WpfApp.png]]
+
+== Menu and Toolbar Options ==
+
+* File: create a new or open an existing Gui App Data (<code>.gad</code>) file, Save, Save as, Save all, Close and Exit WpfApp.
+* Edit:
+** Preferences: set application preferences, such as auto-loading a new document.
+** Load or Save Settings: use the Load and Save Settings window to save current WpfApp application settings or load application settings from a file.
+* Window:
+** Layouts:
+*** Save Layout As...: associate the current layout with a name.
+*** Manage Layouts...: show a list of layouts and manage the list.
+** List of checked menu items; check to activate the corresponding control.
+
+The toolbar offers a subset of these capabilities: File commands to save, save as, save all, create a new, or open existing Gui App Data (<code>.gad</code>) file.
+
+== How to Use WpfApp ==
+
+WpfApp provides a schema with event, animation and other types; it also has the capability of loading a schema. WpfApp also has code to handle events and resources involving <code>DomNode</code> objects. However, it does not provide editing capabilities for creating or changing application data.
+
+== WpfApp Modules ==
+
+Modules perform these functions:
+
+* <code>App.xaml.cs</code>: Contains <code>App</code> class deriving from <code>AtfApp</code>. It creates a <code>TypeCatalog</code> listing the ATF and internal classes used.
+* <code>Editors.cs</code>: Implements <code>IDocumentClient</code> to open, show, save and close documents.
+* <code>SchemaLoader.cs</code>: Loads the event schema, registers data extensions on the DOM types, annotates the types with display information and <code>PropertyDescriptor</code> objects.
+* <code>EventContext.cs</code> and <code>WinGuiCommonDataContext.cs</code>: Provide a context for data.

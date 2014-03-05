@@ -1,0 +1,126 @@
+__TOC__
+
+''DOM property descriptors describe type attributes, allow you to easily edit object attributes in property editors, and can be specified in constructors or annotations in the type definition file.''
+
+
+As part of their definition, a data model's types have attributes, which can be considered properties of objects of these types. Applications often have property editor controls to modify these object properties. ''Property descriptors'' are metadata for class properties that describe these attributes/properties.
+
+Controls like property editors get all the information they need to edit properties from property descriptors. The DOM uses property descriptor classes to describe properties of DOM types: their attributes and child node types. After you create these descriptors, it's easy to implement property editing in your application using ATF property editing control components, such as <code>PropertyEditor</code> and <code>GridPropertyEditor</code>. For information on using properties in general, see the [[Property Editing in ATF]] section.
+
+Property descriptor objects are added to DOM metadata: the <code>DomNodeType</code> for a type.
+
+
+
+== Property Descriptors ==
+
+In .NET, property descriptors add metadata to class properties for controls, such as property editors. DOM property descriptors are custom descriptors that describe properties of <code>DomNode</code>s &mdash; the nodes' attributes and their children's nodes. You can create descriptors for properties to enable editing DOM nodes' properties in your application.
+
+Information provided by a property descriptor can include such items as the display name of a property, descriptive text for tooltips, or the editor control used to edit that property. Creating a property descriptor allows viewing and editing a property in a property editor control with very little coding effort. Conversely, if information is not provided about a property in a property descriptor, the property is not visible in property editors.
+
+The .NET <code>System.ComponentModel</code> namespace defines the basic <code>PropertyDescriptor</code> and <code>PropertyDescriptorCollection</code> classes. ATF extends this <code>PropertyDescriptor</code> to provide an abstract <code>Sce.Atf.Dom.PropertyDescriptor</code> class that is itself extended to describe attributes and children of <code>DomNode</code> objects. ATF's <code>PropertyEditor</code>, shown in the figure, and <code>GridPropertyEditor</code> components both use property descriptors for the information they need to display and edit properties.
+
+[[images/PropertyEditor.jpg]]
+
+ATF extends its abstract class <code>Sce.Atf.Dom.PropertyDescriptor</code> to define property descriptors for these items:
+
+* Attributes: <code>DomNode</code> attributes map directly to properties. The <code>AttributePropertyDescriptor</code> class defines attribute descriptors.
+* Child nodes. A <code>DomNode</code> can have child nodes, and these nodes can be associated with property descriptors in the <code>ChildPropertyDescriptor</code> class.
+* Child attributes: Child attributes are the same as regular attributes, but are defined on a child node and include the child metadata <code>ChildInfo</code>. The <code>ChildAttributePropertyDescriptor</code> class defines these descriptors.
+
+<code>AttributePropertyDescriptor</code> is the most commonly used of the three. <code>ChildAttributePropertyDescriptor</code> is used in certain circumstances; for an example, see [[DOM Property Descriptors#wiki-Specifying_Property_Descriptors_in_Constructors|Specifying Property Descriptors in Constructors]]. <code>ChildPropertyDescriptor</code> is rarely used.
+
+You can create DOM property descriptors in two ways:
+
+* Construct the descriptors, usually in the schema loader, after the schema is loaded. For details, see [[DOM Property Descriptors#wiki-Specifying_Property_Descriptors_in_Constructors|Specifying Property Descriptors in Constructors]].
+* Add annotations to the XML Schema type definition file. For information on creating these annotations, see [[DOM Property Descriptors#wiki-Specifying_Property_Descriptors_in_Annotations|Specifying Property Descriptors in Annotations]].
+
+
+== Specifying Property Descriptors in Constructors ==
+
+Applications can specify property descriptors by constructing them, typically in the schema loader's <code>OnSchemaSetLoaded()</code> method. For example, the [[ATF DOM Tree Editor Sample]] defines descriptors for the attributes "AnimationTransform" and "AnimalKinds" of "UIAnimationType" in this way:
+
+```csharp
+UISchema.UIAnimationType.Type.SetTag(
+    new PropertyDescriptorCollection(
+        new PropertyDescriptor[] {
+        new AttributePropertyDescriptor(
+            Localizer.Localize("Animation transform"),
+            UISchema.UIAnimationType.AnimationTransformAttribute,
+            null,
+            Localizer.Localize("Animation transform"),
+            false,
+            new NumericMatrixEditor(typeof(float), 3, 3)),
+        new AttributePropertyDescriptor(
+            Localizer.Localize("Animal kinds"),
+            UISchema.UIAnimationType.AnimalKindsAttribute,
+            null,
+            Localizer.Localize("Kinds of animal to animate"),
+            false,
+            new CollectionEditor()),
+    }));
+```
+
+The property descriptor <code>AttributePropertyDescriptor</code> is used here, because "AnimationTransform" and "AnimalKinds" are attributes of "UIAnimationType". As a result, the <code>PropertyEditor</code> component displays properties for these attributes when a "UIAnimationType" object type is selected.
+
+There are several forms of the constructor for <code>AttributePropertyDescriptor</code>, and these forms specify various information about the attribute, such as its name in the property editor and the type of value editor to use for the attribute. For more details on using <code>AttributePropertyDescriptor</code> in the [[ATF Simple DOM Editor Sample]], see [[Property Descriptors#wiki-Using_the_DOM|Using the DOM]].
+
+Note that property descriptors are added to the <code>UISchema.UIAnimationType.Type</code> <code>DomNodeType</code> object with the <code>NamedMetadata.SetTag()</code> method. For more information on this and related methods, see [[Using DOM Metadata for Palettes and Other Items#wiki-NamedMetadata_Tag_Methods|NamedMetadata Tag Methods]].
+
+You can also define property descriptors on attributes for types of objects that are children of nodes, but you use <code>ChildAttributePropertyDescriptor</code> instead. For a description of how the [[ATF DOM Tree Editor Sample]] does this, see [[DOM Tree Editor Programming Discussion#wiki-Type_Tag_Property_Descriptors|Type Tag Property Descriptors]].
+
+
+== Specifying Property Descriptors in Annotations ==
+
+You can also define property descriptors in annotations in the XML Schema using the <code><xs:annotation></code> and <code><xs:appinfo></code> tags. The advantage of doing this over specifying property descriptors in constructors is that all the type's information is in one place. Changing annotations doesn't require rebuilding the application either.
+
+Here's an example from the [[ATF Timeline Editor Sample]]'s <code>timeline.xsd</code> type definition file:
+
+```xml
+<xs:complexType name="eventType">
+  <xs:annotation>
+    <xs:appinfo>
+      <scea.dom.editors.attribute name="start" displayName="Start" description="Start Time" />
+      <scea.dom.editors.attribute name="description" displayName="Description" description="Event description" />
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:attribute name="start" type="xs:float"/>
+  <xs:attribute name="description" type="xs:string"/>
+</xs:complexType>
+```
+
+These annotations create property descriptors for the "start" and "description" attributes. Note that annotations are specified ''in addition'' to the attributes' definitions in <code><xs:attribute></code> tags at the end.
+
+Using annotations requires special support from the schema loader to parse the annotations, typically in the <code>XmlSchemaTypeLoader.ParseAnnotations()</code> method. For a detailed description of how the [[ATF Timeline Editor Sample]] supports annotations, see [[Timeline Editor Programming Discussion#wiki-XML_Schema_Annotations|XML Schema Annotations]].
+
+=== Other Uses of Annotations ===
+
+You can define your own types of annotations for whatever additional information you want to add to a type. You would also need to add support for this type of annotation, usually by overriding <code>XmlSchemaTypeLoader.ParseAnnotations()</code>.
+
+For example, the [[ATF Timeline Editor Sample]]'s <code>timeline.xsd</code> type definition file has a "scea.dom.editors" annotation for "groupType":
+
+```xml
+<xs:complexType name="groupType">
+  <xs:annotation>
+    <xs:appinfo>
+      <scea.dom.editors menuText="Group" description="Group" image="TimelineEditorSample.Resources.group.png" category="Timelines" />
+      <scea.dom.editors.attribute name="name" displayName="Name" description="Name" />
+      <scea.dom.editors.attribute name="expanded" displayName="Expanded" description="Whether Group is Expanded" />
+    </xs:appinfo>
+  </xs:annotation>
+  ...
+```
+
+Timeline Editor overrides <code>XmlSchemaTypeLoader.ParseAnnotations()</code>, and this override method gets information from the annotation to create palette items. Note that this annotation applies to the entire type &mdash; not an attribute of the type. For details on how it handles this annotation, see [[Timeline Editor Programming Discussion#wiki-Annotation_Parsing|Annotation Parsing]] in [[Timeline Editor Programming Discussion]].
+
+
+== Topics in this section ==
+* [[What is the DOM For?]]
+* [[It All Starts With Data]]
+* [[DomNodes and DOM Metadata Classes]]
+* [[Type Loaders]]
+* [[DOM Adapters]]
+* '''[[DOM Property Descriptors]]'''
+* [[Using DOM Metadata for Palettes and Other Items]]
+* [[DOM Persistence]]
+* [[DOM Debugging]]
+* [[DOM Use in Simple DOM Editor]]

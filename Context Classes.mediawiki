@@ -1,0 +1,144 @@
+__TOC__
+
+Several classes implement services for a context. Most, but not all, implement one or more of the context interfaces described in [[Context Interfaces]]. Another section discusses [[Context Related Classes]], which use context interfaces in their operation.
+
+Note that many of these classes are DOM adapters. The samples often define these adapters for their data model's types.
+
+Because <code>Sce.Atf.Dom.EditingContext</code> is widely used in the samples, it merits special mention.
+
+
+
+== Context Classes ==
+
+This table describes classes that provide services for a context.
+
+{|
+! style="text-align:left;"| Context Class 
+! Description 
+! DOM <br/>Adapter? 
+! Context Interfaces Implemented 
+! Used in 
+|-
+| <code>BitmapContext</code> 
+| Rendering context for OpenGL for creating bitmaps. 
+| No 
+| 
+| <code>ThumbnailGenerator</code> class 
+|-
+| <code>CircuitEditingContext</code> 
+| Class that defines a circuit editing context. Each context represents a circuit, with a history, selection, and editing capabilities. There may be multiple contexts within a single circuit document, because each sub-circuit has its own editing context. The class has a default implementation of <code>IInstancingContext</code> if no other <br/><code>IInstancingContext</code> adapters are associated with the <code>DomNode</code>. Derives from <code>EditingContext</code>. 
+| Yes 
+| <code>IEnumerableContext</code>, <code>INamingContext</code>, <code>IInstancingContext</code>, <code>IObservableContext</code>, <code>IColoringContext</code> 
+| <code>CircuitControlRegistry</code>, <code>GroupingCommands</code> components 
+|-
+| <code>EditingContext</code> 
+| A general editing context, which is a history context with a selection, providing a basic, self-contained editing context. There may be multiple <code>EditingContext</code>s in a document. Derives from <code>HistoryContext</code>. 
+| Yes 
+| <code>ISelectionContext</code> 
+| Various samples, including [[ATF DOM Tree Editor Sample]], [[ATF Simple DOM Editor Sample]], [[ATF State Chart Editor Sample]], [[ATF Timeline Editor Sample]]. For a further discussion, see [[Context Classes#wiki-Sce.Atf.Dom.EditingContext_Class
+|Sce.Atf.Dom.EditingContext Class]]. 
+|-
+| <code>GlobalHistoryContext</code> 
+| Adapter that implements a single global history on a DOM tree containing multiple local <code>HistoryContext</code>s. The adapter tracks all other <code>HistoryContext</code>s in the subtree rooted at a <code>DomNode</code> and passes their transactions to the global <code>HistoryContext</code>, which must be on the same <code>DomNode</code> as this adapter. 
+| Yes 
+| 
+| <code>EditingContext</code> class 
+|-
+| <code>HistoryContext</code> 
+| Adapter that adds history to a <code>TransactionContext</code>. If the adapter can adapt the <code>DomNode</code> to an <code>ISelectionContext</code>, the history includes selection changes. Derives from <code>TransactionContext</code>. 
+| Yes 
+| <code>IHistoryContext</code> 
+| <code>EditingContext</code>, <code>GlobalHistoryContext</code> classes 
+|-
+| <code>LayeringContext</code> 
+| Context for <code>LayerLister</code> component (or other component implementing <code>ILayeringContext</code>). This context has its own independent selection, but uses the main context's <code>HistoryContext</code> for undo/redo operations. <code>IInstancingContext</code> and <code>IHierarchicalInsertionContext</code> implementations control drag/drop and copy/paste operations within the <code>LayerLister</code> (internal), pastes/drops to the <code>LayerLister</code> and drag/copies from the <code>LayerLister</code> (external). The <code>IObservableContext</code> implementation notifies the <code>LayerLister</code>'s <code>TreeControl</code> when a change occurs that requires an update of one or more tree nodes. Derives from <code>SelectionContext</code>. For more information on instancing contexts, see [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]. 
+| Yes 
+| <code>ILayeringContext</code>, <code>IInstancingContext</code>, <code>IHierarchicalInsertionContext</code>, <code>IObservableContext</code>, <code>INamingContext</code> 
+| <code>LayeringCommands</code> component. [[ATF Circuit Editor Sample]] 
+|-
+| <code>MultipleHistoryContext</code> 
+| Adapter that observes a <code>DomNode</code> subtree and synchronizes multiple history contexts by setting the <code>IHistoryContext.Dirty</code> property to the same value for every context. The root DOM node must be adaptable to <code>IDocument</code>. 
+| Yes 
+| 
+| Used as a DOM adapter in several samples, including [[ATF Circuit Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF State Chart Editor Sample]] 
+|-
+| <code>PropertyEditingContext</code> 
+| Context in which properties can be edited, holding the selected items whose properties are to be edited. The context provides a way to get descriptors for properties being edited. The context performs property edits as logical commands for the undo/redo system. 
+| No 
+| <code>IPropertyEditingContext</code> 
+| <code>EmbeddedCollectionEditor</code>, <code>GridControl</code>, <code>PropertyGrid</code> classes 
+|-
+| <code>PropertyEditorControl</code>-<code>Context</code> 
+| Context for embedded property editing controls, which provides a safe, convenient interface for getting and setting values without worrying about the intricacies of property descriptors and transaction contexts. Is only constructed by <code>PropertyView</code>. 
+| No 
+| <code>ITypeDescriptorContext</code> 
+| <code>PropertyEditingControl</code> class. Also used by numerous value editors, such as <code>ArrayEditingControl</code>, <code>BoundedFloatEditor</code>, <code>UniformArrayEditor</code>. 
+|-
+| <code>PrototypingContext</code> 
+| Editing context for prototypes in the circuit document. This context is bound to the <code>PrototypeLister</code> component when a circuit document becomes the active context. This context implements instancing differently than the <code>CircuitContext</code>. It can insert modules and connections, converting them into prototypes. It can only copy and delete prototypes. Derives from <code>SelectionContext</code>. 
+| Yes 
+| <code>IPrototypingContext</code>, <code>IInstancingContext</code>, <code>IObservableContext</code>, <code>INamingContext</code> 
+| Used as DOM adapter in [[ATF Circuit Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF State Chart Editor Sample]] 
+|-
+| <code>SelectionContext</code> 
+| Adapts a DOM node to an <code>ISelectionContext</code>, using an <code>AdaptableSelection</code> object. \\ 
+| Yes 
+| <code>ISelectionContext</code> 
+| <code>LayeringContext</code>, <code>PrototypingContext</code>, <code>TemplatingContext</code> classes 
+|-
+| <code>SelectionPropertyEditing</code>-<code>Context</code> 
+| Class that supports property editing on any <code>ISelectionContext</code>. It implements <code>IObservableContext</code> by raising the <code>Reloaded</code> event when the selection changes. It only raises the <code>Reloaded</code> event (although it tries to do that efficiently using an <code>IValidationContext</code> interface) if the selection context can be converted to an <code>IValidationContext</code> interface. 
+| No 
+| <code>IPropertyEditingContext</code>, <code>IObservableContext</code> 
+| <code>GridPropertyEditor</code>, <code>PropertyEditingCommands</code>, <code>PropertyEditor</code> components. Numerous samples, such as [[ATF DOM Tree Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF Timeline Editor Sample]]. 
+|-
+| <code>TemplatingContext</code> 
+| Editing context for templates library. This context (or one implementing <code>ITemplatingContext</code>) is bound to the <code>TemplateLister</code> component when a circuit document becomes the active context. This context has its own independent selection. Derives from <code>SelectionContext</code>. 
+| Yes 
+| <code>ITemplatingContext</code>, <code>IInstancingContext</code>, <code>IObservableContext</code>, <code>INamingContext</code> 
+| <code>TemplatingCommands</code> component. [[ATF Circuit Editor Sample]] 
+|-
+| <code>TransactionContext</code> 
+| Adapts a DOM node to an <code>ITransactionContext</code>. \\ 
+| Yes 
+| <code>ITransactionContext</code>, <code>IValidationContext</code> 
+| <code>HistoryContext</code> class 
+|-
+| <code>TypeDescriptorContext</code> 
+| Lightweight implementation of <code>ITypeDescriptorContext</code> for convenient interaction with the <code>System.ComponentModel</code> framework. 
+| No 
+| <code>ITypeDescriptorContext</code> 
+| <code>PropertyEditingControl</code>, <code>PropertyGridView</code> classes. 
+|-
+| <code>ViewingContext</code> 
+| Provides viewing functions for a <code>Circuit</code> object. It holds a reference to the <code>AdaptableControl</code> for viewing the <code>Circuit</code> object. It updates the control's canvas bounds during validation. Derives from <code>Validator</code>. 
+| Yes 
+| <code>IViewingContext</code>, <code>ILayoutContext</code> 
+| <code>CircuitControlRegistry</code>, <code>GroupingCommands</code> components. [[ATF Circuit Editor Sample]] 
+|}
+
+
+
+
+== Sce.Atf.Dom.EditingContext Class ==
+
+This <code>EditingContext</code> is a generic editing context for applications and is a history context with a selection, providing a basic self-contained editing context. There may be multiple <code>EditingContext</code>s in an application. As a result of its utility and generality, <code>EditingContext</code> is used in several samples.
+
+<code>EditingContext</code> derives from <code>HistoryContext</code>, which derives from <code>TransactionContext</code>.
+
+<code>TransactionContext</code> implements both <code>ITransactionContext</code> and <code>IValidationContext</code>. <code>ITransactionContext</code> brackets changes to data between <code>Begin()</code>/<code>End()</code> transaction calls, which allow transactions to be monitored and cancelled, if necessary. As a complement, <code>IValidationContext</code> provides <code>Beginning</code>, <code>Cancelled</code>, <code>Ending</code>, and <code>Ended</code> events to allow transactions to be validated. <code>TransactionContext</code> provides transactions that can be undone.
+
+<code>HistoryContext</code> adds history to a <code>TransactionContext</code>, providing a history context for undo/redo operations. <code>HistoryContext</code> implements <code>IHistoryContext</code>, whose methods test if operations can be undone or redone, and also perform that operation. If the implementing class can adapt to an <code>ISelectionContext</code>, the history includes selection changes.
+
+<code>EditingContext</code> also implements <code>ISelectionContext</code> that provides the events, properties, and methods to support selection of some kind of item in the context.
+
+For more information on <code>IHistoryContext</code>, <code>ITransactionContext</code>, and <code>ISelectionContext</code>, see [[Context Interfaces]].
+
+
+== Topics in this section ==
+* [[What is a Context?]]
+* [[Context Registry]]
+* [[Context Interfaces]]
+* '''[[Context Classes]]'''
+* [[Context Related Classes]]
+* [[Implementing a Context Interface]]

@@ -1,0 +1,75 @@
+__TOC__
+
+Like the interfaces discussed in [[Timeline Interfaces]], these classes are UI-platform-agnostic and reside in the <code>Sce.Atf.Controls.Timelines</code> namespace and <code>Atf.Gui</code> assembly. These classes provide information needed for rendering and displaying timelines.
+
+
+== Timeline Constraint Classes ==
+
+<code>TimelineConstraints</code> is an abstract class with methods that test whether certain constraints on timeline objects are met. Various manipulators and the timeline control use these methods to determine whether a given change to an event or interval is valid or not. For instance, the time line control tests that a pasted interval does not overlap the other intervals in a track.
+
+* <code>bool IsStartValid(IEvent _event, ref float start)</code>: Test if a given start value would be valid for the given event. The <code>start</code> value is modified to make it valid. It is used by <code>D2dMoveManipulator</code>.
+* <code>bool IsLengthValid(IInterval interval, ref float length)</code>: Test if a given length would be valid for the given interval. The <code>length</code> value is modified to make it valid. It is used by <code>D2dMoveManipulator</code>.
+* <code>bool IsIntervalValid(IInterval interval, ref float start, ref float length, IInterval other)</code>: Test if the given interval would be valid if it shared a track with another given interval. The given <code>start</code> and <code>length</code> values are modified to make them valid, if necessary. However, modifications to the interval's <code>start</code> and <code>length</code> should not invalidate a previous such test against a different interval, during a paste operation, for example. It is used by <code>D2dMoveManipulator</code>, <code>D2dScaleManipulator</code>, and <code>D2dTimelineControl</code>.
+
+
+
+A <code>TimelineConstraints</code> object is a parameter for the <code>D2dTimelineControl</code> constructor.
+
+<code>DefaultTimelineConstraints</code> is ATF's default implementation of <code>TimelineConstraints</code>. It ensures that intervals don't overlap by either clipping the new interval or repositioning it to the right.
+
+
+== EventMovedEventArgs Class ==
+
+<code>EventMovedEventArgs</code> provides event arguments describing an event &mdash; interval, key, or marker &mdash; that moved in the timeline. The parameters indicate the event, and its new starting position and track.
+
+
+== Ghosting Information ==
+
+When timeline events move, they are "ghosted" to indicate they are being moved.
+
+The <code>GhostType</code> enumeration indicates the type of motion:
+
+* <code>Move</code>: moving.
+* <code>ResizeLeft</code>: resizing left.
+* <code>ResizeRight</code>: resizing right.
+
+<code>GhostInfo</code> provides information for drawing ghosted timeline objects. This object wraps object information: the ghosted object, its target to snap to, and its start, length, and bounds.
+
+The manipulators use <code>GhostType</code> and <code>GhostInfo</code> during their operation to display the right appearance for objects.
+
+
+== Hit Information ==
+
+Hit information tells what objects were hit during manipulation of a timeline.
+
+The <code>HitType</code> enumeration indicates the timeline object hit: key, marker, left or right resize part of an interval, and so on.
+
+Hit information is used by the manipulators as well as the <code>D2dTimelineControl</code> during pick operations.
+
+<code>HitRecord</code> encapsulates results of a hit testing operation and is created by manipulators. It contains the hit object and the <code>HitType</code>. It also contains the <code>TimelinePath</code> of the object. For more information, see [[General Timeline Classes#wiki-TimelinePath_Class|TimelinePath Class]].
+
+
+== Timeline Information Classes ==
+
+=== TimelinePath Class ===
+
+<code>TimelinePath</code> derives from <code>AdaptablePath</code>, which represents a path in a tree or graph with the capability of adapting the last element of the path (the <code>Last</code> property) to a requested type. A <code>TimelinePath</code> is a sequence of <code>ITimelineObject</code> objects that define its position in the timeline: group, track, and event. The class defines several + operators to concatenate paths.
+
+=== TimelineLayout Class ===
+
+<code>TimelineLayout</code> associates a timeline object's <code>TimelinePath</code> with a bounding rectangle in screen space. A timeline object can appear multiple times within a <code>D2dTimelineControl</code> due to referenced sub-documents, including the possibility of the same timeline sub-document being referenced multiple times.
+
+The class provides methods to add path-rectangle pairs, to obtain the rectangle for a given path, and to set a path's rectangle.
+
+=== TimelineReferenceOptions Class ===
+
+<code>TimelineReferenceOptions</code> contains options for <code>ITimelineReference</code> for user interfaces, and so on. Its <code>Expanded</code> property indicates whether or not the referenced timeline should have all its groups displayed on their own rows in the timeline control.
+
+
+
+
+== Topics in this section ==
+* [[What is a Timeline in ATF?]]
+* [[Timeline Interfaces]]
+* [[WinForms Timeline Renderers, Controls, and Manipulators]]
+* '''[[General Timeline Classes]]'''

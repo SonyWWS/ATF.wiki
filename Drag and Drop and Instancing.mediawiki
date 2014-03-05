@@ -1,0 +1,70 @@
+__TOC__
+
+You also use instancing with drag and drop editing, as well as with editing using menu items. Drag events are in the context of a control, so you define drag event handlers for the control.
+
+
+== Handling Dragging Events ==
+
+Create handlers for the <code>DragOver</code> and <code>DragDrop</code> events on the control in which items can be dropped. <code>DragOver</code> occurs when the the cursor is dragged over the control. <code>DragDrop</code> occurs when the mouse is released over the control after dragging.
+
+
+This handling is well illustrated in the [[ATF Simple DOM Editor Sample]], from which the subsequent code examples are taken. This editor creates lists of sequences. Sequences can have resources added to them by dragging a resource icon from a palette onto the '''Resources''' window's <code>ListView</code> control. The <code>ResourceListEditor</code> component creates this <code>ListView</code> control. This component also defines handlers on the <code>ListView</code> for the dragging events in its <code>IInitializable.Initialize()</code> method. For other programming details of instance handling in that sample, see [[Simple DOM Editor Programming Discussion#wiki-IInstancingContext_Interface|IInstancingContext Interface]].
+
+=== DragOver Event ===
+
+The drag over event indicates whether an insertion is possible:
+
+```cs
+private void resourcesListView_DragOver(object sender, DragEventArgs e)
+{
+    if (m_event != null)
+    {
+        EventContext context = m_event.Cast<EventContext>();
+        e.Effect = DragDropEffects.None;
+        if (context.CanInsert(e.Data))
+        {
+            e.Effect = DragDropEffects.Move;
+            ((Control)sender).Focus(); // Focus the list view; this will cause its context to become active
+        }
+    }
+}
+```
+
+The event argument is an instance of the <code>EventContext</code> class, which implements <code>IInstancingContext</code>. If <code>IInstancingContext.CanInsert()</code> indicates that insertion is possible, the cursor changes to show where the resource can be dropped. The <code>ListView</code> control is also activated.
+
+=== DragDrop Event ===
+
+The drag over event performs the resource insertion:
+
+```cs
+private void resourcesListView_DragDrop(object sender, DragEventArgs e)
+{
+    if (m_event != null)
+    {
+        IInstancingContext context = m_event.Cast<IInstancingContext>();
+        if (context.CanInsert(e.Data))
+        {
+            ITransactionContext transactionContext = context as ITransactionContext;
+            TransactionContexts.DoTransaction(transactionContext,
+                delegate
+                {
+                    context.Insert(e.Data);
+                },
+                Localizer.Localize("Drag and Drop"));
+
+            if (m_statusService != null)
+                m_statusService.ShowStatus(Localizer.Localize("Drag and Drop"));
+        }
+    }
+}
+```
+
+Similarly to the drag over event, this handler first checks that the insertion is possible. It adapts the event parameter to both an <code>IInstancingContext</code> and an <code>ITransactionContext</code>. <code>EventContext</code> derives from <code>EditingContext</code>, which ultimately implements <code>ITransactionContext</code> in one of its derived classes, <code>TransactionContext</code>. Similarly to the paste operation from a menu item, the insertion is done by calling <code>IInstancingContext.Insert()</code> inside a transaction using an <code>ITransactionContext</code> object.
+
+
+== Topics in this section ==
+* [[What is Instancing?]]
+* [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]
+* [[StandardEditCommands and Instancing]]
+* '''[[Drag and Drop and Instancing]]'''
+* [[Implementing Instancing]]

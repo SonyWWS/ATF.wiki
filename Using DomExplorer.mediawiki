@@ -1,0 +1,28 @@
+<code>DomExplorer</code>, in the <code>Sce.Atf.Dom namespace</code>, is a MEF component you can use to visualize the contents of a <code>DomNode</code> tree in a tree view. The [[ATF DOM Tree Editor Sample]] imports <code>DomExplorer</code>, whose window is shown in this figure:
+
+[[images/DomExplorer.jpg]]
+
+The left pane of DOM explorer shows a tree view of all the nodes in the application data's <code>DomNode</code> tree. <code>DomNode</code>s are listed by name, taken from the <code>DomNodeType.Name</code> property. All the node's DOM adapters are listed as its children, along with all the interfaces that node implements, in parentheses after the adapter name. For example, the "Package" node has two adapters:
+
+* <code>UIPackage</code>, the primary DOM adapter for this node.
+* <code>CustomTypeDescriptorNodeAdapter</code>, a DOM adapter added to all nodes to manage property descriptors.
+
+In addition to these adapters, the "Package" node contains a "Form" child node (with its corresponding <code>UIForm</code> and <code>CustomTypeDescriptorNodeAdapter</code> adapters), which in turn contains a "Control" node (with <code>UISprite</code> and <code>CustomTypeDescriptorNodeAdapter</code> adapters).
+
+The right pane of DOM explorer contains a property editor that enables you to view the <code>DomNode</code> type's attributes and their types, if any. The property grid is for information only; you cannot edit attribute values. In the figure, the selected "Transform" node has three attributes: "Rotate", "Scale", and "Translate", all arrays of type <code>Single</code>.
+
+To learn more about the DOM Tree Editor sample and its DOM adapters, see [[DOM Tree Editor Programming Discussion]].
+
+You can add DOM Explorer to an application by adding the <code>DomExplorer</code> component to the <code>TypeCatalog</code> of the application, as you would any other MEF component.
+
+
+
+== Topics in this section ==
+* [[Debugging the DOM with Visual Studio]]
+* [[Visual Studio Debugger Display Attributes and Other Features]]
+* '''[[Using DomExplorer]]'''
+* [[Using the DomRecorder Component]]
+* [[General ATF Scripting Support]]
+* [[Scripting Applications with Python]]
+* [[ATF Test Code]]
+* [[Writing Python Scripts for ATF Applications]]

@@ -1,0 +1,17 @@
+''Adaptation'' is the process of allowing an object of one type to behave like another type. In particular, this means allowing the object to use the API of another type: methods, properties, and events. You can think of adaptation as dynamic casting.
+
+An ''adapter'' for an object <code>A</code> to type <code>T</code> is an object that has all the capability and data of <code>A</code> and also behaves like an object of type <code>T</code>. In this case, <code>A</code> would be the ''adaptee'' of the adapter. An object can be its own adapter.
+
+Adapters implement the <code>IAdapter</code> interface. Adaptees implement the <code>IAdaptable</code> interface, which obtains an adapter to a given type.
+
+Adaptation is a powerful tool used widely in ATF. Adaptation gives you the ability to extend the behavior of objects without using inheritance. To add new functionality to an object's class, you don't need to make it implement an interface or derive from another class: simply add an adapter with the new capabilities.
+
+''DOM adapters'' are one of the most important kinds of adapters. For more information, see the [[''ATF Programmer’s Guide: Document Object Model (DOM)''|ATF Documentation^ATF_DOM-Programmer_Guide.pdf]].
+
+You can also use adaptation with controls. <code>AdaptableControl</code>, and its Direct2D version <code>D2dAdaptableControl</code>, are base controls that can take ''control adapters''. Classes that derive from <code>ControlAdapter</code> add new functions to controls without changing the controls. ATF has a large set of <code>ControlAdapter</code> classes, and you can create your own by deriving from <code>ControlAdapter</code> or one of its ancestors.
+
+The Adaptation Framework’s interfaces and classes are in two namespaces:
+
+* <code>Sce.Atf.Adaptation</code>: contains general interfaces and classes.
+* <code>Sce.Atf.Controls.Adaptable</code>: has the interfaces and classes for control adapters.
+

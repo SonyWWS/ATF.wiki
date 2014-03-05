@@ -1,0 +1,63 @@
+__TOC__
+
+
+== ATF Folder Structure ==
+
+You need several folders and a file in the <code>wws_atf</code> folder of the ATF distribution to build samples or an ATF application:
+
+* <code>Framework</code>: folders of source files for each assembly in ATF.
+* <code>Samples</code>: the samples, one folder for each sample containing all the sample's source and other files.
+* <code>ThirdParty</code>: third party DLLs and other files ATF uses.
+* <code>wws_atf.component</code>: a file needed to build an ATF application.
+* <code>DevTools\DomGen</code>: a utility for generating schema stub classes.
+
+It is simplest to maintain this folder structure for your application. You do not need all the files in each folder; what you need depends on your application's requirements.
+
+
+== Copy Sample ==
+
+Make a copy of the project folder for the sample you are going to be working from, <code>SimpleDomEditor</code>, in this case. There are several ways to do this.
+
+One way is to simply copy the folder for the sample and leave the copy in the <code>Samples</code> folder. All the other folders and files are then available.
+
+You can also replicate the folder structure of the ATF distribution for your new application project. Create a new folder for your project(s), say <code>Projects</code>; create <code>Framework</code> and <code>ThirdParty</code> folders in <code>Projects</code>; copy the <code>wws_atf.component</code> file into <code>Projects</code>, too. Create a folder in <code>Projects</code> for your projects, analogous to the <code>Samples</code> folder, say <code>ATF Applications</code>. Make a copy of the <code>Samples/SimpleDomEditor</code> folder, rename it "LandscapeGuide", and place it in <code>ATF Applications</code>. This is the approach taken here.
+
+== Copy Needed Files ==
+
+Determine what assemblies are used by the chosen sample project. For <code>SimpleDomEditor</code>, these are:
+
+* <code>Atf.Core</code>
+* <code>Atf.Gui</code>
+* <code>Atf.Gui.WinForms</code>
+* <code>Atf.IronPython</code>
+
+You can determine the needed assemblies by opening the Samples' Solution file, <code>Samples.vs2010.sln</code>, and going to the Solution's '''Property Pages'''. In '''Common Properties > Project Dependencies''', select the desired project. The '''Depends on''' panel has the assemblies checked that you need. There is one folder in <code>Framework</code> for each assembly; copy the assembly folders needed to your <code>Framework</code> folder.
+
+You may change these assemblies later as needed, based on what code you add or remove.
+
+Next, determine the third party files needed. For <code>SimpleDomEditor</code>, these are:
+
+* <code>Bespoke</code>
+* <code>DockPanelSuite</code>
+* <code>IronPython</code>
+* <code>MEF</code>
+* <code>SharpDX</code>
+* <code>Wws.LiveConnect</code>
+
+The simplest way to find what's needed is to try building. Error messages indicate what's missing.
+
+Copy the <code>Samples.vs2010.sln</code> file to your <code>ATF Applications</code> folder.
+
+== Build and Run Sample ==
+
+To verify that you have copied everything you need, open the <code>.sln</code> file and build <code>SimpleDomEditor</code>. If it fails to build, examine the error messages and make the appropriate fixes. For instance, you might need some third party software that you have not copied into the <code>ThirdParty</code> folder. Make the changes needed until you successfully build. Next, run <code>SimpleDomEditor</code> and verify it's working, making changes until it operates properly.
+
+
+== Topics in this section ==
+* [[Choose ATF Sample to Base Application On]]
+* '''[[Copy ATF Sample and Run It]]'''
+* [[Start Customizing Your Application Software]]
+* [[Define Your Application's New Data Model]]
+* [[Modify Your Application's Existing Software]]
+* [[Add New Code and Parts to Your Application]]
+* [[Build, Run, and Debug Your Application]]

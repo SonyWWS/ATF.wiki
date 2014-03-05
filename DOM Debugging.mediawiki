@@ -1,0 +1,23 @@
+''While debugging, you can view'' <code>{''}DomNode{''</code>} ''data and events using ATF tools.''
+
+ATF provides a variety of facilities to make it easier to debug the DOM:
+
+* [[Debugging the DOM with Visual Studio]]: ATF defines helper private classes in <code>DomNode</code> to make it easier to view a <code>DomNode</code>'s internal data. This topic shows how to get <code>DomNode</code> information to help you when debugging the DOM in Visual Studio.
+* [[Using DomExplorer]]: The <code>DomExplorer</code> component allows you to visualize the contents of a <code>DomNode</code> tree in a tree view.
+* [[Using the DomRecorder Component]]: This component records DOM events on the active context and displays them in a list in a window. This topic discusses the DOM events recorded and shows an example.
+
+These topics are a part of the section [Development, Debugging, and Testing], which describes ATF debugging in general.
+
+
+
+== Topics in this section ==
+* [[What is the DOM For?]]
+* [[It All Starts With Data]]
+* [[DomNodes and DOM Metadata Classes]]
+* [[Type Loaders]]
+* [[DOM Adapters]]
+* [[DOM Property Descriptors]]
+* [[Using DOM Metadata for Palettes and Other Items]]
+* [[DOM Persistence]]
+* '''[[DOM Debugging]]'''
+* [[DOM Use in Simple DOM Editor]]

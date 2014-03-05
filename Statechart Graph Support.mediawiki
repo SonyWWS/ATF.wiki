@@ -1,0 +1,111 @@
+__TOC__
+
+
+Statecharts, or state transition diagrams, show states and transitions between them in a state machine. A child state machine can be embedded inside a state. Statecharts are illustrated in the [[ATF State Chart Editor Sample]].
+
+A statechart, like a circuit, specializes a graph. The general graph interface
+
+```csharp
+IGraph<IGraphNode, IGraphEdge<IGraphNode, IEdgeRoute>, IEdgeRoute>
+```
+
+becomes this for a statechart:
+
+```csharp
+IGraph<IState, IGraphEdge<IState, BoundaryRoute>, BoundaryRoute>
+```
+
+The distinguishing items for a statechart are:
+
+* <code>IState</code>: Interface for states in state-transition diagrams. For details, see [[Statechart Graph Support#wiki-IState_Interface|IState Interface]].
+* <code>BoundaryRoute</code>: Edge route for statecharts. For more information, see [[Statechart Graph Support#wiki-BoundaryRoute_Class|BoundaryRoute Class]].
+
+
+
+== Atf.Gui Assembly Graph Support ==
+
+Most statechart classes and all the interfaces are in this assembly.
+
+
+
+=== Statechart Interfaces ===
+
+Statecharts can have regular states and pseudo-states. Pseudo-states provide information about actual states.
+
+==== IComplexState Interface ====
+
+<code>IState</code> is the interface for states in statechart diagrams that are non-pseudo-states. Its property:
+
+* <code>Text</code>: Get the state's interior text.
+
+<code>IState</code> implements <code>IHierarchicalGraphNode</code>, the interface for hierarchical nodes in a graph, which contain sub-nodes.
+
+
+
+==== IState Interface ====
+
+<code>IState</code> is the general interface for states in state-transition diagrams, and covers both states and pseudo-states. Its properties are:
+
+* <code>Type</code>: Get the state type, a <code>StateType</code> enumeration. For further details, see [[Statechart Graph Support#wiki-StateType_Enumeration|StateType Enumeration]].
+* <code>Indicators</code>: Get the visual indicators on the state, a <code>StateIndicators</code> enumeration. For more information, see [[Statechart Graph Support#wiki-StateIndicators_Enumeration|StateIndicators Enumeration]].
+
+In addition, <code>IState</code> implements <code>IGraphNode</code>, the interface for a node in a graph. For more details, see [[ATF Graph Interfaces#wiki-IGraphNode_Interface|IGraphNode Interface]].
+
+
+
+=== BoundaryRoute Class ===
+
+<code>BoundaryRoute</code> is an <code>IEdgeRoute</code> implementer for transitions between states. It is distinguished by its <code>Position</code> <code>float</code> property, which indicates the route position on the perimeter of a state. Its range is \[0..4\[, and it starts and ends at the top-left, going in a clockwise direction. The range from 0 to 1 is on the right side, from 1 to 2 on the bottom, and so on.
+
+=== Statechart Enumerations ===
+
+Two enumerations provide state information.
+
+
+
+==== StateIndicators Enumeration ====
+
+<code>StateIndicators</code> values enumerate visual indicators for state transition diagrams:
+
+* <code>Breakpoint</code>: Display a breakpoint indicator on a state.
+* <code>Active</code>:  Display an "active" indicator on a state.
+
+
+
+==== StateType Enumeration ====
+
+<code>StateType</code> identifies the kind of state or pseudostate, which marks or points to states.
+
+* <code>Normal</code>: A normal state.
+* <code>Start</code>: The start pseudostate, which points to the first state that is active when the state machine starts running.
+* <code>Final</code>: The final pseudostate, which is the last state that a state machine can be in.
+* <code>ShallowHistory</code>: The shallow history pseudostate.
+* <code>DeepHistory</code>: The deep history pseudostate.
+* <code>Conditional</code>: A conditional pseudostate, which indicates a state with conditions to reduce the number of transitions.
+
+History determines which states become active in a destination state's child state machines when the transition is taken to this destination. For a discussion of how history works in the StateMachine application built from ATF, see [[State Machine History|http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/State+Machine+History]].
+
+
+== Atf.Gui.Winforms Assembly Graph Support ==
+
+This assembly contains the rendering class for statecharts.
+
+=== D2dStatechartRenderer Class ===
+
+<code>D2dStatechartRenderer</code> is the class to handle rendering and hit testing on statechart graphs. It is analogous to the <code>D2dCircuitRenderer</code> that specializes in rendering circuit graphs. <code>D2dStatechartRenderer</code> draws graph nodes as states, and edges as transitions.
+
+<code>D2dStatechartRenderer</code> derives from <code>D2dGraphRenderer</code>, which is described in [[General Graph Support#wiki-D2dGraphRenderer_Class|D2dGraphRenderer Class]]. <code>D2dStatechartRenderer</code> overrides <code>D2dGraphRenderer</code>'s <code>Draw()</code> methods using Direct2D (<code>D2dGraphics</code> class) to draw the statechart. It also overrides the <code>Pick()</code> methods.
+
+<code>D2dStatechartRenderer</code> requires a <code>D2dDiagramTheme</code> in its constructor to specify the rendering theme. For a description of its use in the [[ATF Fsm Editor Sample]], see [[FSM Editor Programming Discussion#wiki-Document_Client|Document Client]] in [[FSM Editor Programming Discussion]].
+
+Like the other rendering classes, <code>D2dStatechartRenderer</code> works with an adapter. For example, the [[ATF State Chart Editor Sample]] defines its own private class <code>StatechartGraphAdapter</code> derived from <code>D2dGraphAdapter</code> that takes a <code>D2dStatechartRenderer</code> in its constructor. Both <code>D2dGraphNodeEditAdapter</code> and <code>D2dGraphEdgeEditAdapter</code> also require a renderer, which can be a <code>D2dStatechartRenderer</code>. The [[ATF State Chart Editor Sample]] shows using a <code>D2dStatechartRenderer</code> with its <code>StatechartGraphAdapter</code> adapter for drawing statecharts, as well as with the adapters <code>D2dGraphNodeEditAdapter</code> and <code>D2dGraphEdgeEditAdapter</code>.
+
+
+== Topics in this section ==
+* [[What is a Graph in ATF?]]
+* [[Graph Data Model]]
+* [[Types of Graphs]]
+* [[ATF Graph Interfaces]]
+* [[General Graph Support]]
+* [[Circuit Graph Support]]
+* '''[[Statechart Graph Support]]'''

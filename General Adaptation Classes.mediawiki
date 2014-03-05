@@ -1,0 +1,280 @@
+__TOC__
+
+
+The namespace <code>Sce.Atf.Adaptation</code> offers several classes fundamental to adaptation.
+
+
+
+== Adapters Class ==
+
+<code>Adapters</code> provides the key adaptation methods that actually provide adapters. <code>Adapters</code> provides these methods as extension methods. Note that these extension methods are on <code>object</code>, so they apply to ''any'' object. Simply adding <code>using Sce.Atf.Adaptation;</code> to a class file makes these extension methods available.
+
+=== As() Methods ===
+
+Examining the <code>As()</code> method in detail illuminates how adaptation works. Here's the entire method:
+
+
+
+```csharp
+public static object As(this object reference, Type type)
+{
+    if (reference == null)
+        return null;
+
+    if (type == null)
+        throw new ArgumentNullException("type");
+
+    // is the adapted object compatible?
+    if (type.IsAssignableFrom(reference.GetType()))
+        return reference;
+
+    // try to get an adapter
+    var adaptable = reference as IAdaptable;
+    if (adaptable != null)
+    {
+        object adapter = adaptable.GetAdapter(type);
+        if (adapter != null)
+            return adapter;
+    }
+
+    return null;
+}
+```
+
+After the parameter checks, the method calls <code>type.IsAssignableFrom(reference.GetType())</code> to determine whether an object of the given <code>type</code> is assignable from an object of the type of <code>reference</code>. The comments on <code>public virtual bool IsAssignableFrom(Type c)</code> say it returns true if any of these are true:
+
+* <code>c</code> and the current <code>Type</code> (of the object on which <code>IsAssignableFrom()</code> is invoked) represent the same type.
+* The current <code>Type</code> is in the inheritance hierarchy of <code>c</code>.
+* The current <code>Type</code> is an interface that <code>c</code> implements.
+* <code>c</code> is a generic type parameter and the current <code>Type</code> represents one of the constraints of <code>c</code>.
+
+The method returns <code>false</code> if none of these conditions are true or <code>c</code> is <code>null</code>. These conditions spell out the type compatibility for the assignment.
+
+When <code>IsAssignableFrom()</code> is true, the object <code>reference</code> itself is returned. The object serves as its own adapter, because it can do whatever an object of <code>type</code> can do. In other words, it can be cast as <code>type</code>.
+
+If casting is not possible, the method then tries to get an adapter for <code>reference</code>. It can only do this when <code>reference</code> implements <code>IAdaptable</code>, so <code>GetAdapter()</code> can be invoked on <code>reference</code> to get an adapter to return. Failing this, <code>As()</code> returns <code>null</code> to indicate no adapter is available.
+
+The method <code>As<T>(this object reference)</code> works similarly:
+
+```csharp
+public static T As<T>(this object reference)
+    where T : class
+{
+    if (reference == null)
+        return null;
+
+    // try a normal cast
+    var converted = reference as T;
+
+    // if that fails, try to get an adapter
+    if (converted == null)
+    {
+        var adaptable = reference as IAdaptable;
+        if (adaptable != null)
+            converted = adaptable.GetAdapter(typeof(T)) as T;
+    }
+
+    return converted;
+}
+```
+
+After parameter checks, the method tries the cast <code>var converted = reference as T;</code>. If that fails, it attempts to get an adapter. Again, this requires that <code>reference</code> implement <code>IAdaptable</code>.
+
+The method <code>As<T>(this IAdaptable adaptable)</code> is almost the same.
+
+Note that the <code>As()</code> methods always return an object of the type requested, or a type that is assignable from that type.
+
+=== Cast() Methods ===
+
+The <code>Cast()</code> methods are almost the same as their <code>As()</code> counterparts, returning an adapter, and are implemented by calling <code>As()</code> methods. The only difference is that if no adapter is found, they raise an exception instead of returning <code>null</code>.
+
+Like <code>As()</code> methods, <code>Cast()</code> methods always return an object of the type requested, or a type that is assignable from that type.
+
+=== Is() Methods ===
+
+<code>Is()</code> methods simply determine whether an adapter is available. The are implemented by calling the appropriate <code>As()</code> method.
+
+=== IEnumerable Adaption Methods ===
+
+Some methods in <code>Adapters</code> work on an <code>IEnumerable</code> of adapters in a variety of ways:
+
+* <code>IEnumerable<object> AsAll(this object reference, Type type)</code>: Get all adapters that can convert a reference to the given type.
+* <code>IEnumerable<T> AsAll<T>(this object reference)</code>: Get all adapters that can convert a reference to the given type <code>T</code>.
+* <code>IEnumerable<T> AsAll<T>(this IDecoratable decoratable)</code>: Get an enumeration of all adapters that can convert a reference to the given type.
+* <code>IEnumerable<object> AsIEnumerable(this IEnumerable enumerable, Type type)</code>: Get an adapter that converts an enumerable to an enumerable of another type.
+* <code>IEnumerable<T> AsIEnumerable<T>(this IEnumerable enumerable)</code>: Return an enumeration for an adapter that converts an enumerable to an enumerable of another type <code>T</code>.
+* <code>bool Any(this IEnumerable enumerable, Type type)</code>: Returns whether any of the items in the enumerable are adaptable to the given type.
+* <code>bool Any<T>(this IEnumerable enumerable)</code>: Return whether any of the items in the enumerable are adaptable to the given type <code>T</code>.
+* <code>bool All(this IEnumerable enumerable, Type type)</code>: Return whether all of the items in the enumerable are adaptable to the given type.
+* <code>bool All<T>(this IEnumerable enumerable)</code>: Return whether all of the items in the enumerable are adaptable to the given type <code>T</code>.
+
+
+
+== Using Adaptation Methods ==
+
+The adaptation methods in <code>Adapters</code> are widely used in ATF, especially for the ATF DOM. It is very common to use the <code>As<>T()</code> and <code>Cast<>T()</code> methods to cast a <code>DomNode</code> to another type for which it has a DOM adapter. The DOM adapter class implements the adaptation interfaces:
+
+```csharp
+public abstract class DomNodeAdapter : IAdapter, IAdaptable, IDecoratable
+```
+
+The adaptation process in the DOM follows this sequence:
+
+# A type is defined, typically in a type definition file. The ATF DOM provides excellent support for type definitions in the XML Schema Definition (XSD) language.
+# The XML schema is loaded, if one is used.
+# A DOM adapter is defined for types whose data is represented by a <code>DomNode</code> in the application data.
+# The DOM adapter is initialized to its <code>DomNode</code> by calling any of the <code>Adapters</code> methods <code>As<>T()</code>, <code>Cast<>T()</code>, or <code>Is<>T()</code>. The returned value from <code>As<>T()</code> or <code>Cast<>T()</code> can then be used with the API of the DOM adapter and holds the application data of the <code>DomNode</code>, because it is still a <code>DomNode</code>.
+
+For example, the [[ATF Simple DOM No XML Editor Sample]] uses this line to treat a document as a context:
+
+```csharp
+EventSequenceContext context = Adapters.As<EventSequenceContext>(document);
+```
+
+<code>EventSequenceContext</code> is a DOM adapter derived from <code>EditingContext</code> that ultimately derives from <code>DomNodeAdapter</code>:
+
+```csharp
+EventSequenceContext : EditingContext
+```
+
+<code>EventSequenceContext</code> is also defined as a DOM adapter for the root type of the data, "eventSequenceType", which is also the type of the document:
+
+```csharp
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequenceContext>());
+```
+
+For details on using adaptation in the DOM, see the [[''ATF Programmer’s Guide: Document Object Model (DOM)''|ATF Documentation^ATF_DOM-Programmer_Guide.pdf]].
+
+== Adapter Class ==
+
+<code>Adapter</code> provides an example of an adapter and is used as an adapter a few places in ATF:
+
+```csharp
+public class Adapter : IAdapter, IAdaptable, IDecoratable
+```
+
+In addition to <code>IAdapter</code>, <code>Adapter</code> implements <code>IAdaptable</code> and <code>IDecoratable</code>. (This is more of a reminder than a requirement, because <code>IAdapter</code> implements both of these anyway.)
+
+The <code>Adaptee</code> property gets and sets the adaptee, that is, the object being adapted:
+
+```csharp
+public object Adaptee
+{
+    get { return m_adaptee; }
+    set
+    {
+        if (m_adaptee != value)
+        {
+            object oldAdaptee = m_adaptee;
+            m_adaptee = value;
+            OnAdapteeChanged(oldAdaptee);
+        }
+    }
+}
+```
+
+The <code>Adapter</code> class gets adapters using the methods in <code>Adapters</code>. For details on <code>Adapters</code> methods, see [[General Adaptation Classes#wiki-Adapters_Class|Adapters Class]].
+
+The casting methods (<code>As<>T()</code>, <code>Cast<>T()</code>, and <code>Is<>T()</code>) simply use the corresponding <code>Adapters</code> methods. For example, <code>As<T>()</code> calls <code>Adapters.As<T>()</code>:
+
+
+```csharp
+public T As<T>()
+    where T : class
+{
+    return Adapters.As<T>(this);
+}
+```
+
+The <code>GetAdapter()</code> method is more involved than the casting methods:
+
+```csharp
+public object GetAdapter(Type type)
+{
+    // see if this can adapt
+    object adapter = Adapt(type);
+
+    // if not, let the adaptee handle it
+    if (adapter == null)
+        adapter = m_adaptee.As(type);
+
+    return adapter;
+}
+```
+
+It first tries the <code>Adapt()</code> method to determine if the object itself can serve as an adapter:
+
+```csharp
+protected virtual object Adapt(Type type)
+{
+    // default is to return this if compatible with requested type
+    if (type.IsAssignableFrom(GetType()))
+        return this;
+
+    return null;
+}
+```
+
+<code>Adapt()</code> calls <code>type.IsAssignableFrom(GetType())</code> to determine whether an object of the given <code>type</code> is assignable from an object of the type of the <code>Adapter</code> object. When <code>IsAssignableFrom()</code> is true, <code>Adapt()</code> returns <code>this</code>, the object itself. <code>GetAdapter()</code> returns <code>this</code> in turn.
+
+If the object can't serve as its own adapter, <code>GetAdapter()</code> makes this assignment:
+
+```csharp
+adapter = m_adaptee.As(type);
+```
+
+<code>m_adaptee.As(type)</code> invokes <code>Adapters.As()</code> on the adaptee (the object being adapted) because:
+
+* <code>m_adaptee</code> holds the <code>Adaptee</code> property value.
+* <code>Adapters.As()</code> is an extension method on <code>object</code>.
+* <code>Adapter</code> is in the <code>Sce.Atf.Adaptation</code> namespace, same as <code>Adapters</code>.
+
+Here's another example, returning an <code>IEnumerable</code> of adapters:
+
+```csharp
+public IEnumerable<object> GetDecorators(Type type)
+{
+    // see if this can adapt
+    object adapter = Adapt(type);
+    if (adapter != null)
+        yield return adapter;
+
+    foreach (object obj in m_adaptee.AsAll(type))
+        yield return obj;
+}
+```
+
+
+== Classes On Collections ==
+
+Several <code>Sce.Atf.Adaptation</code> classes operate on collections:
+
+* <code>AdaptableActiveCollection</code>: Collection representing active items that uses adaptation on items implementing <code>IAdaptable</code> to convert them to other types. It's used by both the <code>ContextRegistry</code> and <code>DocumentRegistry</code> components.
+* <code>AdaptableCollection</code>: Wrap an <code>ICollection</code> of one type to implement <code>ICollection</code> adapted to another type.
+* <code>AdaptableList</code>: Wrap an <code>IList</code> of one type to implement <code>IList</code> adapted to another type.
+* <code>AdaptableSelection</code>: Collection representing a selection. It uses adaptation to convert to other types. It is used in <code>Sce.Atf.Dom.EditingContext</code> from which several samples derive editing contexts, as well as in <code>Sce.Atf.Dom.SelectionContext</code>.
+
+
+== AdapterCreator Class ==
+
+<code>AdapterCreator</code> implements <code>IAdapterCreator</code> and appears in all the samples that use the ATF DOM in a line like this:
+
+```csharp
+DomNodeType.BaseOfAllTypes.AddAdapterCreator(new AdapterCreator<CustomTypeDescriptorNodeAdapter>());
+```
+
+<code>AdapterCreator</code> is used here to make property editors show the attributes listed in the property descriptor definitions. For more information, see [[WinForms Application#wiki-Metadata-Driven_Property_Editing|Metadata-Driven Property Editing]].
+
+
+== AdaptablePath Class ==
+
+<code>AdaptablePath</code> represents a path in a tree or graph, such as a <code>DomNode</code> tree representing application data. <code>AdaptablePath</code> can adapt the last element of the path to a requested type. For example, DOM property descriptors (like <code>AttributePropertyDescriptor</code>) try to adapt an <code>AdaptablePath</code> object to a <code>DomNode</code>, and this succeeds if the last element of the path can be adapted to a <code>DomNode</code>. <code>AdaptablePath</code> is used in various classes that use paths in trees and lists.
+
+
+== Topics in this section ==
+* [[What is Adaptation?]]
+* [[General Adaptation Interfaces]]
+* '''[[General Adaptation Classes]]'''
+* [[Control Adapters]]
+* [[Other Adaptation Classes]]
+* [[Adapting to All Available Interfaces]]

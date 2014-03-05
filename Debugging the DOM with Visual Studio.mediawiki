@@ -1,0 +1,72 @@
+__TOC__
+
+The <code>DomNode</code> class has the <code>\_DebugInfo</code> property that gathers information about the node's contents and formats it so the information is easier to access. The illustration shows this property for a <code>DomNode</code>:
+
+[[images/Dom debugging 2.png]]
+
+Note that the value of the <code>DomNode</code> itself (<code>this</code>) shows a hash code along with the node's <code>DomNodeType</code>. Hash codes are the equivalent of unique IDs for the current debugging session; they are unique to the <code>AppDomain</code>, the application domain that is an isolated environment where applications execute.
+
+The <code>\_DebugInfo</code> property contains several categories of information, shown in the figure. You can also open nodes under <code>\_DebugInfo</code> in the debugger to get more information on the displayed data.
+
+
+== DomNode Event Listeners ==
+
+You can find out what objects subscribe to any of the six <code>DomNode</code> events listed under <code>\_DebugInfo</code>:
+
+* <code>AttributeChanged</code> under <code>AttributeChangedListeners</code>.
+* <code>AttributeChanging</code> under <code>AttributeChangingListeners</code>
+* <code>ChildInserted</code> under <code>ChildInsertedListeners</code>
+* <code>ChildInserting</code> under <code>ChildInsertingListeners</code>
+* <code>ChildRemoved</code> under <code>ChildRemovedListeners</code>
+* <code>ChildRemoving</code> under <code>ChildRemovingListeners</code>
+
+The Value column shows how many listeners there are for each event. Opening any of the listener nodes shows an array of all listeners, in the order in which they receive events. In the figure above, the opened <code>ChildInsertingListeners</code> node shows one listener, which is the DOM adapter <code>MasteringValidator</code>. Opening the listener node reveals the method called when the event occurs and the Target, which is the listener itself.
+
+
+== DomNode Attributes ==
+
+The <code>Attributes</code> node lists all the attributes' names and values:
+
+* <code>AttributeInfo</code>'s string value for the name.
+* <code>GetAttribute()</code>'s string value for the value.
+
+The open node under "Attributes" in the figure also shows the name and value. If there is no "local" value, the default value is displayed.
+
+
+== DomNode Children ==
+
+The <code>Children</code> node displays the <code>DomNode</code> children's names and values, if any:
+
+* <code>ChildInfo</code>'s string value for the name.
+* Child <code>DomNode</code>'s string value for the value.
+
+The open node in the figure also shows the name and value.
+
+== DomNode Extensions ==
+
+All extensions defined for the <code>DomNode</code>'s type are also listed, including their count, as shown in this figure:
+
+[[images/Dom debugging 3.png]]
+
+The value has three parts:
+
+* The extension name, which is nearly always a DOM adapter.
+* The HashCode of the <code>DomNode</code>.
+* The <code>DomNodeType</code> of the <code>DomNode</code>.
+
+
+== Enhancing Visual Studio ==
+
+The information under <code>\_DebugInfo</code> is provided by creating new classes in <code>DomNode</code> and marking these classes with special attributes. You can use these techniques to enhance the display of your own classes and data. For details, see [[Visual Studio Debugger Display Attributes and Other Features]].
+
+
+
+== Topics in this section ==
+* '''[[Debugging the DOM with Visual Studio]]'''
+* [[Visual Studio Debugger Display Attributes and Other Features]]
+* [[Using DomExplorer]]
+* [[Using the DomRecorder Component]]
+* [[General ATF Scripting Support]]
+* [[Scripting Applications with Python]]
+* [[ATF Test Code]]
+* [[Writing Python Scripts for ATF Applications]]

@@ -1,0 +1,271 @@
+__TOC__
+
+This section goes into detail on how adaptation works for a specific example. This case is for DOM adapters, which are widely used in ATF, and shows how an adapter can be obtained for any interface the DOM adapters implement. It also points out what you need to do to make adaptation work in this example, which represents a common case.
+
+== State Chart Editor Example ==
+
+The DOM adapter class <code>LockingValidator</code> in the [[ATF State Chart Editor Sample]] contains this line in its <code>OnNodeSet()</code> method:
+
+
+
+```csharp
+m_lockingContext = this.Cast<ILockingContext>(); // required ILockingContext
+```
+
+This code is attempting to get an adapter for <code>LockingValidator</code> to the interface <code>ILockingContext</code>. <code>LockingValidator</code> does not implement <code>ILockingContext</code>. How this cast works is what this section is about.
+
+
+== Adapting to Interfaces ==
+
+You can adapt a DOM adapter to ''all'' interfaces implemented by a set of DOM adapters by doing the following:
+
+* Define a set of DOM adapters for some type.
+* Call <code>AddAdapterCreator()</code> for that type.
+
+When you do this, you can adapt a <code>DomNode</code> defined for a type to ''any'' interface that ''any'' of the DOM adapters defined for that type implement.
+
+'''Note''': This technique is most useful when the type is the type of the root of the <code>DomNode</code> tree.
+
+
+=== AddAdapterCreator() Method ===
+
+Most samples have the following line, typically in their <code>Program.cs</code> file:
+
+```csharp
+// Enable metadata driven property editing for the DOM
+DomNodeType.BaseOfAllTypes.AddAdapterCreator(new AdapterCreator<CustomTypeDescriptorNodeAdapter>());
+```
+
+This call to <code>DomNodeType.AddAdapterCreator()</code> results in <code>AddAdapterCreator()</code> being called for every type in the application's data model. As a result, it creates a list of adapters for every type defined in the data model. In general, you should call <code>AddAdapterCreator()</code> for <code>DomNodeType.BaseOfAllTypes</code> like this example, rather than call it for individual types.
+
+<code>AddAdapterCreator()</code> is very simple:
+
+```csharp
+public void AddAdapterCreator(IAdapterCreator creator)
+{
+    if (m_extensions == null)
+        FreezeExtensions();
+
+    AddCreator(creator);
+}
+```
+
+The method <code>DomNodeType.AddCreator()</code> adds the adapter to a list:
+
+```csharp
+private void AddCreator(IAdapterCreator creator)
+{
+    if (m_adapterCreators == null)
+        m_adapterCreators = new List<IAdapterCreator>();
+
+    m_adapterCreators.Add(creator);
+}
+```
+
+<code>IAdapterCreator</code> is an interface for adapter creators and is implemented by <code>ExtensionAdapterCreator</code>, which serves as a wrapper for adapter creators, or, in this case, for adapters.
+
+When you call <code>DomNodeType.AddAdapterCreator()</code> as in the example shown, <code>AddCreator()</code> is called for every DOM adapter defined on the type, for every type. As a result, the field <code>m_adapterCreators</code> ends up containing all DOM adapters defined for that <code>DomNodeType</code>, for every <code>DomNodeType</code> in the application. In other words, these <code>m_adapterCreators</code>s (one for each <code>DomNodeType</code>) contain all the DOM adapters in the entire application.
+
+=== InitializeExtensions() Method ===
+
+It is also useful for applications to call <code>DomNode.InitializeExtensions()</code> after defining DOM adapters (also known as extensions). It is especially useful to do this for the root <code>DomNode</code> of the tree. A good time to do this is after opening a file and creating a <code>DomNode</code> tree from this application data.
+
+When you call <code>InitializeExtensions()</code>, the <code>OnNodeSet()</code> method is called for each DOM adapter defined on the type of <code>DomNode</code> that <code>InitializeExtensions()</code> was invoked on.
+
+Call <code>InitializeExtensions()</code> ''after'' calling <code>DomNodeType.AddAdapterCreator()</code>.
+
+
+== Adaptation Actions ==
+
+What exactly happens as a result of this call to <code>Adapters.Cast<>()</code>?
+
+```csharp
+m_lockingContext = this.Cast<ILockingContext>(); // required ILockingContext
+```
+
+<code>Cast<T>()</code> calls <code>Adapters.As<T>()</code>, where <code>adaptable</code> is the instance of <code>LockingValidator</code>:
+
+```csharp
+public static T Cast<T>(this IAdaptable adaptable)
+        where T : class
+{
+    T converted = As<T>(adaptable);
+    if (converted == null)
+        throw new AdaptationException(typeof(T).Name + " adapter required");
+    return converted;
+}
+```
+
+So <code>Adapters.Cast<T>()</code> calls <code>Adapters.As<T>()</code>, where <code>adaptable</code> is again <code>LockingValidator</code>:
+
+```csharp
+public static T As<T>(this IAdaptable adaptable)
+    where T : class
+{
+    if (adaptable == null)
+        return null;
+
+    // try a normal cast
+    var converted = adaptable as T;
+
+    // if that fails, try to get an adapter
+    if (converted == null)
+        converted = adaptable.GetAdapter(typeof(T)) as T;
+
+    return converted;
+}
+```
+
+Here, the first attempt at adaptation (<code>var converted = adaptable as T</code>) results in <code>null</code>, because <code>LockingValidator</code> does not implement <code>ILockingContext</code> and can't be so simply adapted. Next, <code>DomNodeAdapter.GetAdapter()</code> is called, because <code>LockingValidator</code> (in the parameter <code>adaptable</code>) is a DOM adapter:
+
+```csharp
+public virtual object GetAdapter(Type type)
+{
+    return m_domNode.GetAdapter(type);
+}
+```
+
+The parameter <code>type</code> is the type of <code>ILockingContext</code>. The field <code>m_domNode</code> contains the <code>DomNode</code> that is adapted to the DOM adapter. In this case, it is the root DOM node for which the DOM adapter <code>LockingValidator</code> is defined. As a result, <code>DomNode.GetAdapter()</code> is called next:
+
+```csharp
+public object GetAdapter(Type type)
+{
+    // try a normal cast
+    if (type.IsAssignableFrom(typeof(DomNode)))
+        return this;
+
+    // try to get an adapter
+    return DomNodeType.GetAdapter(this, type);
+}
+```
+
+The call <code>type.IsAssignableFrom(typeof(DomNode))</code> returns <code>false</code>, because the type of <code>LockingValidator</code> is not assignable from the type of <code>ILockingContext</code> &mdash; <code>LockingValidator</code> does not implement <code>ILockingContext</code>. So <code>DomNodeType.GetAdapter()</code> is called:
+
+```csharp
+internal static object GetAdapter(DomNode node, Type type)
+{
+    IEnumerable<IAdapterCreator> adapterCreators = GetAdapterCreators(node, type);
+    foreach (IAdapterCreator creator in adapterCreators)
+        return creator.GetAdapter(node, type);
+
+    return null;
+}
+```
+
+Diving deeper, <code>DomNodeType.GetAdapterCreators()</code> is called to try to get an adapter from the list of adapter creators for <code>type</code>:
+
+```csharp
+private static IEnumerable<IAdapterCreator> GetAdapterCreators(DomNode node, Type type)
+{
+    DomNodeType nodeType = node.Type;
+    if (nodeType.m_adapterCreatorCache == null)
+        nodeType.m_adapterCreatorCache = new Dictionary<Type, IEnumerable<IAdapterCreator>>();
+
+    IEnumerable<IAdapterCreator> adapterCreators;
+    if (!nodeType.m_adapterCreatorCache.TryGetValue(type, out adapterCreators))
+    {
+        // build an array of adapter creators that can adapt the node
+        List<IAdapterCreator> creators = new List<IAdapterCreator>();
+        while (nodeType != null)
+        {
+            if (nodeType.m_adapterCreators != null)
+            {
+                foreach (IAdapterCreator creator in nodeType.m_adapterCreators)
+                {
+                    if (creator.CanAdapt(node, type))
+                        creators.Add(creator);
+                }
+            }
+
+            nodeType = nodeType.BaseType;
+        }
+
+        // for empty arrays, use global instance
+        adapterCreators = (creators.Count > 0) ? creators.ToArray() : EmptyEnumerable<IAdapterCreator>.Instance;
+
+        // cache the result for subsequent searches
+        node.Type.m_adapterCreatorCache.Add(type, adapterCreators);
+    }
+
+    return adapterCreators;
+}
+```
+
+This method first sets <code>nodeType</code> to the <code>DomNodeType</code> of the <code>DomNode</code> for which the adapter is to be obtained, which is the type of the root <code>DomNode</code> in this case. If the method can't find an adapter for this type, it later resets the value to the type the original <code>DomNode</code> type is derived from, if any:
+
+```csharp
+nodeType = nodeType.BaseType;
+```
+
+On the first pass through <code>GetAdapterCreators()</code>, the <code>Dictionary</code> <code>m_adapterCreatorCache</code> is <code>null</code>. As a result, when this line is executed, the test condition is <code>true</code>, because the dictionary is empty:
+
+```csharp
+if (!nodeType.m_adapterCreatorCache.TryGetValue(type, out adapterCreators))
+```
+
+So the subsequent block of code is entered and the <code>while</code> loop executed, starting with this line:
+
+```csharp
+if (nodeType.m_adapterCreators != null)
+```
+
+In [[Adapting to All Available Interfaces#wiki-AddAdapterCreator()_Method|AddAdapterCreator() Method]], it was noted that calling that method resulted in <code>m_adapterCreators</code> being populated with all the DOM adapters that are defined for that <code>DomNodeType</code> in the application. Therefore, <code>GetAdapterCreators()</code> iterates through all adapters defined for the root <code>DomNodeType</code>:
+
+```csharp
+foreach (IAdapterCreator creator in nodeType.m_adapterCreators)
+```
+
+Recall that <code>IAdapterCreator</code> is an interface for adapter creators and is implemented by <code>ExtensionAdapterCreator</code>, which serves as a wrapper for adapters.
+
+In the loop, it makes this test:
+
+```csharp
+if (creator.CanAdapt(node, type))
+```
+
+The <code>CanAdapt()</code> method is in the private class <code>ExtensionAdapterCreator</code> and determines whether the adapter can be adapted to <code>type</code>, which is the type of <code>ILockingContext</code>:
+
+```csharp
+public bool CanAdapt(object adaptee, Type type)
+{
+    DomNode node = adaptee as DomNode;
+    return
+        node != null &&
+        type != null &&
+        type.IsAssignableFrom(m_extensionInfo.Type);
+}
+```
+
+The field <code>m_adapterCreators</code> is actually a <code>List<IAdapterCreator></code>, which is a list of <code>ExtensionAdapterCreator</code> instances in this case, because <code>ExtensionAdapterCreator</code> implements <code>IAdapterCreator</code>. In <code>ExtensionAdapterCreator</code>, the field <code>m_extensionInfo</code> holds the actual adapter. 
+
+<code>IsAssignableFrom()</code> tests whether the type of <code>ILockingContext</code> is assignable from the type of the adapter, <code>m_extensionInfo.Type</code>. This expression returns <code>false</code> until the adapter is <code>EditingContext</code>, which implements <code>ILockingContext</code>. This condition in <code>DomNodeType.GetAdapterCreators()</code> is finally satisfied, and the adapter <code>EditingContext</code> is added to the list:
+
+```csharp
+if (creator.CanAdapt(node, type))
+    creators.Add(creator);
+```
+
+<code>EditingContext</code> is the only adapter in State Chart Editor that meets this requirement, so when the loop ends, <code>EditingContext</code> is the only adapter in the list.
+
+From this point, control goes back up the stack:
+
+* <code>DomNodeType.GetAdapterCreators</code> returns an adapter list containing <code>EditingContext</code>.
+* <code>DomNodeType.GetAdapter()</code> returns <code>EditingContext</code>.
+* <code>DomNode.GetAdapter()</code> returns <code>EditingContext</code>.
+* <code>DomNodeAdapter.GetAdapter()</code> returns <code>EditingContext</code>.
+* <code>Adapters.As<T></code> returns <code>EditingContext</code>.
+* <code>Adapters.Cast<T></code> returns <code>EditingContext</code>, which is where this all started:
+```csharp
+m_lockingContext = this.Cast<ILockingContext>(); // required ILockingContext
+```
+
+The field <code>m_lockingContext</code> is set to the DOM adapter <code>EditingContext</code>, which implements <code>ILockingContext</code>, so it fills the bill.
+
+
+== Topics in this section ==
+* [[What is Adaptation?]]
+* [[General Adaptation Interfaces]]
+* [[General Adaptation Classes]]
+* [[Control Adapters]]
+* [[Other Adaptation Classes]]
+* '''[[Adapting to All Available Interfaces]]'''

@@ -1,0 +1,302 @@
+__TOC__
+
+''This section shows how the'' ''[[ATF Simple DOM Editor Sample]]'' ''uses DOM concepts and operations discussed in the previous sections of'' ''[[DOM in a Nutshell]]''''.''
+
+
+The [[Simple DOM Editor Programming Discussion]] section in [[ATF Code Samples Discussions]] explains how this sample works in general. The topic here goes into the specifics of how this sample uses the DOM, and references the appropriate parts of the more general section.
+
+Simple DOM Editor edits sequences of events and can save an event sequence to a document file &mdash; and then read it back for further editing. Its UI is seen in the figure below.
+
+This sample application can have multiple documents open. Each event has attributes and can also contain any number of animation and geometry resources. Event sequences are created by dragging event objects from the palette onto the <code>ListView</code> control associated with a document, in the "Untitled.xml" tab in the figure. Resources are added to an event by dragging a resource from the palette to the '''Resources''' tab (also a <code>ListView</code>) when an event is selected. When an event or resource object is selected in either <code>ListView</code>, its attributes can be edited in either a <code>PropertyEditor</code> or <code>GridPropertyEditor</code>; both editors show the same attributes but organize them differently. Selected objects can also be copied, cut, deleted, and pasted. Each event sequence, event, and resource object is represented by a <code>DomNode</code>.
+
+
+
+[[images/SimpleDOMEditorDialog.jpg]]
+
+This sample provides two ways of editing application data: creating objects by dragging them from the palette, and editing these objects' attributes in a property editor. This section demonstrates how this editing takes place using the DOM.
+
+
+== Data Model ==
+
+The data model defines types for the event, event sequence, and resource objects using an XML Schema in the type definition file <code>eventSequence.xsd</code>. The types are:
+
+* "eventType": For an event.
+* "resourceType": For a resource, and there are two types based on this:
+** "animationResourceType": For an animation resource.
+** "geometryResourceType": For a geometry resource.
+* "eventSequenceType": For a sequence of "eventType" objects.
+
+An "eventSequenceType" object can contain multiple "eventType" child objects &mdash; this is the event sequence. An "eventType" object can contain multiple "resourceType" child objects.
+
+In terms of the DOM node tree, the root <code>DomNode</code> has the type "eventSequenceType", because the root object contains the events. The root <code>DomNode</code> has a child <code>DomNode</code> of type "eventType" for every event in the sequence. Each "eventType" <code>DomNode</code> can have child <code>DomNode</code>s of type "animationResourceType" or "geometryResourceType".
+
+For more details on this data model, see [[Simple DOM Editor Programming Discussion#wiki-Type_Definition|Type Definition]] in [[Simple DOM Editor Programming Discussion]].
+
+This sample uses DomGen to create a <code>Schema</code> class referencing the metadata class objects that the type loader creates. For information on what's in this class in Simple DOM Editor, see [[Simple DOM Editor Programming Discussion#wiki-Schema_Class|Schema Class]] in [[Simple DOM Editor Programming Discussion]]. For general information on DomGen and the <code>Schema</code> class, see [[Type Loaders#wiki-Using_the_DomGen_Utility_to_Create_a_Schema_Class|Using the DomGen Utility to Create a Schema Class]] in the [[Type Loaders]] section.
+
+
+== Schema Type Loader ==
+
+Simple DOM Editor derives its type loader from <code>XmlSchemaTypeLoader</code>, and its constructor loads the type definition file <code>eventSequence.xsd</code>. Creating the type loader is straightforward, because this sample uses an XML Schema.
+
+
+The type loader's <code>OnSchemaSetLoaded()</code> method performs the various functions discussed in [[Type Loaders]]. Most of these functions are discussed further here, as noted:
+
+* Initialize the <code>Schema</code> class by calling <code>Schema.Initialize()</code>.
+* Define various DOM adapters, most on the type of the root <code>DomNode</code> "eventSequenceType". For this discussion, see [[DOM Use in Simple DOM Editor#wiki-DOM_Adapters|DOM Adapters]].
+* Create <code>NodeTypePaletteItem</code> objects and add them to <code>DomNodeType</code> metadata objects by calling <code>NamedMetadata.SetTag</code> for the types "eventType", "animationResourceType", and "geometryResourceType". This provides the information needed for adding objects of these types to the palette. For further details, see [[DOM Use in Simple DOM Editor#wiki-Palette_Handling|Palette Handling]].
+* Create collections of property descriptors to enable editing object's attributes. For a description, see [[DOM Use in Simple DOM Editor#wiki-Editing_Attributes_Using_Property_Descriptors|Editing Attributes Using Property Descriptors]].
+
+For more discussion of the sample's schema loader, see [[Simple DOM Editor Programming Discussion#wiki-Schema_Loader_Component|Schema Loader Component]] in [[Simple DOM Editor Programming Discussion]].
+
+
+== DOM Adapters ==
+
+Simple DOM Editor creates simple DOM adapters for its basic types:
+
+* <code>Event</code>: Adapter for "eventType". Has <code>Name</code>, <code>Time</code>, and <code>Duration</code> properties for attributes and the <code>Resources</code> property for a list of the child resources in an event.
+* <code>EventSequence</code>: Adapter for "eventSequenceType". Its <code>Events</code> property gets the list of events in the sequence.
+* <code>Resource</code>: Adapter for "resourceType". Has <code>Name</code> and <code>Size</code> properties for attributes.
+
+These adapters simply provide properties to access type attributes and get a list of child nodes. For more discussion of these basic adapters, see [[Simple DOM Editor Programming Discussion#wiki-DOM_Adapters|DOM Adapters]] in [[Simple DOM Editor Programming Discussion]].
+
+The other DOM adapters do considerably more and are defined on the root <code>DomNode</code>'s type "eventSequenceType". Several of these adapters are general ATF DOM adapters, not particular to this sample:
+
+* <code>MultipleHistoryContext</code>: DOM adapter for multiple history contexts, so that the undo/redo history stack for each document is distinct.
+* <code>ReferenceValidator</code>: DOM validator for internal references between DOM nodes and references to external resources.
+* <code>UniqueIdValidator</code>: Adapter that ensures that every DOM node in the tree has a unique ID.
+* <code>DomNodeQueryable</code>: Adapter enabling <code>DomNode</code>s to be searched, to supply the search results, and to have those results replaced with other data. For more details, see [[Simple DOM Editor Programming Discussion#wiki-Node_Searching|Node Searching]] in [[Simple DOM Editor Programming Discussion]].
+
+Note that several of these DOM adapters, such as <code>UniqueIdValidator</code>, are DOM validators, discussed in [[DOM Adapters#wiki-DOM_Adapters_Validate|DOM Adapters Validate]] in [[DOM Adapters]].
+
+The other DOM adapters are specific to this sample. These are workhorses, performing a variety of functions because they implement several interfaces:
+
+* <code>EventSequenceDocument</code>: Serves as a document for the application. For a description of how this adapter functions as a document, see [[Simple DOM Editor Programming Discussion#wiki-Document_Handling|Document Handling]] in [[Simple DOM Editor Programming Discussion]].
+* <code>EventSequenceContext</code>: Provides an event sequence context for the application. In particular, it implements <code>IInstancingContext</code> to copy, insert, and delete items, so it is fundamental to editing. For more on editing, see [[DOM Use in Simple DOM Editor#wiki-Application_Data_Creation|Application Data Creation]].
+
+The use of DOM adapters in this sample and others demonstrate the versatility of DOM adapters. They can serve many functions, and their adaptability along with the capability of monitoring events on a whole tree of <code>DomNode</code>s make them phenomenally useful.
+
+
+== Palette Handling ==
+
+Simple DOM Editor sets up a palette that is integrated with the DOM.
+
+The sample's <code>PaletteClient</code> component populates the palette with objects and imports <code>IPaletteService</code>. This import is satisfied by the ATF <code>PaletteService</code> component, which manages a palette of objects that can be dragged onto other controls.
+
+In its schema loader, the sample specifies which objects go on the palette by constructing a <code>NodeTypePaletteItem</code> object for each object, and placing this information in the <code>DomNodeType</code> metadata object for the type:
+
+```csharp
+Schema.eventType.Type.SetTag(
+    new NodeTypePaletteItem(
+        Schema.eventType.Type,
+        "Event".Localize(),
+        "Event in a sequence".Localize(),
+        Resources.EventImage));
+
+Schema.animationResourceType.Type.SetTag(
+    new NodeTypePaletteItem(
+        Schema.animationResourceType.Type,
+        "Animation".Localize(),
+        "Animation resource".Localize(),
+        Resources.AnimationImage));
+
+Schema.geometryResourceType.Type.SetTag(
+    new NodeTypePaletteItem(
+        Schema.geometryResourceType.Type,
+        "Geometry".Localize(),
+        "Geometry resource".Localize(),
+        Resources.GeometryImage));
+```
+
+The <code>NodeTypePaletteItem</code> specifies the object type, a name, and an image that appears on the palette. For more information on specifying these palette items, see [[Using DOM Metadata for Palettes and Other Items#wiki-Adding_Palette_Information|Adding Palette Information]] in [[Using DOM Metadata for Palettes and Other Items]].
+
+The <code>PaletteClient</code> component's <code>IInitializable.Initialize()</code> method uses these <code>NodeTypePaletteItem</code> items added to the <code>DomNodeType</code> metadata objects to determine which objects go on the palette: if the <code>DomNodeType</code> has a <code>NodeTypePaletteItem</code> associated with it, the <code>DomNodeType</code> is added to the palette. As a result, event, animation, and geometry objects appear on the palette.
+
+<code>PaletteClient</code> implements the <code>IPaletteClient</code> interface. <code>IPaletteClient.Convert()</code> takes a palette item and returns an object that can be inserted into an <code>IInstancingContext</code>. In this case, it is a <code>DomNode</code> with the <code>DomNodeType</code> associated with the palette item. In other words, the item dragged is a <code>DomNode</code> that could serve as new application data. To find out how data is created this way, see [[DOM Use in Simple DOM Editor#wiki-Application_Data_Creation|Application Data Creation]].
+
+For more details on palette operation, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]] in [[Simple DOM Editor Programming Discussion]].
+
+
+== Application Data Creation ==
+
+Simple DOM Editor allows creating new objects by dragging objects from a palette onto <code>ListView</code> controls. The sample's <code>EventSequenceContext</code> DOM adapter shows how you create data by adding new DOM nodes to the tree representing an event sequence.
+
+The <code>EventListEditor</code> component edits event sequences in <code>ListView</code>s on document tabs in the editor. There is a tab and an <code>EventSequenceContext</code> for each document, and each <code>EventSequenceContext</code> owns the <code>ListView</code> for each document.
+
+<code>EventListEditor</code> keeps track of the active context with the context registry component. It knows when a given <code>EventSequenceContext</code> and its <code>ListView</code> are active, because it tracks context changes. For more information, see [[Context Registry]].
+
+<code>EventListEditor</code> subscribes to drag events on the <code>ListView</code> associated with a document, and its <code>listView_DragDrop()</code> method is called when an object is dropped onto this <code>ListView</code>:
+
+```csharp
+private void listView_DragDrop(object sender, DragEventArgs e)
+{
+    IInstancingContext context = m_eventSequenceContext;
+    if (context.CanInsert(e.Data))
+    {
+        ITransactionContext transactionContext = context as ITransactionContext;
+        TransactionContexts.DoTransaction(transactionContext,
+            delegate
+            {
+                context.Insert(e.Data);
+            },
+            Localizer.Localize("Drag and Drop"));
+
+        if (m_statusService != null)
+            m_statusService.ShowStatus(Localizer.Localize("Drag and Drop"));
+    }
+}
+```
+
+The field <code>m_eventSequenceContext</code> contains the active <code>EventSequenceContext</code> and was set when the context changed. <code>EventSequenceContext</code> implements <code>IInstancingContext</code>, and <code>listView_DragDrop()</code> calls <code>IInstancingContext.CanInsert()</code> on this context to see if the object can be inserted:
+
+```csharp
+public bool CanInsert(object insertingObject)
+{
+    IDataObject dataObject = (IDataObject)insertingObject;
+    object[] items = dataObject.GetData(typeof(object[])) as object[];
+    if (items == null)
+        return false;
+
+    foreach (object item in items)
+        if (!Adapters.Is<Event>(item))
+            return false;
+
+    return true;
+}
+```
+
+<code>CanInsert()</code> casts the data as an <code>IDataObject</code> and then casts it to an array of <code>object</code>s, each of which is a <code>DomNode</code>. Recall that a dragged palette object is a <code>DomNode</code> with the <code>DomNodeType</code> of the palette object, as described in [[DOM Use in Simple DOM Editor#wiki-Palette_Handling|Palette Handling]] previously.
+
+
+Only event objects can be dragged onto the <code>ListView</code> associated with documents of event sequences. The second part of <code>CanInsert()</code> checks whether each dragged item is a <code>DomNode</code> with the <code>DomNodeType</code> for "eventType" with this line:
+
+```csharp
+if (!Adapters.Is<Event>(item))
+```
+
+The method <code>Adapters.Is()</code> returns true if and only if the object can be adapted to the given type, <code>Event</code> in this case. The DOM adapter <code>Event</code> is defined on "eventType" in <code>SchemaLoader</code>:
+
+```csharp
+Schema.eventType.Type.Define(new ExtensionInfo<Event>());
+```
+
+This means that any object of type "eventType" can be adapted to <code>Event</code>. Because "eventType" is the only type that <code>Event</code> is defined for, only "eventType" <code>DomNode</code>s meet this condition.
+
+Assuming that the object can be inserted, <code>listView_DragDrop()</code> gets an <code>ITransactionContext</code> so the insertion can take place in a transaction. And where does it get this context? It adapts the <code>EventSequenceContext</code> to <code>ITransactionContext</code>, because <code>EventSequenceContext</code> derives from <code>EditingContext</code>, which implements <code>ITransactionContext</code> (through a class it derives from). For more on this versatile context class, see [[Context Classes#wiki-Sce.Atf.Dom.EditingContext_Class|Sce.Atf.Dom.EditingContext Class]] in [[Context Classes]]. The extension method <code>TransactionContexts.DoTransaction</code> is called using the adapted <code>ITransactionContext</code>. DOM adapters are frequently adapted to useful classes like this.
+
+During the transaction, the <code>IInstancingContext.Insert()</code> method actually creates the new data as <code>DomNode</code>s and adds them to the event sequence:
+
+
+```csharp
+public void Insert(object insertingObject)
+{
+    IDataObject dataObject = (IDataObject)insertingObject;
+    object[] items = dataObject.GetData(typeof(object[])) as object[];
+    if (items == null)
+        return;
+
+    DomNode[] itemCopies = DomNode.Copy(Adapters.AsIEnumerable<DomNode>(items));
+    IList<Event> events = this.Cast<EventSequence>().Events;
+    foreach (Event _event in Adapters.AsIEnumerable<Event>(itemCopies))
+        events.Add(_event);
+
+    Selection.SetRange(itemCopies);
+}
+```
+
+The first part of <code>Insert()</code> is the same as <code>CanInsert()</code>: casting the data as a <code>IDataObject</code> and then casting to an array of <code>object</code>s. These objects are actually <code>DomNode</code>s with the <code>DomNodeType</code> for "eventType". The inserted objects are copied to <code>itemCopies</code>, an array of <code>DomNode</code>s.
+
+The next line shows adaptation in action in the DOM adapter. Here <code>this</code>, which is an <code>EventSequenceContext</code>, is adapted to <code>EventSequence</code>. This works, because both the <code>EventSequenceContext</code> and <code>EventSequence</code> DOM adapters are defined on the type "eventSequenceType" in <code>SchemaLoader</code>:
+
+```csharp
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequence>());
+...
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequence>());
+```
+
+The type "eventSequenceType" is the root <code>DomNode</code>'s type, so this <code>DomNode</code> is the root and can be adapted to any DOM adapter defined for its type, as previously discussed.
+
+
+Once adapted to <code>EventSequence</code>, the root object's <code>Events</code> property can provide a list of events, which is saved in the <code>IList<Event> events</code> variable. Finally, <code>Insert()</code> adds each new <code>Event</code> in <code>itemCopies</code> to this event list.
+
+The key thing to note here is that the creation of event data is done by creating <code>DomNode</code>s. An event is added to the sequence by adding a <code>DomNode</code> to the list of <code>DomNode</code>s maintained by the <code>EventSequence</code> <code>DomNode</code>, which is the root <code>DomNode</code>. This <code>DomNode</code>'s type has numerous DOM adapters defined on it, so this node can function as an <code>EventSequenceContext</code>, which also allows it to function as a <code>ITransactionContext</code>. This is a common paradigm in the ATF DOM: define DOM adapters implementing any needed interfaces on the root <code>DomNode</code>'s type so the root <code>DomNode</code> can take on all these roles. Recall that when multiple DOM adapters are defined for a type, ''an object of that type can be adapted to any interface implemented by any of these DOM adapters''; for details, see [[Adapting to All Available Interfaces]].
+
+For more information about how this context functions in the sample, see [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]] in [[Simple DOM Editor Programming Discussion]].
+
+You add resources to an event by dragging a resource object from the palette to the '''Resources''' <code>ListView</code>. In this operation, the <code>ResourceListEditor</code> component and <code>EventContext</code> class function very similarly to <code>EventListEditor</code> and <code>EventSequenceContext</code> in adding a <code>DomNode</code> of the appropriate resource type as a child to an <code>Event</code> <code>DomNode</code>. For further details, see [[Simple DOM Editor Programming Discussion#wiki-ResourceListEditor_Component|ResourceListEditor Component]] in [[Simple DOM Editor Programming Discussion]].
+
+You can also remove event and resource objects by selecting them and deleting them. This simply removes the associated <code>DomNode</code>s from the tree.
+
+
+== Editing Attributes Using Property Descriptors ==
+
+Besides defining DOM adapters, <code>SchemaLoader</code> creates property descriptors for several types to make it easy to edit their attributes/properties in ATF property editors.
+
+For example, here are the property descriptors constructed for the attributes "Name", "Time", and "Duration" of "eventType":
+
+```xml
+Schema.eventType.Type.SetTag(
+    new PropertyDescriptorCollection(
+        new PropertyDescriptor[] {
+            new AttributePropertyDescriptor(
+                "Name".Localize(),
+                Schema.eventType.nameAttribute,
+                null,
+                "Event name".Localize(),
+                false),
+            new AttributePropertyDescriptor(
+                "Time".Localize(),
+                Schema.eventType.timeAttribute,
+                null,
+                "Event starting time".Localize(),
+                false),
+            new AttributePropertyDescriptor(
+                "Duration".Localize(),
+                Schema.eventType.durationAttribute,
+                null,
+                "Event duration".Localize(),
+                false),
+    }));
+```
+
+These descriptors provide basic information about each attribute. In this case, the property value editing controls appropriate to the data type are used, such as a text box for a string attribute. However, you can specify more information by using a different form of the <code>AttributePropertyDescriptor</code> constructor, as in this descriptor for the "Compressed" attribute of "animationResourceType":
+
+```xml
+new AttributePropertyDescriptor(
+    "Compressed".Localize(),
+    Schema.animationResourceType.compressedAttribute,
+    null,
+    "Whether or not animation is compressed".Localize(),
+    false,
+    new BoolEditor()),
+```
+
+In this case, the constructor specifies <code>BoolEditor</code> as the value editor, which results in a check box being used as the value editor for this Boolean attribute.
+
+In addition, the sample imports the MEF components <code>PropertyEditor</code>, <code>GridPropertyEditor</code>, and <code>PropertyEditingCommands</code> to provide these two property editors and context menu commands for them. These editors automatically display the properties for attributes that were defined in the property descriptors when an object is selected &mdash; no further programming effort required.
+
+For a DOM related discussion, see [[DOM Property Descriptors]]. For a broader description of how properties are edited in ATF, see the [[Property Editing in ATF]] section.
+
+
+== Saving Event Sequence Data ==
+
+Because Simple DOM Editor uses an XML Schema to specify its data model and a schema loader derived from <code>XmlSchemaTypeLoader</code>, it can easily save its application data and read it back later using ATF classes and XML.
+
+
+Simple DOM Editor uses a <code>DomXmlWriter</code> object to write application data &mdash; in a tree of <code>DomNode</code>s &mdash; to an XML file. It reads the file contents back to a <code>DomNode</code> tree with the same data using <code>DomXmlReader</code>.
+
+For a general description of these classes, see [[DOM Persistence]]. For details on how Simple DOM Editor uses <code>DomXmlReader</code> to read a document from XML, see [[Simple DOM Editor Programming Discussion#wiki-Opening_a_Document|Opening a Document]] in [[Simple DOM Editor Programming Discussion]]. For the sample's writing the document to XML with <code>DomXmlWriter</code>, see [[Simple DOM Editor Programming Discussion#wiki-Saving_a_Document|Saving a Document]] in [[Simple DOM Editor Programming Discussion]].
+
+
+
+== Topics in this section ==
+* [[What is the DOM For?]]
+* [[It All Starts With Data]]
+* [[DomNodes and DOM Metadata Classes]]
+* [[Type Loaders]]
+* [[DOM Adapters]]
+* [[DOM Property Descriptors]]
+* [[Using DOM Metadata for Palettes and Other Items]]
+* [[DOM Persistence]]
+* [[DOM Debugging]]
+* '''[[DOM Use in Simple DOM Editor]]'''

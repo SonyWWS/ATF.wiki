@@ -1,0 +1,309 @@
+{section}
+{column:width=130px}
+[[images/LBP_PSP_2.png|thumbnail,align=center,valign=middle]]
+{column}
+{column:width=520px}
+The ''ATF Programmer's Guide'' assists programmers in writing ATF applications. Its topics include:
+
+* How to create an ATF application from an ATF sample.
+* Using and creating Managed Extensibility Framework (MEF) components in ATF to quickly add capabilities to your application.
+* Learning about key ATF concepts, such as adaptation and contexts.
+* Seeing how basic tasks, such as adding commands and controls, are done in ATF.
+
+Start learning how to use ATF at [[Getting Started with ATF]].
+
+{column}
+{section}
+
+This ''Guide'' discusses the ATF Document Object Model (DOM) in the [[DOM in a Nutshell]] section. Some of the concepts discussed here, such as adaptation, apply to the DOM, and you should probably read the sections [[Adaptation in ATF]] and [[ATF Contexts]] before the DOM section. For more details on using the ATF DOM, download the ''ATF Programmer's Guide: Document Object Model (DOM)'' from [[ATF Documentation]].
+
+
+== Feedback ==
+
+The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd like to see included or topics you'd like more information on? Send your feedback to the Owner on [[Authoring Tools Framework]]. You can also raise issues to the entire ATF team with the [[ATF Forum|http://forums.ship.scea.com/jive/forum.jspa?forumID=844]].
+
+----
+{section}
+{column:width=50%}
+
+{color:#008bcc}'''[[Preface|ATF Programmer's Guide Preface]]'''{color}
+[[images/bluefade.png]]
+* [[ATF Programmer's Guide Copyright]]
+* [[What the ATF Programmer's Guide Contains]]
+* [[ATF Documentation]]
+* [[ATF Resources]]
+* [[ATF Programmer's Guide Typographical Conventions]]
+{column}
+
+{column:width=50%}
+
+{color:#008bcc}'''[[Getting Started with ATF]]'''{color}
+[[images/bluefade.png]]
+* [[ATF 3 Overview]]
+* ''Getting Started with ATF'', downloadable at [[ATF Documentation]]
+* [[ATF Code Samples]]
+* [[ATF Technology and Sample App Matrix]]
+* ''ATF Programmer’s Guide: Document Object Model (DOM)'', downloadable at [[ATF Documentation]]
+* [[MEF with ATF]]
+* [[ATF Application Basics and Services]]
+* [[ATF Glossary]]
+* [[Download latest ATF packages|http://content.ship.scea.com/share/page/site/AuthoringToolsFramework_ATFSVNTrunkBuilds/documentlibrary]]
+* [[Creating an Application from an ATF Sample]]
+* [[ATF Code Samples Discussions]]
+* [[Join the ATF Forum|http://forums.ship.scea.com/jive/forum.jspa?forumID=844]]
+{column}
+{section}
+
+
+{section}
+{column:width=50%}
+
+{color:#008bcc}'''[[ATF Structure]]'''{color}
+[[images/bluefade.png]]
+* [[ATF Frameworks]]
+* [[ATF Namespaces]]
+* [[ATF Assemblies]]
+* [[ATF Functional Areas]]
+{column}
+
+{column:width=50%}
+
+{color:#008bcc}'''[[Creating an Application from an ATF Sample]]'''{color}
+[[images/bluefade.png]]
+* [[Choose ATF Sample to Base Application On]]
+* [[Copy ATF Sample and Run It]]
+* [[Start Customizing Your Application Software]]
+* [[Define Your Application's New Data Model]]
+* [[Modify Your Application's Existing Software]]
+* [[Add New Code and Parts to Your Application]]
+* [Build, Run, and Debug Your Application]
+{column}
+{section}
+
+
+{section}
+{column:width=50%}
+
+{color:#008bcc}'''[[MEF with ATF]]'''{color}
+[[images/bluefade.png]]
+* [[What is MEF|What is MEF]]
+* [[How MEF is Used in ATF]]
+* [[Initializing Components]]
+* [[Using ATF Components]]
+* [[Creating MEF Components]]
+* [[Important ATF Components]]
+* [[Finding ATF Components]]
+{column}
+
+{column:width=50%}
+
+{color:#008bcc}'''[[ATF Application Basics and Services]]'''{color}
+[[images/bluefade.png]]
+* [[WinForms Application]]
+* [[WPF Application]]
+* [[ControlHostService Component]]
+* [[CommandService Component]]
+* [[SettingsService Component]]
+* [[StatusService Component]]
+* [[Other ATF Services]]
+{column}
+{section}
+
+
+{section}
+{column:width=50%}
+
+{color:#008bcc}'''[[Controls in ATF]]'''{color}
+[[images/bluefade.png]]
+* [[Using Controls in ATF]]
+* [[ControlInfo and ControlDef Classes]]
+* [[ATF Control Groups]]
+* [[Registering Controls]]
+* [[Creating Control Clients]]
+* [[Using WinForms Controls in WPF]]
+* [[Adaptable Controls]]
+* [[ATF Custom Controls]]
+* [[ATF Custom Dialogs]]
+{column}
+
+{column:width=50%}
+
+{color:#008bcc}'''[[Commands in ATF]]'''{color}
+[[images/bluefade.png]]
+* [[Using Commands in ATF]]
+* [[CommandInfo and CommandDef Classes]]
+* [[ATF Command Groups]]
+* [[Using Standard Command Components]]
+* [[Registering Menus and Commands]]
+* [[Creating Command Clients]]
+* [[Using WinForms Commands in WPF]]
+* [[Using Context Menus]]
+{column}
+{section}
+
+
+{section}
+{column:width=50%}
+
+{color:#008bcc}'''[[Adaptation in ATF]]'''{color}
+[[images/bluefade.png]]
+* [[What is Adaptation]]
+* [[General Adaptation Interfaces]]
+* [[General Adaptation Classes]]
+* [[Control Adapters]]
+* [[Other Adaptation Classes]]
+* [[Adapting to All Available Interfaces]]
+{column}
+
+{column:width=50%}
+
+{color:#008bcc}'''[[ATF Contexts]]'''{color}
+[[images/bluefade.png]]
+* [[What is a Context]]
+* [[Context Registry]]
+* [[Context Interfaces]]
+* [[Context Classes]]
+* [[Context Related Classes]]
+* [[Implementing a Context Interface]]
+{column}
+{section}
+
+
+{section}
+{column:width=50%}
+
+{color:#008bcc}'''[[DOM in a Nutshell]]'''{color}
+[[images/bluefade.png]]
+* [[What is the DOM For]]
+* [[It All Starts With Data]]
+* [[DomNodes and DOM Metadata Classes]]
+* [[Type Loaders]]
+* [[DOM Adapters]]
+* [[DOM Property Descriptors]]
+* [[Using DOM Metadata for Palettes and Other Items]]
+* [[DOM Persistence]]
+* [[DOM Debugging]]
+* [[DOM Use in Simple DOM Editor]]
+{column}
+
+{column:width=50%}
+
+{color:#008bcc}'''[[Instancing In ATF]]'''{color}
+[[images/bluefade.png]]
+* [[What is Instancing]]
+* [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]
+* [[StandardEditCommands and Instancing]]
+* [[Drag and Drop and Instancing]]
+* [[Implementing Instancing]]
+{column}
+{section}
+
+
+{section}
+{column:width=50%}
+
+{color:#008bcc}'''[[Documents in ATF]]'''{color}
+[[images/bluefade.png]]
+* [[What is a Document in ATF]]
+* [[Document Registry and Services]]
+* [[Document Handling Components]]
+* [[Implementing a Document and Its Client]]
+{column}
+
+{column:width=50%}
+
+{color:#008bcc}'''[[Property Editing in ATF]]'''{color}
+[[images/bluefade.png]]
+* [[Using Properties in ATF]]
+* [[Selection Property Editing Context]]
+* [[Property Descriptors]]
+* [[Value Editors]]
+* [[Value Editors and Value Editing Controls]]
+* [[Value Converters]]
+* [[Property Editor Components]]
+* [[Implementing a Property Editor]]
+{column}
+{section}
+
+
+{section}
+{column:width=50%}
+
+{color:#008bcc}'''[[Graphs in ATF]]'''{color}
+[[images/bluefade.png]]
+* [[What is a Graph in ATF]]
+* [[Graph Data Model]]
+* [[Types of Graphs]]
+* [[ATF Graph Interfaces]]
+* [[General Graph Support]]
+* [[Circuit Graph Support]]
+* [[Statechart Graph Support]]
+{column}
+
+{column:width=50%}
+
+{color:#008bcc}'''[[Timelines in ATF]]'''{color}
+[[images/bluefade.png]]
+* [[What is a Timeline in ATF]]
+* [[Timeline Interfaces]]
+* [WinForms Timeline Renderers, Controls, and Manipulators]
+* [[General Timeline Classes]]
+{column}
+{section}
+
+
+{section}
+{column:width=50%}
+
+{color:#008bcc}'''[Development, Debugging, and Testing]'''{color}
+[[images/bluefade.png]]
+* [[Debugging the DOM with Visual Studio]]
+* [[Visual Studio Debugger Display Attributes and Other Features]]
+* [[Using DomExplorer]]
+* [[Using the DomRecorder Component]]
+* [[General ATF Scripting Support]]
+* [[Scripting Applications with Python]]
+* [[ATF Test Code]]
+* [[Writing Python Scripts for ATF Applications]]
+{column}
+
+{column:width=50%}
+
+{color:#008bcc}'''[[Special Topics]]'''{color}
+[[images/bluefade.png]]
+* [[LiveConnectService Component]]
+* [[OSC Support]]
+{column}
+{section}
+
+
+{section}
+{column:width=50%}
+{color:#008bcc}'''[[ATF Code Samples Discussions]]'''{color}
+[[images/bluefade.png]]
+* [[Circuit Editor Programming Discussion]]
+* [[Code Editor Programming Discussion]]
+* [[Diagram Editor Programming Discussion]]
+* [[DOM Property Editor Programming Discussion]]
+* [[DOM Tree Editor Programming Discussion]]
+* [[File Explorer Programming Discussion]]
+* [[FSM Editor Programming Discussion]]
+* [[Model Viewer Programming Discussion]]
+* [[Simple DOM Editor Programming Discussion]]
+* [[Simple DOM No XML Editor Programming Discussion]]
+* [[State Chart Editor Programming Discussion]]
+* [[Target Manager Programming Discussion]]
+* [[Timeline Editor Programming Discussion]]
+* [[Tree List Editor Programming Discussion]]
+* [[Using Dom Programming Discussion]]
+* [[WinForms and WPF Apps Programming Discussion]]
+{column}
+
+{column:width=50%}
+{color:#008bcc}'''[[ATF Glossary]]'''{color}
+[[images/bluefade.png]]
+[[ATF Glossary]]
+{column}
+{section}
+
+

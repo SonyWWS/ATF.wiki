@@ -1,0 +1,49 @@
+
+
+[[[[images/view_in_jp.gif]]|ATF Getting Started_j]]
+
+== Introduction ==
+The Authoring Tools Framework (ATF) is a collection of C#/.NET components for building game development tools on Windows. ATF has been used as the basis for sound modeling and audio bank tools, level editors, character animation blending tools, scripting language debuggers and timeline/sequence tools. See our [[list of adopters|ATF Adoption]] and [[screenshot gallery|ATF Gallery]]. For more information about ATF:
+* Wiki-based documentation: [[ATF Programmer's Guide]].
+* PDF documentation files: [[WWSSDKATF:ATF Documentation]].
+* A description of our sample projects: [[WWSSDKATF:ATF Code Samples]].
+* The list of key technologies and the sample apps that demonstrate them: [[WWSSDKATF:ATF Technology and Sample App Matrix]].
+
+== Downloading ATF ==
+
+''GitHub''
+ATF is an open source project on GitHub. The [[ATF GitHub repository|https://github.com/SonyWWS/ATF]] contains the latest public release.
+
+''ZIP file''
+For Sony employees and contractors, current and past versions are available as [[ZIP files|http://content.ship.scea.com/share/page/site/AuthoringToolsFramework_ATFSVNTrunkBuilds/documentlibrary]].
+
+''Package Manager''
+For Sony employees and contractors, the Package Manager is a good way to get updates, since it can update multiple components of the WWS SDK together, taking into account dependencies.
+# Download the [[Package Manager|http://svn3.ship.scea.com/svn/wws_sdk_packages_full/wwspm.exe]]
+# Place the <code>wwspm.exe</code> file at the root of your WWS SDK folder.
+# Run the following command from your WWS SDK root folder:
+<code>> wwspm install wws_atf</code>
+Or, if you are updating an existing installation:
+<code>> wwspm update wws_atf</code>
+
+== Directory Contents ==
+
+The ATF release package contains the following subdirectories:
+
+* DevTools: Tools to help our clients set-up, port, and manage their ATF projects.
+* Docs: [[ATF Documentation]] including programmer and reference documentation.
+* Framework: Reusable .Net components, written in C#, for building your applications. Clients should avoid modifying this code.
+* Legacy: ATF 2.0 framework and tutorials. As much as possible, ATF 2 types derive from or make use of ATF 3 types, to avoid duplicate code.
+* Samples:  Code for sample applications that demonstrate various aspects of the ATF and its features. Clients are encouraged to start with a sample app and then modify it.
+* Test: Unit tests and Everything.sln, which is our one solution file that references all source code in an ATF distribution.
+* ThirdParty: pre-compiled managed and unmanaged dlls that are licensed to be used by ATF.
+
+== Building ATF ==
+
+The ATF source is organized into a set of Visual Studio solution and project files. The main solution files are:
+* \Samples\Samples.sln &ndash; includes all of the ATF 3 samples and framework.
+* \Test\Everything.sln &ndash; includes ATF 3 and ATF 2 framework and samples, as well as unit tests and development tools.
+
+== Joining the ATF Community ==
+
+Ask questions, request features, and report problems on our [[GitHub issue tracker|https://github.com/SonyWWS/ATF/issues]]. Sony employees and contractors can also use the [[private forum|http://forums.ship.scea.com/jive/forum.jspa?forumID=844]].

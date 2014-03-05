@@ -1,0 +1,214 @@
+__TOC__
+
+
+This section covers classes that offer general graph support. It's split in two parts by these assemblies:
+
+* <code>Atf.Gui</code>: Graph element classes and interfaces that are UI-platform-agnostic (such as Windows Forms or WPF).
+* <code>Atf.Gui.WinForms</code>: Classes for working with graph elements, including adapters, renderers, documents, and validators that are dependent on Windows Forms.
+
+Most of ATF's graph support classes are for specific graph types. For more information, see [[Circuit Graph Support]] and [[Statechart Graph Support]].
+
+== Atf.Gui Assembly Graph Support ==
+
+The <code>Atf.Gui</code> assembly contains all the graph interfaces. For details on these, see [[ATF Graph Interfaces]].
+
+
+
+It also provides DOM-based default interface implementations of the circuit model (<code>Element</code>, <code>Pin</code>, <code>Wire</code>, <code>Group</code>, and <code>Circuit</code>). For information on circuits, see [[Circuit Graph Support]].
+
+The rest of this section discusses non-interface items in the assembly.
+
+
+
+=== D2dGraphRenderer Class ===
+
+<code>D2dGraphRenderer</code> is an abstract base class for graph renderers, which render and hit-test a graph. It derives from another abstract class, <code>DiagramRenderer</code> in the <code>Sce.Atf.Controls.Adaptable</code> namespace, which is the base class for diagram renderers that render and hit-test diagrams.
+
+Several specific type of graph renderers derive from this class to render circuits and statecharts: <code>D2dCircuitRenderer</code> and <code>D2dStatechartRenderer</code>. Several control adapters require a <code>D2dGraphRenderer</code> in their constructors: <code>D2dGraphAdapter</code> and <code>D2dGraphEdgeEditAdapter</code>. For information on these adapters, see [[General Graph Support#wiki-Direct2D_Adapters|Direct2D Adapters]].
+
+<code>D2dGraphRenderer</code> contains several abstract <code>Draw()</code> methods to draw nodes and edges, which are overridden in the renderers <code>D2dCircuitRenderer</code> and <code>D2dStatechartRenderer</code>. <code>Draw()</code> is called in the adapter <code>D2dGraphAdapter</code>'s <code>OnRender()</code> method for specific renderers.
+
+Similarly, <code>D2dGraphRenderer</code> offers <code>Pick()</code> methods to find a node or edge hit by the given point. These are overridden in <code>D2dCircuitRenderer</code>, <code>D2dStatechartRenderer</code>, <code>D2dDigraphRenderer</code>, and <code>D2dSubCircuitRenderer</code>. <code>Pick()</code> is called in the adapter <code>D2dGraphAdapter</code> for specific renderers.
+
+The <code>Print()</code> method uses a <code>Draw()</code> method to draw a graph in a printer-friendly way.
+
+=== GraphHitRecord Class ===
+
+<code>GraphHitRecord</code> is a generic class that specifies the node, edge, and in/out edge routes from a graph picking operation, and is returned by some <code>D2dGraphRenderer.Pick()</code> methods. Additionally, an <code>IGraphNode</code> or <code>IGraphEdge</code> may be specified as the item that was hit in the various <code>GraphHitRecord</code> constructor forms. <code>GraphHitRecord</code> has methods to retrieve the hit <code>IGraphNode</code> or <code>IGraphEdge</code>. <code>GraphHitRecord</code> also includes the hit path for renderers that support hierarchical picking, such as the circuit renderer, which needs to transverse up or down the hit path along the expanded group hierarchy.
+
+
+
+=== EdgeStyleData Class ===
+
+<code>EdgeStyleData</code> contains information on edge styles:
+
+* <code>EdgeShape</code> enumeration for the shape of an edge. It includes alternatives, such as a line, a Bezier curve or spline, or not drawn at all.
+* <code>ShapeType</code>: Property to get or set the edge's <code>EdgeShape</code>.
+* <code>Thickness</code>: Property to get or set line thickness.
+* <code>EdgeData</code>: Property to get or set the edge data that represents the edge shape.
+
+
+== Atf.Gui.WinForms Assembly Graph Support ==
+
+The <code>Atf.Gui.WinForms</code> assembly contains control adapters, utilities, and Direct2D handling classes that, one way or another, reference types in the Windows Forms API. For example, all control adapters operate on an adapted control that derives from the <code>System.Windows.Forms.Control</code> class.
+
+=== Adapter and Utility Classes ===
+
+==== Control Adapter Classes ====
+
+Control adapters add capabilities to adaptable controls. For a discussion of how adapters are used on a <code>D2dAdaptableControl</code> to handle circuits in the [[ATF Circuit Editor Sample]], see [[Circuit Editor Programming Discussion#wiki-Circuit_Document_Display|Circuit Document Display]].
+
+===== KeyboardGraphNavigator Class =====
+
+<code>KeyboardGraphNavigator</code> is a <code>ControlAdapter</code> derived class that adapts a control for navigating a graph using the arrow keys. It subscribes the control to key press events. When a key is pressed, it finds the nearest node to the starting node in the desired direction using its <code>FindNearestElement()</code> method, and selects that node. It uses the standard Windows convention of using the '''Control''' key to toggle the selection of the given item, the '''Shift''' key to add the item to the selection, and otherwise to set the selection to the item.
+
+If the graph has inputs and outputs on specific sides of the nodes, as for a circuit, consider using the <code>KeyboardIOGraphNavigator</code> class instead.
+
+It is used by the [[ATF Fsm Editor Sample]] and the [[ATF State Chart Editor Sample]].
+
+===== KeyboardIOGraphNavigator Class =====
+
+<code>KeyboardIOGraphNavigator</code> is a <code>ControlAdapter</code> that operates similarly to <code>KeyboardGraphNavigator</code>, except that it navigates an "input-output" graph that has inputs and outputs on specific sides of the nodes, as in a circuit graph. It changes selection using the arrow keys, with the '''Shift''' key adding to the selection.
+
+It is used by the [[ATF Circuit Editor Sample]].
+
+==== Utility Classes ====
+
+===== GraphViewCommands Class =====
+
+The <code>GraphViewCommands</code> component is the command client for zoom commands, implementing <code>ICommandClient</code>. It creates the '''View > Zoom''' menu items and their corresponding commands:
+
+* Zoom In
+* Zoom Out
+* Zoom Reset
+
+<code>GraphViewCommands</code> is used by the [[ATF Circuit Editor Sample]].
+
+===== NumberedRoute Class =====
+
+<code>NumberedRoute</code> is used to route directed graph edges, so that multiple edges connecting the same nodes do not overlap in rendering. An index indicates the degree of curving: route 0 is a straight line between nodes, route 1 is a slight arc, route 2 is a more curved arc, and so on. This illustration shows how multiple edges are displayed in the [[ATF FSM Editor Sample]] between "State1" and "State2" in the group of nodes at the bottom:
+
+[[images/http://wiki.ship.scea.com/confluence/download/attachments/143661949/FsmEditor.png]]
+
+=== Direct2D Classes ===
+
+These classes are control adapters and renderers for Direct2D controls, such as <code>D2dAdaptableControl</code>. For more information about Direct2D, see the MSDN article [[About Direct2D|http://msdn.microsoft.com/en-us/library/dd370987%28v=vs.85%29.aspx]].
+
+
+
+==== Direct2D Adapters ====
+
+Several control adapters work with Direct2D.
+
+===== D2dGraphAdapter Class =====
+
+<code>D2dGraphAdapter</code> is the key adapter here, because it adapts a control to displaying a graph. It also provides hit testing with its <code>Pick()</code> method. <code>D2dGraphAdapter</code> does not render a graph itself, but uses the <code>D2dGraphRenderer</code> passed in its constructor:
+
+```csharp
+public D2dGraphAdapter(D2dGraphRenderer<TNode, TEdge, TEdgeRoute> renderer,
+    ITransformAdapter transformAdapter)
+```
+
+<code>D2dGraphAdapter</code>'s <code>OnRender()</code> method is called to actually render the graph. <code>OnRender()</code> calls the renderer's <code>Draw()</code> methods to draw the nodes and edges of the graphs. <code>D2dGraphAdapter</code> may be used as is, or overridden. For example, the [[ATF State Chart Editor Sample]] derives its own <code>StatechartGraphAdapter</code> from <code>D2dGraphAdapter</code> and also overrides its <code>OnRender()</code> method.
+
+The adapter <code>D2dSubgraphAdapter</code> derives from <code>D2dGraphAdapter</code> and has the same purpose, except that it works with a subgraph.
+
+<code>D2dGraphAdapter</code> is required by the other adapters <code>D2dGraphEdgeEditAdapter</code> and <code>D2dGraphNodeEditAdapter</code> in their constructors. For example:
+
+```csharp
+public D2dGraphEdgeEditAdapter(
+    D2dGraphRenderer<TNode, TEdge, TEdgeRoute> renderer,
+    D2dGraphAdapter<TNode, TEdge, TEdgeRoute> graphAdapter,
+    ITransformAdapter transformAdapter)
+```
+
+Both the <code>D2dGraphEdgeEditAdapter</code> and <code>D2dGraphNodeEditAdapter</code> constructors also require a <code>D2dGraphRenderer</code>.
+
+===== D2dGraphEdgeEditAdapter Class =====
+
+<code>D2dGraphEdgeEditAdapter</code> adds graph edge dragging capabilities to an adapted control. It derives from <code>DraggingControlAdapter</code>, which is the base class for control adapters that handle mouse dragging, and overrides its methods to handle mouse manipulation.
+
+Edges can be moved, disconnected, and reconnected to other nodes. <code>D2dGraphEdgeEditAdapter</code> has methods like <code>CanConnectTo()</code>, <code>CanConnectFrom()</code>, and <code>MakeConnection()</code> to check if connections can be made and make them.
+
+The [[ATF Circuit Editor Sample]], the [[ATF Fsm Editor Sample]], and the [[ATF State Chart Editor Sample]] all use <code>D2dGraphEdgeEditAdapter</code>, varying the constructor type parameters according to their graph model. For example, Circuit Editor does this to fit its variant of <code>IGraph</code>:
+
+```csharp
+var circuitConnectionEditAdapter =
+    new D2dGraphEdgeEditAdapter<Module, Connection, ICircuitPin>(m_circuitRenderer, circuitAdapter, transformAdapter);
+```
+
+Because it uses states as nodes and transitions as edges, State Chart Editor does this:
+
+```csharp
+var statechartTransitionEditAdapter =
+    new D2dGraphEdgeEditAdapter<StateBase, Transition, BoundaryRoute>(m_statechartRenderer, statechartAdapter, transformAdapter);
+```
+
+===== D2dGraphNodeEditAdapter Class =====
+
+<code>D2dGraphNodeEditAdapter</code> complements <code>D2dGraphEdgeEditAdapter</code> by adding graph node dragging capabilities to an adapted control. <code>D2dGraphNodeEditAdapter</code> also derives from <code>DraggingControlAdapter</code>, overriding its methods. Dragging nodes does not change edge connections, but it does move the edges along with the nodes. This class does not handle dragging nodes out of groups of nodes; that is handled by the <code>IEditableGraphContainer</code> interface. For more information on using <code>IEditableGraphContainer</code>, see [[Circuit Graph Support#wiki-CircuitEditingContext_Class|CircuitEditingContext Class]]. <code>D2dGraphNodeEditAdapter</code> is used as an adapter for node dragging in the [[ATF Circuit Editor Sample]], the [[ATF Fsm Editor Sample]], and the [[ATF State Chart Editor Sample]]. In constructing <code>D2dGraphNodeEditAdapter</code>, these samples vary the type parameters, depending on the graph model, just as for <code>D2dGraphEdgeEditAdapter</code>.
+
+==== Direct2D Renderers ====
+
+ATF provides renderers for different types of graphs. The most general one is the abstract class <code>D2dGraphRenderer</code>, already discussed in [[General Graph Support#wiki-D2dGraphRenderer_Class|D2dGraphRenderer Class]]. The other graph rendering classes derive from <code>D2dGraphRenderer</code>.
+
+Renderers are used with control adapters. For instance, <code>D2dGraphAdapter</code> and <code>D2dGraphEdgeEditAdapter</code>.require a <code>D2dGraphRenderer</code> in their constructors.
+
+Renderers use a <code>D2dGraphics</code> object to do the actual drawing. <code>D2dGraphics</code> represents an object that can receive drawing commands and uses Direct2D for drawing.
+
+<code>D2dDigraphRenderer</code> is a fairly general graph rendering class derived from <code>D2dGraphRenderer</code>. It is a standard directed graph renderer that renders nodes as disks and edges as lines or arcs. Edge routes have integer indices, indicating which line or arc to draw for the edge, and this allows multiple edges between a pair of nodes to be distinguished.
+
+<code>D2dDigraphRenderer</code> has <code>Draw()</code> methods for nodes and edges that use a <code>D2dGraphics</code> object to do the actual drawing. It also has <code>Pick()</code> methods to find the node and/or edge hit by a given point, returning a <code>GraphHitRecord</code> object. <code>D2dDigraphRenderer</code> is the renderer used in the [[ATF Fsm Editor Sample]].
+
+The other renderers are specific to the type of graph:
+
+* Use <code>D2dCircuitRenderer</code> and <code>D2dSubCircuitRenderer</code> to render circuits and subcircuits, see [[Circuit Graph Support#wiki-Circuit_Rendering_Classes|Circuit Rendering Classes]].
+* Use <code>D2dStatechartRenderer</code> to render statecharts, see [[Statechart Graph Support#wiki-D2dStatechartRenderer_Class|D2dStatechartRenderer Class]].
+
+=== Obsolete Classes ===
+
+Do not use the following obsolete classes, which have been superseded by their Direct2D equivalents with a "D2d" prefix:
+
+{|
+! style="text-align:left;"| Obsolete class 
+! Direct2D class to use 
+! Comment 
+|-
+| <code>CircuitRenderer</code> 
+| <code>D2dCircuitRenderer</code> 
+| 
+|-
+| <code>DigraphRenderer</code> 
+| <code>D2dDigraphRenderer</code> 
+| 
+|-
+| <code>GraphAdapter</code> 
+| <code>D2dGraphAdapter</code> 
+| 
+|-
+| <code>GraphEdgeEditAdapter</code> 
+| <code>D2dGraphEdgeEditAdapter</code> 
+| 
+|-
+| <code>GraphNodeEditAdapter</code> 
+| <code>D2dGraphNodeEditAdapter</code> 
+| 
+|-
+| <code>GraphRenderer</code> 
+| <code>D2dGraphRenderer</code> 
+| <code>GraphRenderer</code> is referenced only in the obsolete classes. <code>D2dGraphRenderer</code> is in the <code>Atf.Gui</code> assembly. 
+|-
+| <code>StatechartRenderer</code> 
+| <code>D2dStatechartRenderer</code> 
+| 
+|}
+
+
+== Topics in this section ==
+* [[What is a Graph in ATF?]]
+* [[Graph Data Model]]
+* [[Types of Graphs]]
+* [[ATF Graph Interfaces]]
+* '''[[General Graph Support]]'''
+* [[Circuit Graph Support]]
+* [[Statechart Graph Support]]

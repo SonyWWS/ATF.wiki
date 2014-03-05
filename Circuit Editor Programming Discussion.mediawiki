@@ -1,0 +1,1046 @@
+__TOC__
+
+
+The [[ATF Circuit Editor Sample]] allows constructing circuits by dragging circuit items from the palette onto a document canvas and connecting their pins. You can edit the circuit, including grouping items, as well as creating reusable prototypes and templates from groups of elements. The editor allows collections of items to be added to layers, and the visibility of of layers and their individual items can be toggled.
+
+This sample makes heavy use of the graph interfaces and classes in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace, especially the circuit related ones.
+
+* For all topics related to graph support in ATF, see [[Graphs in ATF]].
+* For a general description of circuits, see [[Types of Graphs#wiki-Circuit_Graphs|Circuit Graphs]].
+* For details on circuit support, see [[Circuit Graph Support]].
+
+
+== Programming Overview ==
+
+Circuit Editor shows how to use the graph interfaces and classes in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace. A circuit is simply a generalization of a graph, and this sample implements the <code>IGraph</code> interface with appropriate parameters for circuits.
+
+Graph support requires the ATF DOM, and this application defines its data model using an XML schema, which makes it easier to support the DOM and also makes it easy to persist data in XML.
+
+Much of the function of Circuit Editor comes from the DOM adapters defined for most of the application data types. ATF provides a particularly rich set of DOM adapters for circuit graphs, and Circuit Editor needs to do very little in some cases to derive from these classes.
+
+The <code>Editor</code> class handles circuit editing and is the document client for circuit documents. This client looks very similar to the document client for the [[ATF Simple DOM Editor Sample]]. <code>Editor</code> is also the control host client for a <code>D2dAdaptableControl</code> control. Circuits are displayed using the <code>D2dAdaptableControl</code>, employing Direct2D for GPU-accelerated rendering. A set of control adapters is created for each <code>D2dAdaptableControl</code> that perform many functions, including rendering, view changes, and selection.
+
+The <code>CircuitEditingContext</code> is the editing context for containers, such as circuits and groups. Other contexts handle layering and prototypes.
+
+Circuit Editor contains several windows, mainly to handle ways of grouping and reusing controls: '''Prototypes''', '''Templates''', and '''Layers'''. '''Templates''' and '''Layers''' can have folders, which are handled as types with their own DOM adapters. Circuit Editor also provides a Mastering facility for reusable items. Some of these facilities also need their own contexts and command clients.
+
+
+
+== Graphs and Circuits ==
+
+A circuit is a graph, and so this sample uses the graphical classes in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace. These classes include ones specifically tailored to circuit graphs, and these classes do most of the work of the sample application. In fact, about half the classes in Circuit Editor are derived from classes of the same name in <code>Sce.Atf.Controls.Adaptable.Graphs</code>, such as <code>Circuit</code>, <code>CircuitEditingContext</code>, and <code>Pin</code>. In this discussion, the class in Circuit Editor is referred to by its name, such as <code>Circuit</code>; the class it derives from in <code>Sce.Atf.Controls.Adaptable.Graphs</code> is referred to as the base class, to avoid having to specify the namespace each time.
+
+In the most general form, ATF supports graphs using nodes, edges, and routes in its <code>IGraph<IGraphNode, IGraphEdge<IGraphNode, IEdgeRoute>, IEdgeRoute></code> interface:
+
+```csharp
+public interface IGraph<out TNode, out TEdge, out TEdgeRoute>
+    where TNode : class, IGraphNode
+    where TEdge : class, IGraphEdge<TNode, TEdgeRoute>
+    where TEdgeRoute : class, IEdgeRoute
+```
+
+where the elements are:
+
+* <code>IGraphNode</code>: Interface for a node in a graph; nodes are connected by edges.
+* <code>IGraphEdge<TNode, TEdgeRoute></code>: Interface for routed edges that connect nodes and have a defined source and destination route from and to the nodes.
+* <code>IEdgeRoute</code>: Interface for edge routes, which act as sources and destinations for graph edges.
+
+The general <code>Sce.Atf.Controls.Adaptable.Graphs.Circuit</code> class is specific to circuits and uses this variant of the <code>IGraph</code> interface:
+
+```csharp
+public abstract class Circuit : DomNodeAdapter, IGraph<Element, Wire, ICircuitPin>, IAnnotatedDiagram, ICircuitContainer
+```
+
+The parameters in the <code>IGraph<Element, Wire, ICircuitPin></code> interface are:
+
+* <code>Element</code>: Adapts <code>DomNode</code> to a circuit element with pins. Implements <code>ICircuitElement</code>, which implements <code>IGraphNode</code>.
+* <code>Wire</code>: Adapts <code>DomNode</code> to a connection in a circuit. Implements <code>IGraphEdge<Element, ICircuitPin></code>.
+* <code>ICircuitPin</code>: Interface for pins, which are the sources and destinations for wires between <code>Element</code>s.
+
+Finally, the Circuit Editor's <code>Circuit</code> class, derived from the above, uses its own <code>IGraph</code> variant:
+
+```csharp
+public class Circuit : Sce.Atf.Controls.Adaptable.Graphs.Circuit, IGraph<Module, Connection, ICircuitPin>
+```
+
+The parameters in the <code>IGraph<Module, Connection, ICircuitPin></code> interface are:
+
+* <code>Module</code>: Adapter for circuit modules. Derives from <code>Element</code>.
+* <code>Connection</code>: Adapter for connections in a circuit. Derives from <code>Wire</code>.
+* <code>ICircuitPin</code>: Interface for pins.
+
+For more information about <code>IGraph</code> and other graph interfaces, see [[ATF Graph Interfaces]].
+
+
+
+== Circuit Editor Data Model ==
+
+Circuit Editor defines its data model with an XML Schema in the <code>Circuit.xsd</code> type definition file. The DomGen tool is used to generate a <code>Schema</code> class containing metadata classes for the types, as in many of the samples, like [[ATF Simple DOM Editor Sample]]. Circuit Editor also defines a ?<code>SchemaLoader</code> class that uses these metadata classes in a variety of ways, to define DOM adapters, for instance. For general information about data modeling in graphs, see [[Graph Data Model]].
+
+=== Main Types ===
+
+Most of Circuit Editor's types have associated classes that are DOM adapters. Thus each item in a circuit is represented by a <code>DomNode</code> in a tree of <code>DomNode</code>s in the application data. The key circuit item classes are:
+
+* <code>Module</code> ("moduleType"): Represents all the circuit modules found on the palette, such as AND gates. Derives from <code>Sce.Atf.Controls.Adaptable.Graphs.Element</code>.
+* <code>Connection</code> ("connectionType"): A connection between two module pins. Derives from <code>Sce.Atf.Controls.Adaptable.Graphs.Wire</code>.
+* <code>Pin</code> ("pinType"): A pin on a module. Derives from <code>Sce.Atf.Controls.Adaptable.Graphs.Pin</code>.
+* <code>Circuit</code> ("circuitType"): A circuit, containing modules, connections among them, and annotations. Derives from <code>Sce.Atf.Controls.Adaptable.Graphs.Circuit</code>.
+* <code>Group</code> ("groupType"): Collection of modules, connections between them, input and output pins (group pins), and annotations. Derives from <code>Sce.Atf.Controls.Adaptable.Graphs.Group</code>.
+
+Note that these classes all derive from classes in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace.
+
+<code>Circuit</code> and <code>Group</code> both behave as circuit containers, and each container can be displayed separately in a window. A circuit is a (document) top level container, and it can contain any other type of element (including a group), except for another circuit. A group can be a child node of the circuit, and it can contain other group child nodes hierarchically.
+
+=== Relationships Between Data Types ===
+
+All the sample's data types are shown in this figure from the Visual Studio XML Schema Explorer, which shows that some types are extensions of others:
+
+
+[[images/CircuitEditorXSD.jpg]]
+
+Several types are based on the "circuitType", "pinType", and "moduleType" types, whose nodes are open to show their attributes.
+
+In this list, the second level entries are listed under the type they extend:
+
+* annotationType: comment on the circuit canvas.
+* circuitType: circuit, containing modules, connections among them, and annotations.
+** circuitDocumentType: document holding subcircuits (masters), prototype folders, and template folders.
+** subCircuitType: circuit that defines a master module type, with custom input and output pins and can be referenced by instances, which are all equivalent.
+* connectionType: connects the output pin on the output module to the input pin of the input module.
+* layerFolderType: hierarchy containing layers.
+* moduleRefType: reference to a module in the circuit, used to build lists of module references in a layer.
+* moduleType: module with name, label, and position, and can be referenced by connections.
+** groupTemplateRefType: reference instance to a group.
+** groupType: collection of modules,  internal connections between them, input and output pins (group pins), and annotations.
+** moduleTemplateRefType: reference instance to a module.
+** subCircuitInstanceType: module whose type is defined by a subcircuit (master).
+* pinType: pin with name and type that determines connection type.
+** groupPinType: pin on a group, preserving the internal pin/module which is connected to the outside circuit.
+* prototypeFolderType: hierarchy containing prototypes.
+* prototypeType: set of modules and connections among them that can be copied and pasted into a circuit.
+* templateFolderType: hierarchy containing templates.
+* templateType: module that can be referenced in a circuit.
+
+=== Circuit XML Data ===
+
+Examining the XML in a circuit file saved from the application illustrates the circuit data types. Here is a circuit graph in Circuit Editor:
+
+[[images/CircuitSample1.jpg]]
+
+Here's is its <code>.circuit</code> file, with some data omitted (...) to clarify the data hierarchy:
+
+```xml
+<circuit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://sony.com/gametech/circuits/1_0">
+    <module xsi:type="buttonType" name="Button_3" label="In1" x="64" y="352" />
+    <module xsi:type="andType" name="And_5" x="192" y="352" />
+    ...
+    <module xsi:type="groupType" name="Group_1" label="Group" x="768" y="128" showExpandedGroupPins="true">
+        <input name=":In2" type="boolean" module="And_9" pin="1" />
+        <output name=":Out" type="boolean" module="Button_9" />
+        <output name=":Out_1" type="boolean" module="And_9" index="1" pinY="64" />
+        <module xsi:type="buttonType" name="Button_9" />
+        <module xsi:type="andType" name="And_9" x="128" y="64" />
+        <module xsi:type="lightType" name="Light_9" x="256" />
+        <connection outputModule="And_9" inputModule="Light_9" />
+        <connection outputModule="Button_9" inputModule="And_9" />
+    </module>
+    <connection outputModule="Button_3" inputModule="And_5" />
+    <connection outputModule="And_5" inputModule="Light_3" />
+    ...
+    <layerFolder name="Layer1">
+        <layerFolder name="Layer2">
+            <moduleRef ref="Button_3" />
+            <moduleRef ref="And_5" />
+        ...
+        </layerFolder>
+        <moduleRef ref="Light_7" />
+        <moduleRef ref="And_7" />
+        <moduleRef ref="Button_7" />
+    </layerFolder>
+    <annotation text="Try dragging some circuit modules
+from the Circuits Tab in the Palette.
+    ...
+    <annotation text="Complex circuits can be also be simplified
+by creating layers. Copy some
+    ...
+    <subCircuit name="MasterInstance_1">
+        <module xsi:type="lightType" name="Light_2" x="272" y="16" />
+        <module xsi:type="andType" name="And_2" x="144" y="80" />
+    ...
+    </subCircuit>
+    <prototypeFolder>
+        <prototype name="Prototype1">
+            <module xsi:type="buttonType" name="Button_5" label="In1" x="64" y="352" />
+            <module xsi:type="andType" name="And_3" x="192" y="352" />
+            ...
+            <connection outputModule="Button_5" inputModule="And_3" />
+            <connection outputModule="And_3" inputModule="Light_5" />
+            ...
+        </prototype>
+        <prototype name="Prototype2">
+            <module xsi:type="lightType" name="Light_8" x="320" y="64" />
+            <module xsi:type="andType" name="And_8" x="192" y="128" />
+            ...
+            <connection outputModule="And_8" inputModule="Light_8" />
+            <connection outputModule="Button_8" inputModule="And_8" />
+        </prototype>
+    </prototypeFolder>
+    <templateFolder name="_TemplateRoot_">
+        <template guid="852d657f-c7ef-4474-933f-743737be1b59" label="Group">
+            <module xsi:type="groupType" name="Group" label="Group" x="96" y="96" showExpandedGroupPins="true">
+                <input name=":In2" type="boolean" module="And_1" pin="1" />
+                <output name=":Out" type="boolean" module="Button_1" />
+                ...
+                <module xsi:type="buttonType" name="Button_1" />
+                <module xsi:type="andType" name="And_1" x="128" y="64" />
+                ...
+                <connection outputModule="Button_1" inputModule="And_1" />
+                <connection outputModule="And_1" inputModule="Light_1" />
+            </module>
+        </template>
+    </templateFolder>
+</circuit>
+```
+
+The main container is the "circuitDocument" type. Its name is "circuit" and it contains all the other items. In this case, the circuitDocument contains these type items:
+
+* module
+* connection
+* layerFolder
+* annotation
+* subCircuit
+* prototypeFolder
+* templateFolder
+
+
+== DOM Adapters ==
+
+As previously mentioned, nearly all the types in Circuit Editor have DOM adapters, and most of these adapters are defined in <code>SchemaLoader.RegisterCircuitExtensions()</code>. The following table lists the type, its DOM adapter, interfaces the adapter implements, the base class the adapter derives from in <code>Sce.Atf.Controls.Adaptable.Graphs</code> (unless indicated otherwise), and any interfaces this base class implements plus the class the base derives from, if any.
+
+{|
+! style="text-align:left;"| Type 
+! DOM Adapter<br/> Class 
+! Implements 
+! Derives from 
+! Base class derives from, <br/>implements 
+|-
+| annotationType 
+| <code>Annotation</code> 
+| 
+| <code>Annotation</code> 
+| <code>IAnnotation</code> 
+|-
+| circuitType 
+| <code>Circuit</code> 
+| <code>IGraph<Module, Connection,</code> <br/><code>ICircuitPin></code> 
+| <code>Circuit</code> 
+| <code>IGraph<Element, Wire, ICircuitPin></code>, <br/><code>IAnnotatedDiagram</code>, <code>ICircuitContainer</code> 
+|-
+| circuitType 
+| <code>CircuitEditing</code>- <br/><code>Context</code> 
+| <code>IEditableGraphContainer</code> <br/><code><Module, Connection, ICircuitPin></code> 
+| <code>CircuitEditingContext</code> 
+| <code>EditingContext</code>, <br/><code>IEnumerableContext</code>, <br/><code>INamingContext</code>, <br/><code>IInstancingContext</code>, <br/><code>IObservableContext</code>, <br/><code>IColoringContext</code>, <br/><code>IEditableGraphContainer</code> <br/><code><Element, Wire,</code> <br/><code>ICircuitPin></code> 
+|-
+| connectionType 
+| <code>Connection</code> 
+| <code>IGraphEdge<Module,</code> <br/><code>ICircuitPin></code> 
+| <code>Wire</code> 
+| <code>IGraphEdge<Element, ICircuitPin></code> 
+|-
+| groupPinType 
+| <code>GroupPin</code> 
+| <code>ICircuitGroupPin<Module></code> 
+| <code>GroupPin</code> 
+| <code>Pin</code>, <br/><code>ICircuitGroupPin<Element></code> 
+|-
+| groupTemplateRefType 
+| <code>GroupInstance</code> 
+| <code>ICircuitGroupType</code><br/> <code><Module,</code> <br/><code>Connection, ICircuitPin></code>, <br/><code>IReference<Module></code>, <br/><code>IReference<DomNode></code>, <br/><code>IReference</code> <br/><code><Sce.Atf.Controls.</code><br/> <code>Adaptable.</code> <br/><code>Graphs.Group></code> 
+| <code>CircuitEditorSample.Module</code> 
+| 
+|-
+| groupType 
+| <code>Group</code> 
+| <code>ICircuitGroupType</code><br/> <code><Module, Connection,</code><br/> <code>ICircuitPin></code>, <br/><code>IGraph</code><br/> <code><Module, Connection,</code><br/> <code>ICircuitPin></code> 
+| <code>Group</code> 
+| <code>Element</code>, <br/><code>ICircuitGroupType</code> <br/><code><Element, Wire, ICircuitPin></code>, <br/><code>IGraph<Element, Wire, ICircuitPin></code>, <br/><code>IAnnotatedDiagram</code>, <code>ICircuitContainer</code> 
+|-
+| layerFolderType 
+| <code>LayerFolder</code> 
+| 
+| <code>LayerFolder</code> 
+| 
+|-
+| moduleRefType 
+| <code>ModuleRef</code> 
+| 
+| <code>ElementRef</code> 
+| 
+|-
+| moduleTemplateRefType 
+| <code>ModuleInstance</code> 
+| <code>IReference<Module></code>, <br/><code>IReference<DomNode></code> 
+| <code>CircuitEditorSample.Module</code> \\ 
+| 
+|-
+| moduleType 
+| <code>Module</code> 
+| 
+| <code>Element</code> 
+| <code>ICircuitElement</code>, <code>IVisible</code> 
+|-
+| pinType 
+| <code>Pin</code> 
+| 
+| <code>Pin</code> 
+| <code>ICircuitPin</code> 
+|-
+| prototypeFolderType 
+| <code>PrototypeFolder</code> 
+| 
+| <code>PrototypeFolder</code> 
+| 
+|-
+| prototypeType 
+| <code>Prototype</code> 
+| 
+| <code>Prototype</code> 
+| 
+|-
+| subCircuitType 
+| <code>SubCircuit</code> 
+| 
+| <code>SubCircuit</code> 
+| <code>Circuit</code>, <br/><code>ICircuitElementType</code> 
+|-
+| subCircuitInstanceType 
+| <code>SubCircuit</code>-<br/> <code>Instance</code> 
+| 
+| <code>SubCircuitInstance</code> 
+| <code>Element</code> 
+|-
+| templateFolderType 
+| <code>TemplateFolder</code> 
+| 
+| <code>Sce.Atf.Dom.TemplateFolder</code> 
+| 
+|-
+| templateType 
+| <code>Template</code> 
+| 
+| <code>Sce.Atf.Dom.Template</code> 
+| <code>IReference<DomNode></code> 
+|}
+
+All the derived from classes are in <code>Sce.Atf.Controls.Adaptable.Graphs</code>, except as noted. All these base classes derive directly from <code>DomNodeAdapter</code>, except for <code>CircuitEditingContext</code>, which derives from <code>EditingContext</code>, which ultimately derives from <code>DomNodeAdapter</code>. For more information on the DOM adapter base classes, see [[Circuit Graph Support#wiki-Circuit_DOM_Adapters|Circuit DOM Adapters]].
+
+=== Functions of DOM Adapters ===
+
+What do these DOM adapters do?
+
+==== Override Base Class Properties ====
+
+DOM adapters typically implement properties containing information about the object.
+
+For instance, the <code>Annotation</code> DOM adapter derives from <code>Sce.Atf.Controls.Adaptable.Graphs.Annotation</code>, which defines these properties:
+
+```csharp
+// required  DOM attributes info
+protected abstract AttributeInfo TextAttribute { get; }
+protected abstract AttributeInfo XAttribute { get; }
+protected abstract AttributeInfo YAttribute { get; }
+protected abstract AttributeInfo WidthAttribute { get; }
+protected abstract AttributeInfo HeightAttribute { get; }
+protected abstract AttributeInfo BackColorAttribute { get; }
+```
+
+These properties provide the kind of information needed for an annotation, such as its location and text. These properties are all overridden in <code>Annotation</code>, typically using the data in the DOM metadata classes defined in <code>Schema</code>, as in:
+
+```csharp
+protected override AttributeInfo TextAttribute
+{
+    get { return Schema.annotationType.textAttribute; }
+}
+```
+
+Nearly all Circuit Editor's DOM adapters override base class properties in this way. Half the adapters, such as <code>Annotation</code>, <code>LayerFolder</code>, <code>Module</code>, and <code>Pin</code>, do nothing more than this.
+
+
+==== Call OnNodeSet() Method ====
+
+Every DOM adapter has an <code>OnNodeSet()</code> method. Most of the DOM adapters in Circuit Editor use their base class's <code>OnNodeSet()</code>, but some of the DOM adapters provide their own, such as <code>Group</code>:
+
+```csharp
+protected override void OnNodeSet()
+{
+    m_modules = new DomNodeListAdapter<Module>(DomNode, Schema.groupType.moduleChild);
+    m_connections = new DomNodeListAdapter<Connection>(DomNode, Schema.groupType.connectionChild);
+    m_annotations = new DomNodeListAdapter<Annotation>(DomNode, Schema.groupType.annotationChild);
+    m_inputs = new DomNodeListAdapter<GroupPin>(DomNode, Schema.groupType.inputChild);
+    m_outputs = new DomNodeListAdapter<GroupPin>(DomNode, Schema.groupType.outputChild);
+    m_thisModule = DomNode.Cast<Module>();
+
+    base.OnNodeSet();
+}
+```
+
+The types used in this method are all the types that can be children of a "groupType" <code>DomNode</code>. This <code>OnNodeSet()</code> method saves a <code>DomNodeListAdapter</code> list of all the <code>DomNode</code>'s child objects. The <code>Circuit</code> DOM adapter does the same for its child objects in its <code>OnNodeSet()</code> method.
+
+==== Implement Interfaces ====
+
+For example, the <code>Circuit</code> DOM adapter implements <code>IGraph</code>:
+
+```csharp
+#region IGraph Members
+
+/// <summary>
+/// Gets all visible nodes in the circuit</summary>
+///<remarks>IGraph.Nodes is called during circuit rendering, and picking(in reverse order). </remarks>
+IEnumerable<Module> IGraph<Module, Connection, ICircuitPin>.Nodes
+{
+    get
+    {
+        return m_modules.Where(x => x.Visible);
+    }
+}
+
+/// <summary>
+/// Gets all connections between visible nodes in the circuit</summary>
+IEnumerable<Connection> IGraph<Module, Connection, ICircuitPin>.Edges
+{
+    get
+    {
+        return m_connections.Where(x => x.InputElement.Visible && x.OutputElement.Visible);
+    }
+}
+...
+```
+
+
+== Circuit Documents ==
+
+Circuit Editor's document class is <code>CircuitDocument</code>, which merely overrides the <code>SubCircuitChildInfo</code> property in its derived class <code>Sce.Atf.Controls.Adaptable.Graphs.CircuitDocument</code>. This base class, in turn, derives from <code>DomDocument</code>, which implements <code>IDocument</code>. This base class is also a DOM adapter, and it implements an <code>OnNodeSet()</code> method to initialize the editor type and other information.
+
+Several samples implement <code>IDocument</code> through <code>DomDocument</code>, including [[ATF Fsm Editor Sample]], [[ATF Simple DOM Editor Sample]], and [[ATF State Chart Editor Sample]]. For details on how the [[ATF Simple DOM Editor Sample]] uses <code>DomDocument</code>, see [[Simple DOM Editor Programming Discussion#wiki-EventSequenceDocument_Class|EventSequenceDocument Class]], which is the document class in that sample.
+
+
+== Circuit Document Display and Editing ==
+
+The <code>Editor</code> class handles circuit editing and is the document client for circuit documents. <code>Editor</code> is also the control host client for a <code>D2dAdaptableControl</code> control, which displays circuit documents.
+
+=== Circuit Document Client ===
+
+Circuit Editor's implementation of <code>IDocumentClient</code> has a lot of similarities to the document client of [[ATF Simple DOM Editor Sample]], which is discussed in [[Simple DOM Editor Programming Discussion#wiki-Document_Handling|Document Handling]].
+
+The implementations of <code>IDocumentClient</code> are very similar in the two samples. For example, here are the Circuit Editor <code>Info</code> property and <code>CanOpen()</code> method:
+
+```csharp
+public DocumentClientInfo Info
+{
+    get { return EditorInfo; }
+}
+
+/// <summary>
+/// Document editor information for circuit editor</summary>
+public static DocumentClientInfo EditorInfo =
+    new DocumentClientInfo(Localizer.Localize("Circuit"), ".circuit", null, null);
+
+/// <summary>
+/// Returns whether the client can open or create a document at the given URI</summary>
+/// <param name="uri">Document URI</param>
+/// <returns>True iff the client can open or create a document at the given URI</returns>
+public bool CanOpen(Uri uri)
+{
+    return EditorInfo.IsCompatibleUri(uri);
+}
+```
+
+And the same property and method for Simple DOM Editor:
+
+```csharp
+public DocumentClientInfo Info
+{
+    get { return DocumentClientInfo; }
+}
+
+/// <summary>
+/// Information about the document client</summary>
+public static DocumentClientInfo DocumentClientInfo = new DocumentClientInfo(
+    Localizer.Localize("Event Sequence"),
+    new string[] { ".xml", ".esq" },
+    Sce.Atf.Resources.DocumentImage,
+    Sce.Atf.Resources.FolderImage,
+    true);
+
+/// <summary>
+/// Returns whether the client can open or create a document at the given URI</summary>
+/// <param name="uri">Document URI</param>
+/// <returns>True iff the client can open or create a document at the given URI</returns>
+public bool CanOpen(Uri uri)
+{
+    return DocumentClientInfo.IsCompatibleUri(uri);
+}
+```
+
+The <code>IDocumentClient.Open()</code> method also has many commonalities in the two samples. For instance, both use <code>DomXmlReader</code> to read the file and create a tree of <code>DomNode</code>s, because both samples use the ATF DOM for data persistence. Both set up an editing context derived from the <code>EditingContext</code> class. A notable difference is that Circuit Editor's <code>Open()</code> method creates a <code>D2dAdaptableControl</code> to display circuits, as discussed in [[Circuit Editor Programming Discussion#wiki-Circuit_Document_Display_and_Control_Adapters|Circuit Document Display and Control Adapters]].
+
+The <code>IDocumentClient.Show()</code>, <code>IDocumentClient.Save()</code>, and <code>IDocumentClient.Close()</code> methods are all very similar in the two samples. Both samples' <code>Save()</code> methods use <code>DomXmlWriter</code> to write the document to XML, although Circuit Editor does this through a private class <code>CircuitWriter</code> derived from <code>DomXmlWriter</code>.
+
+
+
+
+=== Circuit Document Display and Control Adapters ===
+
+Circuits are displayed using a <code>D2dAdaptableControl</code> employing Direct2D for GPU-accelerated rendering. A set of control adapters is created for each <code>D2dAdaptableControl</code>.
+
+Control adapters reside in several namespaces. Some are not circuit or even graph specific, such as <code>HoverAdapter</code>.
+
+Although a typical circuit control has more than a dozen control adapters, each adapter has well defined, unique responsibilities. The adapters' code is relatively short and easy to follow and extend. Divide and conquer is a good strategy here. Note that:
+
+* Viewing related operations (pan and zoom) use <code>ITransformAdapter</code>, implemented in <code>TransformAdapter</code>.
+* Mouse click and drag selection use <code>ISelectionAdapter</code>, implemented in <code>SelectionAdapter</code>.
+* Rendering, picking and selection is delegated to a circuit rendering class, such as <code>D2dCircuitRenderer</code>, which is a parameter in the <code>D2dGraphAdapter</code> constructor. For information on circuit renderers, see [[Circuit Graph Support#wiki-Circuit_Rendering_Classes|Circuit Rendering Classes]].
+
+Client applications can mostly use the standard control adapters provided in ATF, occasionally extending a few adapters. Circuit Editor uses the adapters as is.
+
+A <code>D2dAdaptableControl</code> is used as a canvas for displaying a main graph (circuit) or a subgraph (group, or master of a sub-circuit) in:
+
+* A circuit document.
+* A subgraph displayed in a tab after double-clicking on a group or master instance.
+* A subgraph displayed when hovering over a master instance.
+
+The first two <code>D2dAdaptableControl</code> controls are in tab windows, are fully editable, and are created by the <code>CreateCircuitControl()</code> method. The <code>D2dAdaptableControl</code> for the hover is created in <code>Editor</code>'s constructor:
+
+```csharp
+m_d2dHoverControl = new D2dAdaptableControl();
+m_d2dHoverControl.Dock = DockStyle.Fill;
+var xformAdapter = new TransformAdapter();
+xformAdapter.EnforceConstraints = false;//to allow the canvas to be panned to view negative coordinates
+m_d2dHoverControl.Adapt(xformAdapter, new D2dGraphAdapter<Module, Connection, ICircuitPin>(m_circuitRenderer, xformAdapter));
+m_d2dHoverControl.DrawingD2d += new EventHandler(m_d2dHoverControl_DrawingD2d);
+```
+
+Here the <code>D2dAdaptableControl</code> is created and configured, adapters are created and configured, and then <code>AdaptableControl.Adapt()</code> sets the <code>D2dAdaptableControl</code>'s adapters. This process is also performed in <code>CreateCircuitControl()</code> with many more adapters.
+
+<code>Editor</code>'s constructor also creates two objects that are used later in the <code>D2dAdaptableControl</code>'s adapters created in <code>CreateCircuitControl()</code> to render circuits:
+
+* <code>D2dCircuitRenderer</code>: Graph renderer that draws graph nodes as circuit elements, and edges as wires. Elements have zero or more output pins where wires originate, and zero or more input pins where wires end. Input pins are on the left side and output pins are on the right of elements. For more information, see [[Circuit Graph Support#wiki-D2dCircuitRenderer_Class|D2dCircuitRenderer Class]].
+* <code>D2dSubCircuitRenderer</code>: Subgraph (group or master) renderer that draws subnodes as circuit elements, and subedges as wires. Also draws virtual representations of group pins for editing. For more details, see [[Circuit Graph Support#wiki-D2dSubCircuitRenderer_Class|D2dSubCircuitRenderer Class]].
+
+The rest of this section explores the <code>CreateCircuitControl()</code> method, because <code>D2dAdaptableControl</code> is central to the sample's operation.
+
+For general information on adaptation, including adapting controls, see [[Adaptation in ATF]] and [[Adaptable Controls]].
+
+==== Control Adapter Creation and Configuration ====
+
+After the <code>D2dAdaptableControl</code> is created and configured, its adapters are created. These adapters all derive from <code>ControlAdapter</code>, the base class for control adapters.
+
+```csharp
+internal D2dAdaptableControl CreateCircuitControl(DomNode circuitNode)
+{
+    var control = new D2dAdaptableControl();
+    control.SuspendLayout();
+    control.BackColor = SystemColors.ControlLight;
+    control.AllowDrop = true;
+
+    var transformAdapter = new TransformAdapter();
+    transformAdapter.EnforceConstraints = false; //to allow the canvas to be panned to view negative coordinates
+    transformAdapter.UniformScale = true;
+    transformAdapter.MinScale = new PointF(0.25f, 0.25f);
+    transformAdapter.MaxScale = new PointF(4, 4);
+    var viewingAdapter = new ViewingAdapter(transformAdapter);
+    viewingAdapter.MarginSize = new Size(25, 25);
+    var canvasAdapter = new CanvasAdapter();
+    ((ILayoutConstraint) canvasAdapter).Enabled = false; //to allow negative coordinates for circuit elements within groups
+
+    var autoTranslateAdapter = new AutoTranslateAdapter(transformAdapter);
+    var mouseTransformManipulator = new MouseTransformManipulator(transformAdapter);
+    var mouseWheelManipulator = new MouseWheelManipulator(transformAdapter);
+    var scrollbarAdapter = new ScrollbarAdapter(transformAdapter, canvasAdapter);
+
+    var hoverAdapter = new HoverAdapter();
+    hoverAdapter.HoverStarted += control_HoverStarted;
+    hoverAdapter.HoverStopped += control_HoverStopped;
+
+    var annotationAdaptor = new D2dAnnotationAdapter(m_theme); // display annotations under diagram
+```
+
+These adapters allow the control to be used in all sorts of ways:
+
+* <code>TransformAdapter</code>: implement <code>ITransformAdapter</code> for scaling and translating the control's contents, and is also needed by several other adapters. This adapter is configured by setting its properties. <code>EnforceConstraints</code> is false to allow the canvas to be panned to view negative coordinates. <code>UniformScale</code> is set true to guarantee that the canvas is scaled the same on both the x- and y-axis. <code>MinScale</code> and <code>MaxScale</code> enforce a minimum and maximum scaling. <code>MarginSize</code> indicates the margin used when framing a selection.
+* <code>ViewingAdapter</code>: implement methods in <code>IViewingContext</code> to frame the control's items and ensure their visibility.
+* <code>CanvasAdapter</code>: allow setting the canvas bounds and visible window size. Seeting <code>Enabled</code> false allows negative coordinates for circuit elements within groups.
+* <code>MouseTransformManipulator</code>: convert mouse drags into translation and scaling the canvas using the <code>TransformAdapter</code>. This allows panning items on the canvas with '''Alt+Left button''' mouse dragging and scaling with '''Alt+Right button''' mouse dragging.
+* <code>MouseWheelManipulator</code>: convert mouse wheel rotation into scaling using the <code>TransformAdapter</code>.
+* <code>ScrollbarAdapter</code>: add horizontal and vertical scrollbars to the adapted control, using the <code>TransformAdapter</code> and <code>CanvasAdapter</code>.
+* <code>HoverAdapter</code>: add hover events over pickable items. This allows seeing the items inside a master element in a window when hovering over the master. The adapter subscribes to <code>HoverStarted</code> and <code>HoverStopped</code> events.
+* <code>D2dAnnotationAdapter</code>: display and edit annotations on the control.
+
+In addition, the following adapters are used and instantiated in the call to <code>AdaptableControl.Adapt()</code>:
+
+* <code>RectangleDragSelector</code>: allow user to drag-select rectangular regions on the adapted control to modify the selection.
+* <code>KeyboardIOGraphNavigator</code>: navigate an "input-output" graph using the arrow keys. This kind of graph has inputs on only one side of a node and outputs on another side, like a circuit.
+* <code>LabelEditAdapter</code>: edit element labels in place.
+* <code>SelectionAdapter</code>: add mouse click and drag selection of canvas items. The context must be convertible to <code>ISelectionContext</code>.
+* <code>DragDropAdapter</code>: add drag and drop support for dragging circuit elements onto the canvas from the palette, prototype window, or template window.
+* <code>ContextMenuAdapter</code>: support a context menu on right button mouse-up on circuit elements.
+
+==== Circuit Display ====
+
+<code>CreateCircuitControl()</code>'s <code>DomNode</code> parameter indicates what kind of circuit is being displayed: <code>Circuit</code> for an open circuit document, or <code>Group</code> if a group was double-clicked on. The control functions slightly differently in these cases, defining different additional adapters. For a circuit:
+
+```csharp
+if (circuitNode.Is<Circuit>())
+    {
+        var circuitAdapter = new D2dGraphAdapter<Module, Connection, ICircuitPin>(m_circuitRenderer, transformAdapter);
+        var circuitModuleEditAdapter = new D2dGraphNodeEditAdapter<Module, Connection, ICircuitPin>(
+            m_circuitRenderer, circuitAdapter, transformAdapter);
+        circuitModuleEditAdapter.DraggingSubNodes = false;
+
+        var circuitConnectionEditAdapter =
+            new D2dGraphEdgeEditAdapter<Module, Connection, ICircuitPin>(m_circuitRenderer, circuitAdapter, transformAdapter);
+
+        control.Adapt(
+            hoverAdapter,
+            scrollbarAdapter,
+            autoTranslateAdapter,
+            new RectangleDragSelector(),
+            transformAdapter,
+            viewingAdapter,
+            canvasAdapter,
+            mouseTransformManipulator,
+            mouseWheelManipulator,
+            new KeyboardIOGraphNavigator<Module, Connection, ICircuitPin>(),
+            new D2dGridAdapter(),
+            annotationAdaptor,
+            circuitAdapter,
+            circuitModuleEditAdapter,
+            circuitConnectionEditAdapter,
+            new LabelEditAdapter(),
+            new SelectionAdapter(),
+            new DragDropAdapter(m_statusService),
+            new ContextMenuAdapter(m_commandService, m_contextMenuCommandProviders)
+            );
+    }
+```
+
+The additional adapters are:
+
+* <code>D2dGraphAdapter</code>: provide support for graph drawing, viewing, and hit testing on the canvas.
+* <code>D2dGraphNodeEditAdapter</code>: add node dragging to move circuit elements. This adapter is instantiated with a <code>D2dCircuitRenderer</code>. Pressing the '''Shift''' key constrains dragging to be parallel to the x- or y-axis. Its <code>DraggingSubNodes</code> property is set <code>false</code> to prevent moving subnodes.
+* <code>D2dGraphEdgeEditAdapter</code>: add graph edge editing capabilities to make and move connections between pins in the circuit. This adapter is created with a <code>D2dCircuitRenderer</code>.
+
+==== Group Display ====
+
+This portion of code runs when creating a control for a <code>Group</code>:
+
+```csharp
+else if (circuitNode.Is<Group>())
+    {
+        var circuitAdapter = new D2dSubgraphAdapter<Module, Connection, ICircuitPin>(m_subGraphRenderer,
+                                                                                transformAdapter);
+        var circuitModuleEditAdapter = new D2dGraphNodeEditAdapter<Module, Connection, ICircuitPin>(
+            m_subGraphRenderer, circuitAdapter, transformAdapter);
+        circuitModuleEditAdapter.DraggingSubNodes = false;
+
+        var circuitConnectionEditAdapter =
+            new D2dGraphEdgeEditAdapter<Module, Connection, ICircuitPin>(m_subGraphRenderer, circuitAdapter, transformAdapter);
+
+        var groupPinEditor = new GroupPinEditor(transformAdapter);
+        groupPinEditor.GetPinOffset = m_subGraphRenderer.GetPinOffset;
+
+        canvasAdapter.UpdateTranslateMinMax = groupPinEditor.UpdateTranslateMinMax;
+
+        control.Adapt(
+            hoverAdapter,
+            scrollbarAdapter,
+            autoTranslateAdapter,
+            new RectangleDragSelector(),
+            transformAdapter,
+            viewingAdapter,
+            canvasAdapter,
+            mouseTransformManipulator,
+            mouseWheelManipulator,
+            new KeyboardIOGraphNavigator<Module, Connection, ICircuitPin>(),
+            new D2dGridAdapter(),
+            annotationAdaptor,
+            circuitAdapter,
+            circuitModuleEditAdapter,
+            circuitConnectionEditAdapter,
+            new LabelEditAdapter(),
+            groupPinEditor,
+            new SelectionAdapter(),
+            new DragDropAdapter(m_statusService),
+            new ContextMenuAdapter(m_commandService, m_contextMenuCommandProviders)
+            );
+    }
+    else throw new NotImplementedException(
+        "graph node type is not supported!");
+```
+
+Additional adapters for a <code>Group</code> are:
+
+* <code>D2dSubgraphAdapter</code>: reference and render a subgraph, that is, a group diagram. Also provides hit testing and viewing support on the canvas.
+* <code>D2dGraphNodeEditAdapter</code>: add node dragging capabilities to move circuit elements. This object is instantiated with a <code>D2dSubCircuitRenderer</code>. Pressing the '''Shift''' key constrains dragging to be parallel to the x- or y-axis. <code>DraggingSubNodes</code> is <code>false</code> to prevent moving subnodes.
+* <code>D2dGraphEdgeEditAdapter</code>: add graph edge editing capabilities to make and move connections between pins in the circuit. This adapter is instantiated with a <code>D2dSubCircuitRenderer</code>.
+* <code>GroupPinEditor</code>: add floating group pin location and label editing capabilities to a subgraph control. The <code>GetPinOffset</code> property is set to a callback from <code>D2dSubCircuitRenderer</code> to compute the group pin y offset.
+
+==== Completion ====
+
+<code>CreateCircuitControl()</code> finishes up with this:
+
+```csharp
+control.ResumeLayout();
+
+    control.DoubleClick += new EventHandler(control_DoubleClick);
+    control.MouseDown += new MouseEventHandler(control_MouseDown);
+    return control;
+}
+```
+
+The <code>DoubleClick</code> event handler displays a window when a group or master is double-clicked. It first ascertains whether the hit element is a subcircuit (master) or group.
+
+If the clicked on item is a master, a new control is created to display the content of the master. It creates an editing context in which the schema loader is specified, to enable copying and pasting to other applications. It creates a <code>ControlInfo</code> for the new control and registers it with the <code>CircuitControlRegistry</code>. For information about this component, see [[Circuit Graph Support #wiki-CircuitControlRegistry_Component|CircuitControlRegistry Component]].
+
+If the clicked on item is a group, the process is similar, but a document is not created.
+
+In both cases, <code>CreateCircuitControl()</code> itself is called to create a control to display the circuit elements.
+
+The <code>MouseDown</code> handler does different things, depending on which part of a circuit element was clicked:
+
+* Group expander button: toggle the group contents' visibility.
+* Pin: allow dragging a connection to another pin without having to keep the mouse button pressed.
+* Group pin visibility icon ( [[images/GroupPinVisibilityIcon.jpg]]): toggle the group pin's visibility.
+
+All these mouse down actions are performed as transactions, in an <code>ITransactionContext</code> adapted from the <code>DomNode</code> tree's root <code>DomNode</code>, ultimately provided by the <code>CircuitEditingContext</code>, described in [[Circuit Editor Programming Discussion#wiki-CircuitEditingContext_Class|CircuitEditingContext Class]].
+
+
+
+== Context Classes ==
+
+Circuit Editor uses several context classes, most of which are derived from <code>Sce.Atf.Controls.Adaptable.Graphs</code> classes.
+
+An editing context is usually associated with a container (i.e., a circuit or group), so editing is constrained to items in the container and currently selected items. The current active context is usually associated with the current active window in the user interface. For instance, when the circuit canvas is the active window, the <code>CircuitEditingContext</code> is the active context.
+
+
+
+=== CircuitEditingContext Class ===
+
+<code>CircuitEditingContext</code> derives from <code>Sce.Atf.Controls.Adaptable.Graphs.CircuitEditingContext</code>, which provides all its function. The base class cannot be used directly, because it is abstract. This base class itself derives from <code>EditingContext</code>, which implements <code>ISelectionContext</code> to enable selecting circuit elements. This base class also implements several interfaces, including <code>IInstancingContext</code> to allow editing selected items. For information on the base <code>CircuitEditingContext</code> class, see [[Circuit Graph Support#wiki-CircuitEditingContext_Class|CircuitEditingContext Class]] in [[Circuit Graph Support]].
+
+A circuit and group both behave as containers, and each can be displayed and edited separately in a graph window. Therefore, both "circuitType" and "groupType" have the DOM adapter <code>CircuitEditingContext</code> defined in <code>SchemaLoader</code>.
+
+<code>CircuitEditingContext</code> contains the property <code>WireType</code> that must be overridden, which Circuit Editor does in the usual fashion:
+
+```csharp
+protected override DomNodeType WireType
+{
+    get { return Schema.connectionType.Type; }
+}
+```
+
+<code>CircuitEditingContext</code> implements <code>IEditableGraphContainer<Module, Connection, ICircuitPin></code> to allow editing an expanded group by dragging items in and out of the group. The methods in this implementation simply call methods in the base <code>CircuitEditingContext</code>'s <code>IEditableGraphContainer<Element, Wire, ICircuitPin></code> implementation.
+
+For example, here is the <code>CircuitEditingContext</code> implementation of <code>IEditableGraphContainer.CanMove()</code>
+
+```csharp
+bool IEditableGraphContainer<Module, Connection, ICircuitPin>.CanMove(object newParent, IEnumerable<object> movingObjects)
+{
+    if (newParent.Is<IReference<Module>>())
+        return false;
+    var editableGraphContainer =
+        DomNode.Cast<CircuitEditingContext>() as IEditableGraphContainer<Element, Wire, ICircuitPin>;
+    return editableGraphContainer.CanMove(newParent, movingObjects);
+}
+```
+
+The <code>editableGraphContainer</code> variable is an instance of the base class, <code>Sce.Atf.Controls.Adaptable.Graphs.CircuitEditingContext</code>, because this base class implements <code>IEditableGraphContainer<Element, Wire, ICircuitPin></code>. Thus the next line's call <code>editableGraphContainer.CanMove(newParent, movingObjects)</code> is to the <code>CanMove()</code> method in the base class.
+
+The other methods that <code>CircuitEditingContext</code> implements in <code>IEditableGraphContainer<Module, Connection, ICircuitPin></code> also use the <code>IEditableGraphContainer<Element, Wire, ICircuitPin></code> methods in the base class.
+
+<code>IEditableGraphContainer</code> also derives from <code>IEditableGraph</code>, which governs making graph connections:
+
+```csharp
+public interface IEditableGraphContainer<in TNode, TEdge, in TEdgeRoute>:
+    IEditableGraph<TNode, TEdge, TEdgeRoute>
+    where TNode : class, IGraphNode
+    where TEdge : class, IGraphEdge<TNode, TEdgeRoute>
+    where TEdgeRoute : class, IEdgeRoute
+```
+
+<code>CircuitEditingContext</code> also implements this interface, again by calling the corresponding methods in the base class. For example, here is <code>IEditableGraph.CanConnect()</code>:
+
+```csharp
+public bool CanConnect(Module fromNode, ICircuitPin fromRoute, Module toNode, ICircuitPin toRoute)
+{
+    var editableGraphContainer =
+        DomNode.Cast<CircuitEditingContext>() as IEditableGraphContainer<Element, Wire, ICircuitPin>;
+    return editableGraphContainer.CanConnect(fromNode, fromRoute, toNode, toRoute);
+}
+```
+
+This method's code is very similar to <code>IEditableGraphContainer.CanMove()</code> shown previously: the <code>editableGraphContainer</code> variable is created exactly the same way. As a result, this method calls the <code>IEditableGraph.CanConnect()</code> method in the base <code>CircuitEditingContext</code> class.
+
+<code>CircuitEditingContext</code> is the DOM adapter defined for both the "circuit" and "group" types. Circuit Editor allows you to open multiple separate windows to view a group, in addition to the main document (circuit) window. Each opened graph window has an associated editing context with its own undo history. However, <code>GlobalHistoryContext</code> is also defined as a DOM adapter for the "circuit" type. <code>GlobalHistoryContext</code> is an adapter that implements a single global history on a DOM node tree containing multiple local <code>HistoryContext</code>s. This adapter tracks all other <code>HistoryContext</code>s in the subtree rooted at <code>DomNode</code> and passes their transactions to a global <code>HistoryContext</code>, which must be on the same <code>DomNode</code> as this adapter. As a result, there is only one undo/redo history stack for all circuits, including groups.
+
+=== LayeringContext and PrototypingContext Classes ===
+
+Both classes derive from classes of the same name in <code>Sce.Atf.Controls.Adaptable.Graphs</code>. These classes simply override properties in the base class to get type metadata from the <code>Schema</code> class. For details on what these base context classes do, see the sections [[Circuit Graph Support#wiki-LayeringContext_Class|LayeringContext Class]] and [[Circuit Graph Support#wiki-PrototypingContext_Class|PrototypingContext Class]] in [[Circuit Graph Support]]. For details on how prototyping works in Circuit Editor, see [[Circuit Editor Programming Discussion#wiki-Prototype_Handling|Prototype Handling]].
+
+=== TemplatingContext Class ===
+
+<code>TemplatingContext</code> derives from <code>Sce.Atf.Dom.TemplatingContext</code>. It is the editing context for the templates library, and is the context bound to the <code>TemplateLister</code> component when a circuit document becomes the active context. For details on working with templates in Circuit Editor, see [[Circuit Editor Programming Discussion#wiki-Template_Handling|Template Handling]].
+
+
+== Reusable Circuit Facilities and Windows ==
+
+Circuit Editor has several windows that handle ways of grouping and reusing controls, such as the '''Prototypes''' window. Mastering also provides re-usability, although masters are not listed in a window. The '''Layering''' window resembles the '''Templates''' window, but provides a mechanism for layering circuits and controlling their visibility.
+
+=== Prototype Handling ===
+
+You create a ''prototype'' by copying circuit items and pasting them into the '''Prototypes''' window. The prototype can then be dragged back onto the canvas.
+
+
+Circuit Editor does very little itself to implement prototyping. As with many of the other classes in Circuit Editor, its prototype classes all derive from classes with the same name in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace. These classes are all DOM adapters and override properties in the base class to get type metadata from the <code>Schema</code> class:
+
+* <code>Prototype</code>: Circuit prototype, which contains <code>Element</code>s and <code>Wire</code>s that can be copied into a circuit.
+* <code>PrototypeFolder</code>: Folder of <code>Prototype</code>s.
+* <code>PrototypingContext</code>: Editing context for prototypes in the circuit document. For a discussion of this context's base class, see [[Circuit Graph Support #wiki-PrototypingContext_Class|PrototypingContext Class]].
+
+DOM adapters, such as <code>Prototype</code>, are discussed in [[Circuit Editor Programming Discussion#wiki-DOM_Adapters|DOM Adapters]].
+
+The <code>PrototypeLister</code> component completes the prototype implementation, providing a tree control in which to list prototypes. Circuit Editor simply includes <code>PrototypeLister</code> in its MEF <code>TypeCatalog</code>.
+
+
+
+=== Template Handling ===
+
+Templates are similar to prototypes in that both allow saving parts of a circuit and organizing these items in a window with a tree control, from which the item can be dragged back onto the circuit canvas. The two differ in what can be copied and how it is copied: a template can be made only from module or group using a menu item. Note that promoting a module or group to a template changes the selected item into a template. In addition, changing one instance of a template changes them all.
+
+Like prototypes, most of the template classes derive from classes by the same name in another namespace: <code>Sce.Atf.Dom</code> in this case. These classes are all DOM adapters.
+
+The <code>TemplateLister</code> component provides a tree control in which to list templates. Circuit Editor simply includes <code>TemplateLister</code> in its MEF <code>TypeCatalog</code>.
+
+==== Template and TemplateFolder Classes ====
+
+<code>Template</code> adapts a template, containing information about the group or module in the template. The <code>Template</code> and <code>TemplateFolder</code> DOM adapters are discussed briefly in [[Circuit Editor Programming Discussion#wiki-DOM_Adapters|DOM Adapters]]. The <code>Template</code> base class contains several abstract properties that describe the template and must be overridden. For instance, the <code>Name</code> property:
+
+```csharp
+public override string Name
+{
+    get { return (string)DomNode.GetAttribute(Schema.templateType.labelAttribute); }
+    set { DomNode.SetAttribute(Schema.templateType.labelAttribute, value); }
+}
+```
+
+In the usual fashion of such overrides, the information is obtained from the data model's metadata classes in the <code>Schema</code> class.
+
+There is also a <code>Guid</code> property with a GUID identifying the template:
+
+```csharp
+public override Guid Guid
+{
+    get { return new Guid((string)DomNode.GetAttribute(Schema.templateType.guidAttribute)); }
+    set { DomNode.SetAttribute(Schema.templateType.guidAttribute, value.ToString()); }
+}
+```
+
+<code>TemplateFolder</code> has a similar, simple implementation, overriding the properties in the base <code>TemplateFolder</code> class, getting information from the metadata classes.
+
+==== GroupInstance and ModuleInstance Classes ====
+
+A template instance references a module or group, so the data model defines two types: "moduleTemplateRefType" and "groupTemplateRefType". If a circuit contains a template instance, the <code>DomNode</code> for the instance in the application data is a module with a "moduleTemplateRefType" or "groupTemplateRefType" type.
+
+<code>GroupInstance</code> and <code>ModuleInstance</code> represent instances of a template. They are actually implemented in Circuit Editor and both derive from <code>Module</code>. These classes are DOM adapters for the template data types:
+
+```csharp
+Schema.moduleTemplateRefType.Type.Define(new ExtensionInfo<ModuleInstance>());
+Schema.groupTemplateRefType.Type.Define(new ExtensionInfo<GroupInstance>());
+```
+
+Both classes implement <code>IReference<Module></code> and <code>IReference<DomNode></code>. <code>IReference</code> has a method and a property:
+
+* <code>CanReference()</code>: Can the given <code>DomNode</code> be referenced, that is, is it of the right type?
+* <code>Target</code>: Actual target <code>Module</code> of the reference.
+
+<code>TemplatingContext</code> uses <code>GroupInstance</code> or <code>ModuleInstance</code> to create a template instance for a group or module.
+
+Keep in mind that these instances reference a module or group. The information for the circuit items in a template module instance resides in the template itself, not in the template instance.
+
+==== ProxyGroup Class ====
+
+<code>ProxyGroup</code> delegates communications with the targeted group on behalf of a <code>GroupInstance</code>. <code>ProxyGroup</code>'s constructor is
+
+```csharp
+public ProxyGroup(GroupInstance owner, Group target)
+```
+
+and <code>ProxyGroup</code> is constructed by <code>GroupInstance</code> in its <code>ProxyGroup</code> property:
+
+```csharp
+m_proxyGroup = new ProxyGroup(this, Target.As<Group>());
+```
+
+so the <code>ProxyGroup</code> is constructed using the underlying <code>Group</code> the group template instance refers to. <code>ProxyGroup</code> handles functions for a group template instance that are different from a regular group.
+
+==== TemplatingCommands Component ====
+
+<code>TemplatingCommands</code> is a command client that provides three commands:
+
+* Add Template Folder: Add a template folder to the '''Templates''' window.
+* Promote To Template Library: Make the selected module a template, copying it to the '''Templates''' window. The selected item is copied and through the <code>TemplatingContext</code>'s <code>Insert()</code> method, added to the list of templates. The original item is replaced by a template instance.
+* Demote To Copy Instance: Make the selected template instance a module that is no longer a template.
+
+The base <code>TemplatingCommands</code> sets up the commands, implements <code>ICommandClient</code>, and implements the command to add a template folder.
+
+The <code>TemplatingCommands</code> class in Circuit Editor implements the promote and demote commands, which is the bulk of the work for templating.
+
+==== TemplatingContext Class ====
+
+<code>TemplatingContext</code> provides the editing context for the '''Templates''' window. The base class's definition is:
+
+```csharp
+public abstract class TemplatingContext : SelectionContext,
+    IInstancingContext,
+    ITemplatingContext,
+    IObservableContext,
+    INamingContext
+```
+
+<code>SelectionContext</code> is a DOM adapter that implements <code>ISelectionContext</code> to allow selecting templates in the '''Templates''' window. The other interfaces perform a similar role to the interfaces implemented for <code>PrototypingContext</code>. For a discussion of these, see [[Circuit Graph Support#wiki-PrototypingContext_Class|PrototypingContext Class]] in [[Circuit Graph Support]].
+
+<code>ITemplatingContext</code>, similarly to <code>IPrototypingContext</code>, helps present a tree view of the templates and creates <code>IDataObject</code> instances from template items. <code>ITemplatingContext</code> also checks to see if a reference can reference the specified target item and actually get the reference. <code>ITemplatingContext</code>'s implementation is split between the <code>TemplatingContext</code> class and its base. The main work is done by the non-base <code>TemplatingContext</code>, which implements the referencing methods, <code>CanReference()</code> and <code>CreateReference()</code>. <code>CreateReference()</code> creates a new <code>GroupInstance</code> or <code>ModuleInstance</code> as a template instance for a group or module.
+
+<code>TemplatingContext</code> also gets notified if a template is removed and turns any template references into instances in that case.
+
+=== Master (Subcircuit) Handling ===
+
+Mastering is similar to templating, in that it creates a master from selected circuit items, that is, a subcircuit, creating a new type of circuit element. Any changes to this master element affect all instances of it. Mastering differs from templating in that any selection of items in the circuit can be converted to a master, not just a module or group. The master appears as a module displaying whatever pins were not internally connected. There is no Mastering window.
+
+Mastering is implemented almost entirely in Circuit Editor, except for the <code>SubCircuit</code> and <code>SubCircuitInstance</code> classes, which are DOM adapters derived from classes of the same name in <code>Sce.Atf.Controls.Adaptable.Graphs</code>.
+
+==== SubCircuit Class ====
+
+<code>SubCircuit</code> adapts a <code>DomNode</code> to a mastered subcircuit. Like many DOM adapters in Circuit Editor, it simply overrides the base class's properties, getting information from the <code>Schema</code> class's metadata classes.
+
+==== SubCircuitInstance Class ====
+
+<code>SubCircuitInstance</code> adapts a <code>DomNode</code> to an instance of a mastered subcircuit. Like <code>SubCircuit</code>, it simply overrides the base class's properties, getting information from the <code>Schema</code> class's metadata classes.
+
+Note that <code>SubCircuitInstance</code> derives from <code>Element</code> &mdash; not <code>Circuit</code> as the <code>SubCircuit</code> DOM adapter does. A <code>SubCircuitInstance</code> represents a single element in a circuit, whereas a <code>SubCircuit</code> represents one or more elements in a circuit. These types have adapters defined in this way:
+
+```csharp
+Schema.subCircuitType.Type.Define(new ExtensionInfo<SubCircuit>());
+Schema.subCircuitInstanceType.Type.Define(new ExtensionInfo<SubCircuitInstance>());
+```
+
+The <code>Editor</code> component uses <code>SubCircuitInstance</code> when creating an adaptable control for a master subcircuit instance, either when the master is double-clicked or hovered over.
+
+==== MasteringCommands Component ====
+
+<code>MasteringCommands</code> is a command client implementing these commands under the '''Edit''' menu:
+
+* Master: Create a custom module type from the selection.
+* Unmaster: Expand the last selected custom module into the original circuit elements, no longer a master instance.
+
+The mastering process entails copying all the selected circuit elements to a master copy, removing the original selected items corresponding <code>DomNode</code>s, setting up the pins correctly for the new master, and then creating a <code>DomNode</code> for the master module, represented by a <code>SubCircuitInstance</code> <code>DomNode</code>. The canvas is updated accordingly. Unmastering is a simpler process, simply removing the existing master <code>DomNode</code> and creating a new list of <code>DomNode</code>s from copies of the master's items.
+
+==== MasteringValidator Class ====
+
+<code>MasteringValidator</code> tracks changes to subcircuits and subcircuit instances in the document and throws an <code>InvalidTransactionException</code> for certain errors. <code>MasteringValidator</code> is a DOM adapter that is defined for the circuit document type in <code>SchemaLoader</code>:
+
+```csharp
+Schema.circuitDocumentType.Type.Define(new ExtensionInfo<MasteringValidator>());        // validates sub-circuits
+```
+
+The allows the validator to track changes throughout the entire circuit document, that is, whenever the circuit changes. The <code>OnNodeSet()</code> subscribes to changes to the <code>DomNode</code> tree:
+
+```csharp
+protected override void OnNodeSet()
+{
+    base.OnNodeSet();
+    DomNode.ChildInserting += DomNodeChildInserting;
+    DomNode.ChildRemoving += DomNodeOnChildRemoving;
+}
+```
+
+These event handlers show examples of the kind of circuit checking that can be done. For instance:
+
+```csharp
+private void DomNodeChildInserting(object sender, ChildEventArgs e)
+{
+    if (Validating)
+    {
+        // inserting an instance of a sub-circuit into itself?
+        SubCircuitInstance subCircuitInstance = e.Child.As<SubCircuitInstance>();
+        SubCircuit subCircuit = e.Parent.As<SubCircuit>();
+        if (subCircuitInstance != null &&
+            subCircuit != null &&
+            subCircuitInstance.SubCircuit == subCircuit)
+        {
+            throw new InvalidTransactionException(
+                "Can't use a sub-circuit inside itself".Localize());
+        }
+    }
+}
+```
+
+Attempting to insert a <code>SubCircuitInstance</code> that is an instance of the <code>SubCircuit</code> into the <code>SubCircuit</code> fails.
+
+
+
+=== Layer Handling ===
+
+You can copy and paste circuit items into a layer to control their visibility. The layering classes in Circuit Editor all derive from classes of the same name (except for <code>ModuleRef</code>) in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace that provide their functionality. These classes are all DOM adapters:
+
+* <code>LayerFolder</code>: Adapter for layer folders.
+* <code>LayeringCommands</code>: Component for layering commands. For details, see [[Circuit Graph Support#wiki-LayeringCommands_Component|LayeringCommands Component]].
+* <code>LayeringContext</code>: Context for layering. For details on this context, see [[Circuit Graph Support#wiki-LayeringContext_Class|LayeringContext Class]].
+* <code>ModuleRef</code>: Derives from <code>Sce.Atf.Controls.Adaptable.Graphs.ElementRef</code> and is used within layer folders to represent circuit modules that belong to that layer.
+
+Circuit Editor also imports the <code>LayerLister</code> component, which uses the <code>LayeringContext</code> to present a tree view of the layers with a <code>TreeControl</code>.
+
+== Miscellaneous Classes ==
+
+These classes provide a variety of capabilities.
+
+=== CircuitValidator Class ===
+
+<code>CircuitValidator</code> derives from the DOM adapter <code>Sce.Atf.Controls.Adaptable.Graphs.CircuitValidator</code> and overrides its properties with data it gets from the metadata classes in <code>Schema</code>. For details on the base class, see [[Circuit Graph Support#wiki-CircuitValidator_Class|CircuitValidator Class]].
+
+=== GroupingCommands Component ===
+
+The <code>GroupingCommands</code> component is the command client for grouping commands and derives from <code>Sce.Atf.Controls.Adaptable.Graphs.GroupingCommands</code>. For more information on this base component, see [[Circuit Graph Support#wiki-GroupingCommands_Component|GroupingCommands Component]].
+
+=== ModulePlugin Component ===
+
+<code>ModulePlugin</code> is a palette client component that creates the circuit items palette. In some ways, it functions like other palette clients, such as the one for [[ATF Simple DOM Editor Sample]] described in [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]].
+
+The component's <code>IInitializable.Initialize()</code> method sets up palette data using its <code>DefineModuleType()</code> method, which performs several functions, including adding an item to the palette. It also adds type metadata information by calling the <code>NamedMetadata.SetTag()</code> method for the types on the palette.
+
+=== PrintableDocument Class ===
+
+<code>PrintableDocument</code> is an implementation of <code>IPrintableDocument</code> to print the circuit canvas. This implementation uses a private class <code>CircuitPrintDocument</code>, which derives from <code>CanvasPrintDocument</code>. <code>CanvasPrintDocument</code> is an abstract base class for canvas printing. <code>PrintableDocument</code> overrides its methods to get "page" bounds for the various <code>PrintRange</code> values, as well as the <code>Render()</code> method to actually render a circuit to the page.
+
+<code>PrintableDocument</code> is defined as the DOM adapter for the circuit type, because the document represents a circuit.
+
+
+
+== Topics in this section ==
+* '''[[Circuit Editor Programming Discussion]]'''
+* [[Code Editor Programming Discussion]]
+* [[Diagram Editor Programming Discussion]]
+* [[DOM Property Editor Programming Discussion]]
+* [[DOM Tree Editor Programming Discussion]]
+* [[File Explorer Programming Discussion]]
+* [[FSM Editor Programming Discussion]]
+* [[Model Viewer Programming Discussion]]
+* [[Simple DOM Editor Programming Discussion]]
+* [[Simple DOM No XML Editor Programming Discussion]]
+* [[State Chart Editor Programming Discussion]]
+* [[Target Manager Programming Discussion]]
+* [[Timeline Editor Programming Discussion]]
+* [[Tree List Editor Programming Discussion]]
+* [[Using Dom Programming Discussion]]
+* [[WinForms and WPF Apps Programming Discussion]]

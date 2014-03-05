@@ -1,0 +1,57 @@
+__TOC__
+
+
+The <code>ControlHostService</code> component is responsible for exposing client controls in  the application's main form. The control host service allows the client  to specify  a preferred location for the main form, and calls the client  back when the control gets or loses focus, or is closed by the user. This component also provides a dock in which to hold controls, such as menus and tool strips. The docking control allows moving windows around on the dock. The window configuration can be saved, using the components <code>WindowLayoutService</code> and <code>WindowLayoutServiceCommands</code>.
+
+
+== Uses and Interfaces ==
+
+<code>ControlHostService</code> implements the <code>IControlHostService</code> interface. <code>IControlHostService</code> offers methods similar to <code>ICommandService</code>. <code>IControlHostService</code> offers methods to register, unregister, and show controls, instead of commands.
+
+<code>ControlHostService</code> also implements <code>IControlRegistry</code>, which tracks active controls, noting when controls are activated or deactivated. For more information, see [[Using Controls in ATF]].
+
+The <code>ControlHostService</code> component, or one like it, is useful to any application that has a GUI and is used by nearly all the ATF samples. Because it is a component, applications simply need to add <code>ControlHostService</code> to the MEF <code>TypeCatalog</code>. Applications also need to add the <code>CommandService</code> and <code>SettingsService</code> components, because <code>ControlHostService</code> imports <code>ICommandService</code> and <code>ISettingsService</code>.
+
+For WinForms, <code>ControlHostService</code> also imports <code>IContextMenuCommandProvider</code>, which is used for getting a list of commands to present on a context menu. <code>IContextMenuCommandProvider</code> is imported using an \[[ImportMany\]] attribute, and you don't have to provide such an import for <code>ControlHostService</code> to work. This import is provided in case there are any controls in the application that have context menus.
+
+For more information on satisfying components' import needs, see [[Using ATF Components]].
+
+There are versions of <code>ControlHostService</code> and <code>IControlHostService</code> for both WinForms and WPF.
+
+For more information, see [[Using Controls in ATF]].
+
+== Registering a Control ==
+
+Here is a simple example of creating and registering a control from the <code>PaletteService</code> component. The call to <code>RegisterControl()</code> uses the <code>ControlInfo</code> class, which describes the control in the UI. This class is analogous to the <code>CommandInfo</code> class for commands, and it provides information on the control, such as a text description ("Palette").
+
+```cs
+m_control = new UserControl();
+m_control.Dock = DockStyle.Fill;
+m_control.SuspendLayout();
+m_control.Name = "Palette".Localize();
+m_control.Text = "Palette".Localize();
+m_control.Controls.Add(m_searchInput);
+m_control.Controls.Add(TreeControl);
+m_control.Layout += controls_Layout;
+m_control.ResumeLayout();
+
+m_controlHostService.RegisterControl(
+    m_control,
+    new ControlInfo(
+        "Palette".Localize(),
+        "Creates new instances".Localize(),
+        StandardControlGroup.Left),
+    this);
+```
+
+To learn more, see [[Registering Controls]].
+
+
+== Topics in this section ==
+* [[WinForms Application]]
+* [[WPF Application]]
+* '''[[ControlHostService Component]]'''
+* [[CommandService Component]]
+* [[SettingsService Component]]
+* [[StatusService Component]]
+* [[Other ATF Services]]

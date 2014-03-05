@@ -1,0 +1,102 @@
+[[[[images/http://wiki.ship.scea.com/confluence/download/attachments/161288754/view_in_jp.gif]]|ATF Model Viewer Sample_j]]
+
+
+== Description ==
+
+ModelViewer shows how to use ATF classes to load ATGI and Collada models and to render them using OpenGL.
+
+For details on how this sample is programmed, see [[Model Viewer Programming Discussion]].
+
+== ATF Features Demonstrated by ModelViewer ==
+
+* Use of Managed Extensibility Framework (MEF) to put applications together.
+* Use of the application shell framework, including <code>CommandService</code>, <code>SettingsService</code>, and <code>ControlHostService</code>.
+* Use of components to handle files, such as <code>FileDialogService</code>, <code>RecentDocumentCommands</code>, and <code>StandardFileExitCommand</code>.
+* Using resource resolvers to load model files.
+* Using a document and a client to handle documents of a certain type.
+* Using adaptation and DOM adapters to handle DOM nodes in a variety of ways.
+* Using a <code>DesignControl</code> canvas to display a graphic model.
+* Render ATGI and Collada documents using OpenGL.
+
+== Run ModelViewer ==
+
+To run the sample, double-click <code>ModelViewer.exe</code> in <code>ATF\Samples\ModelViewer\bin\Release</code>.
+
+A dialog appears with an empty canvas. You can open a model file to view it in the canvas.
+
+[[images/ModelViewer.png]]
+
+=== Menu Options ===
+
+* File
+** Open 3D Model...: Open a 3D model file.
+** Recent Files: Submenu with recent files you can open.
+** Exit: Exit ModelViewer.
+* Edit:
+'''* Keyboard Shortcuts: Use the '''Customize Keyboard Shortcuts* window to set up keyboard shortcuts.
+'''* Load or Save Settings: Use the '''Load and Save Settings* window to save current ModelViewer application settings or load application settings from a file.
+** Preferences: Set application preferences, such as command icon size.
+* View
+** Fit: Fit the model object in the window. Keyboard shortcut: F key.
+** Smooth: View the model fully rendered.
+** Wireframe: View a wireframe of the model.
+** Outlined: View the model fully rendered with a wireframe.
+** Textured: Toggle viewing the model with textures. Keyboard shortcut: T key.
+** Lighting: Toggle viewing the model with shading. Keyboard shortcut: L key.
+** Backface: Toggle rendering backfaces in the model. Keyboard shortcut: B key.
+** CycleRenderModes: Cycle between the Smooth, Wireframe, and Outlined modes. Keyboard shortcut: space bar.
+* Window:
+** Tile Horizontal: Tile the windows horizontally; does nothing.
+** Tile Vertical: Tile the windows vertically; does nothing.
+** Tile Overlapping: Overlap the windows horizontally; does nothing.
+** List of checked menu items for windows; check to display the corresponding window.
+** Lock UI Layout: Lock the UI so that windows can't be moved.
+* Help
+** About: Display dialog with information about ModelViewer.
+
+=== Tool bar ===
+
+The tool buttons invoke functions also available from menu items:
+
+* Lock UI Windows
+* Smooth shading: Same as '''View > Smooth'''.
+* Wireframe rendering: Same as '''View > Wireframe'''.
+* Smooth shading with wireframe outlining: Same as '''View > Outlined'''.
+* Textured rendering: Same as '''View > Textured'''.
+* Lighting: Same as '''View > Lighting'''.
+* Render backfaces: Same as '''View > Backface'''. This mode is only apparent in Wireframe mode.
+
+== How to Use ModelViewer ==
+
+Open an ATGI (<code>.atgi</code> extension) or Collada (<code>.dae</code>) model file and it displays in the "3D View" window tab. Only one model displays at a time.
+
+Click the tool buttons or menu items or use the keyboard shortcuts to change the manner of rendering.
+
+You can choose only one of these renderings:
+
+* Smooth: View the model fully rendered.
+* Wireframe: View a wireframe of the model.
+* Outlined: View the model fully rendered with a wireframe.
+
+Pressing the space bar cycles between these modes.
+
+You can toggle these rendering modes:
+
+* Textured. Keyboard shortcut: T key.
+* Lighting. Keyboard shortcut: L key.
+* Backface. Keyboard shortcut: B key.
+
+Rotating the mouse wheel zooms the object. Selecting '''View > Fit''' or pressing "F" changes the zoom back to fit the model in the window.
+
+== ModelViewer Modules ==
+
+Modules perform these functions:
+
+* Program.cs: Contains the <code>Main()</code> function. It creates a MEF <code>TypeCatalog</code> listing the ATF and internal components used.
+* ModelDocument.cs: Defines the <code>ModelDocument</code> class for a document of a model file.
+* ModelViewer.cs: Specifies the <code>ModelViewer</code> component, which is the document client for a <code>ModelDocument</code>.
+* RenderView.cs: <code>RenderView</code> component that registers a <code>DesignControl</code> control to display a 3D scene from a model document.
+* RenderCommands.cs: <code>RenderCommands</code> component provides user commands related to the <code>RenderView</code> component to change rendering mode.
+* RenderPrimitives.cs: <code>RenderPrimitives</code> class DOM adapter that does the work of rendering the model, using OpenGL.
+* RenderTransform.cs: <code>RenderTransform</code> class DOM adapter that applies the appropriate transform for rendering objects so they appear in the proper place in the model.
+

@@ -1,0 +1,173 @@
+__TOC__
+
+
+The <code>CommandService</code> component handles creating menus and registering commands, which makes them available for use in menus and tool strips. After registration, you create command clients for the commands you have just registered to specify what the commands actually do. For details, see [[Creating Command Clients]].
+
+<code>CommandService</code> implements <code>ICommandService</code>, which provides methods to create menus and register commands. <code>ICommandService</code> is different for WinForms and WPF, though both offer similar capabilities.
+
+If you use one of ATF's components for standard commands, as described in [[Using Standard Command Components]], these standard commands are already registered for you. You only need to register your custom commands.
+
+== Registering Menus ==
+
+You don't need to create most menus, because <code>CommandService</code> creates a standard set of menus in the <code>StandardMenus</code> class for both WinForms and WPF:
+
+
+* File
+* Edit
+* View
+* Modify
+* Format
+* Window
+* Help
+
+New menus appear between the standard '''Format''' and '''Window''' menus in the order in which they are added. A new menu also defines a new command group. All commands you add to the new menu that have toolstrip visibility are grouped in a single toolstrip.
+
+=== WinForms Menus ===
+
+Menus are created with the <code>ICommandService.RegisterMenu()</code> method:
+
+```cs
+void RegisterMenu(MenuInfo info);
+```
+
+The constructor for <code>MenuInfo</code> simply requires a tag and text for the UI and description:
+
+```cs
+public MenuInfo(
+    object menuTag,
+    string menuText,
+    string description);
+```
+
+The <code>menuTag</code> parameter is one of the <code>StandardMenu</code> enumerations.
+
+For example, the standard '''File''' menu is created in ATF by first creating a <code>MenuInfo</code> in the <code>MenuInfo</code> class:
+
+```cs
+public static MenuInfo File =
+    new MenuInfo(StandardMenu.File, "File".Localize(), "File Commands".Localize());
+```
+
+and then registering the menu using that <code>MenuInfo</code> object in <code>CommandService</code> (which derives from <code>CommandServiceBase</code> and that implements <code>ICommandService</code>, so the <code>RegisterMenu()</code> method is available):
+
+```cs
+RegisterMenu(StandardMenus.File);
+```
+
+You can create custom menus similarly, using the application's <code>CommandService</code> object.
+
+=== WPF Menus ===
+
+Menus are created with the <code>ICommandService.RegisterMenu()</code> method:
+
+```cs
+void RegisterMenu(MenuDef definition);
+```
+
+The constructor for <code>MenuDef</code>, similarly to <code>MenuInfo</code>, simply requires a tag and text for the UI and description:
+
+```cs
+public MenuDef(object menuTag, string text, string description);
+```
+
+The <code>menuTag</code> parameter is one of the <code>StandardMenu</code> enumerations.
+
+For example, the standard '''File''' menu is created in ATF by first creating a <code>MenuDef</code> in the <code>StandardMenus</code> class:
+
+```cs
+public static MenuDef File =
+    new MenuDef(StandardMenu.File, Localizer.Localize("_File"), Localizer.Localize("File Commands"));
+```
+
+and then registering the menu using that <code>MenuDef</code> object in <code>CommandService</code>, which implements <code>ICommandService</code> so the <code>RegisterMenu()</code> method is available:
+
+```cs
+RegisterMenu(StandardMenus.File);
+```
+
+You can create custom menus similarly, using the application's <code>CommandService</code> object.
+
+== Registering Commands ==
+
+You need to provide two objects (or equivalent information) to register a command:
+
+* <code>CommandInfo</code> or <code>CommandDef</code>: Describe the command's interaction with the UI, as described in [[CommandInfo and CommandDef Classes]].
+* <code>ICommandClient</code>: Tell what the command does. To learn more about this, see [[Creating Command Clients]].
+
+<code>ICommandService</code> provides several <code>RegisterCommand()</code> methods, including convenience methods with parameters containing the information <code>CommandInfo</code> or <code>CommandDef</code> provides, so you don't need to explicitly create a <code>CommandInfo</code> or <code>CommandDef</code>.
+
+The order in which <code>RegisterCommand()</code> is called in your application determines the order in which commands and groups of commands appear in menus and tool strips.
+
+=== Registering Commands in WinForms ===
+
+The simplest registration method is this:
+
+```cs
+void RegisterCommand(CommandInfo info, ICommandClient client);
+```
+
+This line from <code>StandardEditCommands</code> registers the <code>EditCut</code> command:
+
+```cs
+m_commandService.RegisterCommand(CommandInfo.EditCut, this);
+```
+
+<code>CommandInfo.EditCut</code> was already created in the <code>CommandInfo</code> class. <code>m_commandService</code> is <code>an ICommandService</code> instance.
+
+<code>StandardEditCommands</code> not only registers this command, but provides an implementation, because it implements <code>ICommandClient</code>. In the line above, <code>this</code> specifies the required <code>ICommandClient</code> parameter.
+
+This longer call in the <code>SourceControlCommands</code> component specifies all the command info parameters for the <code>Enabled</code> command:
+
+```cs
+m_sourceControlEnableCmd = m_commandService.RegisterCommand(
+    Command.Enabled,
+    StandardMenu.File,
+    SourceControlCommandGroup.OnOff,
+    "Source Control/Enable".Localize(),
+    "Enable source control".Localize(),
+    Keys.None,
+    Resources.SourceControlEnableImage,
+    CommandVisibility.Menu | CommandVisibility.Toolbar,
+    this);
+```
+
+This registration specifies the command visibility explicitly. This component also provides the <code>ICommandClient</code> for the command.
+
+=== Registering Commands in WPF ===
+
+The simplest registration method is this:
+
+```cs
+ICommandItem RegisterCommand(CommandDef definition, ICommandClient client);
+```
+
+<code>ICommandItem</code> is an interface for command items, which provides properties to get the various pieces of information in a <code>CommandDef</code> object.
+
+This call in the WPF <code>HelpCommands</code> component registers a Help command:
+
+```cs
+var commandItem = m_commandService.RegisterCommand(
+    new CommandDef(
+    new ContextMenuHelpTag() { Index = i },
+    null,
+    Groups.Help,
+    "Help".Localize(),
+    new string[] { "Help".Localize() },
+    "Help".Localize(),
+    null,
+    null,
+    Sce.Atf.Applications.CommandVisibility.None), this);
+```
+
+This registration specifies the command visibility explicitly. This component also provides the <code>ICommandClient</code> for the command.
+
+
+== Topics in this section ==
+* [[Using Commands in ATF]]
+* [[CommandInfo and CommandDef Classes]]
+* [[ATF Command Groups]]
+* [[Using Standard Command Components]]
+* '''[[Registering Menus and Commands]]'''
+* [[Creating Command Clients]]
+* [[Using WinForms Commands in WPF]]
+* [[Using Context Menus]]

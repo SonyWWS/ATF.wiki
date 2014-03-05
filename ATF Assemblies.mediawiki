@@ -1,0 +1,25 @@
+ATF is divided into the following assemblies:
+
+* <code>Atf.Atgi</code>: support for ATGI asset description files.
+* <code>Atf.Collada</code>: support for Collada asset description files.
+* <code>Atf.Core</code>: core application services, including components.
+* <code>Atf.Gui.OpenGL</code>: OpenGL support.
+* <code>Atf.Gui</code>: additional GUI support. 
+* <code>Atf.Gui.WinForms</code>: primary WinForms application support.
+* <code>Atf.Gui.Wpf</code>: WPF application support.
+* <code>Atf.IronPython</code>: Python services.
+* <code>Atf.Perforce</code>: Perforce services.
+* <code>Atf.SyntaxEditorControl</code>: syntax editor controls
+
+These assemblies vary considerably in their number of constituent classes. The largest are <code>Atf.Core</code>, <code>Atf.Gui</code>, <code>Atf.Gui.WinForms</code>, and <code>Atf.Gui.Wpf</code>.
+
+Each assembly contains namespaces. Some namespaces are in more than one assembly.
+
+Each assembly can be built into a single DLL, which can be included with applications, if needed.
+
+
+== Topics in this section ==
+* [[ATF Frameworks]]
+* [[ATF Namespaces]]
+* '''[[ATF Assemblies]]'''
+* [[ATF Functional Areas]]

@@ -1,0 +1,10 @@
+A ''graph'' is a set of nodes with connecting edges. Graph editing applications are demonstrated in the [[ATF Circuit Editor Sample]], [[ATF Fsm Editor Sample]], and [[ATF State Chart Editor Sample]].
+
+* [[What is a Graph in ATF|What is a Graph in ATF]]: General description of graphs.
+* [[Graph Data Model]]: Data model for graphs using the ATF DOM.
+* [[Types of Graphs]]: Types of graphs supported in ATF.
+* [[ATF Graph Interfaces]]: The main interface <code>IGraph</code> and other interfaces used in graphs.
+* [[General Graph Support]]: Description of general graph support.
+* [[Circuit Graph Support]]: How to use circuit graphs, which ATF provides the most support for.
+* [[Statechart Graph Support]]: Support for statechart type graphs.
+

@@ -1,0 +1,84 @@
+__TOC__
+
+
+Several ATF components provide services document handlers can use.
+
+Many of the sample applications use all of these components. Some of these components depend on each other, as noted in the discussion below on component requirements.
+
+
+
+== DocumentRegistry Component ==
+
+As previously discussed, the <code>DocumentRegistry</code> component tracks open documents (objects implementing <code>IDocument</code>) for an application and implements <code>IDocumentRegistry</code>.
+
+
+To use this component, simply add it to the application's MEF catalog. It doesn't import anything, so no other components are required to use it.
+
+However, other components import and require <code>IDocumentRegistry</code>: <code>StandardFileCommands</code>, <code>AutoDocumentService</code>, and <code>MainWindowTitleService</code> &mdash; the other components discussed here. Therefore, you must provide <code>DocumentRegistry</code> or some other component implementing <code>IDocumentRegistry</code> to use these other components. Other components besides these also import <code>IDocumentRegistry</code>, such as <code>CommandLineArgsService</code>, which parses and validates command line arguments. These components all need and take advantage of the document tracking services <code>DocumentRegistry</code> offers.
+
+For additional information on this component, see [[Document Registry and Services#wiki-IDocumentRegistry_Interface_and_DocumentRegistry_Component|IDocumentRegistry Interface and DocumentRegistry Component]].
+
+
+
+== StandardFileCommands Component ==
+
+<code>StandardFileCommands</code> implements '''File''' menu commands that modify the document registry: '''New''', '''Open''', '''Save''', '''SaveAs''', '''Save All''', and '''Close'''. '''New''' and '''Open''' commands are created for each <code>IDocumentClient</code> component in the application.
+
+In other words, including this component in your application automatically adds all the usual menu items you need to handle documents.
+
+<code>StandardFileCommands</code> is the only ATF component that implements <code>IDocumentService</code> and can be used to satisfy such an import. For instance, the <code>AutoDocumentService</code> component imports <code>IDocumentService</code>.
+
+<code>StandardFileCommands</code> requires (except as noted) the following:
+
+* <code>DocumentRegistry</code> component or some other component implementing <code>IDocumentRegistry</code>.
+* <code>CommandService</code> component or component implementing <code>ICommandService</code>.
+* <code>FileDialogService</code> component or component implementing <code>IFileDialogService</code>.
+* <code>StatusService</code> component or component implementing <code>IStatusService</code> (requested but not required).
+* <code>IDocumentClient</code> implementer for each document type.
+
+These requirements are easily met by including the indicated components in the application's MEF catalog &mdash; except for the last one: document clients implementing <code>IDocumentClient</code>. The application must implement <code>IDocumentClient</code> for every document type it supports. For details on doing this, see [[Implementing a Document and Its Client]].
+
+Note that the application can implement as many <code>IDocumentClient</code> implementers as it wishes, because of the form of the import:
+
+```cs
+[ImportMany]
+private Lazy<IDocumentClient>[] m_documentClients;
+```
+
+
+
+== AutoDocumentService Component ==
+
+When an application starts up, <code>AutoDocumentService</code> automatically opens the application's last open document or a new, empty document.
+
+<code>AutoDocumentService</code> requires the following (except as noted):
+
+* <code>DocumentRegistry</code> component or some other component implementing <code>IDocumentRegistry</code>.
+* <code>SettingsService</code> component or component implementing <code>ISettingsService</code> (requested but not required).
+* <code>CommandLineArgsService</code> component (requested but not required).
+* <code>IDocumentService</code> implementer, such as <code>StandardFileCommands</code>, to open an existing document.
+* <code>IMainWindow</code> implementer, which is met by creating a <code>MainForm</code> component.
+* <code>Form</code> implementer, which is met by creating a <code>MainForm</code> component.
+* <code>IDocumentClient</code> implementer for each document type to open a document.
+
+Most of these requirements are easily met by including the indicated components. <code>MainForm</code> derives from <code>Form</code> and implements <code>IMainWindow</code>, so it satisfies two of the imports, as noted.
+
+The last requirement is the most demanding: the application must implement <code>IDocumentClient</code> for every document type it supports. For details on doing this, see [[Implementing a Document and Its Client]]. Just as for <code>StandardFileCommands</code>, the application can have as many <code>IDocumentClient</code> implementers as it wants.
+
+
+
+== MainWindowTitleService Component ==
+
+<code>MainWindowTitleService</code> updates the application main form's title to reflect the current document and indicate whether it is dirty or not.
+
+<code>MainWindowTitleService</code> requires the following:
+
+* <code>DocumentRegistry</code> component or some other component implementing <code>IDocumentRegistry</code>.
+* <code>IMainWindow</code> implementer, which is met by creating a <code>MainForm</code> component.
+
+
+== Topics in this section ==
+* [[What is a Document in ATF?]]
+* [[Document Registry and Services]]
+* '''[[Document Handling Components]]'''
+* [[Implementing a Document and Its Client]]

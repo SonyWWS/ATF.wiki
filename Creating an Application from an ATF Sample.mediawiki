@@ -1,0 +1,11 @@
+This section shows how to build an application based on an existing ATF sample, step by step. An actual application is developed, based on the [[ATF Simple DOM Editor Sample]].
+
+* [[Choose ATF Sample to Base Application On]]: Pick a sample that most closely matches your new application’s features.
+* [[Copy ATF Sample and Run It]]: Copy the indicated folders and files in ATF to start your application development.
+* [[Start Customizing Your Application Software]]: Begin the process of transforming the sample into your application.
+* [[Define Your Application's New Data Model]]: Define the types in your application's data in a file and create a schema.
+* [[Modify Your Application's Existing Software]]: Modify the sample's existing code to work for your application.
+* [[Add New Code and Parts to Your Application]]: Add the application’s unique features, using the appropriate ATF classes and components.
+* [Build, Run, and Debug Your Application]: With all code changed and features added, finish development.
+
+Download zipped source for the created application <a href="files/ATFDocsProjects.zip">here</a>.

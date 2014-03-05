@@ -1,0 +1,5 @@
+These cover topics of special interest to some developers.
+
+* [[LiveConnectService Component]]: Describes <code>LiveConnectService</code>, which provides easy access to LiveConnect, a lightweight communications technology for client-to-client communication.
+* [[OSC Support]]: Describes the support for OSC, Open Sound Control, a standard for communicating among computers, and multimedia and other devices, such as sound synthesizers.
+

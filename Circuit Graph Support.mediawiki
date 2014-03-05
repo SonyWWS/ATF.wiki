@@ -1,0 +1,548 @@
+__TOC__
+
+
+ATF provides the most support for the circuit type of graph. The [[ATF Circuit Editor Sample]] shows how to use the ATF circuit graph facilities, which do much of the work of handling circuit graphs for you. For a discussion of this sample's programming, see [[Circuit Editor Programming Discussion]], which also refers back to this topic for classes and interfaces that are not part of the sample.
+
+A circuit specializes a graph. The general graph interface
+
+```csharp
+IGraph<IGraphNode, IGraphEdge<IGraphNode, IEdgeRoute>, IEdgeRoute>
+```
+
+becomes this for a circuit:
+
+```csharp
+IGraph<Element, Wire, ICircuitPin>
+```
+
+These specialized circuit items are:
+
+* <code>Element</code>: Circuit element with pins.
+* <code>Wire</code>: Connection between pins of <code>Element</code>s.
+* <code>ICircuitPin</code>: Interface for pins, which are the sources and destinations for wires between circuit elements. It derives from <code>IEdgeRoute</code>; for further information, see [[ATF Graph Interfaces]].
+
+The circuit graph classes are all in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace. The classes are split between two assemblies, just as for general graph support. Both assemblies have a "Circuit" folder containing circuit graph classes, but there are also some circuit classes outside that folder.
+
+
+
+Almost all the circuit core classes are implemented as abstract classes, although their functions are fully implemented in the class. Clients can override a class and fill in the application-specific metadata for DOM attributes and child node types, typically using the classes in a <code>Schema</code> class created by DomGen. The next step is to register these derived class as DOM node extensions, typically in the schema loader class <code>SchemaLoader</code>.
+
+<code>Element</code>, <code>Wire</code>, <code>Circuit</code>, and <code>Group</code> are the building block classes for circuit infrastructure in the circuit graph framework. They are all DOM adapters to bridge application code and data to the ATF circuit model.
+
+== Atf.Gui Assembly Graph Support ==
+
+This assembly contains DOM adapter classes that represent circuit items, such as the important classes <code>Circuit</code> and <code>Group</code>. For more information on these classes, see [[#CircuitClass] and [[Circuit Graph Support#wiki-Group_Class|Group Class]].
+
+
+
+=== Circuit DOM Adapters ===
+
+A set of DOM adapter classes represents circuit items, such as circuits, groups, and pins. This means that each of these circuit items is represented by a <code>DomNode</code> of that item's type in the tree containing application data. The files for these classes are in the "Circuit" folder of the <code>Atf.Gui</code> assembly.
+
+For a description of how the [[ATF Circuit Editor Sample]] overrides and uses these DOM adapters, see [[Circuit Editor Programming Discussion#wiki-DOM_Adapters|DOM Adapters]] in [[Circuit Editor Programming Discussion]].
+
+==== DOM Adapter Summary ====
+
+This table lists each DOM adapter, its derived class (if not from <code>DomNodeAdapter</code>), any interfaces it implements, and a description.
+
+{|
+! style="text-align:left;"| DOM adapter 
+! Derives from <br/>(if not <code>DomNodeAdapter</code>) 
+! Implements 
+! Description 
+|-
+| <code>Annotation</code> 
+| 
+| <code>IAnnotation</code> 
+| Text item that can be placed on a circuit to provide information. 
+|-
+| <code>Circuit</code> 
+| 
+| <code>IGraph<Element, Wire, ICircuitPin></code>, <br/><code>IAnnotatedDiagram</code>, <code>ICircuitContainer</code> 
+| Collection of <code>Element</code>s, <code>Wire</code>s, <code>Annotation</code>s, and <code>LayerFolder</code>s representing a circuit. For more information, see [[Circuit Graph Support#wiki-Circuit_Class
+|Circuit Class]]. 
+|-
+| <code>Element</code> 
+| 
+| <code>ICircuitElement</code>, <code>IVisible</code> 
+| The base circuit element containing <code>Pin</code>s that connect to other <code>Pin</code>s. For more details, see [[Circuit Graph Support#wiki-Element_Class
+|Element Class]]. 
+|-
+| <code>ElementRef</code> 
+| 
+| 
+| Reference to an <code>Element</code>, which is used within layer folders to represent circuit elements that belong to that layer. 
+|-
+| <code>Group</code> 
+| <code>Element</code> 
+| <code>ICircuitGroupType<Element, Wire, ICircuitPin></code>, <br/><code>IGraph<Element, Wire, ICircuitPin></code>, <br/><code>IAnnotatedDiagram</code>, <code>ICircuitContainer</code> 
+| Collection of <code>Element</code>s, <code>Wire</code>s, and <code>Annotation</code>s. For more information, see [[Circuit Graph Support#wiki-Group_Class
+|Group Class]]. 
+|-
+| <code>GroupPin</code> 
+| <code>Pin</code> 
+| <code>ICircuitGroupPin<Element></code> 
+| A pin on a group module, with extra information needed to associate the pin on the group with the internal module where it was connected before grouping. 
+|-
+| <code>LayerFolder</code> 
+| 
+| 
+| Folder containing layers. Layers contain references to <code>Element</code>s. Layers and their contents' visibility can be toggled. 
+|-
+| <code>Pin</code> 
+| 
+| <code>ICircuitPin</code> 
+| Pin on an <code>Element</code>, which can be connected to another <code>Pin</code> with a <code>Wire</code>. 
+|-
+| <code>Prototype</code> 
+| 
+| 
+| Circuit prototype, which contains <code>Element</code>s and <code>Wire</code>s that can be copied into a circuit. For a discussion of handling prototypes in the [[ATF Circuit Editor Sample]], see [[Circuit Editor Programming Discussion#wiki-Prototype_Handling
+|Prototype Handling]]. 
+|-
+| <code>PrototypeFolder</code> 
+| 
+| 
+| Folder of <code>Prototype</code>s. For a discussion of handling prototypes in the [[ATF Circuit Editor Sample]], see [[Circuit Editor Programming Discussion#wiki-Prototype_Handling
+|Prototype Handling]]. 
+|-
+| <code>SubCircuit</code> 
+| <code>Circuit</code> 
+| <code>ICircuitElementType</code> 
+| Subcircuit of <code>Element</code>s, <code>Wire</code>s, and <code>Annotation</code>s created when mastering. Subcircuits are used in mastering. \\ 
+|-
+| <code>SubCircuitInstance</code> 
+| <code>Element</code> 
+| 
+| Instance of a mastered <code>SubCircuit</code>. Note that this instance derives from <code>Element</code> &mdash; not <code>Circuit</code> as <code>SubCircuit</code> does. A <code>SubCircuitInstance</code> appears as a single element in a circuit, whereas a <code>SubCircuit</code> may appear as one or more elements in a circuit. 
+|-
+| <code>Wire</code> 
+| 
+| <code>IGraphEdge<Element, ICircuitPin></code> 
+| Connection between pins of <code>Element</code>s. For more details, see [[Circuit Graph Support#wiki-Wire_Class
+|Wire Class]]. 
+|}
+
+==== General Characteristics ====
+
+These DOM adapters have commonalities in how they handle attributes, and some of them also have their own <code>OnNodeSet()</code> method. These things may affect how you override these classes.
+
+===== Attribute Properties =====
+
+These DOM adapters generally have properties to access information about the underlying type that comes from the type definitions in the data model. If the application has a <code>Schema</code> class with type metadata classes, the properties would return type attributes. The [[ATF Circuit Editor Sample]] shows that kind of usage.
+
+For example, the <code>Annotation</code> class has these two related properties:
+
+```csharp
+protected abstract AttributeInfo TextAttribute { get; }
+...
+public string Text
+{
+    get { return (string)DomNode.GetAttribute(TextAttribute); }
+    set { DomNode.SetAttribute(TextAttribute, value); }
+}
+```
+
+The <code>TextAttribute</code> property must be overridden in the derived class, and this overridden property provides the <code>AttributeInfo</code>. The <code>Text</code> property can then use the <code>TextAttribute</code> property to get and set the value of the <code>DomNode</code> attribute. For instance, here is how the [[ATF Circuit Editor Sample]] overrides <code>TextAttribute</code>:
+
+```csharp
+protected override AttributeInfo TextAttribute
+{
+    get { return Schema.annotationType.textAttribute; }
+}
+```
+
+===== OnNodeSet() Method =====
+
+Some of the DOM adapters implement their own <code>OnNodeSet()</code> method, which is called when a DOM adapter reference is obtained for a given <code>DomNode</code>. Here is <code>OnNodeSet()</code> for <code>Circuit</code>:
+
+```csharp
+protected override void OnNodeSet()
+{
+    // cache these list wrapper objects
+    m_elements = new DomNodeListAdapter<Element>(DomNode, ElementChildInfo);
+    m_wires = new DomNodeListAdapter<Wire>(DomNode, WireChildInfo);
+    if (AnnotationChildInfo != null)
+        m_annotations = new DomNodeListAdapter<Annotation>(DomNode, AnnotationChildInfo);
+
+    foreach (var connection in Wires)
+        connection.SetPinTarget();
+
+    DomNode.AttributeChanged += new EventHandler<AttributeEventArgs>(DomNode_AttributeChanged);
+    DomNode.ChildInserted += new EventHandler<ChildEventArgs>(DomNode_ChildInserted);
+    DomNode.ChildRemoved += new EventHandler<ChildEventArgs>(DomNode_ChildRemoved);
+
+    base.OnNodeSet();
+    }
+```
+
+This method caches list wrappers of the <code>DomNode</code>'s circuit's elements, wires, and annotations. It also subscribes this <code>DomNode</code> to several events.
+
+'''Note''': Caching the lists with <code>DomNodeListAdapter</code> may give the impression that each item in the list (element, wire, or annotation) is adapted and cached. However, <code>DomNodeListAdapter</code> is a wrapper that adapts the entire underlying list to some type, and it does not cache or adapt each item in the list individually. Adding items simply adds items to the child list with no adaptation needed.
+
+Classes that override the DOM adapter's <code>OnNodeSet()</code> method should generally call the DOM adapter's base <code>OnNodeSet()</code> method, too.
+
+=== Key DOM Adapter Classes ===
+
+This section covers the most important circuit DOM adapters.
+
+
+
+==== Circuit Class ====
+
+<code>Circuit</code> is the fundamental class of the DOM adapters, because it represents a circuit graph by implementing <code>IGraph<Element, Wire, ICircuitPin></code>. <code>IGraph</code> has <code>Nodes</code> and <code>Edges</code> properties that get enumerations of the circuit's elements and wires: the building blocks of a circuit.
+
+<code>Circuit</code> also implements <code>ICircuitContainer</code>, because it is a container for circuits, and this implementation comprises the bulk of the <code>Circuit</code> class. For details on what this interface does, see [[Circuit Graph Support#wiki-ICircuitContainer_Interface|ICircuitContainer Interface]].
+
+
+
+==== Element Class ====
+
+A circuit consists of <code>Element</code>s connected by <code>Wire</code>s. <code>Element</code> adapts a <code>DomNode</code> to a circuit element, which has <code>Pin</code>s that connect to <code>Pin</code>s on other <code>Element</code>s. Examples of elements include OR gates, buttons, and lights, as in the [[ATF Circuit Editor Sample]] in which these items can be dragged from a palette onto a circuit canvas.
+
+<code>Element</code> maintains local name and bounds for faster circuit rendering during editing operations, such as dragging elements and wires.
+
+<code>Element</code> contains properties describing the element, such as its position and name, which must be overridden. Other properties get the element type and level.
+
+<code>Element</code> also contains methods to find an element and pin, given a <code>PinTarget</code> containing the pin's element and pin index. These <code>MatchPinTarget()</code> and <code>FullyMatchPinTarget()</code> are similar to methods in <code>ICircuitContainer</code>; for details, see [[Circuit Graph Support#wiki-ICircuitContainer_Interface|ICircuitContainer Interface]].
+
+
+
+==== Wire Class ====
+
+<code>Wire</code> adapts to a connection in the circuit. <code>Wire</code> contains properties describing the connection, such as input and output element and pin, which must be overridden. It also has properties to get input and output <code>PinTarget</code>s, encapsulating the pins' elements and pin indexes.
+
+
+
+==== Group Class ====
+
+<code>Group</code> is the most complicated of the circuit DOM adapters. It derives from <code>Element</code> because it is treated as a circuit element. Like <code>Circuit</code>, it implements <code>IGraph<Element, Wire, ICircuitPin></code>, because it is a circuit in its own right.
+
+In addition, it implements <code>ICircuitGroupType<Element, Wire, ICircuitPin></code>. This interface defines properties to describe the group:
+
+* <code>Expanded</code>: Get or set whether the subgraph is expanded.
+* <code>SubEdges</code>: Get the group's internal edges.
+* <code>AutoSize</code>: Get or set whether the hierarchical container is automatically resized to display its entire contents.
+* <code>Info</code>: Get the <code>CircuitGroupInfo</code> object that controls various options on this circuit group.
+
+<code>ICircuitGroupType</code> itself implements <code>IHierarchicalGraphNode</code> with its <code>SubNodes</code> property to get the sequence of nodes that are children of this group.
+
+Much of this class is devoted to handling group pins and updating them as the group is edited and changes are validated. Such editing includes creating groups as well as moving objects in and out of groups.
+
+
+
+=== ICircuitContainer Interface ===
+
+<code>ICircuitContainer</code> represents a container for circuit items, and is implemented by the <code>Circuit</code> and <code>Group</code> classes. <code>ICircuitContainer</code> contains properties to get or set lists of the constituent items and get circuit characteristics:
+
+* <code>Annotations</code>: Get the modifiable list of annotations that are owned by this <code>ICircuitContainer</code> as <code>IList<Annotation></code>.
+* <code>Elements</code>: Get the modifiable list of elements and group elements that are inside this <code>ICircuitContainer</code> as <code>IList<Element></code>.
+* <code>Wires</code>: Get the modifiable list of wires that are completely contained within this container as <code>IList<Wire></code>. Each <code>Wire</code> must connect to two circuit elements that are inside this container.
+* <code>Dirty</code>: Get or set whether the contents of the container have changed.
+* <code>Expanded</code>: Get or set whether the graph is expanded.
+
+<code>ICircuitContainer</code> has these methods that are implemented by several of the circuit item DOM adapters:
+
+* <code>FullyMatchPinTarget()</code>: Find the element and pin that match the pin target, including the template instance node.
+* <code>MatchPinTarget()</code>: Find the element and pin that match the pin target for this circuit container.
+* <code>Update()</code>: Synchronize internal data and contents that differ due to editing operations.
+
+<code>ICircuitContainer</code> is mainly introduced so that in various types of circuit editing, the code does not need to distinguish whether you are editing a circuit (a top level graph container) or a group (a graph container at an arbitrary level), because both <code>Circuit</code> and <code>Group</code> implement the editing interface <code>ICircuitContainer</code> to add and remove items.
+
+=== Options and Settings Classes ===
+
+The following simple classes provide various options and settings for circuit rendering:
+
+* <code>CircuitDefaultStyle</code>: Properties for default settings for circuit rendering.
+* <code>CircuitGroupInfo</code>: Properties for options specifying the behavior or appearance of an <code>ICircuitGroup</code>.
+* <code>CircuitGroupPinInfo</code>: Properties for options specifying the behavior or appearance of a <code>ICircuitGroupPin</code>.
+
+=== Utility and Information Classes ===
+
+The remaining items in the assembly include utility and informational classes:
+
+* <code>CircuitUtil</code>: Various circuit utility methods, such as <code>GetSubGraph()</code> that returns a list of all modules, internal connections between them, and connections to external modules; and <code>GetGroupPath()</code> that gets the graph path of a specified group.
+* <code>ElementType</code>: Type of circuit element. This is a simple implementation of <code>ICircuitElementType</code>, an interface for circuit element types, which defines the appearance, inputs, and outputs of an <code>Element</code> object. It includes its own <code>Pin</code> subclass, an implementation of <code>ICircuitPin</code>, for element input and output pins.
+* <code>PinTarget</code>: Encapsulate the circuit element and pin index for a given <code>Pin</code> object.
+
+
+== Atf.Gui.Winforms Assembly Graph Support ==
+
+This assembly provides document, context, command, and rendering classes specific to circuit graphs.
+
+=== CircuitDocument Class ===
+
+<code>CircuitDocument</code> represents a circuit document. It derives from <code>DomDocument</code>, which implements <code>IDocument</code>, the interface for documents.
+
+
+You can define <code>CircuitDocument</code> as a DOM adapter for a circuit document type, as the [[ATF Circuit Editor Sample]] does for its <code>CircuitDocument</code> derived class.
+
+
+=== Circuit Context Classes ===
+
+The main context provided is <code>CircuitEditingContext</code>. For more general information about contexts, see [[ATF Contexts]].
+
+==== CircuitEditingContext Class ====
+
+The <code>CircuitEditingContext</code> abstract class defines a circuit editing context. Each context represents a circuit or subcircuit, with a history, selection, and editing capabilities. There may be multiple contexts within a single circuit document, because each subcircuit has its own editing context.
+
+You want to derive from <code>CircuitEditingContext</code> for any application that edits circuit graphs. For example, the [[ATF Circuit Editor Sample]] derives its own <code>CircuitEditingContext</code> from this class, as discussed in [[Circuit Editor Programming Discussion#wiki-CircuitEditingContext_Class|CircuitEditingContext Class]] in [[Circuit Editor Programming Discussion]].
+
+<code>CircuitEditingContext</code> is a DOM adapter. You should define it for any type that contains circuit elements that can be displayed in their own window, such as circuits and groups. For an example in [[ATF Circuit Editor Sample]], see [[Circuit Editor Programming Discussion#wiki-CircuitEditingContext_Class|CircuitEditingContext Class]].
+
+<code>CircuitEditingContext</code> derives from <code>Sce.Atf.Applications.EditingContext</code>, which is used in several samples. For more information about <code>EditingContext</code>, see [[Context Classes]] and other topics in [[ATF Contexts]].
+
+<code>CircuitEditingContext</code> implements several interfaces that are needed for editing circuits:
+
+```csharp
+public abstract class CircuitEditingContext : EditingContext,
+    IEnumerableContext,
+    INamingContext,
+    IInstancingContext,
+    IObservableContext,
+    IColoringContext,
+    IEditableGraphContainer<Element, Wire, ICircuitPin>
+```
+
+The only circuit-specific interface here is <code>IEditableGraphContainer<Element, Wire, ICircuitPin></code>, which derives from <code>IEditableGraph<Module, Connection, ICircuitPin></code>, and so both are implemented. <code>IEditableGraph</code> has methods, such as <code>CanConnect()</code>, <code>Connect()</code>, <code>CanDisconnect()</code>, and <code>Disconnect()</code> to make and break circuit connections. <code>IEditableGraphContainer</code>'s methods, such as <code>CanMove()</code> and <code>Move()</code>, allow you to move circuit elements in and out of containers like groups and are fully implemented in <code>CircuitEditingContext</code>. These two interface implementations in <code>CircuitEditingContext</code> perform much of the work of editing a circuit for your application.
+
+The other interfaces implemented by <code>CircuitEditingContext</code> also play their role:
+
+* <code>IEnumerableContext</code>: Enumerate items in a circuit.
+* <code>ISelectionContext</code>: Allow selecting items in a circuit. This is implemented by <code>EditingContext</code>. See the note below on implementing <code>ISelectionContext</code>.
+* <code>IInstancingContext</code>: Handle copy and paste of selected circuit items.
+* <code>INamingContext</code>: Name circuit items, such as elements.
+* <code>IColoringContext</code>: Set and change the background color of annotations.
+* <code>IObservableContext</code>: Events for circuit items being added or removed. This is required so the circuit display can be refreshed after it changes.
+
+Some of these interfaces depend on each other. You need <code>ISelectionContext</code> to enable selection before you can use <code>IInstancingContext</code> to edit selections. <code>IEnumerableContext</code> provides the ability to enumerate circuit items, which is fundamental.
+
+'''Note''': <code>CircuitEditingContext</code> derives from <code>Sce.Atf.Dom.EditingContext</code>, which provides an <code>ISelectionContext</code> implementation in its base class <code>HistoryContext</code>. If an application already has its own editing context implementation, care must be taken to share the <code>ISelectionContext</code> between <code>CircuitEditingContext</code> and the custom editing context if it does not derive from <code>CircuitEditingContext</code>.
+
+Suppose an application has its own custom editing context for application-specific logic in graph editing, say <code>GraphEditingContext</code>, that is not derived from <code>CircuitEditingContext</code>. In this case, it is recommended that both <code>CircuitEditingContext</code> and <code>GraphEditingContext</code> be defined as DOM adapters on the same types. For instance, custom circuit and group types would define both <code>CircuitEditingContext</code> and <code>GraphEditingContext</code> as DOM adapters. This is useful, because ATF calls <code>IContextRegistry.GetActiveContext<CircuitEditingContext>()</code> to obtain the current active circuit editing context to handle editing commands. If the current active context is <code>GraphEditingContext</code>, this call can obtain the <code>CircuitEditingContext</code> too, because both editing contexts are adapters for the same <code>DomNode</code> type; otherwise the call returns <code>null</code>.
+
+==== LayeringContext Class ====
+
+<code>LayeringContext</code> implements <code>ILayeringContext</code>, so that you can put circuit items in layers and then control visibility of layers and their members. The <code>LayerLister</code> component can present layered items in a tree control, using an <code>ILayeringContext</code> implementer. The [[ATF Circuit Editor Sample]] makes use of both this context and this component; for more details, see [[Circuit Editor Programming Discussion#wiki-Layer_Handling|Layer Handling]].
+
+<code>ILayeringContext</code> implements several interfaces:
+
+```csharp
+public interface ILayeringContext : IVisibilityContext, ITreeView, IItemView
+```
+
+These interfaces do the following:
+
+* <code>IVisibilityContext</code>: Control visibility of layers and items in layers.
+* <code>ITreeView</code>: Define a view on hierarchical data so it can be displayed in a tree. For more information, see [[File Explorer Programming Discussion#wiki-ITreeView_Interface|ITreeView Interface]].
+* <code>IItemView</code>: Provide display information about an item in a <code>ItemInfo</code> object. <code>ItemInfo</code> holds information on the appearance and behavior of an item in a list or tree control. For more information, see [[File Explorer Programming Discussion#wiki-IItemView_Interface|IItemView Interface]].
+
+<code>LayeringContext</code> derives from <code>SelectionContext</code>, which implements <code>ISelectionContext</code> to enable selection in the layering window:
+
+```csharp
+public abstract class LayeringContext : SelectionContext,
+    IInstancingContext,
+    IHierarchicalInsertionContext,
+    ILayeringContext, // : IVisibilityContext, ITreeView, IItemView
+    IObservableContext,
+    INamingContext
+```
+
+These interfaces perform similar functions as in <code>CircuitEditingContext</code>:
+
+* <code>IInstancingContext</code> allows pasting items to be layered into the Layers window, which requires instancing. For more information about instancing, see [[Instancing In ATF]]; in particular, see [[IInstancingContext and IHierarchicalInsertionContext Interfaces]].
+* <code>IHierarchicalInsertionContext</code> is also implemented, so layer hierarchies can be established and displayed in the '''Layers''' window tree.
+* <code>INamingContext</code>: Name layers.
+* <code>IObservableContext</code>: Events to trigger refreshing the '''Layers''' window display.
+
+Note how the <code>LayerFolder</code> DOM adapter fits into this layering scheme. There is a layer folder for each layer and a <code>DomNode</code> for each layer folder. The <code>LayerFolder</code> DOM adapter can be defined for the layer folder type in the application's data model. <code>ElementRef</code> is the DOM adapter for an element reference that is added to a layer to place that element in the layer. <code>LayerFolder</code> <code>DomNode</code>s thus have <code>ElementRef</code> child nodes.
+
+==== PrototypingContext Class ====
+
+Prototypes allow you to copy circuit elements and paste them into a prototype window as a named prototype. You can then drag the prototype onto a circuit to copy all its circuit items into the circuit. <code>PrototypingContext</code> does with prototypes what <code>LayeringContext</code> does with layers, so the contexts implement similar interfaces and do similar things.
+
+<code>PrototypingContext</code> implements <code>IPrototypingContext</code> to present a tree view of prototypes. The <code>PrototypeLister</code> component can present prototypes in a tree control, using an <code>IPrototypingContext</code> implementer. Again, the [[ATF Circuit Editor Sample]] incorporates both of these; for more information, see [[Circuit Editor Programming Discussion#wiki-Prototype_Handling|Prototype Handling]].
+
+
+Like <code>LayeringContext</code>, <code>PrototypingContext</code> derives from <code>SelectionContext</code>, which implements <code>ISelectionContext</code> to enable selection in the prototype window. <code>PrototypingContext</code>'s other interfaces play similar roles as in <code>LayeringContext</code> to display a tree of information:
+
+
+```csharp
+public abstract class PrototypingContext : SelectionContext,
+    IInstancingContext,
+    IPrototypingContext,
+    IObservableContext,
+    INamingContext
+```
+
+<code>IPrototypingContext</code> implements almost the same interfaces as <code>ILayeringContext</code>:
+
+```csharp
+public interface IPrototypingContext : ITreeView, IItemView
+```
+
+These interfaces operate similarly as in <code>ILayeringContext</code>:
+
+* <code>ITreeView</code>: Define a view on hierarchical data so it can be displayed in a tree. For more information, see [[File Explorer Programming Discussion#wiki-ITreeView_Interface|ITreeView Interface]].
+* <code>IItemView</code>: Provide display information about an item in a <code>ItemInfo</code> object. For more information, see [[File Explorer Programming Discussion#wiki-IItemView_Interface|IItemView Interface]].
+
+The other interfaces <code>PrototypingContext</code> implements have a similar function here as they do in <code>LayeringContext</code>:
+
+* <code>IInstancingContext</code>: Allow copying and pasting into the '''Prototypes''' window.
+* <code>IObservableContext</code>: Update '''Prototypes''' window display.
+* <code>INamingContext</code>: Name prototypes.
+
+<code>PrototypingContext</code> does not implement <code>IHierarchicalInsertionContext</code>, so you can't create a hierarchy of prototypes.
+
+In the realm of the DOM, <code>PrototypeFolder</code> type <code>DomNode</code>s have <code>Prototype</code> type children. <code>Prototype</code> <code>DomNode</code>s have <code>Element</code> and <code>Wire</code> children.
+
+==== ViewingContext Class ====
+
+<code>ViewingContext</code> is a DOM adapter that provides viewing functions for a control displaying a graph:
+
+```csharp
+public class ViewingContext: Validator, IViewingContext, ILayoutContext
+```
+
+The class and interfaces do the following:
+
+* <code>Validator</code>: Derives from this class to implement its <code>OnEnded()</code> method, which updates the control canvas's bounds large enough so that a user has room to work in.
+* <code>IViewingContext</code>: Check whether objects are or can be made visible, or are framed or can be framed in the current view.
+* <code>ILayoutContext</code>: Get and set item bounding rectangles, information on which parts of the bounds are meaningful, and which parts of bounds can be set.
+
+The <code>ViewingContext</code> DOM adapter is useful for circuit and group types because objects of these types display circuits, and this is how the [[ATF Circuit Editor Sample]] uses it. [[ATF Fsm Editor Sample]] and [[ATF State Chart Editor Sample]] also use <code>ViewingContext</code>.
+
+=== Circuit Command Classes ===
+
+Two components add commands to applications for graphs.
+
+==== GroupingCommands Component ====
+
+Grouping takes modules and the connections between them and turns them into a single equivalent element. <code>GroupingCommands</code> adds commands for grouping circuit elements that appear in a context menu for a group:
+
+* Group: Group the selection into a single item.
+* Ungroup: Ungroup any selected groups.
+* Hide Unconnected Pins: Indicate whether to hide or show the unconnected pins in a group.
+* Show Expanded Group Pins: Indicate whether to draw the orange box on the left and right borders of an expanded group that represents the group pin.
+* Reset Group Pin Names: Set all the group pin names to their default values.
+
+<code>GroupingCommands</code> is a command client implementing <code>ICommandClient</code>. It also implements <code>IContextMenuCommandProvider</code> to provide the commands for a context menu.
+
+Simply add the <code>GroupingCommands</code> component to the application's MEF <code>TypeCatalog</code> to use it.
+
+==== LayeringCommands Component ====
+
+Layering adds modules to a layer. The layer and its individual items visibility can be toggled. Layers can be organized in a tree in a window. <code>LayeringCommands</code> adds a command related to the layering window in a context menu for the layering window:
+
+* Add Layer: Create a new layer folder in the layer window.
+
+<code>LayeringCommands</code> is a command client implementing <code>ICommandClient</code>. It also implements <code>IContextMenuCommandProvider</code> to provide the commands for a context menu.
+
+To use the <code>LayeringCommands</code> component, add it to the application's MEF <code>TypeCatalog</code>.
+
+=== Circuit Rendering Classes ===
+
+There are several circuit renderers. Note that renderers are not used directly, but through control adapters.
+
+==== D2dCircuitRenderer Class ====
+
+The <code>D2dCircuitRenderer</code> class renders circuit graphs. It draws graph nodes as circuit elements, and edges as wires. Elements have zero or more output pins, where wires originate, and zero or more input pins, where wires end. Input pins are on the left side of elements, output pins on the right.
+
+<code>D2dCircuitRenderer</code> derives from <code>D2dGraphRenderer</code>, which is discussed in [[General Graph Support #wiki-D2dGraphRenderer_Class|D2dGraphRenderer Class]]. <code>D2dCircuitRenderer</code> overrides <code>D2dGraphRenderer</code>'s <code>Draw()</code> methods using Direct2D (<code>D2dGraphics</code> class) to draw the circuit graph, including groups. It also overrides the <code>Pick()</code> methods. For more information about Direct2D, see [[About Direct2D|http://msdn.microsoft.com/en-us/library/dd370987%28v=vs.85%29.aspx]].
+
+<code>D2dCircuitRenderer</code> requires a <code>D2dDiagramTheme</code>, a diagram rendering theme class for Direct2D rendering. For more information on this class, see [[FSM Editor Programming Discussion#wiki-Document_Client|Document Client]].
+
+<code>D2dGraphAdapter</code> requires a <code>D2dCircuitRenderer</code> object to render the circuit. For more information on <code>D2dGraphAdapter</code>, see [[General Graph Support]] and [[General Graph Support#wiki-Direct2D_Adapters|Direct2D Adapters]] in particular. <code>D2dGraphEdgeEditAdapter</code> also requires a renderer, which can be a <code>D2dCircuitRenderer</code>. The [[ATF Circuit Editor Sample]] shows using a <code>D2dCircuitRenderer</code> with <code>D2dGraphAdapter</code> and <code>D2dGraphEdgeEditAdapter</code>. For specifics of how this is done, see [[Circuit Editor Programming Discussion#wiki-Circuit_Document_Display_and_Control_Adapters|Circuit Document Display and Control Adapters]].
+
+==== D2dSubCircuitRenderer Class ====
+
+<code>D2dSubCircuitRenderer</code> is a subgraph renderer that draws subnodes as circuit elements, and subedges as wires. It also draws virtual representations of group pins for editing. It is used for rendering groups.
+
+<code>D2dSubCircuitRenderer</code> derives from <code>D2dCircuitRenderer</code>. It uses <code>D2dCircuitRenderer</code>'s <code>Draw()</code> methods directly. It also draws the visibility icon ( [[images/GroupPinVisibilityIcon.jpg]]) that toggles the group pin's visibility and draws floating group pins. It provides a <code>Pick()</code> method to pick the visibility icon and floating group pins.
+
+<code>D2dSubgraphAdapter</code> requires a <code>D2dSubCircuitRenderer</code> object to render the circuit. For more information on <code>D2dSubgraphAdapter</code>, see [[General Graph Support#wiki-Direct2D_Adapters|Direct2D Adapters]]. <code>D2dGraphEdgeEditAdapter</code> also requires a renderer, which can be a <code>D2dSubCircuitRenderer</code>. The [[ATF Circuit Editor Sample]] shows using a <code>D2dSubCircuitRenderer</code> with both <code>D2dSubgraphAdapter</code> and <code>D2dGraphEdgeEditAdapter</code>. For a discussion of doing this, see [[Circuit Editor Programming Discussion#wiki-Circuit_Document_Display_and_Control_Adapters|Circuit Document Display and Control Adapters]].
+
+=== Miscellaneous Support ===
+
+These classes provide various kinds of circuit support, such as a circuit registry and validator.
+
+==== CircuitControlRegistry Component ====
+
+<code>CircuitControlRegistry</code> provides a convenient service to register and unregister circuit controls created for circuits, synchronizes UI updates for circuit controls due to group renaming, circuit element insertion and deletion, and closing of documents and controls. <code>CircuitControlRegistry</code> is analogous to <code>ControlHostService</code>, described in [[ControlHostService Component]], except that <code>CircuitControlRegistry</code> is used for controls that are used to render circuits, such as <code>AdaptableControl</code> and <code>D2dAdaptableControl</code>.
+
+The <code>RegisterControl()</code> method registers controls with a <code>DomNode</code>:
+
+```csharp
+public virtual void RegisterControl(DomNode circuitNode, Control control, ControlInfo controlInfo, IControlHostClient client)
+```
+
+The <code>DomNode</code> parameter is the root of the tree representing the circuit or subcircuit to be displayed in the control. The <code>Control</code> parameter is the control the circuit is rendered in and is usually a <code>D2dAdaptableControl</code>.
+
+The [[ATF Circuit Editor Sample]] uses <code>CircuitControlRegistry.RegisterControl()</code> to register a <code>D2dAdaptableControl</code> to display a full circuit, as well as a group.
+
+==== CircuitValidator Class ====
+
+The <code>CircuitValidator</code> class is a DOM adapter deriving from <code>Validator</code>. It tracks changes to edges and updates their routing during validation. It updates edges on the <code>Ending</code> event to be part of the transactions themselves, and then validates all subgraphs in the current document on the <code>Ended</code> event.
+
+<code>CircuitValidator</code> should be defined as a DOM adapter for the root type of the data model. This allows all <code>DomNode</code>s in the circuit tree to be validated. The DOM adapter <code>ReferenceValidator</code> must also be defined on this type.
+
+<code>Validator</code> derives from <code>Observer</code>, a DOM adapter that tracks DOM nodes as they enter and exit the subtree rooted at the DOM node the adapter is bound to. <code>CircuitValidator</code> overrides <code>Observer</code> methods, such as <code>OnChildInserted()</code>, that are called when the <code>DomNode</code> tree is modified. This gives <code>CircuitValidator</code> the opportunity to update the circuit so it remains valid:
+
+```csharp
+protected override void OnChildInserted(object sender, ChildEventArgs e)
+{
+    AddSubtree(e.Child);
+    if (!m_undoingOrRedoing && e.Child.Is<Wire>())
+        UpdateGroupPinConnectivity(e.Child.Cast<Wire>());
+}
+```
+
+<code>UpdateGroupPinConnectivity()</code> updates the pin external connectivity of the connecting group.
+
+<code>CircuitValidator</code> tracks changes made to the graph hierarchy during any transaction, doing its duties in three stages:
+
+# Editing tracking stage: During editing, it observes <code>DomNode</code> insertions, deletions, or attribute changes by marking the associated circuit or group node dirty.
+# Fixing stage: At the end of each editing operation (or more precisely, at the end of each transaction call to <code>Validator.OnEnding()</code>), it walks through all the graph nodes marked dirty and tries to fix up misaligned data. For example, when you delete a sub-node in a group, all its exposed group pins should also be deleted during this fix up stage. Another example is when you move a sub-node out of a group node, all edges previously connected to the sub-node internally need to be realigned if they become external edges in the parent container.
+# Validation stage: After each editing operation (that is, after each transaction call to <code>Validator.OnEnded()</code>), it walks through all the graph containers in the current document (circuits and groups), and verifies that each graph container is in a valid state. This stage does not change data, and currently is only activated in debug builds because of performance considerations.
+
+==== GroupPinEditor Class ====
+
+<code>GroupPinEditor</code> is a control adapter for adding floating group pin location and label editing capabilities to a subgraph control, for instance, a control containing a group. Here is a window showing a group in the [[ATF Circuit Editor Sample]]:
+
+[[images/GroupEditor.jpg]]
+
+<code>GroupPinEditor</code> allows a user to drag any of the group pins, boxed in the orange rectangles. <code>GroupPinEditor</code> also gives the ability to edit group pin labels by:
+
+* selecting the group pin node in the group editor window and then pressing <code>F2</code>, or
+* moving the mouse over the group pin label until it automatically enters label editing mode.
+
+<code>GroupPinEditor</code> uses an <code>ITransformAdapter</code>, which is provided in its constructor. Here's an example from [[ATF Circuit Editor Sample]] where it is creating adapters for a <code>D2dSubgraphAdapter</code> to display a group:
+
+```csharp
+var groupPinEditor = new GroupPinEditor(transformAdapter);
+groupPinEditor.GetPinOffset = m_subGraphRenderer.GetPinOffset;
+```
+
+<code>GroupPinEditor</code> needs to have the <code>GetPinOffset()</code> callback to compute a group pin's y offset. In this example, the Circuit Editor uses the <code>D2dCircuitRenderer.GetPinOffset()</code> method.
+
+After creating the <code>GroupPinEditor</code>, call <code>AdaptableControl.Adapt()</code> to use it, listing it with the other control adapters.
+
+==== WireStyleProvider Class ====
+
+<code>WireStyleProvider</code> is a DOM adapter that implements <code>IEdgeStyleProvider</code> to provide information about a wire's shape and appearance. You should define this on the type for connections in your data model. For instance, [[ATF Circuit Editor Sample]] defines it as an adapter for its "connectionType" in its schema loader:
+
+```csharp
+Schema.connectionType.Type.Define(new ExtensionInfo<WireStyleProvider<Module, Connection, ICircuitPin>>());
+```
+
+For more information on <code>IEdgeStyleProvider</code>, see [[ATF Graph Interfaces]].
+
+
+== Topics in this section ==
+* [[What is a Graph in ATF?]]
+* [[Graph Data Model]]
+* [[Types of Graphs]]
+* [[ATF Graph Interfaces]]
+* [[General Graph Support]]
+* '''[[Circuit Graph Support]]'''
+* [[Statechart Graph Support]]

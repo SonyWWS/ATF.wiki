@@ -1,0 +1,51 @@
+__TOC__
+
+
+A ''document'' is a file containing application data. Nearly all applications process data, so most have documents that can be saved and opened for later modification.
+
+
+
+== IDocument Interface ==
+
+In ATF, a document object implements the <code>IDocument</code> interface. <code>IDocument</code> derives from <code>IResource</code>, an interface for resources that have a type and unique resource identifier (URI).
+
+<code>IDocument</code> is very simple, consisting of:
+
+* <code>IsReadOnly</code> property: indicate whether the document is read-only.
+* <code>Dirty</code> property: is the version of the document in memory different than the version in its file?
+* <code>DirtyChanged</code> event: <code>Dirty</code> changed.
+* <code>Type</code> property (<code>IResource</code>): get the text string that identifies this document type to the end-user.
+* <code>Uri</code> property (<code>IResource</code>): get or set the document's URI as an absolute path.
+* <code>UriChanged</code> event (<code>IResource</code>): <code>Uri</code> changed.
+
+
+
+
+
+== IDocumentClient Interface ==
+
+Each type of document has one or more <code>IDocumentClient</code> interfaces associated with it. A ''document client'' does the work of handling a document and implements <code>IDocumentClient</code> for operations on the document, mainly file-related:
+
+* <code>Info</code> property: get <code>DocumentClientInfo</code> with information about the document client, such as file type and its file extensions, and so on. For details, see [[What is a Document in ATF#wiki-DocumentClientInfo_Class|DocumentClientInfo Class]] below.
+* <code>CanOpen()</code>: can the document be opened?
+* <code>Open()</code>: open the document from a file.
+* <code>Show()</code>: display the document.
+* <code>Save()</code>: save the document to a file.
+* <code>Close()</code>: close the file.
+
+An application typically provides one <code>IDocumentClient</code> interface for each type of document it handles. Different applications can handle the same document in different ways, so they could have different <code>IDocumentClient</code> implementations for the same document. Applications processing text files may do so in very different ways, for instance. In addition, a single application could provide different views of application data and have several implementations of <code>IDocumentClient</code> for the same document type. For example, an application could open an XML file containing a Schema as plain text or as a tree of nodes, as Visual Studio does.
+
+
+
+== DocumentClientInfo Class ==
+
+<code>DocumentClientInfo</code> holds information about a document for a particular document client. This information can be used to determine if a file can be opened, for example.
+
+<code>DocumentClientInfo</code> has a set of constructors, who between them, provide the following information:
+
+* Name describing the type of document, unique for each document type in the application.
+* File extensions (without the initial '.').
+* Name of a "New document" icon used in the UI, such as on a menu item or button.
+* Name of an "Open document" icon used in the UI, such as on a menu item or button.
+* Whether the client can open multiple documents simultaneously.
+

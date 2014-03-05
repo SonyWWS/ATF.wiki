@@ -1,0 +1,9 @@
+Adaptation allows an object of one type to behave like an object of another type.
+
+* [[What is Adaptation]]: General discussion of what adaptation is and how it is used in ATF.
+* [[General Adaptation Interfaces]]: Survey of interfaces for adaptation.
+* [[General Adaptation Classes]]: Describe fundamental classes in adaptation.
+* [[Control Adapters]]: Discussion of control adapters, which add abilities to controls without changing the control.
+* [[Other Adaptation Classes]]: Survey of non-control adapter classes that perform various kinds of adaptation.
+* [[Adapting to All Available Interfaces]]: A detailed example of how adaptation works and what you need to do to make it work showing how adapters can be obtained for any interface DOM adapters implement.
+

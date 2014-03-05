@@ -1,0 +1,154 @@
+__TOC__
+
+This section describes each of ATF's context interfaces and their usage. Other sections discuss [[Context Classes]] and [[Context Related Classes]].
+
+== Context Interface List ==
+
+The following table lists the context interfaces and describes the kind of context where the interface can be used.
+
+{|
+! style="text-align:left;"| Context Interface 
+! Description, used where... 
+! Methods, Properties, Events 
+! Used in 
+|-
+| <code>IColoringContext</code> 
+| Items can be colored. 
+| <code>GetColor()</code>, <code>CanSetColor()</code>, <code>SetColor()</code> 
+| <code>CircuitEditingContext</code> class 
+|-
+| <code>IEnumerableContext</code> 
+| Context can provide an enumeration of all its items. Complements <code>ISelectionContext</code>. 
+| <code>Items</code> 
+| Numerous samples, including [[ATF Fsm Editor Sample]], [[ATF Simple DOM Editor Sample]], [[ATF Timeline Editor Sample]] 
+|-
+| <code>IHierarchicalInsertionContext</code> 
+| Context can insert new objects (e.g., via drag and drop) under a specific parent object. Normally implemented along with <code>IInstancingContext</code>. 
+| <code>CanInsert()</code>, <code>Insert()</code> 
+| [[ATF Tree List Editor Sample]] to allow specific tree editors like <code>ProjectLister</code> to tell the context which node a user has dragged an object to. This context is used by <code>ApplicationUtil</code>'s <code>CanInsert()</code> and <code>Insert()</code> methods and is preferred over <code>IInstancingContext</code> if both are implemented. 
+|-
+| <code>IHistoryContext</code> 
+| Context has history, such as commands with history. It enables implementing "Undo"/"Redo" commands, tracking what has changed since the document was last saved. 
+| <code>CanUndo()</code>, <code>CanRedo()</code>, <code>UndoDescription()</code>, <code>RedoDescription()</code>, <code>Undo()</code>, <code>Redo()</code>. <code>Dirty</code>. Event <code>DirtyChanged</code> 
+| <code>HistoryContext</code> class 
+|-
+| <code>IInstancingContext</code> 
+| Context can instance objects, which requires the ability to copy, insert, and delete items. Consider implementing <code>IHierarchicalInsertionContext</code>, too, if this context has data that is exposed to any kind of tree control, like <code>ProjectLister</code>. <code>IInstancingContext</code> should be used to create new instances, as in "Group"/"Ungroup" commands. In a WinForms application, the object type is probably <code>System.Windows.Forms.IDataObject</code>, and in a WPF application, this object can be a <code>System.Windows.IDataObject</code>. For more details, see [[Instancing In ATF]]. 
+| <code>CanCopy()</code>, <code>Copy()</code>, <code>CanInsert()</code>, <code>Insert()</code>, <code>CanDelete()</code>, <code>Delete()</code> 
+| Several samples, including [[ATF DOM Tree Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF Simple DOM Editor Sample]] 
+|-
+| <code>ILabelEditingContext</code> 
+| Context supports editing item labels. WPF only. 
+| <code>CanEditLabel()</code>, <code>EditLabel()</code>, <code>GetLabel()</code>, <code>SetLabel()</code>. Event <code>BeginLabelEdit</code> 
+| <code>EditLabelCommand</code> class 
+|-
+| <code>ILayeringContext</code> 
+| Context with layering. Layering contexts control item visibility and provide a tree view of layers. Implements <code>IVisibilityContext</code>, <code>ITreeView</code>, and <code>IItemView</code>. 
+| <code>SetActiveItem()</code> 
+| <code>LayerLister</code> component 
+|-
+| <code>ILayoutContext</code> 
+| Items can be positioned and resized. Contains methods for getting and setting item bounding rectangles, information on which parts of the bounds are meaningful, and which parts of bounds can be set. Has both WinForms and WPF versions, which have exactly the same methods and extension methods, with slightly different implementations. 
+| <code>GetBounds()</code>, <code>CanSetBounds()</code>, <code>SetBounds()</code> 
+| <code>StandardLayoutCommands</code> component. [[ATF Fsm Editor Sample]], [[ATF State Chart Editor Sample]] 
+|-
+| <code>ILockingContext</code> 
+| Items can be locked, so they can't be modified or deleted. Designed for locking individual objects within a document. 
+| <code>IsLocked()</code>, <code>CanSetLocked()</code>, <code>SetLocked()</code> 
+| <code>StandardLockCommands</code>. For locking documents, see <code>ISourceControlContext</code> and <code>SourceControlCommands</code>. 
+|-
+| <code>INamingContext</code> 
+| Objects can be named. 
+| <code>GetName()</code>, <code>CanSetName()</code>, <code>SetName()</code> 
+| [[ATF DOM Tree Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF State Chart Editor Sample]], [[ATF Timeline Editor Sample]] 
+|-
+| <code>IObservableContext</code> 
+| Context can provide update events for changes to its contents. Allow observers of list and tree data to track changes. If an application finds that the active context implements <code>IObservableContext</code>, it can implement an editable view that stays in sync with the data. If applications do not find <code>IObservableContext</code>, they can assume the view is read-only and still consume data. 
+| Events <code>ItemInserted</code>, <code>ItemRemoved</code>, <code>ItemChanged</code>, <code>Reloaded</code> 
+| Numerous samples, including [[ATF DOM Tree Editor Sample]], [[ATF File Explorer Sample]], [[ATF Simple DOM Editor Sample]], [[ATF Simple DOM No XML Editor Sample]] 
+|-
+| <code>IPropertyEditingContext</code> 
+| Properties can be edited by controls. Allow property editing controls, such as <code>PropertyGrid</code> or <code>GridControl</code>, to get properties and items with properties, enabling property editing controls to display objects and their properties. 
+| <code>Items</code>, <code>PropertyDescriptors</code> 
+| <code>PropertyView</code> class 
+|-
+| <code>IPrototypingContext</code> 
+| Prototyping context, which can present a tree view of its contents and create <code>IDataObject</code>s from them. Implements <code>ITreeView</code> and <code>IItemView</code>. 
+| <code>SetActiveItem()</code>, <code>GetInstances()</code> 
+| <code>PrototypeLister</code> component. [[ATF Fsm Editor Sample]], [[ATF State Chart Editor Sample]] 
+|-
+| <code>IQueryableContext</code> 
+| Classes in which objects may be searched. 
+| <code>Query()</code> 
+| <code>DomNodeQueryable</code> class 
+|-
+| <code>IQueryableReplaceContext</code> 
+| Classes in which containing objects may be replaced. 
+| <code>Replace()</code> 
+| <code>DomNodeQueryable</code> class 
+|-
+| <code>IQueryableResultContext</code> 
+| Accessing the results of a query and being notified when those results change. 
+| <code>Results</code>. Event <code>ResultsChanged</code> 
+| <code>DomNodeQueryable</code> class 
+|-
+| <code>ISearchableContext</code> 
+| Context provides search and replace capabilities through a client-defined UI. 
+| <code>SearchUI</code>, <code>ReplaceUI</code>, <code>ResultsUI</code> 
+| [[ATF Simple DOM Editor Sample]] 
+|-
+| <code>ISelectionContext</code> 
+| Items can be selected. This interface distills what it means to have a selection in a context. It provides filtering, so you can get the last selected object of a certain type. It has an efficient method for determining if a selection contains an object. 
+| <code>GetSelection<T>()</code>, <code>GetLastSelected<T>()</code>, <code>SelectionContains()</code>. <code>Selection</code>, <code>LastSelected</code>, <code>SelectionCount</code>. Events <code>SelectionChanging</code>, <code>SelectionChanged</code> 
+| <code>SelectionContext</code> class. Several samples, including [[ATF File Explorer Sample]], [[ATF Simple DOM Editor Sample]], [[ATF Tree List Editor Sample]] 
+|-
+| <code>ISourceControlContext</code> 
+| Source control context. Users of this interface can use the <code>IResource</code> to examine URIs and adapt the <code>IResource</code> to <code>IDocument</code> to track a document's dirty flag. 
+| <code>Resources</code> 
+| <code>SourceControlCommands</code> 
+|-
+| <code>ISubSelectionContext</code> 
+| Context supports selection and can optionally specify a "sub-selection" context, i.e., the selection context of sub-elements, related to the selection in this context. This interface serves to abstractly allow consumers of selection contexts to hook into events from sub-selections. Implements <code>ISelectionContext</code>. 
+| <code>SubSelectionContext</code> 
+| [[ATF Simple DOM Editor Sample]] 
+|-
+| <code>ITemplatingContext</code> 
+| Prototyping context, which can present a tree view of its contents and create <code>IDataObjects</code> from them. Implements <code>ITreeView</code> and <code>IItemView</code>. 
+| <code>SetActiveItem()</code>, <code>GetInstances()</code>, <code>CanReference()</code>, <code>CreateReference()</code> 
+| <code>TemplatingContext</code> class. <code>TemplateLister</code> component 
+|-
+| <code>ITransactionContext</code> 
+| Data is changed in transactions, which can rolled back, simplifying editor design. Transactions can be cancelled any time before calling <code>End()</code>. Different modules can contribute to an operation without having to know about each other, and if an exception occurs in one module, the whole transaction can be rolled back. 
+| <code>Begin()</code>, <code>Cancel()</code>, <code>End()</code>. <code>InTransaction</code> 
+| <code>TransactionContext</code> class. Several samples, including [[ATF DOM Tree Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF Timeline Editor Sample]] 
+|-
+| <code>IValidationContext</code> 
+| Context provides events so listeners can perform validation. It's useful for marking when the user begins and ends logical commands. Validation events allow listeners to update themselves and check constraints more efficiently. 
+| Events <code>Beginning</code>, <code>Cancelled</code>, <code>Ending</code>, <code>Ended</code> 
+| [[ATF Tree List Editor Sample]] 
+|-
+| <code>IViewingContext</code> 
+| Items can be viewed. Its methods check whether objects are or can be made visible, or are framed or can be framed in the current view. 
+| <code>CanFrame()</code>, <code>Frame()</code>, <code>CanEnsureVisible()</code>, <code>EnsureVisible()</code> 
+| <code>StandardViewCommands</code> component. Several samples, including [[ATF Fsm Editor Sample]], [[ATF State Chart Editor Sample]] 
+|-
+| <code>IViewingContext</code> 
+| Items can be viewed. WPF version, derived from <code>Sce.Atf.Applications.IViewingContext</code> 
+| <code>Adaptable</code>, <code>ViewingAdapter</code>, <code>PickingAdapters</code>, <code>LayoutConstraints</code> 
+| 
+|-
+| <code>IVisibilityContext</code> 
+| Items can be shown and hidden. 
+| <code>IsVisible()</code>, <code>CanSetVisible()</code>, <code>SetVisible()</code> 
+| <code>StandardShowCommands</code> component 
+|}
+
+
+
+== Topics in this section ==
+* [[What is a Context?]]
+* [[Context Registry]]
+* '''[[Context Interfaces]]'''
+* [[Context Classes]]
+* [[Context Related Classes]]
+* [[Implementing a Context Interface]]

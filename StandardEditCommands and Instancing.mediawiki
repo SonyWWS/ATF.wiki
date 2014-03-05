@@ -1,0 +1,130 @@
+__TOC__
+
+
+The Instancing Framework’s component is <code>StandardEditCommands</code> (in the <code>Sce.Atf.Applications</code> namespace), which provides editing commands. <code>StandardEditCommands</code> implements the standard '''Edit''' menu's '''Cut''', '''Copy''', '''Paste''', and '''Delete''' commands.
+
+<code>StandardEditCommands</code> also provides edit commands on a context menu. For details on how it does this, see [[Using Context Menus]].
+
+To use <code>StandardEditCommands</code> in an application, simply include it in the MEF <code>TypeCatalog</code>. Create a class that implements <code>IInstancingContext</code>. When this class's context is active, <code>StandardEditCommands</code> automatically calls the <code>IInstancingContext</code> editing methods in response to menu item selections.
+
+== Executing Commands ==
+
+<code>StandardEditCommands</code> is a command client and uses the <code>ICommandClient</code> interface to execute commands in the <code>IInstancingContext</code> interface. For information on <code>ICommandClient</code>, see [[Commands in ATF]] and [[Creating Command Clients]] in particular.
+
+=== ICommandClient.CanDoCommand() Implementation ===
+
+Observing the <code>ICommandClient</code> implementation illustrates the process. First, the "Cut" case from <code>CanDoCommand()</code>:
+
+```csharp
+bool ICommandClient.CanDoCommand(object commandTag)
+{
+    bool canDo = false;
+
+    IInstancingContext instancingContext = m_contextRegistry.GetActiveContext<IInstancingContext>();
+    switch ((StandardCommand)commandTag)
+    {
+        case StandardCommand.EditCut:
+            canDo =
+                instancingContext != null &&
+                instancingContext.CanCopy() &&
+                instancingContext.CanDelete();
+            break;
+        ...
+```
+
+<code>CanDoCommand()</code> uses the <code>ContextRegistry</code> to get the current context to determine whether that context supports editing or not. The current context must implement <code>IInstancingContext</code> for edit commands to be executed. For the "Cut" command case shown, when <code>instancingContext</code> is non-<code>null</code>, <code>instancingContext</code> is used to invoke its <code>IInstancingContext.CanCopy()</code> and <code>IInstancingContext.CanDelete()</code> methods. Both these methods must return true to be able to perform a cut operation. The other editing commands in <code>ICommandClient.CanDoCommand()</code> are similar to "Cut".
+
+=== ICommandClient.DoCommand() Implementation ===
+
+Next, look at the "Cut" case in <code>ICommandClient.DoCommand()</code>:
+
+```cs
+void ICommandClient.DoCommand(object commandTag)
+{
+    switch ((StandardCommand)commandTag)
+    {
+        case StandardCommand.EditCut:
+            Cut();
+            break;
+        ...
+```
+
+The <code>StandardEditCommands.Cut()</code> method does a copy and delete:
+
+```cs
+public void Cut()
+{
+    Copy();
+    Delete("Cut".Localize("Cut the selection"));
+}
+```
+
+Next, examine these copy and delete operations.
+
+==== Copy Operation ====
+
+<code>StandardEditCommands.Copy()</code> calls <code>IInstancingContext.CanCopy()</code> and <code>IInstancingContext.Copy()</code>:
+
+```cs
+public void Copy()
+{
+    IInstancingContext instancingContext = m_contextRegistry.GetActiveContext<IInstancingContext>();
+    if (instancingContext != null &&
+        instancingContext.CanCopy())
+    {
+        object rawObject = instancingContext.Copy();
+        IDataObject dataObject = rawObject as IDataObject ?? new DataObject(rawObject);
+
+        OnCopying(EventArgs.Empty);
+
+        Clipboard = dataObject;
+
+        OnCopied(EventArgs.Empty);
+    }
+}
+```
+
+<code>StandardEditCommands.Copy()</code> gets the <code>IInstancingContext</code> instance as before, and after verifying it's non-<code>null</code>, invokes <code>IInstancingContext.CanCopy()</code> and <code>IInstancingContext.Copy()</code>. It casts the returned data as a <code>System.Windows.Forms.IDataObject</code> object, which allows copying the data to the Windows clipboard. <code>StandardEditCommands.Copy()</code> also raises the <code>StandardEditCommands.Copying</code> and <code>StandardEditCommandsCopied</code> events at the appropriate times.
+
+==== Delete Operation ====
+
+The <code>StandardEditCommands.Delete()</code> method is similar, calling <code>IInstancingContext.CanDelete()</code> and <code>IInstancingContext.Delete()</code>. However, it has one key difference: it does the deletion in a transaction using <code>ITransactionContext</code>:
+
+```cs
+private void Delete(string commandName)
+{
+    OnDeleting(EventArgs.Empty);
+
+    IInstancingContext instancingContext = m_contextRegistry.GetActiveContext<IInstancingContext>();
+    if (instancingContext != null &&
+        instancingContext.CanDelete())
+    {
+        ITransactionContext transactionContext = instancingContext.As<ITransactionContext>();
+        transactionContext.DoTransaction(
+            delegate
+            {
+                instancingContext.Delete();
+
+                ISelectionContext selectionContext = instancingContext.As<ISelectionContext>();
+                if (selectionContext != null)
+                    selectionContext.Clear();
+            }, commandName);
+    }
+
+    OnDeleted(EventArgs.Empty);
+}
+```
+
+In addition to adapting the current context to <code>IInstancingContext</code>, it also adapts it to <code>ITransactionContext</code>. This means that the context has to implement <code>ITransactionContext</code> or the operation fails. The <code>IInstancingContext.Delete()</code> call occurs inside the transaction.
+
+The current context is also cast as a <code>ISelectionContext</code>, so it must implement <code>ISelectionContext</code> as well. The <code>ISelectionContext.Clear()</code> call also occurs inside the transaction. <code>StandardEditCommands</code><code>.Delete()</code> also raises the <code>StandardEditCommands.Deleting</code> and <code>StandardEditCommands.Deleted</code> events outside the transaction, before and after the deletion.
+
+The other editing cases in <code>ICommandClient.DoCommand()</code> are similar to the "Cut" case in their use of <code>IInstancingContext</code> methods. <code>StandardEditCommands.Paste()</code> also employs a transaction.
+
+
+== Topics in this section ==
+* [[What is Instancing?]]
+* [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]
+* '''[[StandardEditCommands and Instancing]]'''
+* [[Drag and Drop and Instancing]]
+* [[Implementing Instancing]]

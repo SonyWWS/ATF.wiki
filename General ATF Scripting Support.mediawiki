@@ -1,0 +1,179 @@
+__TOC__
+
+ATF provides facilities to script your applications. Scripts allow access to C# objects in the application's classes. Scripts have many uses. For example, you can create suites of tests for applications.
+
+This section describes the general scripting facilities. As far as a specific scripting language goes, ATF provides support for Python. For details on Python scripting facilities, see [[Scripting Applications with Python]] and [[Writing Python Scripts for ATF Applications]].
+
+
+== Support Classes ==
+
+ATF's general scripting support comes in the following classes, which are MEF components or the base for them:
+
+* <code>ScriptingService</code>: Base class for any scripting service component. For details, see [[General ATF Scripting Support#wiki-ScriptingService_Class|ScriptingService Class]].
+* <code>ScriptConsole</code>: Scripting console window component. For a description of this class, see [[General ATF Scripting Support#wiki-ScriptConsole_Component|ScriptConsole Component]].
+* <code>AtfScriptVariables</code>: Component to set script variables for common ATF services. For the full list, see [[General ATF Scripting Support#wiki-AtfScriptVariables_Component|AtfScriptVariables Component]]
+* <code>AutomationService</code>: Component that provides facilities to run automated scripts. For more information, see [[General ATF Scripting Support#wiki-AutomationService_Component|AutomationService Component]].
+
+
+
+== Scripting Components ==
+
+Nearly all the ATF sample applications support scripting, for Python in particular. Most of the samples have the following entries in their MEF <code>TypeCatalog</code>:
+
+```csharp
+typeof(PythonService),                  // scripting service for automated tests
+typeof(ScriptConsole),                  // provides a dockable command console for entering Python commands
+typeof(AtfScriptVariables),             // exposes common ATF services as script variables
+typeof(AutomationService)               // provides facilities to run an automated script using the .NET remoting service
+```
+
+In general, an application should import all of these components to provide the best scripting support.
+
+
+== ScriptingService Class ==
+
+<code>ScriptingService</code> is an abstract base class for services (MEF components, for example) that can expose C# objects to a scripting language. This is the fundamental scripting class that specific scripting language services derive from.
+
+<code>ScriptingService</code> offers the following methods for working with scripts:
+
+* <code>LoadAssembly()</code>: Load the specified assembly into the script domain. This adds all the namespaces in the assembly to the script domain, so that you can import types (such as classes) from these namespaces. Many samples use this to load the application's assembly, as in:
+```csharp
+m_scriptingService.LoadAssembly(GetType().Assembly);
+```
+* <code>ImportType()</code>: Imports the given type from the given namespace.
+* <code>ImportAllTypes()</code>: Import all types from the given namespace. Nearly all the ATF samples call this to import all types from the sample's namespace. For instance, this statement is part of the [[ATF Circuit Editor Sample]] <code>Editor</code> component's initialization:
+```csharp
+m_scriptingService.ImportAllTypes("CircuitEditorSample");
+```
+* <code>TryGetVariable()</code>: Check whether a variable is available in the script domain.
+* <code>SetVariable()</code>: Make the given variable accessible to the script domain, associating the variable name with the given C# object. You can then use the variable in a script as you would the C# object, accessing its methods and properties, for example. You would generally not set this variable to another value in a script, because that would destroy its connection to the C# object.
+* <code>RemoveVariable()</code>: Remove the given variable from the script domain.
+* <code>ExecuteStatement()</code>: Execute a single script statement. The statement does not need a carriage return at the end. For example, the [[ATF State Chart Editor Sample]] calls this method in its <code>Editor</code> class to import types from a class:
+```csharp
+m_scriptingService.ExecuteStatement("from Sce.Atf.Controls.Adaptable.Graphs import *");
+```
+* <code>ExecuteStatements()</code>: Execute multiple script statements. Each statement should end with a carriage return.
+* <code>ExecuteFile()</code>: Execute the statements in the given file.
+* <code>SetEngine()</code>: Set the scripting engine to a given language's engine. You must set this engine prior to using any scripts. The engine is a <code>Microsoft.Scripting.Hosting.ScriptEngine</code> object. This class represents a language in the Hosting API and is the Hosting API counterpart for <code>Microsoft.Scripting.Hosting.ScriptEngine.LanguageContext</code>. The <code>BasicPythonService</code> component calls this method to set up Python scripting.
+* <code>LoadDefaultAssemblies()</code>: Load the initial assemblies into the given <code>Microsoft.Scripting.Hosting.ScriptRuntime</code>. This class represents a Dynamic Language Runtime in the Hosting API. It is the Hosting API counterpart for <code>Microsoft.Scripting.Runtime.ScriptDomainManager</code>. <code>SetEngine</code> calls <code>LoadDefaultAssemblies()</code> to load assemblies for the script engine runtime. <code>SetEngine()</code> calls this method for the given engine's <code>ScriptRuntime</code>.
+
+
+== ScriptConsole Component ==
+
+<code>ScriptConsole</code> provides a dockable command console for entering script commands. It uses a <code>ConsoleTextBox</code> as the text box for a console. <code>ConsoleTextBox</code> derives from <code>System.Windows.Forms.TextBox</code> and also implements <code>IConsoleTextBox</code>. <code>ScriptConsole</code> is the control host client for the <code>ConsoleTextBox</code>.
+
+<code>IConsoleTextBox</code> contains these useful properties and methods:
+
+* <code>Prompt</code>: Get or set the command prompt. The default is ">>> ".
+* <code>CommandHandler</code>: Set the command handler delegate that is called when a command is entered.
+* <code>Clear()</code>: Clear the console window.
+* <code>EnterCommand()</code>: Enter a command programmatically. The result is equivalent to manually typing the command and pressing the '''Enter''' key. The command doesn't need to terminate with a newline.
+* <code>Write()</code>: Write the specified <code>string</code> to the console window.
+* <code>WriteLine()</code>: Write the specified <code>string</code> to the console window, appending a newline character.
+* <code>Control</code>: Get the underlying control for the console, which is a <code>ConsoleTextBox</code>.
+
+<code>ScriptConsole</code> needs a <code>ScriptingService</code>, which it either imports or is specified in its constructor when MEF is not used. <code>ScriptConsole</code> has a private <code>ProcessCommand()</code> method to process console commands. <code>ProcessCommand()</code> uses <code>ScriptingService</code> to process the command. <code>IConsoleTextBox.CommandHandler</code> is set to <code>ProcessCommand()</code>.
+
+
+== AtfScriptVariables Component ==
+
+<code>AtfScriptVariables</code> exposes common ATF services as script variables, so that scripts can easily use these ATF services. <code>AtfScriptVariables</code> uses <code>ScriptingService</code> to set the variables.
+
+
+In addition to <code>ScriptingService</code>, <code>AtfScriptVariables</code> imports numerous common ATF services, such as the Control Host Service:
+
+```csharp
+[Import(AllowDefault = true)]
+private IControlHostService m_controlHostService = null;
+```
+
+These services are all imported with <code>AllowDefault = true</code> in case the service is not used by the application.
+
+A variable is associated with each service by calling the <code>ScriptingService.SetVariable()</code> method, as in this statement:
+
+
+```csharp
+if (m_controlHostService != null)
+    m_scriptingService.SetVariable("atfControls", m_controlHostService);
+```
+
+The script variables and services set by <code>AtfScriptVariables</code> are listed in this table:
+
+{|
+! style="text-align:left;"| Script variable 
+! Service 
+|-
+| <code>atfControls</code> 
+| <code>IControlHostService</code> 
+|-
+| <code>atfCommands</code> 
+| <code>ICommandService</code> 
+|-
+| <code>atfSelect</code> 
+| <code>StandardSelectionCommands</code> 
+|-
+| <code>atfFile</code> 
+| <code>StandardFileCommands</code> 
+|-
+| <code>atfFileExit</code> 
+| <code>StandardFileExitCommand</code> 
+|-
+| <code>atfEdit</code> 
+| <code>StandardEditCommands</code> 
+|-
+| <code>atfHistory</code> 
+| <code>StandardEditHistoryCommands</code> 
+|-
+| <code>atfContextReg</code> 
+| <code>IContextRegistry</code> 
+|-
+| <code>atfDocReg</code> 
+| <code>IDocumentRegistry</code> 
+|-
+| <code>atfDocService</code> 
+| <code>IDocumentService</code> 
+|-
+| <code>atfPropertyEditor</code> 
+| <code>PropertyEditor</code> 
+|}
+
+Scripts can use any of these variables on applications that import <code>AtfScriptVariables</code>.
+
+== AutomationService Component ==
+
+<code>AutomationService</code> provides facilities to run an automated script. It also allows using the .NET remoting service to run a script. <code>AutomationService</code> tries to import <code>LiveConnectService</code>, which can be used for communication, if available. For more information, see [[LiveConnectService Component]].
+
+<code>AutomationService</code> derives from <code>MarshalByRefObject</code>. <code>AutomationService</code> is marshaled explicitly by registering the <code>MarshalByRefObject</code> object with the remoting infrastructure in the <code>AutomationService</code>'s <code>StartService()</code> method, called by its <code>IInitializable.Initialize()</code> method. This allows creating a proxy for <code>AutomationService</code> in another process, so that the two processes can communicate.
+
+ATF provides several test classes that can be used to run scripts, <code>FunctionalTestBase</code> and <code>TestBase</code>. ATF's test code uses these classes to create a test application that runs as a separate process from the ATF application. When <code>AutomationService</code> is part of the ATF application, the test application can marshal the <code>AutomationService</code> so the processes communicate with each other. For details about ATF's testing facilities and these testing classes, see [[ATF Test Code]].
+
+=== AutomationService Constructor ===
+
+The constructor for <code>AutomationService</code> checks whether <code>AutomationService</code> command line arguments were used to run the application:
+
+* <code>-automation</code>: Use <code>AutomationService</code>. This must be set in the command line for the application to run scripts using <code>AutomationService</code>.
+* <code>-port <number></code>: Use this port number for TCP communcation, using a default value if not provided.
+
+=== Key Methods ===
+
+These are the methods of note in <code>AutomationService</code>:
+
+* <code>IInitializable.Initialize()</code>: Initialize the <code>AutomationService</code>, calling <code>StartService()</code> to marshal <code>AutomationService</code>. If LiveConnect is running, subscribe to its <code>MessageReceived</code> event to receive LiveConnect broadcast messages.
+* <code>StartService()</code>: Start the .NET remoting service, marshaling the <code>AutomationService</code> for interprocess communication.
+* <code>Connect()</code>: Called by a test client to verify the connection to <code>AutomationService</code> is ready. If this call throws an exception, most likely <code>AutomationService</code> has not yet finished starting. It returns <code>false</code> if the application's main form has not finished loading yet.
+* <code>ExecuteStatement()</code>: Execute a given single statement. The statement is executed using a <code>Dispatcher</code> object created by <code>StartService()</code>. Another process can invoke this method to execute a statement.
+* <code>ExecuteScript()</code>: Execute a given script file. The script is executed using a <code>Dispatcher</code> object created by <code>StartService()</code>. Another process can invoke this method to run scripts. For example, <code>FunctionalTestBase</code> calls this method to process scripts. For details, see [[ATF Test Code#wiki-FunctionalTestBase_Class|FunctionalTestBase Class]].
+* <code>SendMessage()</code>: Send a message using LiveConnect.
+* <code>GetLastMessage()</code>: Get the last message received from LiveConnect.
+
+
+
+== Topics in this section ==
+* [[Debugging the DOM with Visual Studio]]
+* [[Visual Studio Debugger Display Attributes and Other Features]]
+* [[Using DomExplorer]]
+* [[Using the DomRecorder Component]]
+* '''[[General ATF Scripting Support]]'''
+* [[Scripting Applications with Python]]
+* [[ATF Test Code]]
+* [[Writing Python Scripts for ATF Applications]]

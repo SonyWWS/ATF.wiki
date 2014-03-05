@@ -1,0 +1,318 @@
+__TOC__
+
+
+Every property descriptor has an explicit or implicit ''value editor'' to allow a user to edit the property value described by the descriptor. The <code>PropertyDescriptor.GetEditor()</code> method returns the editor for a given type. If the property descriptor class derived from <code>PropertyDescriptor</code> does not implement <code>GetEditor()</code>, the base <code>PropertyDescriptor.GetEditor()</code> method is called:
+
+```cs
+public override object GetEditor(Type editorBaseType)
+{
+    if (m_editor != null &&
+        editorBaseType.IsAssignableFrom(m_editor.GetType()))
+    {
+        return m_editor;
+    }
+
+    return base.GetEditor(editorBaseType);
+}
+```
+
+
+If a value editor for the type <code>editorBaseType</code> is not found, the base method <code>System.ComponentModel.PropertyDescriptor.GetEditor()</code> is called, which returns a default editor for that type, assuming one can be found.
+
+''Note that the value editor is not a control itself''. Instead, each value editor has a ''value editing control'' associated with it, described in [[Value Editors and Value Editing Controls]]. This value editing control class is not necessarily in the value editor class's file.
+
+There are two types of value editors: those that derive from <code>UITypeEditor</code> and those that don't. They can both implement the <code>IPropertyEditor</code> interface, which obtains a value editing control object.
+
+== UITypeEditor Class ==
+
+[[System.Drawing.Design.UITypeEditor|http://msdn.microsoft.com/en-us/library/vstudio/system.drawing.design.uitypeeditor%28v=vs.100%29]] is a base class for a value editor with a value editing control that either drops down, such as a color swatch, or displays a modal dialog, such as a file selection dialog. It may also display no interactive control at all, although this option is not used in ATF. The property editor for this property typically shows either a tab [[images/ValueEditingControlTab.jpg]] or an ellipsis button [[images/EllipsisButton.jpg]] to display either  the drop down control or dialog. The illustration below, for instance, shows the <code>ColorEditor</code> drop down value editing control used in the [[ATF Timeline Editor Sample]].
+
+[[images/ColorEditor.jpg]]
+
+=== Implementing a UITypeEditor ===
+
+<code>UITypeEditor</code> includes the following methods:
+
+* <code>GetEditStyle()</code>: Get the editor style used by <code>EditValue()</code>, a [[System.Drawing.Design.UITypeEditorEditStyle|http://msdn.microsoft.com/en-us/library/vstudio/system.drawing.design.uitypeeditoreditstyle%28v=vs.100%29]] indicating the displayed control's style: <code>Modal</code>, <code>DropDown</code>, or <code>None</code>.
+* <code>EditValue()</code>: Edit the value of the specified object using an appropriate value editing control. This displays the a value editing control or modal dialog and returns the value after user selection.
+* <code>PaintValue()</code>: Paint a representation of the value of the specified object.
+
+Most deriving classes should implement the first two methods.
+
+The following sections demonstrate several <code>UITypeEditor</code> implementations.
+
+==== ColorEditor Value Editor Class ====
+
+The [[ATF Timeline Editor Sample]]'s "timelineRef" type has a color attribute with a color value editor defined in an XML Schema annotation:
+
+```xml
+<scea.dom.editors.attribute name="color" displayName="Color" description="Display Color"
+  editor="Sce.Atf.Controls.PropertyEditing.ColorEditor,Atf.Gui"
+  converter="Sce.Atf.Controls.PropertyEditing.IntColorConverter" />
+```
+
+This value editing control for <code>ColorEditor</code> is seen in the earlier illustration.
+
+The <code>Sce.Atf.Controls.PropertyEditing.ColorEditor.EditValue()</code> implementation is:
+
+```cs
+public override object EditValue(
+    ITypeDescriptorContext context,
+    IServiceProvider provider,
+    object value)
+{
+    TypeConverter converter = context.PropertyDescriptor.Converter;
+    if (value == null)
+        value = Color.Transparent;
+    Color oldColor = (Color)converter.ConvertTo(value, typeof(Color)); // convert from underlying type to Color
+    Color newColor = (Color)base.EditValue(context, provider, oldColor);
+
+    return converter.ConvertFrom(newColor);
+}
+```
+
+Note that this method gets the property descriptor (<code>context.PropertyDescriptor</code>) from the context and then gets a value converter from the descriptor's <code>Converter</code> property. It uses the converter to convert the old value to the <code>Color</code> <code>Type</code> with the <code>ConvertTo()</code> method.
+
+ATF's <code>ColorEditor</code> derives from <code>System.Drawing.Design.ColorEditor</code>, so the following line invokes the base class's <code>EditValue()</code> method, which displays its own color picker:
+
+```cs
+Color newColor = (Color)base.EditValue(context, provider, oldColor);
+```
+
+This returned value is then converted to an appropriate form with the <code>ConvertFrom()</code> method, and that converted value is returned by <code>EditValue()</code>.
+
+Here is <code>Sce.Atf.Controls.PropertyEditing.ColorEditor.PaintValue()</code>:
+
+```cs
+public override void PaintValue(PaintValueEventArgs e)
+{
+    if (e.Value is Color)
+    {
+        base.PaintValue(e);
+    }
+    else
+    {
+        TypeConverter converter = e.Context.PropertyDescriptor.Converter;
+        object value = converter.ConvertTo(e.Value, typeof(Color)); // convert from underlying type to Color
+        if (value is Color)
+        {
+            Color color = (Color)value;
+            base.PaintValue(new PaintValueEventArgs(e.Context, color, e.Graphics, e.Bounds));
+        }
+    }
+}
+```
+
+This method uses the value converter to convert the new color to a <code>Color</code> object, and then paints the new value using the base class's <code>PaintValue()</code> method. For information on converters, see [[Value converters]].
+
+==== BoundedIntEditor Value Editor Class ====
+
+A <code>PaintValue()</code> method is not needed if the control handles the painting. For instance, the <code>BoundedIntEditor</code> value editor class implements just this <code>EditValue()</code> method:
+
+```cs
+public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
+{
+    IWindowsFormsEditorService editorService =
+        provider.GetService(typeof(IWindowsFormsEditorService)) as IWindowsFormsEditorService;
+    if (editorService != null)
+    {
+        if (!(value is int))
+            value = m_min;
+
+        IntInputControl intInputControl = new IntInputControl((int)value, m_min, m_max);
+        editorService.DropDownControl(intInputControl);
+        // be careful to return the same object if the value didn't change
+        if (!intInputControl.Value.Equals(value))
+            value = intInputControl.Value;
+    }
+
+    return value;
+}
+```
+
+This <code>EditValue()</code> method creates an <code>IntInputControl</code> control (a separate class) that handles all control painting. Similarly, <code>EnumUITypeEditor</code> provides a <code>ListBox</code> control to list enumerated values and does not implement <code>PaintValue</code>.
+
+==== BoundedFloatEditor Value Editor Class ====
+
+<code>BoundedFloatEditor</code> creates a dropdown value editing control with a slider and textbox to enter a floating point number.
+
+It implements <code>GetEditStyle()</code> to specify how the control appears, dropdown in this case:
+
+```cs
+public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext context)
+{
+    return UITypeEditorEditStyle.DropDown;
+}
+```
+
+Its <code>EditValue()</code> method gets a <code>IWindowsFormsEditorService</code> object to display a control in a drop-down area and uses it to display a <code>FloatInputControl</code> value editing control it creates and drops down with <code>IWindowsFormsEditorService.DropDownControl()</code>:
+
+```cs
+public override object EditValue(ITypeDescriptorContext context, IServiceProvider provider, object value)
+{
+    IWindowsFormsEditorService editorService =
+        provider.GetService(typeof(IWindowsFormsEditorService)) as IWindowsFormsEditorService;
+    if (editorService != null)
+    {
+        if (!(value is float))
+            value = m_min;
+
+        FloatInputControl floatInputControl = new FloatInputControl((float)value, m_min, m_max);
+        editorService.DropDownControl(floatInputControl);
+        // be careful to return the same object if the value didn't change
+        if (!floatInputControl.Value.Equals(value))
+            value = floatInputControl.Value;
+    }
+
+    return value;
+}
+```
+
+==== FolderBrowserDialogUITypeEditor Value Editor Class ====
+
+This value editor displays a folder selection dialog, and its constructor creates this <code>FolderBrowserDialog</code> for later use:
+
+```cs
+public FolderBrowserDialogUITypeEditor(string description)
+{
+    // create instance of editing control,
+    // resuse this instance for subsequence calls
+    m_dialog = new FolderBrowserDialog();
+    m_dialog.Description = description;
+}
+```
+
+Its <code>GetEditStyle()</code> method indicates a modal dialog is displayed:
+
+```cs
+public override UITypeEditorEditStyle GetEditStyle(ITypeDescriptorContext context)
+{
+    return UITypeEditorEditStyle.Modal; // editor type is modal dialog.
+}
+```
+
+The <code>EditValue()</code> method displays the <code>FolderBrowserDialog</code>, gets the user's selected path from it, and returns this value:
+
+```cs
+public override object EditValue(ITypeDescriptorContext context, IServiceProvider sp, object value)
+{
+    IWindowsFormsEditorService editorService =
+        (IWindowsFormsEditorService)sp.GetService(typeof(IWindowsFormsEditorService));
+
+    if (editorService != null)
+    {
+        if (value != null)
+            m_dialog.SelectedPath = value.ToString();
+        m_dialog.ShowDialog();
+        value = m_dialog.SelectedPath;
+    }
+
+    return value;
+}
+```
+
+== IPropertyEditor Interface ==
+
+<code>IPropertyEditor</code> contains this method to get the value editing control associated with the value editor:
+
+```cs
+Control GetEditingControl(PropertyEditorControlContext context);
+```
+
+For example, the <code>BoundedIntEditor</code> value editor class implements <code>IPropertyEditor</code>:
+
+```cs
+public virtual Control GetEditingControl(PropertyEditorControlContext context)
+{
+    return new BoundedIntControl(context, m_min, m_max);
+}
+```
+
+As noted previously, <code>UITypeEditor</code> classes, of which <code>BoundedIntEditor</code> is one, can also implement <code>IPropertyEditor</code> but are not required to do so, because the <code>UITypeEditor.EditValue()</code> method instantiates the value editing control. If a <code>UITypeEditor</code> does implement <code>IPropertyEditor</code>, it does not need to return the same control that it uses in <code>UITypeEditor.EditValue()</code>, and these controls are indeed different for <code>BoundedIntEditor</code>. As seen previously, <code>BoundedIntEditor.EditValue()</code> uses <code>IntInputControl</code> and <code>BoundedIntEditor</code><code>.GetEditingControl()</code> returns a <code>BoundedIntControl</code>, a protected class inside <code>BoundedIntEditor</code>.
+
+Property editors, containing value editors, ultimately derive from the <code>PropertyView</code> class. When a selection occurs, <code>PropertyView</code> calls <code>PropertyDescriptor.GetEditor()</code> to get the value editor (for a property of an item in the selection) and determines if it implements <code>IPropertyEditor</code>. If it does, <code>IPropertyEditor.GetEditingControl()</code> is called to get the value editing control, which is used to edit the value. Otherwise, <code>UITypeEditor.EditValue()</code> gets called to edit the value. Thus the <code>IPropertyEditor</code> value editing control has priority and would be used &mdash; in ATF. However, a <code>UITypeEditor</code> can be used with a .NET Framework two-column style property editor, because <code>UITypeEditor</code> is a .NET Framework class. In this case, the control specified in the <code>UITypeEditor.EditValue()</code> method would be used.
+
+== Non-UITypeEditor Value Editors ==
+
+If a value editor does not derive from <code>UITypeEditor</code>, it must implement <code>IPropertyEditor</code> to specify the value editing control.
+
+=== Implementing a Non-UITypeEditor ===
+
+Such editors need to implement <code>IPropertyEditor.GetEditingControl()</code>, which is demonstrated here with <code>BoolEditor</code>.
+
+==== BoolEditor Value Editor Class ====
+
+<code>BoolEditor</code> is used in several samples, including the [[ATF Simple DOM Editor Sample]]. This figure shows the property editor for an "Animation" object:
+
+[[images/SimpleDOMEditorAnimationProps.jpg]]
+
+The "Compressed" Boolean property is shown with the check box associated with the <code>BoolEditor</code>.
+
+Here is <code>IPropertyEditor.GetEditingControl()</code> for <code>BoolEditor</code>:
+
+```cs
+public Control GetEditingControl(PropertyEditorControlContext context)
+{
+    m_boolControl = new BoolControl(context);
+    return m_boolControl;
+}
+```
+
+<code>BoolEditor</code> also contains the implementation of the private <code>BoolControl</code> class, although it could be in a separate file.
+
+<code>BoolControl</code>'s constructor creates a <code>CheckBox</code> control object, which is shown in the previous illustration of the value editor's control:
+
+```cs
+public BoolControl(PropertyEditorControlContext context)
+{
+    m_context = context;
+
+    m_checkBox = new CheckBox();
+    m_checkBox.Size = m_checkBox.PreferredSize;
+    m_checkBox.CheckAlign = ContentAlignment.MiddleLeft;
+    m_checkBox.CheckedChanged += checkBox_CheckedChanged;
+
+    Controls.Add(m_checkBox);
+    Height = m_checkBox.Height + m_topAndLeftMargin;
+
+    RefreshValue();
+}
+```
+
+The other methods in <code>BoolControl</code> do things like refresh the control, and check for changed state or size.
+
+
+
+== IAnnotatedParams Interface ==
+
+If a value editor can have parameters in an XML Schema annotation, the value editor must implement <code>IAnnotatedParams</code>. This interface gets the parameters from the schema annotation and initializes the value editor for those parameters.
+
+For example, the [[ATF Timeline Editor Sample]] defines a value editor for a file name that takes a file filter parameter in its schema definition for the "timelineRef" type:
+
+```xml
+<scea.dom.editors.attribute name="ref" displayName="File Name" description="File name of timeline reference"
+  editor="Sce.Atf.Controls.PropertyEditing.FileUriEditor,Atf.Gui.WinForms:Timeline files (*.timeline)|*.timeline"/>
+```
+
+The editor <code>FileUriEditor</code> implements <code>IAnnotatedParams:Initialize()</code> to obtain the filter string and place it in the <code>m_filter</code> field, which is used later for a file dialog:
+
+```cs
+public void Initialize(string[] parameters)
+{
+    if (parameters.Length >= 1)
+        m_filter = parameters[0];
+}
+```
+
+Value converters also use the <code>IAnnotatedParams</code> interface, as described in [[Value Converters#wiki-IAnnotatedParams_Interface|IAnnotatedParams Interface]].
+
+
+== Topics in this section ==
+* [[Using Properties in ATF]]
+* [[Selection Property Editing Context]]
+* [[Property Descriptors]]
+* '''[[Value Editors]]'''
+* [[Value Editors and Value Editing Controls]]
+* [[Value Converters]]
+* [[Property Editor Components]]
+* [[Implementing a Property Editor]]

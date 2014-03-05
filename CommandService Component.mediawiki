@@ -1,0 +1,25 @@
+A ''command'' is an action that is invoked from a menu item or tool strip button. You can create menus, menu items, and tool strip buttons and associate them with commands. The command specifies its appearance and behavior in the UI: text, icon, keyboard shortcut, and actual command action.
+
+<code>CommandService</code> creates standard menus, displays the currently available application commands to the user in menus and tool strips, displays context menus, and processes keyboard shortcuts. 
+
+This component, or one like it, is useful to any application that activates commands through menus and tool strips and is used by nearly all the ATF samples. Because it is a component, applications simply need to add <code>CommandService</code> to the MEF <code>TypeCatalog</code>. The ATF standard command components, such as <code>StandardEditCommands</code> or <code>StandardFileCommands</code>, require <code>CommandService</code> to work. In fact, if you left out <code>CommandService</code>, your application would have no menus at all, unless you added them some other way.
+
+For WinForms, applications also need to use the <code>StatusService</code> and <code>SettingsService</code> components, because <code>CommandService</code> imports <code>IStatusService</code> and <code>ISettingsService</code>.
+
+For more information on satisfying components' import needs, see [[Using ATF Components]].
+
+<code>CommandService</code> implements the <code>ICommandService</code> interface. <code>ICommandService</code> offers methods similar to <code>IControlHostService</code>. <code>ICommandService</code> offers methods to register and unregister menus and commands, instead of controls. The related interface <code>ICommandClient</code> contains methods to determine whether a command can be performed, update the command's menu, and actually perform the command.
+
+There are versions of <code>CommandService</code> and <code>ICommandService</code> for both WinForms and WPF.
+
+For more information about <code>CommandService?</code> and commands, see [[Commands in ATF]].
+
+
+== Topics in this section ==
+* [[WinForms Application]]
+* [[WPF Application]]
+* [[ControlHostService Component]]
+* '''[[CommandService Component]]'''
+* [[SettingsService Component]]
+* [[StatusService Component]]
+* [[Other ATF Services]]

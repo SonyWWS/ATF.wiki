@@ -1,0 +1,170 @@
+__TOC__
+
+These classes are responsible for drawing timelines in a control and providing extra capabilities. These classes use Direct2D to draw and work with timelines. These are for Windows Forms, and reside in the <code>Sce.Atf.Controls.Timelines.Direct2D</code> namespace and <code>Atf.Gui.WinForms</code> assembly.
+
+There are both Direct2D and GDI versions of all the classes. You should use the much faster Direct2D versions, because the GDI versions are obsolete.
+
+
+== Timeline Renderers ==
+
+The timeline renderers draw timeline objects on a canvas provided by a timeline control.
+
+
+
+=== D2dTimelineRenderer Class ===
+
+The abstract base class <code>D2dTimelineRenderer</code> renders the timeline and objects in it using Direct2D. It works with a timeline control, such as <code>D2dTimelineControl</code>.
+
+<code>D2dTimelineRenderer</code> provides most of the timeline rendering capabilities:
+
+* <code>Init()</code> method to initialize the renderer.
+* Properties for various graphics objects used in rendering.
+* <code>Dispose()</code> method for disposing of graphics objects.
+* Numerous properties to configure the rendering, such as <code>TrackIndent</code> for track indentation and <code>HeaderWidth</code> for group and track header width.
+* <code>Draw()</code> and <code>Print()</code> methods to draw the timeline to the display.
+* Various private methods to draw timeline parts, such as sub-timelines, markers, groups, ghosts for moving and resizing objects, and so on.
+* <code>Pick()</code> methods for getting a list of timeline objects hit in a rectangle.
+* <code>GetBounds()</code> methods to find the bounds of timeline objects, such as intervals, keys, and markers.
+* Abstract methods to draw particular objects, such as groups, tracks, and keys.
+* <code>Context</code> class with useful information for laying out and drawing timeline elements, such as the <code>D2dTimelineRenderer</code> and <code>D2dGraphics</code> objects. This context is used as a parameter in several methods, such as the <code>Draw()</code> methods.
+
+=== D2dDefaultTimelineRenderer Class ===
+
+Because <code>D2dTimelineRenderer</code> is abstract, you must derive a class from it to produce an actual renderer, which is <code>D2dDefaultTimelineRenderer</code>'s role. A timeline application can use <code>D2dDefaultTimelineRenderer</code> or a class like it.
+
+<code>D2dDefaultTimelineRenderer</code> has an <code>Init()</code> method to initialize the graphic objects it uses to draw timeline objects.
+
+<code>D2dDefaultTimelineRenderer</code> also has properties to customize rendering, such as <code>TrackHeight</code> for the track height, relative to a unit of time.
+
+<code>D2dDefaultTimelineRenderer</code> overrides the abstract <code>Draw()</code> methods in <code>D2dTimelineRenderer</code> to draw the following objects:
+
+* Group
+* Track
+* Interval
+* Key
+* Marker
+
+
+== Timeline Controls ==
+
+Timeline controls display the rendered timeline. There are two versions: <code>D2dTimelineControl</code> for Direct2D and <code>TimelineControl</code> for GDI. As already noted, you should use <code>D2dTimelineControl</code>.
+
+<code>D2dTimelineControl</code> derives from <code>CanvasControl</code>, a control for viewing and editing a 2D bounded canvas. The constructor with the most arguments is:
+
+```csharp
+public D2dTimelineControl(
+    ITimelineDocument timelineDocument,
+    D2dTimelineRenderer timelineRenderer,
+    TimelineConstraints timelineConstraints,
+    bool createDefaultManipulators)
+```
+
+All constructors require the <code>ITimelineDocument</code> argument. If <code>D2dTimelineRenderer</code> or <code>TimelineConstraints</code> are not supplied, default objects are constructed for them. The parameter <code>createDefaultManipulators</code> indicates whether default manipulators should be constructed for the control. For details about these manipulators, see [[WinForms Timeline Renderers, Controls, and Manipulators#wiki-Timeline_Manipulators|Timeline Manipulators]].
+
+<code>D2dTimelineControl</code> provides the Direct2D graphics device used for drawing in its <code>D2dGraphics</code> property. This value is used whenever drawing occurs.
+
+<code>D2dTimelineControl</code> has a set of <code>Create()</code> methods to create these objects using an <code>ITimelineObjectCreator</code>:
+
+* Group
+* Track
+* Interval
+* Key
+* Marker
+
+It also has enumerator properties to get all instances of objects: <code>AllEvents</code>, <code>AllMarkers</code>, <code>AllTracks</code>, and <code>AllGroups</code>.
+
+The control also handles events, such as for mouse actions and painting.
+
+== Timeline Manipulators ==
+
+Manipulators allow you to manipulate timeline objects in a timeline control. These function somewhat like control adapters, in that they add capabilities to a control. However, they do not derive from <code>ControlAdapter</code> and the control they operate on, <code>D2dTimelineControl</code>, is not an <code>AdaptableControl</code>.
+
+The manipulators all take a <code>D2dTimelineControl</code> parameter to attach them to that control, as for <code>D2dMoveManipulator</code>:
+
+```csharp
+public D2dMoveManipulator(D2dTimelineControl owner)
+```
+
+This manipulator is created this way, for example, where <code>m_timelineControl</code> holds a <code>D2dTimelineControl</code>:
+
+```csharp
+D2dMoveManipulator moveManipulator = new D2dMoveManipulator(m_timelineControl);
+```
+
+This table describes the Direct2D manipulators:
+
+{|
+! style="text-align:left;"| Manipulator 
+! Description 
+|-
+| <code>D2dMoveManipulator</code> 
+| A timeline manipulator for moving <code>IEvent</code> objects, such as markers, keys, and intervals. 
+| <code>D2dScaleManipulator</code> | Creates the scale manipulator, a horizontal bar on top of the scale bar. It has handles at each end, bracketing the selection set. It has two distinct modes:
+# Individual interval scaling occurs when the left or right border of an interval is scaled. In this case, the entire selection of intervals is scaled "in place". That is, their starting locations do not change. Only intervals are affected.
+# If the handles on the scaling manipulator are dragged, the portion of the timeline that is bracketed by the first selected object to the last selected object is scaled in time. <br/>Everything selected is scaled&ndash;keys, markers, and intervals. |
+|-
+| <code>D2dScrubberManipulator</code> 
+| Creates the scrubber manipulator, a vertical bar that can slide left and right by grabbing the handle on top. 
+|-
+| <code>D2dSelectionManipulator</code> 
+| A timeline manipulator for implementing the selection logic. It should probably be attached first to the timeline control. The attachment is permanent and there must be one timeline control per <code>ITimelineDocument</code>. 
+|-
+| <code>D2dSnapManipulator</code> 
+| A timeline manipulator intended to be used by other manipulators to allow for snapping selected objects to non-selected events and give a visual indication of this. 
+|-
+| <code>D2dSplitManipulator</code> 
+| A timeline manipulator for splitting intervals into two. When hovering the mouse over an interval, if the user holds down a modifier key ('''Alt''' by default), the cursor changes to indicate where a split will take place. On the <code>MouseDown</code> event, the interval is split. 
+|}
+
+The order in which these manipulators are attached to the <code>D2dTimelineControl</code> matters. The order here determines the order of receiving <code>Paint</code> events and is the reverse order of receiving picking events. For example, a custom control that is drawn on top of everything else and that can be clicked on should come last in this list, so that it is drawn last and is picked first.
+
+This is the recommended order in which manipulators should be constructed.
+
+# <code>D2dSelectionManipulator</code>
+# <code>D2dMoveManipulator</code>
+# <code>D2dScaleManipulator</code>
+# <code>D2dSplitManipulator</code>
+# <code>D2dSnapManipulator</code>
+# <code>D2dScrubberManipulator</code>
+
+== Putting It All Together: Using the Timeline Classes ==
+
+Follow these steps to create a timeline with these classes.
+
+# Construct the <code>D2dDefaultTimelineRenderer</code>. Its constructor takes no parameters, so it is easy:
+<br/>```csharp
+m_renderer = new D2dDefaultTimelineRenderer();
+```
+# Create the <code>D2dTimelineControl</code>, as in this statement:
+<br/>```csharp
+m_timelineControl = new D2dTimelineControl(null, m_renderer, new TimelineConstraints(), false);
+```
+<br/>Recall that the first argument is an <code>ITimelineDocument</code>, which can be <code>null</code>. The second argument is a <code>D2dTimelineRenderer</code>; if <code>null</code>, a new <code>D2dDefaultTimelineRenderer</code> is constructed and used. The third argument is a <code>TimelineConstraints</code>, which can be constructed in-line. For more information, see [[General Timeline Classes#wiki-TimelineConstraints_Class|TimelineConstraints Class]].
+# Set the <code>D2dTimelineControl</code>'s <code>TimelineDocument</code> property to the <code>ITimelineDocument</code>, if there is one.
+# Attach manipulators to the control by constructing them with the <code>D2dTimelineControl</code>, as in:
+<br/>```csharp
+D2dMoveManipulator moveManipulator = new D2dMoveManipulator(m_timelineControl);
+```
+<br/>Construct manipulators in the recommended order. For more details, see [[WinForms Timeline Renderers, Controls, and Manipulators#wiki-Timeline_Manipulators|Timeline Manipulators]].
+# Initialize the <code>D2dDefaultTimelineRenderer</code> with the <code>D2dGraphics</code> object from the <code>D2dTimelineControl</code>, as in this code. Here <code>m_renderer</code> contains the renderer, <code>document</code> is the <code>ITimelineDocument</code>, which has a <code>TimelineControl</code> property containing the timeline control:
+<br/>```csharp
+m_renderer.Init(document.TimelineControl.D2dGraphics);
+```
+<br/>The <code>D2dGraphics</code> object is obtained from the <code>D2dGraphics</code> property of the control.
+
+The <code>TimelineEditor</code> component and <code>TimelineDocument</code> class of the [[ATF Timeline Editor Sample]] perform these steps. For more information on how these controls are used, see [[Timeline Editor Programming Discussion]].
+
+
+== Obsolete Classes ==
+
+The classes discussed here are the Direct2D versions. There is an older set of classes with the same kind of functionality that use GDI drawing instead. For example, <code>D2dTimelineRenderer</code> is the Direct2D version of the GDI <code>TimelineRenderer</code>. As elsewhere, the Direct2D version of the classes have the prefix "D2d".
+
+The GDI classes are obsolete. You should use the much faster classes in the <code>Sce.Atf.Controls.Timelines.Direct2D</code> namespace.
+
+
+
+== Topics in this section ==
+* [[What is a Timeline in ATF?]]
+* [[Timeline Interfaces]]
+* '''[[WinForms Timeline Renderers, Controls, and Manipulators]]'''
+* [[General Timeline Classes]]

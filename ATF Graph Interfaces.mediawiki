@@ -1,0 +1,183 @@
+__TOC__
+
+
+Graph support in ATF includes a variety of interfaces for general graphs, circuits, and statecharts. These interfaces reside in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace and <code>Atf.Gui</code> assembly.
+
+== IGraph and Related Interfaces ==
+
+In ATF, the interface for a graph is <code>IGraph<IGraphNode, IGraphEdge<IGraphNode, IEdgeRoute>, IEdgeRoute></code>:
+
+```csharp
+public interface IGraph<out TNode, out TEdge, out TEdgeRoute>
+    where TNode : class, IGraphNode
+    where TEdge : class, IGraphEdge<TNode, TEdgeRoute>
+    where TEdgeRoute : class, IEdgeRoute
+```
+
+Graph objects, such as circuits, implement <code>IGraph</code>.
+
+<code>IGraph</code> references several other interfaces:
+
+* <code>IGraphNode</code>: Interface for a node in a graph; nodes are connected by edges.
+* <code>IGraphEdge<IGraphNode, IEdgeRoute></code>: Interface for routed edges in a graph. Routed edges connect nodes and have a defined source and destination route from and to the nodes.
+* <code>IEdgeRoute</code>: Interface for edge routes, which contain information on source and destination nodes for graph edges.
+
+Note that all the type parameters in <code>IGraph</code> are covariant, so that more derived types can be used than the ones specified. (As of C# 4.0, generic interfaces support covariance for type parameters marked with the ''out'' modifier. This modifier ensures that the marked type parameter is only used in an output position, for example, the return type of a method.) Other types of graphs use <code>IGraph</code> interfaces with parameters that are derived from the parameters specified in <code>IGraph</code>'s declaration, as shown in [[Types of Graphs]]. For instance, the <code>Sce.Atf.Controls.Adaptable.Graphs.Circuit</code> class for circuit graphs implements <code>IGraph</code> this way:
+
+```csharp
+public abstract class Circuit : DomNodeAdapter, IGraph<Element, Wire, ICircuitPin>, ...
+```
+
+In this circuit interface, <code>Element</code> is an element like an AND gate, <code>Wire</code> is a wire connecting elements, and <code>ICircuitPin</code> is a pin on an element. These classes and interface derive from or implement the interfaces in the general <code>IGraph</code> interface:
+
+* <code>Element</code> implements <code>ICircuitElement</code> which implements <code>IGraphNode</code>.
+* <code>Wire</code> implements <code>IGraphEdge<Element, ICircuitPin></code>.
+* <code>ICircuitPin</code> implements <code>IEdgeRoute</code>.
+
+The <code>IGraph</code> interface contains the following properties:
+
+* <code>Nodes</code>: Get the nodes in the graph as <code>IEnumerable<IGraphNode></code> &mdash; or something derived from that, because the parameter is covariant.
+* <code>Edges</code>: Get the edges in the graph as <code>IEnumerable<IGraphEdge<IGraphNode, IEdgeRoute>></code> &mdash; or something derived from that.
+
+<code>IGraph</code> also offers these extension methods:
+
+* <code>GetEdges()</code>: Get the edges that connect to the given node.
+* <code>GetNodes()</code>: Get the nodes that connect to the given node.
+* <code>GetInputEdges()</code>: Get the "incoming" edges that connect to the given node. These are the edges whose <code>ToNode</code> matches the given node. For a description of the <code>ToNode</code> property, see [[ATF Graph Interfaces#wiki-IGraphEdge_Interface|IGraphEdge Interface]].
+* <code>GetOutputEdges()</code>: Get the "outgoing" edges that connect to the given node. These are the edges whose <code>FromNode</code> matches the given node. For a description of the <code>FromNode</code> property, see [[ATF Graph Interfaces#wiki-IGraphEdge_Interface|IGraphEdge Interface]].
+* <code>GetInputNodes()</code>: Get the "incoming" nodes that connect to the given node by an incoming edge. An incoming edge is an edge whose <code>ToNode</code> matches the given node.
+* <code>GetOutputNodes()</code>: Get the "outgoing" nodes that connect to the given node by an outgoing edge. An outgoing edge is an edge whose <code>FromNode</code> matches the given node.
+
+=== IGraphNode Interface ===
+
+<code>IGraphNode</code> is the interface for a node in a graph. Nodes take a variety of forms, depending on the type of graph. In a circuit, for instance, a node is an element that contains pins that are connected to other pins on elements. <code>IGraphNode</code> contains these properties:
+
+* <code>Name</code>: Get the node name.
+* <code>Bounds</code>: Get the bounding rectangle for the node in world space (or local space if a hierarchy is involved, as with sub-circuits).
+
+
+
+=== IGraphEdge Interface ===
+
+<code>IGraphEdge</code> is the interface for edges in a graph and has two forms. The first form is <code>IGraphEdge<IGraphNode></code>:
+
+```csharp
+public interface IGraphEdge<out TNode>
+    where TNode : class, IGraphNode
+```
+
+This interface has the properties:
+
+* <code>FromNode</code>: Get the edge's source node as an <code>IGraphNode</code> &mdash; or something derived from <code>IGraphNode</code>, because the parameter is covariant.
+* <code>ToNode</code>: Get the edge's destination node as an <code>IGraphNode</code> &mdash; or something derived from that, because the parameter is covariant.
+
+The second form is <code>IGraphEdge<out IGraphNode, out IEdgeRoute></code>:
+
+```csharp
+public interface IGraphEdge<out TNode, out TEdgeRoute> : IGraphEdge<TNode>
+    where TNode : class, IGraphNode
+    where TEdgeRoute : class, IEdgeRoute
+```
+
+This interface includes the properties:
+
+* <code>FromRoute</code>: Get the <code>IEdgeRoute</code> for the source node.
+* <code>ToRoute</code>: Get the <code>IEdgeRoute</code> for the destination node.
+
+Note that this form of the interface derives from the first one, so it includes both the source and destination nodes as well as the nodes' <code>IEdgeRoute</code> properties.
+
+=== IEdgeRoute Interface ===
+
+<code>IEdgeRoute</code> indicates whether nodes allow multiple input or output edges with these Boolean properties:
+
+* <code>AllowFanIn</code>: Get whether this node can accept multiple edges as inputs.
+* <code>AllowFanOut</code>: Get whether this node can accept multiple edges as outputs.
+
+
+== Other Graph Interfaces ==
+
+This table lists the other graph interfaces and their derivation. It includes Interfaces for general, circuit, and statechart graphs.
+
+
+{|
+! style="text-align:left;"| Interface 
+! Derives from 
+! Description 
+|-
+| <code>ICircuitContainer</code> 
+| 
+| Interface for container of circuit items. The container should support element addition, removal, and insertion. For details, see [[Circuit Graph Support#wiki-ICircuitContainer_Interface
+|ICircuitContainer Interface]]. 
+|-
+| <code>ICircuitElement</code> 
+| <code>IGraphNode</code> 
+| Interface for circuit elements, which have a <code>Type</code> property defining their pins and appearance. 
+|-
+| <code>ICircuitElementType</code> 
+| 
+| Interface for circuit element types, containing properties to define the appearance, inputs, and outputs of an element. For instance, the <code>Image</code> property gets an element image. \\ 
+|-
+| <code>ICircuitGroupPin<out TElement></code> <br/>    <code>where TElement : class, ICircuitElement</code> 
+| <code>ICircuitPin</code> 
+| Interface for group pins, which are virtual pins that expose real pins of elements inside the group to other circuit elements outside the group. Contains properties to get pin information: connections, bounds, and <code>CircuitGroupPinInfo</code> to specify behavior or appearance of <code>ICircuitGroupPin</code>. 
+|-
+| <code>ICircuitGroupType<TElement, TWire, TPin></code> <br/>    <code>where TElement : class, IGraphNode</code> <br/>    <code>where TWire : class, IGraphEdge<TElement, TPin></code> <br/>    <code>where TPin : class, IEdgeRoute</code> 
+| <code>IHierarchicalGraphNode<TElement, TWire, TPin></code>, <br/><code>ICircuitElementType</code> 
+| Interface for hierarchical circuit group element types. For more information on this interface, see [[Circuit Graph Support#wiki-Group_Class
+|Group Class]]. 
+|-
+| <code>ICircuitPin</code> 
+| <code>IEdgeRoute</code> 
+| Interface for pins, which are the sources and destinations for wires between circuit elements. Its properties get the name, type, and pin index. \\ 
+|-
+| <code>IComplexState<TNode, TEdge></code> <br/>    <code>where TNode : class, IState</code> <br/>    <code>where TEdge : class, IGraphEdge<TNode, BoundaryRoute></code> 
+| <code>IHierarchicalGraphNode<TNode, TEdge, BoundaryRoute></code> 
+| Interface for states in statechart diagrams that are non-pseudo-states. For more information, see [[Statechart Graph Support#wiki-Statechart_Interfaces
+|Statechart Interfaces]]. 
+|-
+| <code>IEdgeStyleProvider</code> 
+| 
+| Provide information about an edge's shape and appearance in an <code>EdgeStyle</code> enumeration or <code>EdgeStyleData</code>. For more information, see [[General Graph Support#wiki-EdgeStyleData_Class
+|EdgeStyleData Class]]. 
+|-
+| <code>IEditableGraph<in TNode, TEdge, in TEdgeRoute></code> <br/>    <code>where TNode : class, IGraphNode</code> <br/>    <code>where TEdge : class, IGraphEdge<TNode, TEdgeRoute></code> <br/>    <code>where TEdgeRoute : class, IEdgeRoute</code> 
+| 
+| Interface for a graph that can be edited by a control.Contains methods to change node connections. \\ 
+|-
+| <code>IEditableGraphContainer<in TNode, TEdge, in TEdgeRoute></code> <br/>    <code>where TNode : class, IGraphNode</code> <br/>    <code>where TEdge : class, IGraphEdge<TNode, TEdgeRoute></code> <br/>    <code>where TEdgeRoute : class, IEdgeRoute</code> 
+| <code>IEditableGraph<TNode, TEdge, TEdgeRoute></code> 
+| Interface for container of graph objects. Its methods allow moving items in and out of the container and resizing it. For information on its use, see [[Circuit Graph Support#wiki-CircuitEditingContext_Class
+|CircuitEditingContext Class]]. 
+|-
+| <code>IGraphAdapter<TNode, TEdge, TEdgeRoute></code> <br/>    <code>where TNode : class, IGraphNode</code> <br/>    <code>where TEdge : class, IGraphEdge<TNode, TEdgeRoute></code> <br/>    <code>where TEdgeRoute : class, IEdgeRoute</code> 
+| 
+| Interface for graph adapters, which manage rendering and picking for a graph in the adapted control. This is currently unused. \\ 
+|-
+| <code>IGraphNodeOptionsProvider</code> 
+| 
+| Interface for <code>IGraphNode</code> that can provide additional options for controlling the display and other aspects of a graph node. 
+|-
+| <code>IHierarchicalCircuitElementType<TElement, TWire, TPin></code> <br/>    <code>where TElement : class, ICircuitElement</code> <br/>    <code>where TWire : class, IGraphEdge<TElement, TPin></code> <br/>    <code>where TPin : class, ICircuitPin</code> 
+| <code>IHierarchicalGraphNode<TElement, TWire, TPin></code>, <br/><code>ICircuitElementType</code> 
+| Interface for a hierarchical circuit element type. Currently unused. 
+|-
+| <code>IHierarchicalGraphNode<out TNode, TEdge, TEdgeRoute></code> <br/>    <code>where TNode : class, IGraphNode</code> <br/>    <code>where TEdge : class, IGraphEdge<TNode, TEdgeRoute></code> <br/>    <code>where TEdgeRoute : class, IEdgeRoute</code> 
+| <code>IGraphNode</code> 
+| Interface for hierarchical nodes in a graph, which contain sub-nodes. For more information on this interface, see [[Circuit Graph Support#wiki-Group_Class
+|Group Class]]. 
+|-
+| <code>IState</code> 
+| <code>IGraphNode</code> 
+| Interface for states in state-transition diagrams, such as statecharts. For more information, see [[Statechart Graph Support#wiki-Statechart_Interfaces
+|Statechart Interfaces]]. 
+|}
+
+
+== Topics in this section ==
+* [[What is a Graph in ATF?]]
+* [[Graph Data Model]]
+* [[Types of Graphs]]
+* '''[[ATF Graph Interfaces]]'''
+* [[General Graph Support]]
+* [[Circuit Graph Support]]
+* [[Statechart Graph Support]]

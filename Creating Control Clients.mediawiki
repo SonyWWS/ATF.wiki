@@ -1,0 +1,120 @@
+__TOC__
+
+
+The control client specifies the control's behavior, if any, when the control gains or loses focus, or is closed. You can implement this interface in the same class in which you call <code>RegisterControl()</code> or in a separate class.
+
+<code>ControlHostService</code> implements <code>IControlRegistry</code>, which tracks active controls, noting when controls are activated or deactivated. This interface provides:
+
+* <code>ActiveControl</code> property.
+* <code>Controls</code> property, listing open controls' <code>ControlInfo</code> objects with control information.
+* Events before and after an active control change.
+* Events for a control being added or removed.
+
+== IControlHostClient interface ==
+
+A control client implements the <code>IControlHostClient</code> interface, which consists of these methods for WinForms:
+
+```cs
+void Activate(Control control);
+void Deactivate(Control control);
+bool Close(Control control);
+```
+
+These are the methods for WPF, which are almost the same, except that the parameter is <code>object</code> rather than <code>Control</code>, and <code>Close()</code> has an extra parameter:
+
+```cs
+void Activate(object control);
+void Deactivate(object control);
+bool Close(object control, bool mainWindowClosing);
+```
+
+=== Activate() Method ===
+
+The <code>Activate()</code> method notifies the client that its control is activated, that is, gains focus. Activation occurs when the control gets focus, or the control's parent "host" control gets focus.
+
+Use this method to update other objects or perform operations that should occur when the control gains input focus. A common use of this method is to notify command clients that the context has changed by the control being activated.
+
+Use the <code>ICommandService.SetActiveClient()</code> method to switch the command client when the control gains focus, as in this example from the <code>OutputService</code> component:
+
+```cs
+public void Activate(Control control)
+{
+    if (m_commandService!= null)
+        m_commandService.SetActiveClient(this);
+}
+```
+
+For information about command clients, see [[Creating Command Clients]].
+
+This example from the [[ATF Simple DOM Editor Sample]] shows a document control setting the active document and context when it is activated:
+
+```cs
+void IControlHostClient.Activate(Control control)
+{
+    EventSequenceDocument document = control.Tag as EventSequenceDocument;
+    if (document != null)
+    {
+        m_documentRegistry.ActiveDocument = document;
+
+        EventSequenceContext context = document.As<EventSequenceContext>();
+        m_contextRegistry.ActiveContext = context;
+    }
+}
+```
+
+For a discussion of contexts, see the topics in [[ATF Contexts]].
+
+=== Deactivate() Method ===
+
+<code>Deactivate()</code>'s purpose is to notify the client that its control is deactivated, that is, loses focus. Deactivation occurs when another control gets focus or the control's "host" control loses focus.
+
+In this example from the <code>OutputService</code> component, the active command client is set to <code>null</code> when the output control is deactivated:
+
+```cs
+public void Deactivate(Control control)
+{
+    if (m_commandService != null)
+        m_commandService.SetActiveClient(null);
+}
+```
+
+=== Close() Method ===
+
+This method requests permission to close the client's control. It returns true if the control can close, or false to not close. For WPF, the <code>mainWindowClosing</code> parameter is true if the application's main window is closing.
+
+If true is returned, <code>ControlHostService</code> calls <code>UnregisterControl()</code>. The application has to call <code>RegisterControl()</code> again if it wants to re-register this control.
+
+This method is ''not'' called when the user toggles control visibility by using Windows menu commands.
+
+This sample, from the editor common code of [[ATF Win Forms App Sample]] and [[ATF Wpf App Sample]], allows the control to close if its document can be closed:
+
+```cs
+bool IControlHostClient.Close(Control control)
+{
+    bool closed = true;
+
+    WinGuiCommonDataDocument document = control.Tag as WinGuiCommonDataDocument;
+    if (document != null)
+    {
+        closed = m_documentService.Close(document);
+        if (closed)
+            m_contextRegistry.RemoveContext(document);
+    }
+
+    return closed;
+}
+```
+
+'''NOTE''': If a particular control is closed when an application terminates, its control client's <code>Close()</code> method should usually call <code>IDocumentService.Close()</code>, as the previous example does. This gives the opportunity to check whether the document is dirty and offer the user the option of saving it; otherwise changes are lost. For instance, the often used <code>StandardFileCommands</code> component implements <code>IDocumentService</code> and, if the document's <code>IDocument.Dirty</code> property is true, its <code>IDocumentService.Close()</code> method asks a user whether or not the document's changes should be saved or discarded.
+
+
+== Topics in this section ==
+* [[Using Controls in ATF]]
+* [[ControlInfo and ControlDef Classes]]
+* [[ATF Control Groups]]
+* [[Registering Controls]]
+* '''[[Creating Control Clients]]'''
+* [[Using WinForms Controls in WPF]]
+* [[Adaptable Controls]]
+* [[ATF Custom Controls]]
+* [[ATF Custom Dialogs]]

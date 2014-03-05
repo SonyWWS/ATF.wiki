@@ -1,0 +1,14 @@
+[[[[images/CMN:Images^view_in_jp.png]]|ATF Requirements & Dependencies_j]]
+
+=== Requirements ===
+
+* Windows 7 or Windows 8, for the circuit, FSM, statechart, and timeline editors, because they use Direct2D. Windows XP is supported for all other sample apps.
+* Microsoft Visual Studio 2010
+* OpenGL 2.0 (for 3D applications)
+
+=== Dependencies ===
+
+The Microsoft .NET 4.0 Framework is required for Visual Studio 2010.
+
+All other dependencies are included with the ATF package.   
+

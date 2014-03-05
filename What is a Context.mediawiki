@@ -1,0 +1,69 @@
+__TOC__
+
+
+== Context Definition ==
+
+A ''context'' is the environment or interrelated conditions in which something exists or occurs. A context can also be seen as a set of circumstances or certain situations in an application.
+
+A context can have various aspects or “logical views” of an application and its data. For example, a context may have items that can be viewed, or it may have items that can be positioned and sized, or both. Some contexts have transactions that can be undone and redone, such as editing data.
+
+An application can have a variety of contexts. These contexts may be active at different times, typically depending on which controls are active. The current active context is usually associated with the current active window in the user interface. For instance, a text editing application could have an active context in which text can be modified while a text window is active. This application would have an altogether different context active when a dialog is open to edit the application's preferences.
+
+
+
+== Context Interfaces and Classes ==
+
+ATF has interfaces and classes to provide services for an application's data and operations in various contexts. These interfaces can apply to different types of contexts or aspects of contexts. For example, the <code>IViewingContext</code> interface applies to contexts with items that can be viewed, whereas <code>ILayoutContext</code> works with contexts containing items that can be positioned and sized. <code>ITransactionContext</code> works with contexts in which transactions can occur.
+
+The term context is often used to refer to an instance of a context interface or class.
+
+Interfaces and classes that work with contexts have names that end with "Context", such as <code>IViewingContext</code> and <code>EditingContext</code>.
+
+A context interface may also have a standard ATF implementation class. It may implement more than one context interface, as <code>TransactionContext</code> does:
+
+```cs
+public class TransactionContext : DomNodeAdapter, ITransactionContext, IValidationContext
+```
+
+More than one context can apply to a certain environment, so a class may implement several context interfaces. A few context interfaces even derive from each other. For instance:
+
+```cs
+public interface ILayeringContext : IVisibilityContext, ITreeView, IItemView
+```
+
+Some of the context classes also have a chain of derivation. For instance, <code>EditingContext</code> has this derivation ancestry: <code>EditingContext</code>, <code>HistoryContext</code>, and <code>TransactionContext</code>.
+
+== Contexts and Data ==
+
+Data is important in some contexts, for instance, where data objects are selectable. The <code>IEnumerableContext</code> interface is for a context that can provide an enumeration of all its items. It complements <code>ISelectionContext</code> for contexts where items can be selected.
+
+A context interface can be very general, working with different kinds of data. For instance, <code>ILockingContext</code> is for contexts where items may be locked so they can't be modified. Such items could be text or graphical elements &mdash; anything lockable. And <code>ISelectionContext</code> supports a context where items can be selected &mdash; any kind of items.
+
+=== DOM Adapter Context Classes ===
+
+Some context classes, such as <code>TransactionContext</code>, are also DOM adapters. Because many contexts involve application data, the ability to adapt the data to a context's interface is very useful.
+
+An application can define DOM adapters that implement context interfaces for its root <code>DomNode</code> type and other types. The <code>DomNode</code>s of those types can then use these context interfaces.
+
+For example, the [[ATF Simple DOM Editor Sample]] defines several DOM adapters in its <code>SchemaLoader</code> class:
+
+```cs
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequenceDocument>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequenceContext>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<MultipleHistoryContext>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequence>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<ReferenceValidator>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<UniqueIdValidator>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<DomNodeQueryable>());
+
+Schema.eventType.Type.Define(new ExtensionInfo<Event>());
+Schema.eventType.Type.Define(new ExtensionInfo<EventContext>());
+```
+
+This application's data model defines two main data types: <code>eventType</code> for events, and <code>eventSequenceType</code>, which is a sequence of <code>eventType</code> objects.
+
+The type <code>eventSequenceType</code> has several DOM adapters defined. <code>EventSequenceContext</code> derives from <code>EditingContext</code>, which implements <code>ISelectionContext</code> and several other context interfaces through its ancestor classes, such as <code>IHistoryContext</code> and <code>ITransactionContext</code>. <code>DomNodeQueryable</code> implements <code>IQueryableContext</code>, <code>IQueryableResultContext</code>, and <code>IQueryableReplaceContext</code>. This means that this application's document objects can use all of these context interfaces. Note that the <code>EventSequenceDocument</code> DOM adapter is also defined for this type.
+
+The type <code>eventType</code> has the defined DOM adapter <code>EventContext</code>, which also implements <code>EditingContext</code>, so event objects can also use all <code>EditingContext</code>'s context interfaces.
+
+

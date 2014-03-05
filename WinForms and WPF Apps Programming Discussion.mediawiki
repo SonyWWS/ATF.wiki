@@ -1,0 +1,72 @@
+__TOC__
+
+
+These two applications are very simplified versions of the [[ATF Simple DOM Editor Sample]], whose coding is described in detail in [[Simple DOM Editor Programming Discussion]]. These samples are adapted somewhat along the lines of the application developed starting with the Simple DOM Editor, described in [[Creating an Application from an ATF Sample]].
+
+The main point of these samples is to show how to develop both WinForms and WPF samples using ATF. The same ATF techniques are used as in Simple DOM Editor, so these two samples don't illustrate anything additional about ATF, per se.
+
+== Programming Overview ==
+
+This page discusses what the common code for the two samples has in common with and how it differs from the [[ATF Simple DOM Editor Sample]]'s code. The page also mentions the two samples' individual code, which is much smaller than their common code.
+
+== Application's Common Code ==
+
+The bulk of the code in both [[ATF Win Forms App Sample]] and [[ATF Wpf App Sample]] is in common in the <code>WinGuiCommon</code> folder in the applications' source. Their common code provides nearly all the functionality of the samples, and demonstrates that ATF works well in both WinForms and WPF. This common code was taken from the [[ATF Simple DOM Editor Sample]].
+
+What was kept from the Simple DOM Editor:
+
+* Data model definition, in both the XML Schema, <code>Schema</code> class, and <code>SchemaLoader</code>.
+* Main editor window with <code>ListView</code> control.
+* Document class and client.
+* DOM adapters for event, resource, and event sequence types.
+* Contexts for events and event sequences.
+* Editor for main <code>ListView</code>.
+
+What was left out from the Simple DOM Editor:
+
+* Palette window.
+* Resources window.
+* DOM node search, including <code>GenericSelectionContext</code>.
+* Help.
+
+In what remains, Simple DOM Editor was translated into these samples' common code mainly by changing from "EventSequence" to "WinGuiCommonData" in file names, type names, class names, and so forth. For example, the <code>WinGuiCommonData</code> class corresponds to the <code>EventSequence</code> DOM adapter.
+
+There are other minor differences as well, such as changing the extension of documents to ".gad".
+
+== WinForms Application ==
+
+The Win Forms App illustrates a typical WinForms application. It does the following:
+
+* Initialization, such as calling appropriate <code>Application</code> class methods.
+* Setting up MEF <code>TypeCatalog</code>, if using MEF.
+* Creating a <code>MainForm</code> and running it.
+
+For more information on developing a WinForms application with ATF, see [[WinForms Application]].
+
+== WPF Application ==
+
+Similarly, Wpf App shows a typical WPF application. It has these things:
+
+* A <code>WpfApp.App</code> class, defined in <code>App.xaml</code>, derived from the ATF class <code>AtfApp</code>.
+* MEF initialization if using MEF, defined in <code>App.xaml.cs</code>.
+
+For a fuller description of creating an ATF application for WPF, see [[WPF Application]].
+
+
+== Topics in this section ==
+* [[Circuit Editor Programming Discussion]]
+* [[Code Editor Programming Discussion]]
+* [[Diagram Editor Programming Discussion]]
+* [[DOM Property Editor Programming Discussion]]
+* [[DOM Tree Editor Programming Discussion]]
+* [[File Explorer Programming Discussion]]
+* [[FSM Editor Programming Discussion]]
+* [[Model Viewer Programming Discussion]]
+* [[Simple DOM Editor Programming Discussion]]
+* [[Simple DOM No XML Editor Programming Discussion]]
+* [[State Chart Editor Programming Discussion]]
+* [[Target Manager Programming Discussion]]
+* [[Timeline Editor Programming Discussion]]
+* [[Tree List Editor Programming Discussion]]
+* [[Using Dom Programming Discussion]]
+* '''[[WinForms and WPF Apps Programming Discussion]]'''

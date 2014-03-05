@@ -1,0 +1,122 @@
+__TOC__
+
+
+You implement a context interface by creating a class that implements all the context (and other) interfaces you want to use. The objects created from this class can later be obtained from the <code>ContextRegistry</code>, which tracks the existing context objects. These objects can then be cast to objects implementing the various interfaces.
+
+Various context interfaces have various points of view about the context. Hence there is a great variety in these implementations.
+
+== Implementing Needed Interfaces ==
+
+Make sure you implement all the appropriate context (and other) interfaces required for a class. For example, the <code>StandardEditCommands</code> component has a <code>Paste()</code> method that gets the active context from the <code>ContextRegistry</code>, adapted to an <code>IInstancingContext</code> interface. It then adapts it to an <code>ITransactionContext</code>. The underlying context class must also implement <code>ITransactionContext</code> for this to work.
+
+```cs
+public void Paste()
+{
+    IInstancingContext instancingContext = m_contextRegistry.GetActiveContext<IInstancingContext>();
+    if (instancingContext != null &&
+        instancingContext.CanInsert(Clipboard))
+    {
+        ITransactionContext transactionContext = instancingContext.As<ITransactionContext>();
+        transactionContext.DoTransaction(
+            delegate
+            {
+                instancingContext.Insert(Clipboard);
+            }, CommandInfo.EditPaste.MenuText);
+
+        OnPasted(EventArgs.Empty);
+    }
+}
+```
+
+To meet this requirement, a class could derive from <code>EditingContext</code> and also implement <code>IInstancingContext</code>. <code>EditingContext</code> derives from <code>HistoryContext</code>, which derives from <code>TransactionContext</code>, which implements <code>ITransactionContext</code>.
+
+For example, the [[ATF Simple DOM Editor Sample]] uses the <code>StandardEditCommands</code> component. It implements several context handling classes, such as the <code>EventContext</code> class, which does what's needed:
+
+```cs
+public class EventContext : EditingContext,
+    IListView,
+    IItemView,
+    IObservableContext,
+    IInstancingContext,
+    IEnumerableContext
+```
+
+== Related Context Interfaces ==
+
+Some context interfaces go together. For instance, if you implement a class derived from <code>SelectionContext</code>, you probably want to implement <code>IInstancingContext</code> as well. If you can select objects, you can typically edit them, too, and <code>IInstancingContext</code> provides editing methods. For more details, see [[Instancing In ATF]].
+
+For example, the <code>LayeringContext</code> class derives from <code>SelectionContext</code> and implements <code>IInstancingContext</code> as well as other context interfaces:
+
+```cs
+public abstract class LayeringContext : SelectionContext,
+    IInstancingContext,
+    IHierarchicalInsertionContext,
+    ILayeringContext,
+    IObservableContext,
+    INamingContext
+```
+
+
+== Variations on Implementing a Context Interface ==
+
+An application determines its contexts, and a context interface's implementation can be wildly different from application to application.
+
+For example, here is a partial implementation of <code>IInstancingContext</code> for [[ATF Simple DOM Editor Sample]]:
+
+```cs
+public bool CanCopy()
+{
+    return Selection.Count > 0;
+}
+...
+public object Copy()
+{
+    IEnumerable<DomNode> resources = Selection.AsIEnumerable<DomNode>();
+    List<object> copies = new List<object>(DomNode.Copy(resources));
+    return new DataObject(copies.ToArray());
+}
+```
+
+Here is the corresponding implementation in [[ATF Timeline Editor Sample]]:
+
+```cs
+public bool CanCopy()
+{
+    return Selection.Count > 0;
+}
+...
+public object Copy()
+{
+    object[] selection = Selection.GetSnapshot();
+
+    // Cut + Paste needs to know the original tracks of the cut objects.
+    m_copyObjToTrack = new Dictionary<ITimelineObject, ITrack>(selection.Length);
+    foreach (ITimelineObject source in selection.AsIEnumerable<ITimelineObject>())
+    {
+        ITrack sourceTrack;
+        IGroup sourceGroup;
+        GetTrackAndGroup(source, out sourceTrack, out sourceGroup);
+        if (sourceTrack != null)
+            m_copyObjToTrack[source] = sourceTrack;
+    }
+
+    return new DataObject(selection);
+}
+```
+
+These examples are taken from their samples' versions of an editing context class, which both derive from <code>EditingContext</code> and implement <code>IInstancingContext</code>.
+
+The <code>CanCopy()</code> method is identical in both samples. Both use the <code>EditingContext.Selection</code> property and check that its <code>Count</code> property is positive. The <code>Copy()</code> methods, on the other hand, look totally different. <code>Copy()</code> depends on the nature of selectable objects &mdash; the data model &mdash; which is quite different in the two samples.
+
+== Simple DOM Editor Examples ==
+
+The [[ATF Simple DOM Editor Sample]] implements several context interfaces. For programming details, see [[Simple DOM Editor Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
+
+
+== Topics in this section ==
+* [[What is a Context?]]
+* [[Context Registry]]
+* [[Context Interfaces]]
+* [[Context Classes]]
+* [[Context Related Classes]]
+* '''[[Implementing a Context Interface]]'''

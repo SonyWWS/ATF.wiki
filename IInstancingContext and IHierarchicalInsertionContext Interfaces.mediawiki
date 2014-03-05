@@ -1,0 +1,53 @@
+__TOC__
+
+Instancing is implemented in two interfaces: primarily in <code>IInstancingContext</code> and also with <code>IHierarchicalInsertionContext</code>.
+
+== IInstancingContext Interface ==
+
+The <code>IInstancingContext</code> interface provides all the editing commands customarily available under application '''Edit''' menus. It is primarily used for contexts without any kind of hierarchy to the objects. It contains these methods:
+
+* <code>CanCopy()</code>: Return whether the context can copy the selection.
+* <code>Copy()</code>: Copy the selection, returning a data object representing the copied items.
+* <code>CanInsert()</code>: Return whether the context can insert the data object.
+* <code>Insert()</code>: Insert the data object into the context.
+* <code>CanDelete()</code>: Return whether the context can delete the selection.
+* <code>Delete()</code>: Delete the selection.
+
+Note that these methods all operate on the ''current selection'', so the current context must allow selection. As previously mentioned in [[What is Instancing|What is Instancing]], you need to implement some mechanism for selection, as well as instancing.
+
+These methods are very general, so they apply to editing objects of any type. <code>IInstancingContext</code> could apply to graphic objects on a canvas as for [[ATF Fsm Editor Sample]] and [[ATF State Chart Editor Sample]]. It can also apply to objects dragged from a palette, as in the [[ATF Simple DOM Editor Sample]]. It can apply to composite objects, such as prototypes, as in the [[ATF Fsm Editor Sample]].
+
+This interface is used in various editing mechanisms, too. Instancing supports both editing with menu items from either the '''Edit''' menu or context menus, as well as drag and drop editing.
+
+== IHierarchicalInsertionContext Interface ==
+
+The <code>IHierarchicalInsertionContext</code> interface is used for contexts that can insert new objects under a specific parent object, by drag and drop for example. Its methods are a subset of <code>IInstancingContext</code>:
+
+* <code>CanInsert()</code>: Can the child object be inserted under the given parent.
+* <code>Insert()</code>: Insert the child object under the given parent.
+
+<code>IHierarchicalInsertionContext</code> works with objects of any type that can be selected, just as for <code>IInstancingContext</code>.
+
+If implementing instancing in a context with hierarchical items, it can be more appropriate to use the insertion methods of <code>IHierarchicalInsertionContext</code> rather than <code>IInstancingContext</code>.
+
+For instance, the <code>ApplicationUtil</code> class provides utilities for inserting objects in contexts. This class is used by several hierarchical editor components:
+
+* <code>ListViewEditor</code>: Base class for list editors.
+* <code>TreeControlEditor</code>: Base class for tree editors.
+* <code>TreeListViewEditor</code>: Tree editor with right click context menu editing. It is used in the [[ATF Tree List Editor Sample]].
+
+These components use <code>ApplicationUtil</code>'s <code>CanInsert()</code> and <code>Insert()</code> methods, which have parameters for context, child, and parent objects. If the given context implements <code>IHierarchicalInsertionContext</code>, the <code>IHierarchicalInsertionContext</code> interface's <code>CanInsert()</code> and <code>Insert()</code> methods are used to insert the child under the parent. If only <code>IInstancingContext</code> is implemented in the context, then its methods are used.
+
+In addition, the <code>LayeringContext</code> class implements <code>IHierarchicalInsertionContext</code> for contexts with a hierarchy of layer objects. The [[ATF Circuit Editor Sample]] uses this context for its '''Layers''' window, which allows you to create layers of objects. You can control a layer and its individual object's visibility with check boxes in this window. You can also drag layers under other layers, so there is a hierarchy of layers, as shown in this illustration:
+
+[[images/CircuitSampleLayers.jpg]]
+
+The visibility of lower layers is controlled its parent layers' visibility.
+
+
+== Topics in this section ==
+* [[What is Instancing?]]
+* '''[[IInstancingContext and IHierarchicalInsertionContext Interfaces]]'''
+* [[StandardEditCommands and Instancing]]
+* [[Drag and Drop and Instancing]]
+* [[Implementing Instancing]]

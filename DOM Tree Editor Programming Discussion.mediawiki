@@ -1,0 +1,527 @@
+__TOC__
+
+
+The [[ATF DOM Tree Editor Sample]] is an editor for UI elements, which are hierarchical and displayed as a tree in the main editing window. The data is handled by the ATF DOM. The application's data types' attributes are designed with enough variety to demonstrate the various value editors and controls ATF offers. For more information on value editors, see [[Property Editing in ATF]].
+
+The sample also illustrates the <code>CurveEditor</code> component, which allows you to draw curves in a window. For more information on using it, see [[Property Editor Components#wiki-CurveEditor_Component|CurveEditor Component]].
+
+
+== Programming Overview ==
+
+This sample defines its data model in an XML Schema and uses the ATF DOM to handle application data, including persisting data. Containment relationships are an important part of the data model and affect how the document can be edited.
+
+The data model also includes specifying property descriptors for type attributes, so they can be viewed and edited in property editors. Descriptors are specified in both annotations in the XML Schema and in descriptor constructors in the schema loader. Using annotations requires special support from the schema loader to parse the annotations.
+
+This sample's data types have diverse attribute types, so a plethora of value editors are used to display them in the property editors.
+
+Over half the classes in this sample are DOM adapters, most for the various data types. DOM adapters are also used for documents and data verification.
+
+The sample uses its <code>TreeLister</code> and <code>TreeView</code> component and class to display and edit its data. The <code>EditingContext</code> class provides the context for editing data, as in drag and drop operations from the UI element palette. The palette's implementation closely resembles other samples.
+
+
+
+== DOM Tree Editor Data Model ==
+
+The data model uses the ATF DOM. It also defines property descriptors for its data types' attributes, so the attributes appear properly in property editors. The <code>GenSchemaDef.bat</code> command file runs DomGen to generate the <code>UISchema.cs</code> file containing the <code>UISchema</code> class with its metadata classes.
+
+
+
+=== DOM Tree Editor Data Definition ===
+
+DOM Tree Editor defines its types in an XML Schema type definition file <code>UISchema.xsd</code> for UI element types. This file includes <code>CurveSchema.xsd</code>, which defines the control point and curve types for curves in the <code>CurveEditor</code> window.
+
+
+The base type is "UIObjectType" representing UI elements; most of the other types are based on "UIObjectType", including the root type "UIType". The root type is the type of the root <code>DomNode</code> in the tree. Most of the objects, such as animations and textures, are of "UIObjectType". A couple types, "UISpriteType" and "UITextItemType", are of type "UIControlType" &mdash; also based on "UIObjectType". This figure from the Visual Studio XML Schema Explorer shows the type base relations:
+
+[[images/DOMTreeEditorDataTypes.jpg]]
+
+This figure also shows the containment relationships: all the object types that can contain objects of other types have their nodes opened to show their child types. For instance, the root type "UIType" can contain an object of "UIPackageType", which can contain objects of types "UIFormType", "UIShaderType", "UITextureType", and "UIFontType". These relationships are enforced by the DOM Tree Editor when you drag objects from the palette onto other objects, as described in [[DOM Tree Editor Programming Discussion#wiki-Context_Handling|Context Handling]]. The first object you can drag onto the editing window is a package, for example, because the root type "UIType" only contains "UIPackageType".
+
+
+
+==== Property Descriptor Annotations ====
+
+Some of the attributes in the schema definition have <code>scea.dom.editors.attribute</code> annotations to define property descriptors:
+
+```xml
+<!--The values here are ignored, but need enumeration type for UISpriteType-->
+<xs:simpleType name="spriteEnumType">
+  <xs:restriction base="xs:string">
+    <xs:enumeration value="xxxx"/>
+  </xs:restriction>
+</xs:simpleType>
+
+<xs:complexType name="UISpriteType">
+  <xs:annotation>
+    <xs:appinfo>
+      <scea.dom.editors.attribute name="SpriteType" displayName="Sprite type" description="Sprite type"
+        editor="Sce.Atf.Controls.PropertyEditing.LongEnumEditor,Atf.Gui.WinForms:Pixie,Ghost,Gollum,Robot,Skeleton,Big bird"
+        converter="Sce.Atf.Controls.PropertyEditing.EnumTypeConverter" />
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:complexContent>
+    <xs:extension base="UIControlType">
+      <xs:sequence>
+        <xs:element name="Shader" type="UIRefType" minOccurs="0" maxOccurs="1"/>
+      </xs:sequence>
+      <xs:attribute name="SpriteType" type="spriteEnumType"/>
+    </xs:extension>
+  </xs:complexContent>
+</xs:complexType>
+```
+
+This annotation defines a property descriptor for the "SpriteType" attribute of the type "UISpriteType". It specifies <code>LongEnumEditor</code> as the value editor for this attribute, which has the type "spriteEnumType", shown just before the "UISpriteType" definition. This attribute must have an enumeration type to be able to use <code>LongEnumEditor</code> as its value editor. The "SpriteType" attribute has a stub enumeration definition; the actual enumeration values are listed as parameters with the value editor specification. <code>LongEnumEditor</code> implements <code>IAnnotatedParams</code>, so it takes a list of enumeration value parameters. Note also that the value editor's path name is fully qualified, and its assembly "Atf.Gui.WinForms" is also spelled out. Specifying the wrong path or assembly results in the schema not being loaded, because the value editor can't be located. The annotation also gives the value converter <code>EnumTypeConverter</code> that converts the parameters to the enumeration's values, and this converter is required for <code>LongEnumEditor</code>.
+
+For more details on specifying attribute property descriptors in annotations, see the ''ATF Programmer’s Guide: Document Object Model (DOM)'', which can be downloaded at [[ATF Documentation]].
+
+
+
+=== Schema Loader ===
+
+This application's schema loader is similar to other samples. As usual, it derives from <code>XmlSchemaTypeLoader</code> to do most of the schema loading work.
+
+Its <code>OnSchemaSetLoaded()</code> method performs these typical functions after the schema is loaded:
+
+* Initialize <code>UISchema</code>'s meta data classes with <code>UISchema.Initialize(typeCollection);</code>.
+* Define DOM adapters, as described in [[DOM Tree Editor Programming Discussion#wiki-DOM_Tree_Editor_DOM_Adapters|DOM Tree Editor DOM Adapters]].
+* Tag the UI types that appear in the object palette with information in a <code>NodeTypePaletteItem</code> object. Palette objects types are set the same way as in the [[ATF Simple DOM Editor Sample]], described in [[Simple DOM Editor Programming Discussion#wiki-Add_Palette_Items|Add Palette Items]].
+* Tag types to define property descriptors for type attributes. For details, see [[DOM Tree Editor Programming Discussion#wiki-Type_Tag_Property_Descriptors|Type Tag Property Descriptors]].
+
+
+
+==== Type Tag Property Descriptors ====
+
+The schema loader also sets tags to a <code>PropertyDescriptorCollection</code> value on types to define their property descriptors. The descriptors defined for "UIControlType" have a number of interesting features:
+
+```csharp
+UISchema.UIControlType.Type.SetTag(
+    new PropertyDescriptorCollection(
+        new PropertyDescriptor[]
+    {
+        new ChildAttributePropertyDescriptor(
+            Localizer.Localize("Translation"),
+            UISchema.UITransformType.TranslateAttribute,
+            UISchema.UIControlType.TransformChild,
+            null,
+            Localizer.Localize("Item position"),
+            false,
+            new NumericTupleEditor(typeof(float), new string[] { "X", "Y", "Z" }),
+            new FloatArrayConverter()),
+        new ChildAttributePropertyDescriptor(
+            Localizer.Localize("Rotation"),
+            UISchema.UITransformType.RotateAttribute,
+            UISchema.UIControlType.TransformChild,
+            null,
+            Localizer.Localize("Item rotation"),
+            false,
+            new NumericTupleEditor(typeof(float), new string[] { "X", "Y", "Z" }),
+            new FloatArrayConverter()),
+        new ChildAttributePropertyDescriptor(
+            Localizer.Localize("Scale"),
+            UISchema.UITransformType.ScaleAttribute,
+            UISchema.UIControlType.TransformChild,
+            null,
+            Localizer.Localize("Item scale"),
+            false,
+            new UniformArrayEditor<float>())
+    }));
+```
+
+The <code>PropertyDescriptorCollection</code> contains <code>ChildAttributePropertyDescriptor</code>s for several attributes. Note that <code>ChildAttributePropertyDescriptor</code> is used, because these descriptors are for attributes of "UITransformType", which is a type of a child node of "UIControlType" &mdash; not for attributes of "UIControlType" itself. The descriptors here describe the attributes of "UITransformType": "RotateAttribute", "ScaleAttribute", and "TranslateAttribute". A "UIControlType" object can have children of types "UITransformType", "UIAnimationType", and "UIControlType", and so a property editor for an object of any of these types would show the "RotateAttribute", "ScaleAttribute", and "TranslateAttribute" properties. A property descriptor for a type attribute that is an attribute of "UIControlType" would use an <code>AttributePropertyDescriptor</code> constructor instead.
+
+Note that the <code>ChildAttributePropertyDescriptor</code> constructors contain the same kind of information as the property descriptor annotations described in [[DOM Tree Editor Programming Discussion#wiki-Property_Descriptor_Annotations|Property Descriptor Annotations]], because they are both specifying the same thing.
+
+"TranslateAttribute" and "RotateAttribute" both use a <code>NumericTupleEditor</code> value editor, because they both are of type "vector3Type", a vector of 3 <code>float</code> values. The <code>NumericTupleEditor</code> constructor takes two values for the data type and the names of the numeric fields:
+
+```csharp
+public NumericTupleEditor(Type numericType, string[] names)
+```
+
+This descriptor definition also contains the associated value converter <code>FloatArrayConverter</code>, required by <code>NumericTupleEditor</code>.
+
+Although the attribute "ScaleAttribute" also has the type "vector3Type", it uses a different value editor <code>UniformArrayEditor</code>. This editor also handles an array of numbers, but only one value is exposed in the value editing control and all the array's numbers are set to this value. This forces the scaling of all three dimensions to be identical for this property. This demonstrates that while an attribute must use a value editor appropriate for its value type, it is not limited to only one choice.
+
+For further discussion of these two ways of specifying property descriptors and what is required, see [[DOM Tree Editor Programming Discussion#wiki-Property_Descriptors_in_DOM_Tree_Editor|Property Descriptors in DOM Tree Editor]].
+
+
+
+=== DOM Tree Editor DOM Adapters ===
+
+The classes whose names begin with "UI" &mdash; almost half the classes in DOM Tree Editor &mdash; are DOM adapters. Most are very simple, merely providing properties for their attributes. For instance, the base class <code>UIObject</code> only describes a <code>Name</code> property:
+
+
+```csharp
+/// <summary>
+/// Base for all UI DomNode adapters, with a name attribute</summary>
+public abstract class UIObject : DomNodeAdapter
+{
+    /// <summary>
+    /// Gets or sets the UI object's name</summary>
+    public string Name
+    {
+        get { return GetAttribute<string>(UISchema.UIObjectType.nameAttribute); }
+        set { SetAttribute(UISchema.UIObjectType.nameAttribute, value); }
+    }
+}
+```
+
+The "Name" attribute is common to all types. The class <code>UIControl</code> is also fairly simple, deriving from <code>UIObject</code>:
+
+```csharp
+public class UIControl : UIObject
+{
+    /// <summary>
+    /// Performs initialization when the adapter is connected to the diagram annotation's DomNode</summary>
+    protected override void OnNodeSet()
+    {
+        DomNode transform = DomNode.GetChild(UISchema.UIControlType.TransformChild);
+        if (transform == null)
+        {
+            transform = new DomNode(UISchema.UITransformType.Type);
+            transform.SetAttribute(UISchema.UITransformType.ScaleAttribute, new float[] { 1.0f, 1.0f, 1.0f });
+            DomNode.SetChild(UISchema.UIControlType.TransformChild, transform);
+        }
+    }
+
+    /// <summary>
+    /// Gets the control's transform</summary>
+    public UITransform Transform
+    {
+        get { return GetChild<UITransform>(UISchema.UIControlType.TransformChild); }
+    }
+
+    /// <summary>
+    /// Gets the list of all child controls in the control</summary>
+    public IList<UIControl> Controls
+    {
+        get { return GetChildList<UIControl>(UISchema.UIControlType.ControlChild); }
+    }
+}
+```
+
+According to its definition, "UIControlType" can have an unlimited number of "UIControlType" children, so its <code>Controls</code> property returns a list of these children:
+
+```xml
+<xs:complexType name="UIControlType" abstract="true">
+  <xs:complexContent>
+    <xs:extension base="UIObjectType">
+      <xs:sequence>
+        <xs:element name="Transform" type="UITransformType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name ="Animation" type="UIAnimationType" minOccurs="0" maxOccurs="1"/>
+        <xs:element name="Control" type="UIControlType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:extension>
+  </xs:complexContent>
+</xs:complexType>
+```
+
+It has only one "UITransformType" child, which its <code>Transform</code> property returns.
+
+DOM adapters do not necessarily define properties for all the type's attributes' values. If the value is not used programmatically, then no property is needed. For example, though "UITextItemType" has a "text" attribute, there is no property to obtain its value in the <code>UITextItem</code> DOM adapter.
+
+Most of the DOM adapters don't even have <code>OnNodeSet()</code> methods, although <code>UIControl</code> does. Its main task is to set the scale attribute's values for the transform associated with the control object, if the transform is not already set:
+
+```csharp
+transform.SetAttribute(UISchema.UITransformType.ScaleAttribute, new float[] { 1.0f, 1.0f, 1.0f });
+```
+
+Because of this, whenever a control object, Sprite or Text, is dragged onto the editor window, it already has its scale values set.
+
+The other two DOM adapters are <code>ControlPoint</code> and <code>Curve</code>. These adapters are primarily devoted to implementing <code>IControlPoint</code> and <code>ICurve</code> respectively. <code>IControlPoint</code> is used by <code>ICurve</code>, and the <code>CurveEditor</code> component manipulates <code>ICurve</code> objects, which represent curves. Inside DOM Tree Editor, <code>Curve</code> is used by <code>UIAnimation</code> whose <code>OnNodeSet()</code> method creates a set of curves that are displayed in the '''Curve Editor''' window when an Animation object is selected.
+
+The <code>SchemaLoader</code> defines DOM adapters for their corresponding types:
+
+```csharp
+// register adapters to define the UI object model
+UISchema.UIPackageType.Type.Define(new ExtensionInfo<UIPackage>());
+UISchema.UIFormType.Type.Define(new ExtensionInfo<UIForm>());
+UISchema.UIShaderType.Type.Define(new ExtensionInfo<UIShader>());
+UISchema.UITextureType.Type.Define(new ExtensionInfo<UITexture>());
+UISchema.UIFontType.Type.Define(new ExtensionInfo<UIFont>());
+UISchema.UISpriteType.Type.Define(new ExtensionInfo<UISprite>());
+UISchema.UITextItemType.Type.Define(new ExtensionInfo<UITextItem>());
+UISchema.UIRefType.Type.Define(new ExtensionInfo<UIRef>());
+UISchema.UIAnimationType.Type.Define(new ExtensionInfo<UIAnimation>());
+UISchema.curveType.Type.Define(new ExtensionInfo<Curve>());
+UISchema.controlPointType.Type.Define(new ExtensionInfo<ControlPoint>());
+```
+
+
+== Palette Implementation ==
+
+DOM Tree Editor creates and uses a palette with its <code>PaletteClient</code> class and palette data set up, described in [[#SchemaLoader]. Palette implementation is very similar to the [[ATF Simple DOM Editor Sample]]. For details on setting up a palette, see [Using a Palette|Simple DOM Editor Programming Discussion#wiki-Schema_Loader|Schema Loader]] in [[Simple DOM Editor Programming Discussion]].
+
+
+== Document Handling ==
+
+This sample's document handling is straightforward and in the fashion of several other samples. Its <code>Document</code> class derives from <code>DomDocument</code>, a DOM adapter that implements <code>IDocument</code>. Its <code>Editor</code> component implements <code>IDocumentClient</code> to handle opening, saving, and closing documents, using XML to persist documents.
+
+<code>Document</code> is defined as the DOM adapter for "UIType", the type of the <code>DomNode</code> tree:
+
+```csharp
+UISchema.UIType.Type.Define(new ExtensionInfo<Document>());
+```
+
+For general information about creating documents, see [[Implementing a Document and Its Client]]. More specifically, the [[ATF Simple DOM Editor Sample]] handles documents much the same as this sample. For details, see [[Simple DOM Editor Programming Discussion#wiki-Document_Handling|Document Handling]] in [[Simple DOM Editor Programming Discussion]].
+
+
+== Tree Handling: TreeLister and TreeView ==
+
+The editing window holding the current document displays its contents as a tree using the <code>TreeLister</code> component, which derives from <code>TreeControlEditor</code>, the base class for tree editors. Only one document can be open at a time.
+
+<code>TreeView</code> is the DOM adapter for the root <code>DomNode</code> in the tree of application data. Similarly to other samples such as [[ATF File Explorer Sample]] and [[ATF Circuit Editor Sample]], it implements <code>ITreeView</code>, <code>IItemView</code>, and <code>IObservableContext</code> so the data in the tree can be displayed by <code>TreeLister</code>:
+
+* <code>ITreeView</code>: Define a view on hierarchical data so it can be displayed in a tree.
+* <code>IItemView</code>: Provide display information about an item in an <code>ItemInfo</code> object. <code>ItemInfo</code> holds information on the appearance and behavior of an item in a list or tree control.
+* <code>IObservableContext</code>: Its events trigger refreshing the editor window display.
+
+<code>TreeView</code> is defined as the DOM adapter for "UIType", the type of the <code>DomNode</code> tree root:
+
+```csharp
+UISchema.UIType.Type.Define(new ExtensionInfo<TreeView>());
+```
+
+For information on how other samples and classes use these interfaces to display data in a tree, see [[File Explorer Programming Discussion]] and [[Circuit Graph Support]].
+
+<code>TreeLister</code> is the control host for the tree control, implementing <code>IControlHostClient</code>. Its <code>Activate()</code> method sets the active context to the <code>TreeView</code> property, which is the <code>ITreeView</code> object displayed by the editor. Its <code>Close()</code> method is invoked when the application ends and closes the open document, if any. The <code>OnLastHitChanged()</code> method performs the important function of setting the last object in the tree a palette item was dragged over and the mouse button released, which is the potential insertion parent for the palette item.
+
+The <code>TreeControlEditor</code> handles drag and drop operations in the tree, in this case, dragging and dropping objects from the palette onto their new parent objects.
+
+== Context Handling ==
+
+The <code>EditingContext</code> class derives from <code>Sce.Atf.Dom.EditingContext</code>, which is used as an editing context in several samples, such as [[ATF FSM Editor Sample]], [[ATF Simple DOM Editor Sample]], and [[ATF State Chart Editor Sample]]. For more information on this useful context, see [[Context Classes#wiki-Sce.Atf.Dom.EditingContext_Class|Sce.Atf.Dom.EditingContext Class]].
+
+<code>EditingContext</code> is defined as the DOM adapter for "UIType", the type of the <code>DomNode</code> tree:
+
+```csharp
+UISchema.UIType.Type.Define(new ExtensionInfo<EditingContext>());
+```
+
+<code>EditingContext</code>'s main job is implementing <code>IInstancingContext</code> to create UI element instances when items are dragged from the palette onto the tree control. Its methods are called during instancing operations &mdash; dragging and dropping of palette items onto the tree. For a discussion of instancing, see [[Instancing In ATF]].
+
+<code>EditingContext</code> must enforce the parenting relationships discussed in [[DOM Tree Editor Programming Discussion#wiki-DOM_Tree_Editor_Data_Definition|DOM Tree Editor Data Definition]]. Several types of objects have child objects, but only of certain types.
+
+Here, the key method is <code>IInstancingContext.CanInsert()</code>, which is called when a palette item is dragged over an object in the tree and the mouse button released. <code>CanInsert()</code> determines whether the item can be inserted at the insertion point, which is the last object the item was dragged over and the mouse button released. This insertion point is set by <code>SetInsertionParent()</code>, which was called by <code>TreeLister.OnLastHitChanged()</code>. <code>CanInsert()</code> checks whether the insertion object is suitable by calling <code>CanParent()</code>:
+
+```csharp
+private bool CanParent(DomNode parent, DomNodeType childType)
+{
+    return GetChildInfo(parent, childType) != null;
+}
+```
+
+<code>GetChildInfo()</code> checks if the type of the potentially inserted item is one of the child types under the parent. If not, it returns <code>null</code>, so the insertion fails:
+
+```csharp
+private ChildInfo GetChildInfo(DomNode parent, DomNodeType childType)
+{
+    foreach (ChildInfo childInfo in parent.Type.Children)
+        if (childInfo.Type.IsAssignableFrom(childType))
+            return childInfo;
+    return null;
+}
+```
+
+In addition, the control objects, Sprite and Text, can take a reference to a Shader or Font object, respectively, when the right kind of object is dragged to the empty reference "slot". The <code>EmptyRef</code> class represents the empty slot for a reference before it is set. The <code>CanReference()</code> method checks the validity of these kind of insertions by checking that the right kind of object is dropped over its parent:
+
+
+```csharp
+private bool CanReference(EmptyRef emptyRef, DomNodeType childType)
+{
+    return
+        // dropping shader on sprite?
+        ((childType == UISchema.UIShaderType.Type) &&
+        emptyRef.ChildInfo.IsEquivalent(UISchema.UISpriteType.ShaderChild)) ||
+
+        // dropping font on text item?
+        ((childType == UISchema.UIFontType.Type) &&
+        emptyRef.ChildInfo.IsEquivalent(UISchema.UITextItemType.FontChild));
+}
+```
+
+Finally, the <code>IInstancingContext.Insert()</code> method performs the actual insertion: creating new <code>DomNode</code>s, initializing their extensions (DOM adapters), and adding them as children to the parent <code>DomNode</code>. It must also handle references appropriately for Sprite and Text parents.
+
+
+== Validation in DOM Tree Editor ==
+
+This sample uses several validators to ensure the integrity of the application data by examining the <code>DomNode</code> tree is response to various events.
+
+The <code>Validator</code> class is particular to DOM Tree Editor and checks that resources that are referenced are available in the same package, responding to <code>DomNode</code>s being inserted in the tree. <code>Validator</code> derives from <code>Sce.Atf.Dom.Validator</code>, the abstract base class for validators that need to track all validation events in a subtree.
+
+DOM Tree Editor employs a couple other general purpose validators to maintain <code>DomNode</code> tree integrity, and these are all defined for the type of the root <code>DomNode</code> "UIType", so the entire tree is checked:
+
+```csharp
+UISchema.UIType.Type.Define(new ExtensionInfo<Validator>()); // makes sure referenced resources are in package
+                                                             // this must be first so unique naming can work on copied resources
+UISchema.UIType.Type.Define(new ExtensionInfo<ReferenceValidator>()); // prevents dangling references
+UISchema.UIType.Type.Define(new ExtensionInfo<UniqueIdValidator>());  // makes sure ref targets have unique ids
+```
+
+The other validators do the following:
+
+* <code>ReferenceValidator</code>: Track references and reference holders to ensure integrity of references within the DOM data.
+* <code>UniqueIdValidator</code>: Ensure that every <code>DomNode</code> in a subtree has a unique ID.
+
+For a general discussion of validators, see the ''ATF Programmer’s Guide: Document Object Model (DOM)''.
+
+== Property Descriptors in DOM Tree Editor ==
+
+To display property attributes of application data in property editors, you must specify a property descriptor for every attribute you want to view and edit. Property descriptors hold such information as the property metadata attribute, the user interface name, and a value editor to display the value in its associated value editing control. For details on specifying properties, see [[Property Editing in ATF]].
+
+DOM Tree Editor offers a rich variety of types in its data model to demonstrate the various value editors and their controls. For instance, this figure shows texture properties, its attributes taking on several different types:
+
+[[images/ValueEditorsDOMTreeEditor.jpg]]
+
+This shows several value editors:
+
+* Texture file: <code>FileUriEditor</code> to select a URI for the texture file.
+* Texture folder: <code>FolderBrowserDialogUITypeEditor</code> to select texture folder.
+* Texture numbers: <code>ArrayEditor</code> to specify an array of numbers.
+* Texture revision date: <code>DateTimeEditor</code> to set the revision date.
+
+For a description and illustrations of all ATF value editors, see [[Value Editors and Value Editing Controls]].
+
+=== Specifying Property Descriptors ===
+
+As previously mentioned, you can describe property descriptors two ways in ATF: by an XML Schema annotation or by a property descriptor constructor, usually in the schema loader. DOM Tree Editor employs both methods.
+
+
+==== XML Schema Annotation Property Descriptors ====
+
+Here is the type definition for the "UIShaderType" from the type definition file <code>UISchema.xsd</code>:
+
+```xml
+<xs:complexType name="UIShaderType">
+  <xs:annotation>
+    <xs:appinfo>
+      <scea.dom.editors.attribute name="ShaderID" displayName="Shader ID" description="Shader ID"
+        editor="Sce.Atf.Controls.PropertyEditing.BoundedIntEditor,Atf.Gui.WinForms:10,1000"
+        converter="Sce.Atf.Controls.PropertyEditing.BoundedIntConverter" />
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:complexContent>
+    <xs:extension base="UIObjectType">
+      <xs:attribute name="FxFile" type="xs:string" use="required"/>
+      <xs:attribute name="ShaderID" type="xs:int" use="required"/>
+      <xs:attribute name="ShaderParam" type="xs:int" use="required" />
+    </xs:extension>
+  </xs:complexContent>
+</xs:complexType>
+```
+
+The annotation for the Shader ID attribute specifies:
+
+* Name
+* Display name and description
+* Value editor <code>BoundedIntEditor</code>
+* Value converter <code>BoundedIntConverter</code>
+
+The paths for the value editor <code>BoundedIntEditor</code> and converter <code>BoundedIntConverter</code> are fully qualified, plus the assembly for the editor. The editor is also followed by parameters indicating its lower and upper limits.
+
+Note that this annotation only specifies the property descriptor for ''one'' of the three attributes of this property. The rest are specified in property descriptor constructors, described in the next section.
+
+To process annotations in the XML Schema, you must provide override the base <code>XmlSchemaTypeLoader.ParseAnnotations()</code> method, which is described in [[DOM Tree Editor Programming Discussion#wiki-ParseAnnotations()_Method|ParseAnnotations() Method]].
+
+==== Property Descriptor Constructors ====
+
+The remaining property descriptors for the "UIShaderType" type's attributes are in <code>SchemaLoader.OnSchemaSetLoaded()</code>:
+
+```csharp
+UISchema.UIShaderType.Type.SetTag(
+    new PropertyDescriptorCollection(
+        new PropertyDescriptor[] {
+        new AttributePropertyDescriptor(
+            Localizer.Localize("Shader"),
+            UISchema.UIShaderType.FxFileAttribute,
+            null,
+            Localizer.Localize("Shader file path"),
+            false,
+            new FileUriEditor("Fx Files (*.fx)|*.fx")),
+        new AttributePropertyDescriptor(
+            Localizer.Localize("Shader param"),
+            UISchema.UIShaderType.ShaderParamAttribute,
+            null,
+            Localizer.Localize("Shader param"),
+            false,
+            new NumericEditor(typeof(Int32)))
+    }));
+```
+
+The call to <code>NamedMetadata.SetTag()</code> sets a tag for the <code>UIShaderType</code> attribute consisting of a <code>PropertyDescriptorCollection</code> containing an array of <code>AttributePropertyDescriptor</code>s. The constructor for each <code>AttributePropertyDescriptor</code> contains much the same information as the annotation:
+
+```csharp
+public AttributePropertyDescriptor(
+    string name,
+    AttributeInfo attribute,
+    string category,
+    string description,
+    bool isReadOnly,
+    object editor)
+```
+
+Constructors are provided for the value editors <code>FileUriEditor</code> and <code>NumericEditor</code> used to edit the attributes in property editors.
+
+
+
+
+==== ParseAnnotations() Method ====
+
+<code>ParseAnnotations()</code> parses annotations in XML schemas to create property descriptors from information in annotations. This method is overridden here, because the base method does not call <code>PropertyDescriptor.ParseXml()</code>, which processes <code><scea.dom.editors.attribute></code> annotations for property descriptors. This override does call <code>ParseXml()</code>:
+
+```csharp
+protected override void ParseAnnotations(
+    XmlSchemaSet schemaSet,
+    IDictionary<NamedMetadata, IList<XmlNode>> annotations)
+{
+    base.ParseAnnotations(schemaSet, annotations);
+
+    IList<XmlNode> xmlNodes;
+
+    foreach (DomNodeType nodeType in m_typeCollection.GetNodeTypes())
+    {
+        // Parse XML annotation for property descriptors
+        if (annotations.TryGetValue(nodeType, out xmlNodes))
+        {
+            PropertyDescriptorCollection propertyDescriptors =
+                Sce.Atf.Dom.PropertyDescriptor.ParseXml(nodeType, xmlNodes);
+            if (propertyDescriptors != null && propertyDescriptors.Count > 0)
+            {
+                // Property descriptor annotation found. Add any descriptors already set for this type.
+                PropertyDescriptorCollection propertyDescriptorsAlreadySet =
+                    nodeType.GetTag<PropertyDescriptorCollection>();
+                if (propertyDescriptorsAlreadySet != null)
+                    foreach (PropertyDescriptor desc in propertyDescriptorsAlreadySet)
+                        propertyDescriptors.Add(desc);
+                // Set all property descriptors
+                nodeType.SetTag<PropertyDescriptorCollection>(propertyDescriptors);
+            }
+        }
+    }
+}
+```
+
+The method <code>XmlSchemaTypeLoader.Load()</code> loads the schema from the type definition file. In <code>Load()</code>, <code>OnSchemaSetLoaded()</code> is called first, followed by <code>ParseAnnotations()</code>. <code>OnSchemaSetLoaded()</code> is where property descriptor constructors are processed, and property descriptor annotations get handled in <code>ParseAnnotations()</code>.
+
+The inner loop in <code>ParseAnnotations()</code> must do special processing to ensure that property descriptors specified by both an annotation and a property descriptor constructor are both added to the <code>PropertyDescriptorCollection</code> collection for the property. Otherwise, the property descriptors set in <code>OnSchemaSetLoaded()</code> would be overwritten by the ones <code>ParseAnnotations()</code> sets. If a property descriptor was found in the annotation, <code>ParseAnnotations()</code> gets any property descriptors already found for the type and adds them to the <code>PropertyDescriptorCollection</code> for the type.
+
+
+For more information on parsing annotations, see the ''ATF Programmer’s Guide: Document Object Model (DOM)''.
+
+
+== Topics in this section ==
+* [[Circuit Editor Programming Discussion]]
+* [[Code Editor Programming Discussion]]
+* [[Diagram Editor Programming Discussion]]
+* [[DOM Property Editor Programming Discussion]]
+* '''[[DOM Tree Editor Programming Discussion]]'''
+* [[File Explorer Programming Discussion]]
+* [[FSM Editor Programming Discussion]]
+* [[Model Viewer Programming Discussion]]
+* [[Simple DOM Editor Programming Discussion]]
+* [[Simple DOM No XML Editor Programming Discussion]]
+* [[State Chart Editor Programming Discussion]]
+* [[Target Manager Programming Discussion]]
+* [[Timeline Editor Programming Discussion]]
+* [[Tree List Editor Programming Discussion]]
+* [[Using Dom Programming Discussion]]
+* [[WinForms and WPF Apps Programming Discussion]]

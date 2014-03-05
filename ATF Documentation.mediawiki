@@ -1,0 +1,56 @@
+[[[[images/view_in_jp.gif]]|ATF Documentation_j]]
+
+[[images/NoteIcon.bmp]] '''New''': 
+Documents are updated for ATF 3.7.
+
+----
+== Wiki-based ==
+[[Getting Started with ATF]] gives a high-level overview and downloading instructions.
+[[ATF Programmer's Guide]] is the index to our comprehensive wiki-based documentation.
+
+== Downloadable ==
+These downloadable documents cover more focused topics. They are also available in ATF release packages in the <code>ATF/Docs</code> directory.
+
+{|
+! style="text-align:left;"| Document 
+! Updated in Release 
+! Version Date 
+! Description 
+|-
+| <a href="files/Atf-GettingStarted.pdf">Getting Started with ATF</a> 
+| 3.7 
+| 28Jan14 
+| Provides an introduction and a description of the most important components of the Authoring Tools Framework 
+|-
+| <a href="files/ATF Tech Talk.pptx">ATF Tech Talk PowerPoint</a> 
+|  
+| 14May13 
+| A presentation that provides an introduction to Authoring Tools Framework 
+|-
+| <a href="files/ATF_DOM-Programmer_Guide.pdf">ATF Programmer’s Guide: Document Object Model (DOM)</a> 
+| 3.7 
+| 28Jan14 
+| A comprehensive guide to the ATF Document Object Model (DOM) 
+|-
+| <a href="files/Atf-CurveEditor-User_Prog_Guide.pdf">ATF Curve Editor User and Programming Guide</a> 
+| 3.7 
+| 28Jan14 
+| A guide to using the ATF Curve Editor component and programming it 
+|-
+| <a href="files/ATF Qt Comparison.pdf">ATF Qt Comparison</a> 
+| 3.7 
+| 28Jan14 
+| Compares ATF and Qt for developing game tools 
+|-
+| <a href="files/AtfRefactorUserGuide.pdf">ATF Refactor User Guide</a> 
+| 3.3 
+| 30Jul12 
+| Using the ATF Refactor auto-update tool, for migrating your application from one version of ATF to the next 
+|}
+
+== PDF Searching ==
+
+All PDF documents have a search index that allows you to search all of them at once. The search hits list all documents found and each instance of the search string, allowing you to go immediately to the page with the found text highlighted.
+
+First, download the <a href="files/ATFDocs.zip">search index</a> and unzip it into the folder with the PDF documents. To start searching, select '''Edit > Advanced Search''' in Reader or Acrobat. For more information, see [[Advanced Searching PDF Documents|http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/Advanced+Searching+PDF+Documents]].
+

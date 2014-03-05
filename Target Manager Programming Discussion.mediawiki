@@ -1,0 +1,465 @@
+__TOC__
+
+The [[ATF Target Manager Sample]] uses <code>TargetEnumerationService</code> and related components to manage targets. Targets are created by applications and are network endpoints, such as IP addresses, PS3 and PS4 DevKits, and Vita DevKits.
+
+Target providers, such as <code>TcpIpTargetProvider</code>, discover and report targets of their specific type and these targets' parameters. Once found, you can edit and, in some cases, add and remove, targets, of that type with the provider. <code>TargetEnumerationService</code> enumerates all available target providers, combining the targets' information into a list view for displaying and editing.
+
+Target Manager has very little code of its own, and relies on interfaces and classes in the <code>Sce.Atf.Applications.NetworkTargetServices</code> namespace for its operation. However, Target Manager does not use all of the interfaces and classes in this namespace. This namespace also supports creating and servicing targets, which Target Manager does not do. This article focuses on the items used by Target Manager in this namespace.
+
+Several applications based on ATF create their own Target Managers similar to the Target Manager sample. These applications include the StateMachine and Scream tools.
+
+
+== Programming Overview ==
+
+Target Manager simply imports target related components to build the application. These components reside in the <code>Sce.Atf.Applications.NetworkTargetServices</code> namespace, which also contains an interface and classes that serve building targets.
+
+Targets are classified by the type of the communication protocol used to communicate with the target. There are two protocols: TCP for x86, PS3, and PS4 targets, and Deci4p for Vita DevKits, and these describe the two types.
+
+
+
+The classes and interfaces used can be divided into consumers and providers. Consumers use information from the providers, which compile a list of targets of each type. <code>ITargetConsumer</code> handles updating the target list user interface and provides a target list for the consumer. <code>ITargetProvider</code> enumerates targets for the particular provider and adds and removes targets.
+
+The consumer is <code>TargetEnumerationService</code>, implementing <code>ITargetConsumer</code>. This component creates a <code>ListView</code> control for the targets and their information, embodied in the <code>TargetInfo</code> class.
+
+The providers are <code>TcpIpTargetProvider</code> and <code>Deci4pTargetProvider</code>, both implementing <code>ITargetProvider</code>. These manage the list of targets: editing, and for <code>TcpIpTargetProvider</code>, adding, and removing them. TCP targets are added by users; Deci4p are discovered by the provider. These classes inform the user when changes occur so the target display list can be updated.
+
+<code>TargetCommands</code> creates the context menu commands on the <code>ListView</code> control and is their command client.
+
+
+== Target Interfaces ==
+
+There is one interface for target consumers, another for providers.
+
+=== ITargetConsumer Interface ===
+
+<code>ITargetConsumer</code> is for classes that consume network target information, such as <code>TargetEnumerationService</code>, which implements this interface. Such classes usually provide a user interface to view and edit targets. <code>ITargetConsumer</code> consists of the following:
+
+* <code>TargetsChanged()</code>: Updates changed targets for a given provider.
+* <code>SelectedTargets</code>: Gets or sets an enumeration of the selected targets in the consumer, if any, as an <code>IEnumerable<TargetInfo></code>. The <code>TargetInfo</code> class describes target information. For details, see [[Target Manager Programming Discussion#wiki-TargetInfo_Class|TargetInfo Class]].
+* <code>AllTargets</code>: Gets all targets in the consumer as an <code>IEnumerable<TargetInfo></code>
+
+=== ITargetProvider Interface ===
+
+<code>ITargetProvider</code> provides information about a particular kind of target available on the network, such as a TCP accessible device. Its methods and properties access the providers of this type:
+
+* <code>Name</code>: Get the provider name.
+* <code>GetTargets()</code>: Get an enumeration of the <code>TargetInfo</code> for all the targets.
+* <code>CanCreateNew</code>: Get whether a new target can be created.
+* <code>CreateNew()</code>: Create a new target, returning its <code>TargetInfo</code>.
+* <code>AddTarget()</code>: Add a new target with the given <code>TargetInfo</code>.
+* <code>Remove()</code>: Remove the target with the given <code>TargetInfo</code>.
+
+
+== Target Consumer Classes ==
+
+=== TargetEnumerationService Component ===
+
+<code>TargetEnumerationService</code> is a MEF component that does the following:
+
+* Imports the available target providers created by the host application.
+* Creates a <code>ListView</code> with target information.
+* Acts as control host client for this <code>ListView</code> control. For details, see [[Target Manager Programming Discussion#wiki-Control_Host_Client|Control Host Client]].
+* Implements <code>ITargetConsumer</code>.
+
+==== Importing Target Providers ====
+
+<code>TargetEnumerationService</code> imports all components implementing <code>ITargetProvider</code>, so that it can display their information:
+
+```csharp
+[ImportMany]
+private IEnumerable<ITargetProvider> m_targetProviders= null;
+```
+
+The field <code>m_targetProviders</code> is get or set in the <code>TargetProviders</code> property.
+
+Providers implemented in the ATF framework include the <code>Deci4pTargetProvider</code> and <code>TcpIpTargetProvider</code> components. More such providers could be added. For the discussion of target providers, see [[Target Manager Programming Discussion#wiki-Target_Provider_Classes|Target Provider Classes]].
+
+==== Creating ListView Control ====
+
+The component's <code>IInitializable.Initialize()</code> method calls <code>SetUpTargetsView()</code> to create a targets display control, which can be used as a docked control or a stand alone dialog:
+
+```csharp
+void IInitializable.Initialize()
+{
+    // force creation of the window handles on the GUI thread
+    // see http://forums.msdn.microsoft.com/en-US/clr/thread/fa033425-0149-4b9a-9c8b-bcd2196d5471/
+    var handle = MainForm.Handle;
+
+    var control = SetUpTargetsView();
+
+    if (!ShowAsDialog)
+    {
+        m_controlHostService.RegisterControl(
+            control,
+            new ControlInfo(
+                "Targets".Localize(),
+                "Controls for managing targets.".Localize(),
+                StandardControlGroup.Bottom),
+            this);
+    }
+
+    if (m_settingsService != null)
+    {
+        m_settingsService.RegisterSettings(this,
+            new BoundPropertyDescriptor(this, () => PersistedUISettings, "UI Settings".Localize(), null, null));
+        m_settingsService.RegisterSettings(this,
+            new BoundPropertyDescriptor(this, () => PersistedSelectedTargets, "Selected Targets".Localize(), null, null));
+    }
+
+}
+```
+
+<code>SetUpTargetsView()</code> creates and configures a <code>DataBoundListView</code>, which extends <code>ListView</code> with data binding and cell editing functionality. If the control is not a dialog, it's registered with the Control Host Service. Settings in the control that persist between sessions are registered with the Settings Service. The properties <code>PersistedUISettings</code> and <code>PersistedSelectedTargets</code> get and set persistent values.
+
+<code>TargetEnumerationService</code> also imports context menu providers for its context menu:
+
+```csharp
+[ImportMany]
+private IEnumerable<Lazy<IContextMenuCommandProvider>> m_contextMenuCommandProviders;
+```
+
+Menu items for the control are provided by the <code>TargetCommands</code> component, which implements <code>IContextMenuCommandProvider</code>. For details, see [[Target Manager Programming Discussion#wiki-TargetCommands_Component|TargetCommands Component]].
+
+The bulk of the code in <code>TargetEnumerationService</code> creates the <code>DataBoundListView</code> control and handles its events. For example, the <code>CellValidating</code> event is raised when one of the cells of the <code>DataBoundListView</code> changes; the <code>listView_CellValidating()</code> event handler validates the change.
+
+==== Control Host Client ====
+
+This client is very simple. The only method that does anything is <code>Activate()</code>, which brings focus to the <code>DataBoundListView</code> control to interactively select and edit targets.
+
+==== ITargetConsumer Implementation ====
+
+The <code>ITargetConsumer.TargetsChanged()</code> method updates the target view in the <code>DataBoundListView</code> control. All target providers call <code>TargetsChanged()</code> when a target is added, removed, or changed so the target display stays current.
+
+The properties <code>SelectedTargets</code> and <code>AllTargets</code> get known targets as an <code>IEnumerable<TargetInfo></code>. <code>SelectedTargets</code> can also set the target selection.
+
+
+== Target Provider Classes ==
+
+Target providers manage targets that are using a given type of communications protocol. Deci4p is a proprietary protocol handling the Vita DevKit. Everything else, x86, PS3, and PS4, is handled by TCP.
+
+This section discusses the target provider components and their auxiliary classes.
+
+=== TargetInfo Class ===
+
+<code>TargetInfo</code> encapsulates target information in its gettable and settable properties, which are all <code>string</code> values except for <code>Scope</code>:
+
+
+* <code>Name</code>: Target name.
+* <code>Platform</code>: Type of platform the target can run on, such as as "Ps3" or "Vita".
+* <code>Endpoint</code>: Network endpoint in string format; an IP address for TCP.
+* <code>Protocol</code>: Type of protocol the target can use. Currently, this is either "Tcp" or "Deci4p".
+* <code>Scope</code>: <code>TargetScope</code> enumeration indicating how the target is persisted for applications that use Target Manager:
+** <code>PerApp</code>: Save target data for the current application. All users on this computer see this target when they run this application. Other applications that use Target Manager do not see this target. This is the default value for TCP targets.
+** <code>PerUser</code>: Save target data for the current user. Other applications that use the Target Manager can see this target for this user; other users won’t see this target in any application.
+** <code>AllUsers</code>: Save the target data for all users and applications, so this target is visible for all users in any application that uses the Target Manager framework.
+
+<code>TargetInfo</code> implements <code>INotifyPropertyChanged</code>, which contains one event, <code>PropertyChanged</code>. It has the method <code>OnPropertyChanged()</code> that simply raises this event.
+
+<code>TargetInfo</code> has two ATF classes that derive from it, described in the next sections.
+
+==== TcpIpTargetInfo Class ====
+
+<code>TcpIpTargetInfo</code> describes TCP target information, and is used by <code>TcpIpTargetProvider</code>. <code>TcpIpTargetInfo</code> contains methods to verify that the IP address provided is valid. Its <code>Validate()</code> method checks this, as well as the other properties, and is called by <code>TargetEnumerationService</code> when any properties change in a TCP target listed.
+
+<code>TcpIpTargetInfo</code> also has derived classes:
+
+* <code>X86TargetInfo</code>: X86 target information.
+* <code>Ps3TargetInfo</code>: PS3 target information.
+* <code>Ps4TargetInfo</code>: PS4 target information.
+
+These class's constructors set some default values, as for <code>Ps3TargetInfo</code>:
+
+```csharp
+public Ps3TargetInfo()
+    : base()
+{
+    Name = "Ps3Host";
+    Platform = PlatformName;
+    Endpoint = "10.89.0.0:1338";
+}
+```
+
+==== Deci4pTargetInfo Class ====
+
+<code>Deci4pTargetInfo</code> holds information about a Deci4p target and is used by <code>Deci4pTargetProvider</code> in its process of finding active targets of this type.
+
+=== TcpIpTargetProvider Component ===
+
+Target Manager imports the <code>TcpIpTargetProvider</code> component, which is one of the two providers implementing <code>ITargetProvider</code>.
+
+TCP targets are not found; they are added by users. The list of targets is persisted using the Setting Service to save the list between sessions. This requires using the Setting Service to set the saved values when a target changes and to read the saved values when the application starts. The <code>PersistedTargets</code> property gets and sets the persisted targets list.
+
+The <code>ITargetProvider</code> implementation manipulates the target list. For instance, <code>GetTargets()</code> retrieves objects from the targets list in <code>m_targets</code>:
+
+```csharp
+public IEnumerable<TargetInfo> GetTargets(ITargetConsumer targetConsumer)
+{
+    foreach (var target in m_targets)
+        yield return target;
+}
+```
+
+<code>CreateNew()</code> returns a new <code>TcpIpTargetInfo</code>:
+
+```csharp
+public virtual TargetInfo CreateNew()
+{
+    var newTarget = new TcpIpTargetInfo();
+    return newTarget;
+}
+```
+
+<code>AddTarget()</code> adds the given target to the list and calls <code>TargetsChanged()</code> to inform each target consumer so its lists can be updated:
+
+
+```csharp
+public bool AddTarget(TargetInfo target)
+{
+    if (target is TcpIpTargetInfo && !m_targets.Contains(target))
+    {
+        m_targets.Add(target);
+        foreach (var targetConsumer in TargetConsumers)
+            targetConsumer.TargetsChanged(this, m_targets);
+        return true;
+    }
+    return false;
+}
+```
+
+<code>TcpIpTargetProvider</code> imports as many <code>ITargetConsumer</code> implementers as it can find to populate its <code>TargetConsumers</code> property, which is used in <code>AddTarget()</code>:
+
+```csharp
+[ImportMany]
+protected IEnumerable<ITargetConsumer> TargetConsumers { get; set; }
+```
+
+Finally, <code>TcpIpTargetProvider</code> has its own derived classes to match up with <code>TcpIpTargetInfo</code>'s derived classes:
+
+* <code>X86TargetProvider</code>: X86 target provider.
+* <code>Ps3TargetProvider</code>: PS3 target provider.
+* <code>Ps4TargetProvider</code>: PS4 target provider.
+
+These provider classes are simple. For example, <code>Ps3TargetProvider</code> has two gettable <code>string</code> properties and a <code>CreateNew()</code> method that constructs and returns a <code>Ps3TargetInfo</code>:
+
+```csharp
+public class Ps3TargetProvider : TcpIpTargetProvider
+{
+    /// <summary>
+    /// Gets the provider's user-readable name</summary>
+    public override string Name { get { return "PS3 Target".Localize(); } }
+
+    /// <summary>
+    /// Gets the the identifier of the provider</summary>
+    /// <returns>A string that contains the identifier.</returns>
+    public override string Id { get { return @"Sce.Atf.Ps3TcpIpTargetProvider"; } }
+
+
+    /// <summary>
+    /// Creates a new target</summary>
+    /// <remarks>Creates and returns a TargetInfo, but does not add it to the watched list</remarks>
+    /// <returns>TargetInfo for new target</returns>
+    public override TargetInfo CreateNew()
+    {
+        var newTarget = new Ps3TargetInfo();
+        return newTarget;
+    }
+}
+```
+
+=== Deci4pTargetProvider Component ===
+
+Target Manager also imports the <code>Deci4pTargetProvider</code> component, one of the two providers implementing <code>ITargetProvider</code>. This supports only the Vita platform.
+
+Unlike TCP targets, you can't create targets &mdash; Vita targets can only be discovered. Its <code>IInitializable.Initialize()</code> method starts a background task in another thread to attempt to find these targets with its <code>FindTargets()</code> method, adding them to a list as they are found. <code>FindTargets()</code> only works if you have installed the PS Vita SDK on your local computer.
+
+This limitation makes <code>ITargetProvider</code>'s implementation rudimentary. <code>Name</code> always gets "Vita Target". <code>CanCreateNew</code> gets <code>false</code>. <code>CreateNew()</code> throws an exception. Both <code>AddTarget()</code> and <code>Remove()</code> do nothing but return <code>false</code>. <code>GetTargets()</code> does return the list of targets found.
+
+<code>Deci4pTargetProvider</code> also imports as many <code>ITargetConsumer</code> implementers as it can find to update the target display of each consumer:
+
+```csharp
+[ImportMany(typeof(ITargetConsumer))]
+protected IEnumerable<ITargetConsumer> TargetConsumers { get; set; }
+```
+
+
+== TargetCommands Component ==
+
+<code>TargetCommands</code> adds the context menu commands for the targets list control, providing the command client for these commands, so it implements <code>ICommandClient</code>:
+
+```csharp
+public class TargetCommands : ICommandClient, IContextMenuCommandProvider, IInitializable
+```
+
+=== TargetProviders Property ===
+
+To create the right commands, <code>TargetCommands</code> needs to know which target providers are available. It does so by importing all exported <code>ITargetProvider</code> and accessing them with <code>TargetProviders</code>:
+
+```csharp
+[ImportMany]
+private IEnumerable<ITargetProvider> m_targetProviders = null;
+
+/// <summary>
+/// Gets or sets the target providers</summary>
+public IEnumerable<ITargetProvider> TargetProviders
+{
+    get { return m_targetProviders; }
+    set { m_targetProviders = value; }
+}
+```
+
+=== Command Creation ===
+
+<code>TargetCommands</code>'s <code>IInitializable.Initialize()</code> creates the commands, based on available targets:
+
+```csharp
+void IInitializable.Initialize()
+{
+    if (CommandService == null)
+        return;
+
+    if (Deci4pTargetProvider.SdkInstalled)
+    {
+        var cmdInfo = new CommandInfo(
+            CommandTag.VitaNeighborhood,
+            null,
+            null,
+            "Edit Vita Target in Neighborhood".Localize(),
+            "Edit Vita Target in Neighborhood".Localize());
+        cmdInfo.ShortcutsEditable = false;
+        CommandService.RegisterCommand(cmdInfo, this);
+    }
+
+    foreach (var targetProvider in TargetProviders)
+    {
+        if (targetProvider.CanCreateNew)
+        {
+            string addCmdTag = AddNewString.Localize() + targetProvider.Name;
+            CommandService.RegisterCommand(
+                new CommandInfo(
+                    addCmdTag,
+                    null,
+                    null,
+                    addCmdTag,
+                    "Creates a new target".Localize()),
+                this);
+
+            m_addTargetsCmdTags.Add(addCmdTag);
+
+
+            string remCmdTag = "Remove ".Localize() + targetProvider.Name;
+            CommandService.RegisterCommand(
+                new CommandInfo(
+                    remCmdTag,
+                    null,
+                    null,
+                    remCmdTag,
+                    "Remove selected target".Localize()),
+                this);
+
+            m_removeTargetsCmdTags.Add(remCmdTag);
+        }
+    }
+}
+```
+
+Deci4p target providers are treated differently than TCP target providers. First, the method checks that a Vita SDK is installed with the <code>Deci4pTargetProvider.SdkInstalled</code> property. If present, it adds a command to edit Vita targets.
+
+Next, <code>Initialize()</code> iterates through <code>TargetProviders</code> to create commands to add and remove targets for each provider. It first checks the <code>CanCreateNew</code> for the provider to make sure that new targets can be created; they can't for Vita, because <code>Deci4pTargetProvider</code>'s property is this:
+
+```csharp
+public bool CanCreateNew { get { return false; } }
+```
+
+As a result, Add and Remove commands are created only for <code>TcpIpTargetProvider</code>. The general loop is used, so other types of providers can be added easily.
+
+=== IContextMenuCommandProvider Implementation ===
+
+This interface provides a method to get commands that apply to a given context:
+
+```csharp
+IEnumerable<object> IContextMenuCommandProvider.GetCommands(object context, object selectedTargets)
+{
+    m_selectedTargets = null;
+    if (context.Is<ITargetConsumer>())
+    {
+        m_targetConsumer = context.Cast<ITargetConsumer>();
+        m_selectedTargets = selectedTargets as IEnumerable<TargetInfo>;
+        foreach (var cmdTag in m_addTargetsCmdTags)
+            yield return cmdTag;
+
+        if (m_selectedTargets != null && m_selectedTargets.Any())
+            foreach (var cmdTag in m_removeTargetsCmdTags)
+                yield return cmdTag;
+
+        yield return CommandTag.VitaNeighborhood;
+    }
+}
+```
+
+The commands are available only for the target list control provided by <code>TargetEnumerationService</code>, the only implementer of <code>ITargetConsumer</code>, so the method first checks that the given context can be adapted to <code>ITargetConsumer</code>. If so, it proceeds and saves this context adapted to <code>ITargetConsumer</code> in <code>m_targetConsumer</code>, where it is used later to test whether a command can be performed.
+
+Next, the selected objects are adapted to <code>IEnumerable<TargetInfo></code> and saved in the field <code>m_selectedTargets</code>, which is used to test whether commands can be performed and to perform commands. Targets are treated as <code>TargetInfo</code> objects in Target Manager, so this adaptation works.
+
+
+Finally, <code>GetCommands()</code> iterates through the lists <code>m_addTargetsCmdTags</code> and <code>m_removeTargetsCmdTags</code> of commands created in <code>Initialize()</code>. Remove commands are only returned when there are targets selected, hence the <code>m_selectedTargets \!= null && m_selectedTargets.Any()</code> test.
+
+=== Command Client ===
+
+The <code>ICommandClient</code> implementation uses the <code>TargetProviders</code> property and field values like <code>m_addTargetsCmdTags</code>, already set up by <code>Initialize()</code> and <code>IContextMenuCommandProvider.GetCommands()</code>. For example, here's <code>DoCommand()</code>:
+
+```csharp
+void ICommandClient.DoCommand(object commandTag)
+{
+    if (CommandTag.VitaNeighborhood.Equals(commandTag))
+    {
+        // Invoke "Edit Vita Target in Neighborhood" command merely launches the PSP2 Neighborhood app that comes with  Vita SDK installer,
+        // as if you double click "Neighborhood for PlayStation(R)Vita" on your desktop icon.
+        // This is intended just for a convenience helper to allow users directly bring up the PSP2 app without a detour to desktop first,
+        // as PSP2 Neighborhood app can reboot, power off, and do much more for the Vita kit.
+
+        // {BA414141-28C6-7F3C-45FF-14C28C11EE88} is the registered Neighborhood for PlayStation(R)Vita Shell extension
+        System.Diagnostics.Process.Start("Explorer.exe", @"/e,/root,::{BA414141-28C6-7F3C-45FF-14C28C11EE88}");
+    }
+    else if (m_addTargetsCmdTags.Contains(commandTag))
+    {
+        foreach (var targetProvider in TargetProviders)
+        {
+            string addCmdTag = AddNewString.Localize() + targetProvider.Name;
+            if (addCmdTag.Equals(commandTag))
+            {
+                targetProvider.AddTarget(targetProvider.CreateNew());
+                break;
+            }
+        }
+    }
+    else if (m_removeTargetsCmdTags.Contains(commandTag))
+    {
+
+        foreach (var item in m_selectedTargets)
+            foreach (var provider in TargetProviders)
+                provider.Remove(item);
+    }
+}
+```
+
+The <code>commandTag</code> parameter is matched against existing commands in the command lists, and if a match is found, the corresponding command is executed. The Add command logic does additional processing to find the right target provider for the command and uses the target provider's <code>AddTarget()</code> method to add the target. The Remove processing tries to remove each selected target with each target provider's <code>Remove()</code> method, relying on it to do the right thing. <code>Deci4pTargetProvider.Remove()</code> does nothing &mdash; Vita targets can't be added or removed, only discovered &mdash; so that's not a problem. And <code>TcpIpTargetProvider.Remove()</code> checks that the target is one of the TCP targets, so that works also.
+
+
+
+== Topics in this section ==
+* [[Circuit Editor Programming Discussion]]
+* [[Code Editor Programming Discussion]]
+* [[Diagram Editor Programming Discussion]]
+* [[DOM Property Editor Programming Discussion]]
+* [[DOM Tree Editor Programming Discussion]]
+* [[File Explorer Programming Discussion]]
+* [[FSM Editor Programming Discussion]]
+* [[Model Viewer Programming Discussion]]
+* [[Simple DOM Editor Programming Discussion]]
+* [[Simple DOM No XML Editor Programming Discussion]]
+* [[State Chart Editor Programming Discussion]]
+* '''[[Target Manager Programming Discussion]]'''
+* [[Timeline Editor Programming Discussion]]
+* [[Tree List Editor Programming Discussion]]
+* [[Using Dom Programming Discussion]]
+* [[WinForms and WPF Apps Programming Discussion]]

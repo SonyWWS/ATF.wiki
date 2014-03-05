@@ -1,0 +1,23 @@
+Property editors show properties for selected items, so property editing is context dependent. The key interface for contexts is <code>ISelectionContext</code>, which provides properties and methods to get the selected items and last selected item, change the selection, and so forth. <code>ISelectionContext</code> also provides events for selection changes: <code>SelectionChanging</code> and <code>SelectionChanged</code>. Raising these events allows selections to be tracked and the properties of selected items obtained for property editors.
+
+The <code>SelectionPropertyEditingContext</code> class supports property editing on any <code>ISelectionContext</code>. <code>SelectionPropertyEditingContext</code> implements <code>IPropertyEditingContext</code>, which is for contexts in which properties can be edited by controls, such as <code>PropertyGrid</code> and <code>GridControl</code>, on which the components <code>PropertyEditor</code> and <code>GridPropertyEditor</code> are built.
+
+<code>IPropertyEditingContext</code> defines two properties:
+
+* <code>Items</code>: Get an enumeration (<code>IEnumerable<object></code>) of the selected items that have editable properties.
+* <code>PropertyDescriptors</code>: Get an enumeration (<code>IEnumerable<PropertyDescriptor></code>) of the property descriptors for selected items. These are the property descriptors ''common to all items in the selection''.
+
+These properties are obtained every time the selection changes, that is, when the events in the <code>ISelectionContext</code> interface are raised.
+
+Thus the context can provide a collection of property descriptors whose properties all apply to the current selection. Each property descriptor, in turn, provides all the information needed to edit its property.
+
+
+== Topics in this section ==
+* [[Using Properties in ATF]]
+* '''[[Selection Property Editing Context]]'''
+* [[Property Descriptors]]
+* [[Value Editors]]
+* [[Value Editors and Value Editing Controls]]
+* [[Value Converters]]
+* [[Property Editor Components]]
+* [[Implementing a Property Editor]]

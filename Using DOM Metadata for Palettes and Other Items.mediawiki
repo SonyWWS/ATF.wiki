@@ -1,0 +1,64 @@
+__TOC__
+
+''You can add metadata to'' <code>{''}DomNodeType{''</code>} ''objects to do various things, such as setting up a palette.''
+
+
+Besides adding information to <code>DomNodeType</code> objects to specify property descriptors for attributes, as shown in [[DOM Property Descriptors]], you can add information that serves other purposes, such as describing objects in a palette. Add this information by calling the <code>NamedMetadata.SetTag()</code> method.
+
+
+
+== NamedMetadata Tag Methods ==
+
+A <code>NamedMetadata</code> object, such as a <code>DomNodeType</code>, contains a dictionary to which you can add information. You can add any object to a <code>DomNodeType</code>, with any object as a key, by using the <code>NamedMetadata.SetTag()</code> method. It has two forms:
+
+* <code>void SetTag(object key, object value)</code>
+* <code>void SetTag<T>(T value)</code>
+
+These objects may then be retrieved with the <code>NamedMetadata.GetTagLocal()</code> method, which has two analogous forms:
+
+* <code>object GetTagLocal(object key)</code>
+* <code>T GetTagLocal<T>()</code>
+
+You can use these methods to add ''any'' kind of information to <code>DomNodeType</code> objects and retrieve it later. <code>SetTag()</code> was illustrated in [[DOM Property Descriptors]] adding property descriptor information to <code>DomNodeType</code> objects.
+
+
+== Adding Palette Information ==
+
+A number of ATF samples use a palette for objects that can be dragged onto a canvas, such as [[ATF DOM Tree Editor Sample]] and [[ATF Simple DOM Editor Sample]], which contains this code:
+
+```csharp
+Schema.eventType.Type.SetTag(
+    new NodeTypePaletteItem(
+        Schema.eventType.Type,
+        "Event".Localize(),
+        "Event in a sequence".Localize(),
+        Resources.EventImage));
+
+Schema.animationResourceType.Type.SetTag(
+    new NodeTypePaletteItem(
+        Schema.animationResourceType.Type,
+        "Animation".Localize(),
+        "Animation resource".Localize(),
+        Resources.AnimationImage));
+...
+```
+
+A <code>NodeTypePaletteItem</code> object is added to the <code>DomNodeType</code> for each type of object that appears on the application's palette. <code>NodeTypePaletteItem</code> contains such information as a tool tip and an image that represents the object on the palette.
+
+For details on how the [[ATF Simple DOM Editor Sample]] creates and uses a palette, including using <code>NodeTypePaletteItem</code>, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]] in [[Simple DOM Editor Programming Discussion]].
+
+You can also add palette information with annotations in the type definition if you are using an XML Schema. For an example of how to do this from the [[ATF Timeline Editor Sample]], see [[DOM Property Descriptors#wiki-Other_Uses_of_Annotations|Other Uses of Annotations]].
+
+
+
+== Topics in this section ==
+* [[What is the DOM For?]]
+* [[It All Starts With Data]]
+* [[DomNodes and DOM Metadata Classes]]
+* [[Type Loaders]]
+* [[DOM Adapters]]
+* [[DOM Property Descriptors]]
+* '''[[Using DOM Metadata for Palettes and Other Items]]'''
+* [[DOM Persistence]]
+* [[DOM Debugging]]
+* [[DOM Use in Simple DOM Editor]]

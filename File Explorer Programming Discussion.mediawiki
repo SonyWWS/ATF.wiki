@@ -1,0 +1,547 @@
+__TOC__
+
+
+The [[ATF File Explorer Sample]] shows how to adapt controls to data. The folder view in the main window's left panel uses a <code>TreeControl</code> with a <code>TreeControlAdapter</code>, and the file panel on the right uses a <code>System.Windows.Forms.ListView</code> with a <code>ListViewAdapter</code>.
+
+The sample also shows how to use MEF to add an arbitrary number of components to specify file information to display in a <code>ListView</code>.
+
+== Programming Overview ==
+
+This page discusses the custom components added, such as <code>FolderViewer</code> and <code>FileViewer</code>, which control operations in the two panels of the main window. These components operate similarly, both creating controls and adapters that adapt the data to the control's view. The components each define a private view class, such as <code>FileTreeView</code>, that implements interfaces for the adapters to provide capabilities like viewing and selection.
+
+The sample defines an <code>IFileDataExtension</code> interface that provides file and folder information. The sample defines several components that implement and export this interface. <code>FileViewer</code> imports these components and iterates through them, so that it is easy to add an additional file information provider component.
+
+
+== File Explorer Components ==
+
+File Explorer follows the standard WinForms initialization pattern discussed in [[WinForms Application]]. In addition to standard ATF components, it adds the following components of its own to the MEF <code>TypeCatalog</code>:
+
+* <code>FolderViewer</code>: manage a <code>TreeControl</code> to display a folder hierarchy of the computer's "C:" drive. For discussion, see [[File Explorer Programming Discussion#wiki-FolderViewer_Component|FolderViewer Component]].
+* <code>FileViewer</code>: manage a <code>ListView</code> to display the selected folder's contents. For details, see [[File Explorer Programming Discussion#wiki-FileViewer_Component|FileViewer Component]].
+* File extension components implementing <code>IFileDataExtension</code>, which provides information about files and folders. For the details, see [[File Explorer Programming Discussion#wiki-IFileDataExtension_Exporter_Components|IFileDataExtension Exporter Components]]. There are three extensions defined:
+** <code>NameDataExtension</code>: extension in <code>FileDataExtensions.cs</code> to display the folder or file name.
+** <code>SizeDataExtension</code>: extension in <code>FileDataExtensions.cs</code> to display the file's size.
+** <code>CreationTimeDataExtension</code>: extension in <code>FileDataExtensions.cs</code> to display folder or file creation time.
+
+
+
+
+== FolderViewer Component ==
+
+The <code>FolderViewer</code> component's constructor creates a <code>TreeControl</code> to display the hierarchical data of the "C:" drive's contents as a tree:
+
+```csharp
+[ImportingConstructor]
+public FolderViewer(MainForm mainForm, FileViewer fileViewer)
+{
+    m_mainForm = mainForm;
+    m_fileViewer = fileViewer;
+
+    m_treeControl = new TreeControl();
+    m_treeControl.Text = "Folder Viewer";
+    m_treeControl.ImageList = ResourceUtil.GetImageList16();
+    m_treeControl.SelectionMode = SelectionMode.One;
+    m_treeControl.Dock = DockStyle.Fill;
+    m_treeControl.Text = "Folder Viewer";
+    m_treeControl.Width = 256;
+
+    m_treeControlAdapter = new TreeControlAdapter(m_treeControl);
+    m_fileTreeView = new FileTreeView();
+    m_fileTreeView.SelectionChanged += new EventHandler(fileTreeView_SelectionChanged);
+    m_treeControlAdapter.TreeView = m_fileTreeView;
+}
+```
+
+The <code>FileViewer</code> parameter imported is a <code>FileViewer</code> object, discussed in [[File Explorer Programming Discussion#wiki-FileViewer_Component|FileViewer Component]].
+
+The constructor sets various properties of the new <code>TreeControl</code>. For example, the <code>ImageList</code> property is set to a list of image resources, so that an image can be used for folders in the <code>TreeControl</code>. The <code>SelectionMode</code> property is set so that only one item can be selected at a time.
+
+After setting the <code>TreeControl</code>'s properties, the constructor creates a <code>TreeControlAdapter</code> for that tree, which adapts the <code>TreeControl</code> to a data context that implements <code>ITreeView</code>. Finally, a new <code>FileTreeView</code> is created, which adapts the "C:" drive's contents to a tree of selectable items.
+
+The component's <code>IInitializable.Initialize()</code> method sets the left panel of the main window to the newly created <code>TreeControl</code>:
+
+```csharp
+void IInitializable.Initialize()
+{
+    m_mainForm.SplitContainer.Panel1.Controls.Add(m_treeControl);
+}
+```
+
+The handler for the <code>SelectionChanged</code> event sets the <code>Path</code> property of the imported <code>FileViewer</code> component to the path of the selected folder:
+
+```csharp
+private void fileTreeView_SelectionChanged(object sender, EventArgs e)
+{
+    Sce.Atf.Path<object> lastPath = m_fileTreeView.LastSelected as Sce.Atf.Path<object>;
+    if (lastPath != null)
+    {
+        FileSystemInfo info = lastPath.Last as FileSystemInfo;
+        if (info is DirectoryInfo)
+            m_fileViewer.Path = info.FullName;
+    }
+}
+```
+
+<code>FileViewer</code>'s <code>Path</code> determines what is displayed in the right panel of the main window, which is discussed in [[File Explorer Programming Discussion#wiki-FileViewer_Component|FileViewer Component]].
+
+=== TreeControlAdapter Class ===
+
+<code>FolderViewer</code> uses this <code>TreeControlAdapter</code> constructor:
+
+```csharp
+public TreeControlAdapter(TreeControl treeControl)
+    : this(treeControl, null)
+{
+}
+```
+
+This constructor invokes the actual constructor used:
+
+```csharp
+public TreeControlAdapter(TreeControl treeControl, IEqualityComparer<object> comparer)
+{
+    m_treeControl = treeControl;
+    m_itemToNodeMap = new Multimap<object, TreeControl.Node>(comparer);
+
+    m_treeControl.MouseDown += treeControl_MouseDown;
+    m_treeControl.MouseUp += treeControl_MouseUp;
+    m_treeControl.DragOver += treeControl_DragOver;
+    m_treeControl.DragDrop += treeControl_DragDrop;
+
+    m_treeControl.NodeExpandedChanged += treeControl_NodeExpandedChanged;
+    m_treeControl.NodeSelectedChanged += treeControl_NodeSelectedChanged;
+    m_treeControl.SelectionChanging += treeControl_SelectionChanging;
+    m_treeControl.SelectionChanged += treeControl_SelectionChanged;
+}
+```
+
+This code subscribes to event handlers for mouse operations, drag and drop, node expansion/contraction, and selection changes. This sample application uses all these events, except the drag and drop ones.
+
+<code>TreeControlAdapter</code> has a <code>TreeView</code> property, shown here with its comments:
+
+```csharp
+/// <summary>
+/// Gets or sets the tree displayed in the control. When setting, consider having the
+/// ITreeView object also implement IItemView, IObservableContext, IValidationContext,
+/// ISelectionContext, IInstancingContext, and IHierarchicalInsertionContext.</summary>
+public ITreeView TreeView
+...
+```
+
+Recall that <code>FolderViewer</code>'s constructor sets this <code>TreeView</code> property to the newly created <code>FileTreeView</code>, which implements <code>ITreeView</code>:
+
+```csharp
+m_fileTreeView = new FileTreeView();
+m_fileTreeView.SelectionChanged += new EventHandler(fileTreeView_SelectionChanged);
+m_treeControlAdapter.TreeView = m_fileTreeView;
+```
+
+It also subscribes the <code>FileTreeView</code> to the <code>SelectionChanged</code> event, whose handler was shown previously.
+
+
+=== FileTreeView Class ===
+
+<code>FileTreeView</code> is a private class that implements <code>ITreeView</code> for <code>TreeControlAdapter</code>:
+
+```csharp
+private class FileTreeView : ITreeView, IItemView, ISelectionContext
+```
+
+Its constructor sets up a new <code>Selection</code> object:
+
+```csharp
+public FileTreeView()
+{
+    m_selection = new Selection<object>();
+    m_selection.Changed += new EventHandler(selection_Changed);
+
+    // suppress compiler warning
+    if (SelectionChanging == null) return;
+}
+```
+
+Selected items in the tree represent folders, and <code>Selection</code> provides what's needed to select these items. <code>FileTreeView</code> works mainly with <code>System.IO.DirectoryInfo</code> objects, which encapsulate information for a directory.
+
+<code>FileTreeView</code> implements several interfaces.
+
+==== ITreeView Interface ====
+
+<code>ITreeView</code> generalizes a tree to a root with child objects:
+
+* <code>Root</code>: property for the root object of the tree view.
+* <code>GetChildren()</code>: get children of the given parent.
+
+The <code>ITreeView</code> implementation works with file system objects, as seen in the next code example. <code>Root</code> simply returns directory information for the "C:" drive, because <code>m_path</code> is initialized to "C:\". <code>GetChildren()</code> gets the files and folders in a parent folder.
+
+```csharp
+public object Root
+{
+    get { return new DirectoryInfo(m_path); }
+}
+
+public IEnumerable<object> GetChildren(object parent)
+{
+    IEnumerable<object> result = null;
+    DirectoryInfo directoryInfo = parent as DirectoryInfo;
+    if (directoryInfo != null)
+        result = GetSubDirectories(directoryInfo); //may return null
+
+    if (result == null)
+        return EmptyEnumerable<object>.Instance;
+    return result;
+}
+```
+
+The private method <code>GetSubDirectories()</code> gets the contents of a directory, as an array of <code>DirectoryInfo</code> objects.
+
+==== IItemView Interface ====
+
+<code>IItemView</code> continues the work with the file system. Its <code>GetInfo()</code> method fills out an <code>ItemInfo</code> with information from a <code>DirectoryInfo</code>: the folder name, including whether it's a leaf, that is, whether it contains no files or folders.
+
+```csharp
+public void GetInfo(object item, Sce.Atf.Applications.ItemInfo info)
+{
+    DirectoryInfo directoryInfo = item as DirectoryInfo;
+    if (directoryInfo != null)
+    {
+        info.Label = directoryInfo.Name;
+        info.ImageIndex = info.GetImageList().Images.IndexOfKey(Resources.ComputerImage);
+        DirectoryInfo[] directories = GetSubDirectories(directoryInfo);
+
+        info.IsLeaf =
+            directories != null &&
+            directories.Length == 0;
+    }
+}
+```
+
+<code>ItemInfo</code>'s <code>ImageIndex</code> property is set to display a computer icon for each item in the tree view, using standard ATF image resources from the <code>Resources</code> class.
+
+==== ISelectionContext Interface ====
+
+<code>ISelectionContext</code> is the general interface for selections. It's very easy to implement here, because the constructor created a <code>Selection</code> object:
+
+```csharp
+m_selection = new Selection<object>();
+```
+
+This interface implementation uses the <code>Selection</code> class's methods to provide everything <code>ISelectionContext</code> needs. For instance, <code>GetSelection<T>()</code> does this:
+
+```csharp
+public IEnumerable<T> GetSelection<T>()
+            where T : class
+{
+    return m_selection.AsIEnumerable<T>();
+}
+```
+
+This interface also includes the <code>SelectionChanged</code> event, which is raised after the selection changes. This is important, because changing the selected item in the tree representation of the "C:" drive determines what's displayed in the right panel of the main window. As previously mentioned, this event's handler places the selected folder's path in <code>FileViewer</code>'s <code>Path</code> property, which governs which folder's contents appear in <code>FileViewer</code>'s <code>ListView</code> in the main window's right panel.
+
+
+
+
+== FileViewer Component ==
+
+<code>FileViewer</code> displays the contents of a folder using a <code>ListView</code> control and parallels <code>FolderViewer</code> in its operation. <code>FileViewer</code>'s constructor does basically the same things as <code>FolderViewer</code>'s constructor: it creates a control, configures it, and then creates an adapter for the control. <code>FileViewer</code> creates a <code>ListView</code> rather than a <code>TreeControl</code>:
+
+```csharp
+[ImportingConstructor]
+public FileViewer(MainForm mainForm)
+{
+    m_mainForm = mainForm;
+
+    // create a standard WinForms ListView control
+    m_listView = new ListView();
+    m_listView.Dock = DockStyle.Fill;
+    m_listView.Text = "File Viewer";
+    m_listView.BackColor = SystemColors.Window;
+    m_listView.SmallImageList = ResourceUtil.GetImageList16();
+    m_listView.AllowColumnReorder = true;
+
+    // create an adapter to drive the ListView control
+    m_listViewAdapter = new ListViewAdapter(m_listView);
+
+    m_fileListView = new FileListView();
+}
+```
+
+The new <code>ListView</code>'s <code>SmallImageList</code> property is set to display small icons for files and folders in the <code>ListView</code>.
+
+After the <code>ListView</code>'s properties are set, a <code>ListViewAdapter</code> for that list is created. A <code>ListViewAdapter</code> adapts a <code>ListView</code> to a data context that implements <code>IListView</code>. Finally, a new <code>FileListView</code> is created, which adapts a directory to an observable list of items, that is, the folders and files in the selected folder in the <code>TreeControl</code>.
+
+The component's <code>IInitializable.Initialize()</code> method accomplishes the following:
+* Makes a list of all the <code>IFileDataExtension</code> providers, which were imported into the <code>m_extensions</code> field:
+```csharp
+[ImportMany] // gets all file data extensions
+private IEnumerable<Lazy<IFileDataExtension>> m_extensions = null;
+```
+* Sets the <code>ListViewAdapter</code>'s <code>ListView</code> property to the new <code>FileListView</code>.
+* Adds the newly created <code>ListView</code> to the right panel of the main window.
+
+```csharp
+void IInitializable.Initialize()
+{
+    // pass all file data extensions to adapter
+    List<IFileDataExtension> list = new List<IFileDataExtension>();
+    foreach (Lazy<IFileDataExtension> extension in m_extensions)
+        list.Add(extension.Value);
+
+    m_fileListView.FileDataExtensions = list.ToArray();
+
+    // set the adapter's ListView to an adapter that returns directory contents
+    m_listViewAdapter.ListView = m_fileListView;
+
+    m_mainForm.SplitContainer.Panel2.Controls.Add(m_listView);
+
+    SettingsServices.RegisterSettings(
+        m_settingsService,
+        this,
+        new BoundPropertyDescriptor(this, () => ListViewSettings, "ListViewSettings", null, null));
+}
+```
+
+<code>FileViewer</code>'s <code>Path</code> property gets or sets the path to the folder whose contents are displayed in the <code>ListView</code>:
+
+```csharp
+public string Path
+{
+    get { return m_fileListView.Path; }
+    set
+    {
+        m_fileListView.Path = value;
+        m_mainForm.Text = value;
+    }
+}
+```
+
+Note that this property simply accesses the <code>Path</code> property of the <code>FileListView</code> object. As discussed previously, <code>FileViewer</code>'s <code>Path</code> property is set to the currently selected file path in the tree view when the selection changes by the <code>FolderViewer</code>'s <code>SelectionChanged</code> event handler.
+
+=== ListViewAdapter Class ===
+
+<code>FileViewer</code> uses this <code>ListViewAdapter</code> constructor:
+
+```csharp
+public ListViewAdapter(ListView listView)
+{
+    m_control = listView;
+    m_control.View = View.Details;
+    m_control.FullRowSelect = true;
+    m_control.HideSelection = false;
+
+    // default to allow sorting
+    m_allowSorting = true;
+    m_control.ListViewItemSorter = new ListViewItemSorter(m_control);
+
+    m_control.AfterLabelEdit += control_AfterLabelEdit;
+    m_control.ColumnWidthChanged += control_ColumnWidthChanged;
+    m_control.MouseDown += control_MouseDown;
+    m_control.MouseUp += control_MouseUp;
+    m_control.DragOver += control_DragOver;
+    m_control.DragDrop += control_DragDrop;
+}
+```
+
+This code subscribes to event handlers for label and column changes, mouse operations, and drag and drop. This sample uses all these events, except the drag and drop ones.
+
+<code>ListViewAdapter</code> has a <code>ListView</code> property, which gets or sets the <code>IListView</code> object for the list data. <code>FileViewer</code>'s <code>IInitializable.Initialize()</code> method sets this property to the <code>FileListView</code> object, which implements <code>IListView</code>:
+
+```csharp
+// set the adapter's ListView to an adapter that returns directory contents
+m_listViewAdapter.ListView = m_fileListView;
+```
+
+<code>FileListView</code> is analogous to the <code>FileTreeView</code> that <code>TreeControlAdapter</code> uses and serves much the same function: to handle data in the view, a list view in this case &mdash; rather than a tree view.
+
+
+
+=== FileListView Class ===
+
+<code>FileListView</code> is a private class that implements <code>IListView</code> for the <code>ListViewAdapter</code>:
+
+```csharp
+private class FileListView : IListView, IItemView, IObservableContext
+```
+
+This class does not implement selection, but it does implement several other interfaces. Although it implements <code>IObservableContext</code>, which contains events, it does not raise these events.
+
+==== IListView Interface ====
+
+<code>IListView</code> is the main interface used with <code>ListView</code> controls and abstracts an enumeration of objects that can be used as tags, one per row, in a list control, along with corresponding user-readable column names at the top.
+
+The <code>ColumnNames</code> property provides an array of strings for the column names:
+
+```csharp
+public string[] ColumnNames
+{
+    get
+    {
+        string[] result = new string[m_fileDataExtensions.Length];
+        for (int i = 0; i < result.Length; i++)
+            result[i] = m_fileDataExtensions[i].ColumnName;
+        return result;
+    }
+}
+```
+
+<code>ColumnNames</code> enumerates the <code>IFileDataExtension</code> providers to get the <code>ColumnName</code> property for each one. Recall how <code>m_fileDataExtensions</code> was set up to contain all the <code>IFileDataExtension</code> providers:
+
+```csharp
+List<IFileDataExtension> list = new List<IFileDataExtension>();
+foreach (Lazy<IFileDataExtension> extension in m_extensions)
+    list.Add(extension.Value);
+
+m_fileListView.FileDataExtensions = list.ToArray();
+```
+
+And <code>m_extensions</code> is the field into which all the <code>IFileDataExtension</code> providers are imported:
+
+```csharp
+[ImportMany] // gets all file data extensions
+private IEnumerable<Lazy<IFileDataExtension>> m_extensions = null;
+```
+
+For further explanation of how <code>IFileDataExtension</code> is used, see [[File Explorer Programming Discussion#wiki-IFileDataExtension_Exporter_Components|IFileDataExtension Exporter Components]].
+
+The <code>IListView.Items</code> property contains all the items that the <code>ListView</code> displays. That is, it displays all the files and folders in the folder selected in the <code>TreeControl</code> in the left panel of the main window. Therefore, <code>Items</code> uses the <code>m_path</code> field, which, as previously noted, contains the currently selected file path in the tree view. <code>Items</code> uses <code>DirectoryInfo</code> methods to get lists of all the directories and files in the path specified by <code>m_path</code>:
+
+```csharp
+public IEnumerable<object> Items
+{
+    get
+    {
+        if (m_path == null ||
+            !Directory.Exists(m_path))
+        {
+            return EmptyEnumerable<object>.Instance;
+        }
+
+        DirectoryInfo directory = new DirectoryInfo(m_path);
+        DirectoryInfo[] subDirectories = null;
+        try
+        {
+            subDirectories = directory.GetDirectories();
+        }
+        catch
+        {
+        }
+        if (subDirectories == null)
+            subDirectories = new DirectoryInfo[0];
+
+        FileInfo[] files = null;
+        try
+        {
+            files = directory.GetFiles();
+        }
+        catch
+        {
+        }
+        if (files == null)
+            files = new FileInfo[0];
+
+        List<object> children = new List<object>(subDirectories.Length + files.Length);
+        children.AddRange(subDirectories);
+        children.AddRange(files);
+        return children;
+    }
+}
+```
+
+==== IItemView Interface ====
+
+<code>IItemView</code> gets information about individual file or folder items to display in the view. This interface was also implemented by <code>FileTreeView</code> to display information about folders in the tree view.
+
+<code>GetInfo()</code> fills out a given <code>ItemInfo</code> object to display item's information in the <code>ListView</code>:
+
+```csharp
+public void GetInfo(object item, ItemInfo info)
+{
+    // set the first column info (name)
+    FileSystemInfo fileSystemInfo = item as FileSystemInfo;
+    if (fileSystemInfo is DirectoryInfo)
+    {
+        info.Label = fileSystemInfo.Name;
+        info.ImageIndex = info.GetImageList().Images.IndexOfKey(Resources.FolderImage);
+    }
+    else if (fileSystemInfo is FileInfo)
+    {
+        info.Label = fileSystemInfo.Name;
+        info.ImageIndex = info.GetImageList().Images.IndexOfKey(Resources.DocumentImage);
+        info.IsLeaf = true;
+    }
+
+    // set the 2nd and 3nd columns info (size and creation time)
+    info.Properties = new string[m_fileDataExtensions.Length-1];
+    for (int i = 0; i < info.Properties.Length; i++)
+        info.Properties[i] = m_fileDataExtensions[i+1].GetValue(fileSystemInfo);
+}
+```
+
+<code>GetInfo()</code> casts the item to <code>FileSystemInfo</code> and determines whether it specifies information for a folder or file. It obtains the item's name and the appropriate image, depending on whether its a folder or file. Similarly to the implementation of <code>IListView.ColumnNames</code>, this property iterates the <code>IFileDataExtension</code> providers in <code>m_fileDataExtensions</code> to get file or folder information and then add it to the <code>ItemInfo</code>'s <code>Properties</code> array.
+
+
+
+
+== IFileDataExtension Provider Components ==
+
+This sample creates the <code>IFileDataExtension</code> interface to define components that provide file information for a given <code>FileSystemInfo</code> object. These components get the folder and file information displayed in <code>FileViewer</code>'s <code>ListView</code>. As will be seen, you can easily add similar components to display additional information about folders and files.
+
+=== IFileDataExtension Interface ===
+
+<code>IFileDataExtension</code> defines two items in its interface:
+
+
+* <code>string ColumnName</code> property: get a <code>string</code> for the column name in the <code>ListView</code> for the file information. This information is obtained for <code>FileListView</code>'s <code>IListView.ColumnNames</code> property, as described in [[File Explorer Programming Discussion#wiki-FileListView_Class|FileListView Class]].
+* <code>string GetValue(FileSystemInfo fileSystemInfo)</code> method: get a <code>string</code> value describing file information, such as a size or creation time, from a given <code>FileSystemInfo</code>. <code>FileListView</code>'s <code>IItemView.GetInfo()</code> method uses this to get the information displayed in the <code>ListView</code>.
+
+=== IFileDataExtension Exporter Components ===
+
+The file <code>FileDataExtension.cs</code> contains several components that export <code>IFileDataExtension</code>. These components are imported by <code>FileViewer</code>, as previously described.
+
+Note that <code>FileViewer</code> imports these components using \[[ImportMany\]], so that an arbitrary number of these components can be imported. In addition, <code>FileViewer</code> iterates through the list of imported <code>IFileDataExtension</code> providers, so that it is easy to add an additional provider.
+
+All these components operate pretty much the same. For example, here's the <code>CreationTimeDataExtension</code> component that obtains the creation time:
+
+```csharp
+[Export(typeof(IFileDataExtension))]
+public class CreationTimeDataExtension : IFileDataExtension
+{
+    /// <summary>
+    /// Gets the name of the column</summary>
+    public string ColumnName
+    {
+        get { return "Creation Time"; }
+    }
+
+    /// <summary>
+    /// Gets the value for the column and given file system item</summary>
+    /// <param name="fileSystemInfo">Info describing the file or directory</param>
+    /// <returns>Value for the column and given file system item</returns>
+    public string GetValue(FileSystemInfo fileSystemInfo)
+    {
+        return fileSystemInfo.CreationTime.ToString(CultureInfo.CurrentCulture);
+    }
+}
+```
+
+<code>ColumnName</code> simply provides a <code>string</code> for the name to be used as the column label in the <code>ListView</code>.
+
+<code>GetValue()</code> extracts the creation time from the given <code>FileSystemInfo</code>, returning it as a string.
+
+
+== Topics in this section ==
+* [[Circuit Editor Programming Discussion]]
+* [[Code Editor Programming Discussion]]
+* [[Diagram Editor Programming Discussion]]
+* [[DOM Property Editor Programming Discussion]]
+* [[DOM Tree Editor Programming Discussion]]
+* '''[[File Explorer Programming Discussion]]'''
+* [[FSM Editor Programming Discussion]]
+* [[Model Viewer Programming Discussion]]
+* [[Simple DOM Editor Programming Discussion]]
+* [[Simple DOM No XML Editor Programming Discussion]]
+* [[State Chart Editor Programming Discussion]]
+* [[Target Manager Programming Discussion]]
+* [[Timeline Editor Programming Discussion]]
+* [[Tree List Editor Programming Discussion]]
+* [[Using Dom Programming Discussion]]
+* [[WinForms and WPF Apps Programming Discussion]]

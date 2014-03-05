@@ -1,0 +1,147 @@
+__TOC__
+
+Some classes use context interfaces or classes for their operation, so are good examples of context usage. The classes discussed here fall in a few general categories. These classes are nearly all MEF components.
+
+== Lister Classes ==
+
+These classes list various items in a tree type control.
+
+{|
+! style="text-align:left;"| Class 
+! Context Interfaces or Classes Used 
+! Description 
+|-
+| <code>LayerLister</code> 
+| <code>ILayeringContext</code> 
+| Editor that presents an <code>ILayeringContext</code> using a <code>TreeControl</code>. 
+|-
+| <code>ProjectLister</code> 
+| <code>IHierarchicalInsertionContext</code> 
+| Editor providing a hierarchical tree control, listing the contents of a loaded document. 
+|-
+| <code>PrototypeLister</code> 
+| <code>IPrototypingContext</code> 
+| Editor that presents an <code>IPrototypingContext</code> using a <code>TreeControl</code>. 
+|-
+| <code>TemplateLister</code> 
+| <code>ITemplatingContext</code> 
+| Editor that presents an <code>ITemplatingContext</code> using a <code>TreeControl</code>. 
+|}
+
+
+== Command Handlers ==
+
+These classes provide commands for applications.
+
+{|
+! style="text-align:left;"| Class 
+! Context Interfaces or Classes Used 
+! Description 
+|-
+| <code>GroupingCommands</code> 
+| <code>ViewingContext</code> 
+| Component that defines circuit-specific commands for Group and Ungroup commands. Grouping takes modules and the connections between them and turns them into a single element that is equivalent. 
+|-
+| <code>LayeringCommands</code> 
+| <code>LayeringContext</code> 
+| Component to add an "Add Layer" command to an application. \\ 
+|-
+| <code>SourceControlCommands</code> 
+| <code>ISourceControlContext</code> 
+| Component that implements source control commands. 
+|-
+| <code>StandardLayoutCommands</code> 
+| <code>ILayoutContext</code> 
+| Component that provides standard layout commands, like align left, or make widths equal. The component tries to work with the active context, and requires both the <code>ISelectionContext</code> and <code>ILayoutContext</code> interfaces to be implemented on the context. Further, it examines the selected items to see if the layout context can set their x, y, width, and height. Any commands that can be done on the selection are enabled in the GUI. All commands are also available programmatically through public methods. 
+|-
+| <code>StandardLockCommands</code> 
+| <code>ILockingContext</code> 
+| Implements standard Lock and Unlock commands on contexts implementing the <code>ILockingContext</code> interface. 
+|-
+| <code>StandardShowCommands</code> 
+| <code>IVisibilityContext</code> 
+| Class that implements the standard Show commands: Show Selected, Hide Selected, Show Last Hidden, Show All, Isolate. 
+|-
+| <code>StandardViewCommands</code> 
+| <code>IViewingContext</code> 
+| Class that implements the standard viewing commands on contexts implementing the <code>IViewingContext</code> interface. 
+|-
+| <code>TemplatingCommands</code> 
+| <code>TemplatingContext</code> 
+| Component to add an "Add Template Folder" command to an application. 
+|}
+
+
+== Property Editing Classes ==
+
+These classes provide property editing functionality for applications.
+
+{|
+! style="text-align:left;"| Class 
+! Context Interfaces or Classes Used 
+! Description 
+|-
+| <code>GridControl</code> 
+| <code>PropertyEditingContext</code> 
+| Wrapper control for the spreadsheet-style <code>GridView</code> control, combining it with a toolbar. Use this as a replacement for the .NET <code>System.Windows.Forms.DataGridView</code>. 
+|-
+| <code>GridPropertyEditor</code> 
+| <code>SelectionPropertyEditingContext</code> 
+| Component to edit DOM object values and attributes using <code>GridControl</code>. 
+|-
+| <code>PropertyEditingCommands</code> 
+| <code>SelectionPropertyEditingContext</code> 
+| Component to provide property editing commands that can be used inside <code>PropertyGrid</code>-like controls. It defines context-menu commands to reset the current property and all properties. 
+|-
+| <code>PropertyEditingControl</code> 
+| <code>PropertyEditorControlContext</code>, <code>TypeDescriptorContext</code> 
+| Universal property editing control that can be embedded in complex property editing controls. It uses <code>TypeConverter</code>s and <code>UITypeEditor</code>s to provide a GUI for every kind of .NET property. 
+|-
+| <code>PropertyEditor</code> 
+| <code>SelectionPropertyEditingContext</code> 
+| Component to edit DOM object values and attributes using <code>PropertyGrid</code>. 
+|-
+| <code>PropertyGrid</code> 
+| <code>PropertyEditingContext</code> 
+| Wrapper control for a two-column <code>PropertyGridView</code> combined with a toolbar. Use this as a replacement for the .NET <code>System.Windows.Forms.PropertyGrid</code>. 
+|-
+| <code>PropertyGridView</code> 
+| <code>TypeDescriptorContext</code> 
+| Control for displaying properties in a two-column grid, with property names on the left and property values on the right. 
+|-
+| <code>PropertyView</code> 
+| <code>IPropertyEditingContext</code> 
+| Base class for complex property editing controls, providing formats, fonts, data binding, persistent settings, and category/property information. 
+|-
+| Various value editors 
+| <code>PropertyEditorControlContext</code> 
+| A value editor calls the <code>IPropertyEditor</code> interface's <code>GetEditingControl()</code> method, which takes a <code>PropertyEditorControlContext</code> as its parameter. <code>GetEditingControl()</code> uses the context to construct the associated control. For more information, see [[Value Editors]]. 
+|}
+
+
+== Miscellaneous ==
+
+A few other classes that use contexts are mentioned here.
+
+{|
+! style="text-align:left;"| Class 
+! Context Interfaces or Classes Used 
+! Description 
+|-
+| <code>CircuitControlRegistry</code> 
+| <code>ViewingContext</code>, <code>CircuitEditingContext</code> 
+| Component to  provide a convenient service to register/unregister circuit controls created for circuit groups, to synchronize UI updates for circuit controls due to group renaming, to insert/delete circuit elements, and to close documents/controls. 
+|-
+| <code>DomNodeQueryable</code> 
+| <code>IQueryableContext</code>, <code>IQueryableReplaceContext</code>, <code>IQueryableResultContext</code> 
+| DOM adapter enabling <code>DomNode</code>s to be searched, to supply the search results, and to have those results replaced with other data. 
+|}
+
+
+== Topics in this section ==
+* [[What is a Context?]]
+* [[Context Registry]]
+* [[Context Interfaces]]
+* [[Context Classes]]
+* '''[[Context Related Classes]]'''
+* [[Implementing a Context Interface]]

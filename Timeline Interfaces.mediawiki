@@ -1,0 +1,100 @@
+__TOC__
+
+There are timeline interfaces for timelines themselves and for various kinds of objects in a timeline. These interfaces are UI-platform-agnostic (such as Windows Forms or WPF) and reside in the <code>Sce.Atf.Controls.Timelines</code> namespace and <code>Atf.Gui</code> assembly.
+
+== Timeline General Interfaces ==
+
+This group of interfaces apply to timelines generally, including the timeline itself.
+
+
+
+{|
+! style="text-align:left;"| Interface 
+! Derives from/Implements 
+! Properties, Methods 
+! Description 
+|-
+| <code>ITimeline</code> 
+| 
+| <code>Groups</code>, <code>Markers</code>, <code>CreateGroup()</code>, <code>CreateMarker()</code> 
+| For timelines, which contain groups, markers, and timeline references. 
+|-
+| <code>IHierarchicalTimeline</code> 
+| <code>ITimeline</code> 
+| <code>References</code> 
+| For <code>ITimeline</code> objects that can contain sub-timelines. 
+|-
+| <code>IHierarchicalTimelineList</code> 
+| 
+| <code>References</code> 
+| For <code>ITimeline</code> objects that can contain sub-timelines, and support inserting, removing, and counting those sub-timelines via an <code>IList</code> interface. 
+|-
+| <code>ITimelineDocument</code> 
+| <code>IDocument</code>, <code>IObservableContext</code>, <code>IAdaptable</code> 
+| <code>Timeline</code> 
+| For editable timeline documents. 
+|}
+
+== Timeline Object Interfaces ==
+
+These interfaces are for objects in timelines. All of these objects are based on <code>ITimelineObject</code>, directly or indirectly.
+
+{|
+! style="text-align:left;"| Interface 
+! Derives from/Implements 
+! Properties, Methods 
+! Description 
+|-
+| <code>ITimelineObject</code> 
+| 
+| None 
+| For any object in a timeline. 
+|-
+| <code>ITimelineReference</code> 
+| <code>IEvent</code> 
+| <code>Target</code>, <code>Parent</code>, <code>Options</code> 
+| For objects that hold a reference to a timeline document. 
+|-
+| <code>ITimelineObjectCreator</code> 
+| <code>ITimelineObject</code> 
+| <code>Create()</code> 
+| For timeline objects that can create new instances of the same kind of object that they are. Before using the <code>Create()</code> method on an object, test that it implements <code>ITimelineObjectCreator</code>. <code>Create()</code> does not allow client code to determine the correct object to create in the case where there are multiple implementers of these interfaces: <code>IGroup</code>, <code>IMarker</code>, <code>ITrack</code>, <code>IInterval</code>, and <code>IKey</code>. 
+|-
+| <code>IGroup</code> 
+| <code>ITimelineObject</code> 
+| <code>Name</code>, <code>Expanded</code>, <code>Timeline</code>, <code>Tracks</code>, <code>CreateTrack()</code> 
+| For groups, which contain zero or more tracks, and can be expanded or collapsed in a timeline viewing control. 
+|-
+| <code>ITrack</code> 
+| <code>ITimelineObject</code> 
+| <code>Name</code>, <code>Group</code>, <code>Intervals</code>, <code>Keys</code>, <code>CreateInterval()</code>, <code>CreateKey()</code> 
+| For tracks, which contain zero or more events. 
+|-
+| <code>IEvent</code> 
+| <code>ITimelineObject</code> 
+| <code>Start</code>, <code>Length</code>, <code>Color</code>, <code>Name</code> 
+| For Events. This is the base interface for <code>IInterval</code>, <code>IKey</code> and <code>IMarker</code>. 
+|-
+| <code>IInterval</code> 
+| <code>IEvent</code> 
+| <code>Track</code> 
+| For intervals, which are zero or greater length events on a track. 
+|-
+| <code>IKey</code> 
+| <code>IEvent</code> 
+| <code>Track</code> 
+| For keys, which are zero length events on a track. 
+|-
+| <code>IMarker</code> 
+| <code>IEvent</code> 
+| <code>Timeline</code> 
+| For markers, which are zero length events on all tracks in a timeline. 
+|}
+
+
+
+== Topics in this section ==
+* [[What is a Timeline in ATF?]]
+* '''[[Timeline Interfaces]]'''
+* [[WinForms Timeline Renderers, Controls, and Manipulators]]
+* [[General Timeline Classes]]

@@ -1,0 +1,94 @@
+__TOC__
+
+<code>LiveConnectService</code> provides a simple zero-configuration communications technology between computers on a network subnet or between programs on a single computer. The underlying technology is ''multicast DNS'' (mDNS). Apple popularized this network protocol with their Bonjour product, and Bonjour is currently required to be installed in order for <code>LiveConnectService</code> to work. For more information about mDNS and Bonjour, see the Wikipedia article [[Multicast DNS|http://en.wikipedia.org/wiki/Multicast_DNS]]. To install Bonjour, the easiest way is to download and install iTunes. Sony developers with a SHIP account can get the Bonjour installer from <code>\NoDistro\ThirdParty\Wws.LiveConnect</code> in the <code>wws_atf</code> directory.
+
+
+
+== Bonjour Overview ==
+
+Bonjour allows you to send messages to a single named client or to broadcast messages to a set of clients who have subscribed to a message group, also known as a channel. During its initialization, each Bonjour instance must advertise the groups that can be broadcast to and also subscribe to groups. Advertising allows Bonjour instances to discover each other's groups. Subscribing associates a group with a callback that processes messages to that group.
+
+== LiveConnectService Component ==
+
+=== Initialization ===
+
+The <code>LiveConnectService</code> component's <code>IInitializable.Initialize()</code> method calls <code>CommonInit()</code> to initialize Bonjour:
+
+```csharp
+protected void CommonInit()
+{
+    string[] groups = new string[] { AtfGlobalChannel };
+    Errors error = (Errors)Client.Init(null, groups);
+    if (error == Errors.LIVECONNECT_SUCCESS)
+    {
+        Client.Subscribe(AtfGlobalChannel, GotMessage, null);
+    }
+    ...
+```
+
+In this code segment, <code>Client</code> is <code>Wws.LiveConnect.Client</code>, which is defined in a private library and is a simple wrapper around Bonjour. The <code>Init()</code> method advertises the single channel <code>AtfGlobalChannel</code>, available to all <code>LiveConnectService</code> users.
+
+Assuming <code>Init()</code> succeeds, it also calls <code>Subscribe()</code> to subscribe to that channel. <code>LiveConnectService</code> uses the <code>GotMessage()</code> callback to trigger a message received event.
+
+=== LiveConnectService Methods ===
+
+<code>LiveConnectService</code> offers a simple interface to send and receive messages:
+
+* <code>void Send(string message)</code>: Broadcast a <code>string</code> message.
+* <code>Send(byte\[[\]] bytes)</code>: Broadcast a <code>byte</code> array message.
+* <code>SendTo(uint senderId, string message)</code>: Send a <code>string</code> message to a particular process that previously broadcast a message. The sender ID is from a previous message's <code>LiveConnectMessageArgs</code>.
+* <code>SendTo(uint senderId, byte\[[\]] bytes)</code>: Send a <code>byte</code> array message to a particular process that previously broadcast a message. The sender ID is from a previous message's <code>LiveConnectMessageArgs</code>.
+* <code>event EventHandler<LiveConnectMessageArgs> MessageReceived</code>: Event for receiving broadcasted messages. This event is triggered by the <code>GotMessage()</code> callback that was associated with receiving messages broadcast to the channel <code>AtfGlobalChannel</code>. Message information is placed in a <code>LiveConnectMessageArgs</code> object.
+
+The message arguments class <code>LiveConnectMessageArgs</code> provides the following properties and method to access message information:
+
+* <code>string MessageString</code>: Get the message as a string. It is <code>null</code> if the payload was not sent as a string using <code>LiveConnectService</code>.
+* <code>byte\[[\]] MessageBytes</code>: Get the message as a <code>byte</code> array.
+* <code>uint SenderId</code>: Get the sender's ID. This can be used to respond directly to this sender by calling <code>SentTo()</code>. This ID is typically the hash code, using <code>FNV1Hash()</code>, of the sender's name.
+* <code>string SenderName</code>: Get the computer name and port number that sent this message.
+* <code>bool CheckMessageId(string id)</code>: Return whether or not this message's ID matches the given <code>id</code> parameter. This may be useful when receiving messages from non-ATF applications that are using Bonjour directly.
+
+<code>FNV1Hash()</code> is one of the Fowler-Noll-Vo hash functions, which are fast to compute and have a low collision rate.
+
+
+== LiveConnectService Usage Examples ==
+
+The <code>AutomationService</code> component sends and receives messages to any other <code>LiveConnectService</code> clients, for the purpose of testing <code>LiveConnectService</code>. The <code>AutomationService</code> component provides facilities to run an automated script. For more information, see [[General ATF Scripting Support#wiki-AutomationService_Component|AutomationService Component]].
+
+To send a text message, <code>AutomationService</code> simply calls the <code>LiveConnectService.Send()</code> method:
+
+```csharppublic void SendMessage(string msg)
+{
+    s_liveConnectService.Send(msg);
+}
+```
+The field <code>s_liveConnectService</code> contains the imported <code>LiveConnectService</code> object.
+
+<code>AutomationService</code> subscribes to the <code>LiveConnectService.MessageReceived</code> event, and its handler gets the message from the <code>LiveConnectMessageArgs</code>, which <code>GetLastMessage()</code> retrieves:
+
+```csharp
+s_liveConnectService = m_liveConnectService;
+if (s_liveConnectService != null)
+    s_liveConnectService.MessageReceived += new EventHandler<LiveConnectService.LiveConnectMessageArgs>(s_liveConnectService_MessageReceived);
+...
+void s_liveConnectService_MessageReceived(object sender, LiveConnectService.LiveConnectMessageArgs e)
+{
+    //For testing purposes we ignore messages from other machines so we don't have to worry
+    //about messages from other machines interfering with a test
+    if (e.SenderName.ToLower().Contains(Environment.MachineName.ToLower()))
+        s_lastMessage = e.MessageString;
+}
+...
+public string GetLastMessage()
+{
+    return s_lastMessage;
+}
+```
+Note that the event handler <code>s_liveConnectService_MessageReceived()</code> filters the messages, eliminating those not originating on this computer, so that the test isn't accidentally broken by other network activity.
+
+The [[ATF Timeline Editor Sample]] uses <code>LiveConnectService</code> in its <code>TimelineEditor</code> component to send and receive messages in a very similar way to <code>AutomationService</code>.
+
+
+== Topics in this section ==
+* '''[[LiveConnectService Component]]'''
+* [[OSC Support]]

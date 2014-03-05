@@ -1,0 +1,157 @@
+__TOC__
+
+ATF provides test code for its classes and samples. For automation, these tests use <code>NUnit</code>, which is a unit-testing framework for all .NET languages. For more information, see the [[NUnit site|http://www.nunit.org]].
+
+The <code>Test</code> folder in the ATF distribution contains two folders with different types of tests:
+
+* <code>FunctionalTests</code>: Tests for ATF sample applications using Python scripts and <code>NUnit</code>. For information on these, see [[ATF Test Code#wiki-Python_Functional_Tests|Python Functional Tests]].
+* <code>UnitTests</code>: Tests for ATF classes and capabilities using C# and <code>NUnit</code>. For details, see [[#C#wiki-C#_Unit_Tests|C# Unit Tests]].
+
+Code for these tests resides in the Visual Studio solution <code>Everything.sln</code> in the ATF <code>Test</code> folder. This solution builds the test applications executables <code>FunctionalTests.exe</code> and <code>UnitTests.exe</code>.
+
+
+
+These test applications run in a separate thread from the ATF application being tested.
+
+ATF has several classes to facilitate writing applications that test or otherwise interact with ATF-based applications by using scripts. <code>FunctionalTestBase</code> and <code>TestBase</code> contain base methods that can be used in test applications. <code>FunctionalTestBase</code> is an abstract class that <code>TestBase</code> derives from, so you would use <code>TestBase</code> in your application. For descriptions of these classes' operation, see [[#FunctionalTestBase Class] and [TestBase Class|#wiki-FunctionalTestBase_Class|FunctionalTestBase Class]].
+
+
+== FunctionalTestBase Class ==
+
+The abstract class <code>Sce.Atf.Applications.FunctionalTestBase</code> provides methods to set up and run Python scripts from C#. Note that a test application using <code>FunctionalTestBase</code> runs in a separate thread from the ATF application under test. <code>FunctionalTestBase</code> uses a proxy for the <code>AutomationService</code> component in the ATF application to actually execute scripts. To learn how this component provides script services, see [[General ATF Scripting Support#wiki-AutomationService_Component|AutomationService Component]].
+
+<code>FunctionalTestBase</code>'s main methods are:
+
+* <code>SetupAppSettings()</code>: To make tests more predictable (and hence reliable), automation needs to specify some settings. (For example, turn off the auto-load previously opened documents function, which can lead to popup dialogs if a previous document has an error or has moved). Do this by copying the <code>AutomationSettings.xml</code> file to the executable directory. When the application under test is launched, the settings service uses this file for application settings, bypassing any user-defined settings.
+* <code>LaunchTestApplication()</code>: Launches the specified ATF application being tested in automation mode. "Automation mode" simply means passing an "-automation" flag to the executable, which tells the application to initialize the <code>AutomationService</code> component.
+* <code>Connect()</code>: Connect to the <code>AutomationService</code> component, calling its <code>Connect()</code> method. It tries multiple times, to allow the ATF application time to launch and initialize. It obtains and returns an <code>AutomationService</code> proxy object that the test application can use.
+* <code>SetupScript()</code>: One time set up before executing the actual script file.
+* <code>ExecuteStatementSafe()</code>: Execute a Python statement on an application in a separate thread with the specified timeout. This method accomplishes this by calling the <code>ExecuteStatement()</code> method in the <code>AutomationService</code> proxy.
+* <code>ExecuteScriptSafe()</code>: Execute a Python script on the application in a separate thread with the specified timeout. This method calls the <code>ExecuteScript()</code> method in the <code>AutomationService</code> proxy.
+* <code>ProcessScript()</code>: Execute a given script by calling <code>ExecuteScriptSafe()</code> and verify that the result is "Success". The last message from the script needs to be "Success" to succeed.
+* <code>CloseApplication()</code>: Close the ATF application being tested and check for errors in these steps:
+*# Discard all documents (close without saving).
+*# Check the ATF application for any error dialogs.
+*# Execute the <code>StandardCommand.FileExit</code> command, which closes the ATF application.
+* <code>ExecuteFullTest()</code>: Set up the application for automation, run the script, process the result, and close the application. This method calls other methods to do the work: <code>SetupAppSettings()</code>, <code>LaunchTestApplication()</code>, <code>Connect()</code>, <code>SetupScript()</code>, <code>ProcessScript()</code>, and <code>CloseApplication()</code>.
+* <code>TestCleanup()</code>: Test cleanup, to be called after execution of each test, whether it passes or fails. The method disposes of the <code>AutomationService</code> and terminates the ATF application being tested if it is still running.
+
+=== AutomationSettings.xml File ===
+
+<code>AutomationSettings.xml</code> contains a set of default application settings to use for the application while it is being tested.
+
+In its <code>IInitializable.Initialize()</code> method, the <code>AutomationService</code> component sets the <code>SettingService.SettingsPath</code> property to the path of <code>AutomationSettings.xml</code>. This results in the settings in <code>AutomationSettings.xml</code> being used for the application, rather than any user-prescribed settings.
+
+Here is the standard <code>AutomationSettings.xml</code> provided with ATF:
+
+```xml
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings appName="" appVersion="3.0">
+  <block id="Sce.Atf.Applications.AutoDocumentService">
+    <value name="Auto New Document" type="Boolean">False</value>
+    <value name="Auto-load Documents" type="Boolean">False</value>
+  </block>
+  <block id="9533d679-d825-4754-bc64-c468fe102873">
+    <value name="Show Errors" type="Boolean">False</value>
+    <value name="Enabled" type="Boolean">False</value>
+  </block>
+  <block id="18CABE31-4B86-4d10-9CD7-545616055E1B">
+    <value name="Show File Association Dialog" type="Boolean">False</value>
+  </block>
+</settings>
+```
+
+These settings turn off automatically displaying the last document when the application starts (through the <code>AutoDocumentService</code> component), and suppress error messages and the file association dialog display.
+
+For more information on these components, see [[SettingsService Component]] and [[General ATF Scripting Support#wiki-AutomationService_Component|AutomationService Component]].
+
+
+== TestBase Class ==
+
+The <code>Sce.Atf.Applications.TestBase</code> class derives from <code>FunctionalTestBase</code>. Its <code>SetupScript()</code> method overrides that of <code>FunctionalTestBase</code> to add some folders to the <code>sys.path</code> list of search paths through which the Python interpreter searches for modules. For instance, it adds the self-explanatory <code>CommonTestScripts</code> folder.
+
+<code>TestBase</code>'s <code>TearDown()</code> method indicates that the <code>FunctionalTestBase.TestCleanup()</code> method is called after each test. <code>TearDown</code> is an <code>NUnit</code> attribute used to mark a function that is performed after each test method is run:
+
+```csharp
+[TearDown]
+public virtual void TearDown()
+{
+    TestCleanup();
+}
+```
+
+
+== C# Unit Tests ==
+
+The unit test files are gathered in the <code>UnitTests</code> Visual Studio project. Its <code>Program.cs</code> file contains the <code>Main()</code> function that runs all the tests, displaying results in a Windows Command Prompt. This project uses <code>NUnit</code> as the framework for running the tests.
+
+Test files in the <code>UnitTests</code> folder use <code>NUnit</code> attributes to mark the tests to run. For example, here is the <code>TestEmptyArray</code> class in <code>TestEmptyArray.cs</code>:
+
+```csharp
+[TestFixture]
+public class TestEmptyArray
+{
+    [Test]
+    public void TestInstance()
+    {
+        int[] test = EmptyArray<int>.Instance;
+        Assert.NotNull(test);
+        Assert.True(test.Length == 0);
+    }
+}
+```
+
+<code>TestInstance()</code> verifies that an instance of <code>EmptyArray</code> is indeed empty, raising assertions otherwise.
+
+The <code>TestFixtureAttribute</code> class marks a class that contains tests. <code>TestAttribute</code> marks a method as a test method inside a class that has already been marked with <code>TestFixtureAttribute</code>. Each method marked with <code>TestAttribute</code> is automatically executed by <code>NUnit</code>.
+
+Test files are in the <code>UnitTests\Sce.Atf</code> folder, and subfolders there test various areas, such as adaptation and the DOM. Some of the files test a particular class; some test a general capability. The C# methods in test files each run a particular test.
+
+These test files and methods provide examples of C# tests for ATF. You can design similar tests for your application's classes and functionality.
+
+== Python Functional Tests ==
+
+Python scripts in the <code>FunctionalTests</code> folder test ATF's sample applications, and you can use these techniques to test any application.
+
+Similarly to <code>UnitTests</code>, the <code>FunctionalTests</code> project contains all the test files, both C# and Python. Its <code>Program.cs</code> file also contains the <code>Main()</code> function that runs all the tests and displays results in a Command Prompt window.
+
+=== Running a Python Script ===
+
+<code>FunctionalTests</code> has a set of C# files similar to those in <code>UnitTests</code> that have the test methods to be run with the <code>[[Test]]</code> attribute. The difference is that each C# method runs a similarly named Python test script &mdash; instead of C# test code. All these files contain C# classes that derive from <code>TestBase</code>, and hence from <code>FunctionalTestBase</code>.
+
+For example, the <code>CircuitEditorTests</code> class in <code>CircuitEditorTests.cs</code> has an <code>AddAllItems()</code> method that runs the Python script in <code>AddAllItems.py</code>:
+
+```csharp
+[Test]
+public void AddAllItems()
+{
+    ExecuteFullTest(ConstructScriptPath());
+}
+```
+
+<code>FunctionalTestBase.ConstructScriptPath()</code> fashions a Python script path name from the calling method's name:
+
+```csharp
+protected string ConstructScriptPath()
+{
+    string testName = new StackTrace().GetFrame(1).GetMethod().Name;
+    string path = Path.Combine(GetScriptsDirectoryPath(), testName + ".py");
+    return path;
+}
+```
+
+The <code>FunctionalTestBase.ExecuteFullTest()</code> method described in [[ATF Test Code#wiki-FunctionalTestBase_Class|FunctionalTestBase Class]] runs the Python script with the given path.
+
+To learn more about script creation, see [[Writing Python Scripts for ATF Applications]].
+
+
+
+== Topics in this section ==
+* [[Debugging the DOM with Visual Studio]]
+* [[Visual Studio Debugger Display Attributes and Other Features]]
+* [[Using DomExplorer]]
+* [[Using the DomRecorder Component]]
+* [[General ATF Scripting Support]]
+* [[Scripting Applications with Python]]
+* '''[[ATF Test Code]]'''
+* [[Writing Python Scripts for ATF Applications]]

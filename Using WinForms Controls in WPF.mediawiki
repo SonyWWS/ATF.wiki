@@ -1,0 +1,48 @@
+You can use WinForms-based component controls and dialogs in a WPF based application. This is made possible by the <code>ControlHostServiceAdapter</code> component, which implements the WinForms <code>IControlHostService</code> so that it works in a WPF environment. In other words, it adapts <code>Sce.Atf.Wpf.Applications.IControlHostService</code> to <code>Sce.Atf.Applications.IControlHostService</code>.
+
+The <code>ControlHostServiceAdapter</code> component exports <code>Sce.Atf.Applications.IControlHostService</code>. If this component is included in an application, the WinForms-based components that need <code>IControlHostService</code> import it from <code>ControlHostServiceAdapter</code>, rather than the WinForms-based <code>ControlHostService</code> component. This allows the components to function with the WPF application. In this case, the application would ''not'' include the WinForms-based <code>ControlHostService</code> component &mdash; or any other component implementing the WinForms <code>IControlHostService</code> &mdash; in its MEF catalog.
+
+<code>ControlHostServiceAdapter</code> also creates an object of the <code>ControlHostClientAdapter</code> class, which adapts to WPF the <code>IControlHostClient</code> interface for WinForms-based control clients. This allows these control clients implementing <code>Sce.Atf.Applications.IControlHostClient</code> to operate properly in WPF.
+
+The <code>StandardInteropParts</code> class includes the <code>ControlHostServiceAdapter</code> component in a MEF <code>TypeCatalog</code>:
+
+```cs
+public class StandardInteropParts
+{
+    /// <summary>
+    /// Gets type catalog for all components</summary>
+    public static ComposablePartCatalog Catalog
+    {
+        get 
+        { 
+            return new TypeCatalog(
+				typeof(MainWindowAdapter),
+				typeof(CommandServiceAdapter),
+				typeof(ContextMenuService),
+				typeof(DialogService),
+				typeof(ControlHostServiceAdapter)
+			);
+        }
+    }
+}
+```
+
+This catalog can be included in an <code>AggregateCatalog</code>, as in this line from the [[ATF Wpf App Sample]]:
+
+```cs
+return new AggregateCatalog(typeCatalog, StandardInteropParts.Catalog, StandardViewModels.Catalog);
+```
+
+After this, the WPF application can use the WinForms-based component controls &mdash; with no additional support from the application.
+
+
+== Topics in this section ==
+* [[Using Controls in ATF]]
+* [[ControlInfo and ControlDef Classes]]
+* [[ATF Control Groups]]
+* [[Registering Controls]]
+* [[Creating Control Clients]]
+* '''[[Using WinForms Controls in WPF]]'''
+* [[Adaptable Controls]]
+* [[ATF Custom Controls]]
+* [[ATF Custom Dialogs]]

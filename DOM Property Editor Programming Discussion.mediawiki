@@ -1,0 +1,357 @@
+__TOC__
+
+Data items in an application can have various attributes/properties. The [[ATF DOM Property Editor Sample]] shows how to use the ATF DOM with an XML Schema to define application data with attributes, whose values can be viewed and edited using the ATF <code>PropertyEditor</code> component. The data model has a large variety of attribute data types, so the sample uses various value editing controls in the property descriptors it uses to specify which attributes to view and edit.
+
+
+Note that ''property'' in the context of this sample refers to an ''attribute'' of an application data type &mdash; not to be confused with a C# property.
+
+For general information on editing properties, see [[Property Editing in ATF]].
+
+
+== Programming Overview ==
+
+The DOM Property Editor sample defines a simple data model with objects that can contain collections of other objects. The <code>Editor</code> component creates an initial set of data objects, which can be expanded by adding armor, weapons, and orc child objects.
+
+The most interesting part of the sample is its <code>SchemaLoader.OnSchemaSetLoaded()</code> method that defines property descriptors to indicate which attributes show up in property editors. The objects' attributes show a wide variety of data types, so various value editors are specified in the property descriptors, appropriate to the attribute's data type. The <code>EmbeddedCollectionEditor</code> is an embedded property editor for adding, removing, and editing items in a collection, and this sample uses it for the collection of objects an orc object can have: armor, weapons, and children. The sample provides <code>EmbeddedCollectionEditor</code> methods to allow you to add, remove, and move items in the collections.
+
+
+
+== DOM Property Editor Data Model ==
+
+This sample has a simple data model, described in this figure from the Visual Studio XML Schema Explorer for the <code>game.xsd</code> type definition file:
+
+[[images/DomPropertyEditorSchema.jpg]]
+
+The figure shows all attributes and containment relationships of all the types.
+
+The root type is "gameType", and the root object can contain any number of "gameObjectType" objects. However, "gameObjectType" is an abstract type, and the data model has one type that extends it: "orcType". In turn, an "orcType" object can contain any number of "clubType", "armorType", or other "orcType" objects as children. Because this sample uses the ATF DOM, this means, for instance, that the root <code>DomNode</code> of "gameType" has children <code>DomNode</code>s of "gameObjectType" in the <code>DomNode</code> tree holding application data.
+
+This sample uses DomGen to generate a <code>Schema</code> class from the type definition file, similarly to other samples that use the DOM. This class contains metadata objects for all the types in the data model. For more information, see [[DomNodes and DOM Metadata Classes]].
+
+
+== DOM Adapters in DOM Property Editor ==
+
+DOM Adapters play a minor role in this sample. As usual, the schema loader class <code>SchemaLoader</code>'s <code>OnSchemaSetLoaded()</code> method defines DOM adapters:
+
+```csharp
+Schema.gameType.Type.Define(new ExtensionInfo<GameEditingContext>());
+Schema.gameType.Type.Define(new ExtensionInfo<UniqueIdValidator>());
+```
+
+<code>UniqueIdValidator</code> is the ATF DOM validator that checks for unique <code>DomNode</code> IDs. The <code>GameEditingContext</code> DOM adapter derives from the general purpose editing context <code>EditingContext</code>, which derives from <code>HistoryContext</code>. This allows the sample to undo and redo editing operations. For details on this useful context, see [[Context Classes#wiki-Sce.Atf.Dom.EditingContext_Class|Sce.Atf.Dom.EditingContext Class]].
+
+The <code>GameEditingContext</code>'s <code>OnNodeSet()</code> method subscribes to the <code>DomNode</code> change events <code>AttributeChanged</code>, <code>ChildInserted</code>, and <code>ChildRemoved</code> when the root <code>DomNode</code> is initialized. It does this so that change events can be recorded in the history context, so undo/redo works. If these events were not subscribed to, changes to application data could not be undone or redone.
+
+
+== Editor Component ==
+
+The <code>Editor</code> component has only one function: to create application data. Its <code>IInitializable.Initialize()</code> method is called after all components are initialized. This method creates a delegate that runs when the application's main form first displays:
+
+```csharp
+// create root node.
+var rootNode = new DomNode(Schema.gameType.Type, Schema.gameRootElement);
+rootNode.SetAttribute(Schema.gameType.nameAttribute, "Game");
+
+// create Orc game object and add it to rootNode.
+var orc = CreateOrc();
+rootNode.GetChildList(Schema.gameType.gameObjectChild).Add(orc);
+
+// add a child Orc.
+var orcChildList = orc.GetChildList(Schema.orcType.orcChild);
+orcChildList.Add(CreateOrc("Child Orc1"));
+
+rootNode.InitializeExtensions();
+
+// set active context and select orc object.
+m_contextRegistry.ActiveContext = rootNode;
+var edContext = rootNode.Cast<GameEditingContext>();
+edContext.Set(orc);
+```
+
+This code gets type information from the <code>Schema</code> class's metadata subclasses to create the right type for the root <code>DomNode</code>. It also sets the node's "nameAttribute" <code>AttributeInfo</code> by calling the <code>DomNode.SetAttribute()</code> method. It goes on to create an "orcType" object with the <code>CreateOrc()</code> method, which creates a new <code>DomNode</code> of "orcType" and sets object attributes in a similar fashion as just seen.
+
+Both these methods also call <code>DomNode.GetChildList()</code> to get the list of child <code>DomNode</code>s of the object. This is an <code>IList<DomNode></code>, so you can invoke <code>Add()</code> on it to add a new child to the list.
+
+The method calls <code>DomNode.InitializeExtensions()</code> on the root <code>DomNode</code> to initialize all the DOM adapters defined for the type of the root <code>DomNode</code>, which is the only type for which DOM adapters are defined, as noted previously in [[DOM Property Editor Programming Discussion#wiki-DOM_Adapters_in_DOM_Property_Editor|DOM Adapters in DOM Property Editor]].
+
+The <code>CreateArmor()</code> and <code>CreateClub()</code> methods create "armorType" and "clubType" objects to add as children to "orcType" objects. It does this by creating <code>DomNode</code> objects of the appropriate type and then adding them to the child lists of similar objects in the "orcType" object.
+
+
+== Defining Property Descriptors for Attributes ==
+
+The sample imports the <code>PropertyEditor</code> component to display application data attributes, aka, properties. The heart of this sample is the portion of the <code>SchemaLoader.OnSchemaSetLoaded()</code> method that defines property descriptors. These descriptors specify exactly what displays in this property editor &mdash; and how it is displayed. The descriptors specify different property value editors to display attribute data in a variety of ways, suitable for the type of data. For more information on value editors, see [[Value Editors]] and [[Value Editors and Value Editing Controls]].
+
+This sample specifies property descriptors using constructors, rather than annotations in the type definition XML Schema. The advantage of this approach is that property descriptor data is checked at compile time. On the other hand, annotations allow you to keep all the type information in one place and does not require recompiling the application for changes to take effect. For a discussion of property descriptors and the ways of specifying them, see [[DOM Property Descriptors]].
+
+=== Property Descriptor Usage ===
+
+This sample lays out property descriptors a little differently than most of the other samples. For example, the [[ATF DOM Tree Editor Sample]] nests <code>AttributePropertyDescriptor</code> constructors inside a <code>PropertyDescriptorCollection</code> constructor, as shown in [[DOM Property Descriptors#wiki-Specifying_Property_Descriptors_in_Constructors|Specifying Property Descriptors in Constructors]]. This construction may be a bit to take in at first sight. The DOM Property Editing sample constructs these objects separately:
+
+```csharp
+// Descriptors for armorType.
+string general = "General".Localize();
+var armorDescriptors = new PropertyDescriptorCollection(null);
+armorDescriptors.Add(new AttributePropertyDescriptor(
+    "Name".Localize(),
+    Schema.armorType.nameAttribute,
+    general,
+    "Armor name".Localize(),
+    false
+    ));
+
+armorDescriptors.Add(new AttributePropertyDescriptor(
+    "Defense".Localize(),
+    Schema.armorType.defenseAttribute,
+    general,
+    "Armor defense".Localize(),
+    false,
+    new NumericEditor(typeof(int))
+    ));
+
+armorDescriptors.Add(new AttributePropertyDescriptor(
+    "Price".Localize(),
+    Schema.armorType.priceAttribute,
+    general,
+    "Armor price in gold".Localize(),
+    false,
+    new NumericEditor(typeof(int))
+    ));
+
+Schema.armorType.Type.SetTag(armorDescriptors);
+```
+
+This code segment first creates an empty <code>PropertyDescriptorCollection</code>. It then constructs <code>AttributePropertyDescriptor</code>s for the "name", "defense", and "price" attributes of "armorType" and adds them to the <code>PropertyDescriptorCollection</code>. Finally, it calls <code>NamedMetadata.SetTag<T>()</code> to add this property descriptor information to the <code>DomNodeType</code> object <code>Schema.armorType.Type</code> from the <code>Schema</code> class.
+
+Note that several different forms of constructors are used for <code>AttributePropertyDescriptor</code>. The first one has this form:
+
+```csharp
+public AttributePropertyDescriptor(
+    string name,
+    AttributeInfo attribute,
+    string category,
+    string description,
+    bool isReadOnly)
+```
+
+The last two constructors are similar, but add an editor object:
+
+```csharp
+public AttributePropertyDescriptor(
+    string name,
+    AttributeInfo attribute,
+    string category,
+    string description,
+    bool isReadOnly,
+    object editor)
+```
+
+The "name" attribute is displayed in the default value editor for a string object, whereas the "defense" and "price" attributes appear in a <code>NumericEditor</code> value editor. In general, you can specify how you want to view an attribute's value by selecting the value editor.
+
+The result of this code sequence is that the "name", "defense", and "price" attributes are displayed in the property editor for "armorType" objects, as will be seen in the [[DOM Property Editor Programming Discussion#wiki-EmbeddedCollectionEditor_Class|EmbeddedCollectionEditor Class]] section. The sample specifies descriptors in a similar fashion to display "clubType" object attributes. The <code>BoolEditor</code> value editor is used to display the "spikes" attribute of a "clubType" object.
+
+=== Game and Orc Object Descriptors ===
+
+Property descriptors are specified for all "gameObjectType" attributes, so all are viewed in the property editor. Here is the XML Schema specification for "gameObjectType":
+
+```xml
+<xs:complexType name="gameObjectType" abstract="true">
+  <xs:attribute name="name" type="xs:ID"/>
+  <xs:attribute name="visible" type="xs:boolean" default="true" />
+  <xs:attribute name="translate" type="vector3Type" default="0 0 0"/>
+  <xs:attribute name="rotate" type="vector3Type" default="0 0 0"/>
+  <xs:attribute name="scale" type="vector3Type" default="1 1 1"/>
+</xs:complexType>
+```
+
+Several of these attributes have the type "vector3Type" of three floating point numbers. It's interesting to see how their property descriptors are set up. Here's the descriptor for the "translate" attribute:
+
+```csharp
+// NumericTupleEditor can be used for vector values.
+string xformCategory = "Transformation".Localize();
+var transEditor =
+    new NumericTupleEditor(typeof(float), new string[] { "Tx", "Ty", "Tz" });
+
+gobDescriptors.Add(
+    new AttributePropertyDescriptor(
+            "Translate".Localize(),
+            Schema.gameObjectType.translateAttribute,
+            xformCategory,
+            "Object's position".Localize(),
+            false,
+            transEditor
+            ));
+```
+
+First, the string <code>xformCategory</code> is used to specify a category for the attribute. And a <code>NumericTupleEditor</code> is used for the value editor. In the property editor, these attributes are grouped under the category "Transformation" and displayed as specified in the <code>NumericTupleEditor</code>:
+
+[[images/DomPropertyEditorTransformationAttributes.jpg]]
+
+The "translate" attribute's value editor has "Tx", "Ty", and "Tz" labels, specified in the <code>NumericTupleEditor</code> constructor.
+
+Various property editors are used for "orcType" attributes. For instance, the "goals" attribute uses <code>FlagsTypeConverter</code>:
+
+```csharp
+string chCategory = "Character attributes".Localize();
+...
+FlagsUITypeEditor goalsEditor = new FlagsUITypeEditor(Enum.GetNames(typeof(OrcGoals)));
+FlagsTypeConverter goalsConverter = new FlagsTypeConverter(Enum.GetNames(typeof(OrcGoals)));
+orcDescriptors.Add(
+    new AttributePropertyDescriptor(
+        "Goals".Localize(),
+        Schema.orcType.goalsAttribute,
+        chCategory,
+        "Goals".Localize(),
+        false,
+        goalsEditor,
+        goalsConverter
+        ));
+...
+[Flags]
+private enum OrcGoals
+{
+    WorldDomination = 1,
+    Work = 2,
+    Eat = 4,
+    Sleep = 8,
+}
+```
+
+This version of <code>AttributePropertyDescriptor</code> uses a value converter as well; both the value editor and converter use the enumeration <code>OrcGoals</code>, which specifies the range of orc goals. This value editor allows displaying multiple goals at the same time, as seen in the property editor:
+
+[[images/DomPropertyEditorCharacterAttributes.jpg]]
+
+These attributes are in the "Character attributes" category. Both the values "Eat" and "Sleep" are used for "Goals". The "orcType" attribute "emotion" uses a <code>LongEnumEditor</code> value editor, which only shows one value at a time. The values of both these attributes can be changed by clicking the [[images/DomPropertyEditorValueEditorButton.jpg]] button to display an editor. The attributes "skill" and "weight" are displayed in the <code>BoundedIntEditor</code> value editor, which uses a slider to change the value.
+
+=== EmbeddedCollectionEditor Class ===
+
+An "orcType" object can contain other objects of these types:
+
+* "armorType"
+* "clubType"
+* "orcType"
+
+This sample uses the <code>EmbeddedCollectionEditor</code> embedded property editor to add, remove, and edit items in these collections of armor, weapons, and children orcs.
+
+After it is created, an <code>EmbeddedCollectionEditor</code> object must be configured by setting the following properties to methods to insert, remove, and move items in the collection:
+
+```csharp
+/// <summary>
+/// Gets or sets a delegate to retrieve the ItemInserters based on the current context</summary>
+public Func<PropertyEditorControlContext, IEnumerable<ItemInserter>> GetItemInsertersFunc { get; set; }
+
+/// <summary>
+/// Gets or sets a delegate to remove selected child items</summary>
+public Action<PropertyEditorControlContext, object> RemoveItemFunc { get; set; }
+
+/// <summary>
+/// Gets or sets a delegate to move selected child items</summary>
+public Action<PropertyEditorControlContext, object, int> MoveItemFunc { get; set; }
+```
+
+For example, here's the delegate used for removing items:
+
+```csharp
+var collectionEditor = new EmbeddedCollectionEditor();
+...
+collectionEditor.RemoveItemFunc = (context, item) =>
+    {
+        var list = context.GetValue() as IList<DomNode>;
+        if (list != null)
+            list.Remove(item.Cast<DomNode>());
+    };
+```
+
+All these delegates first cast the collection, obtained from <code>context.GetValue()</code> as an <code>IList<DomNode></code>. If the cast works, it removes the selected item from this list.
+
+After setting up the <code>EmbeddedCollectionEditor</code>, the sample uses it as the value editor for the "orcType" attributes that represent collections:
+
+```csharp
+string weaponCategory = "Weapons and Defense".Localize();
+orcDescriptors.Add(
+    new ChildPropertyDescriptor(
+        "Armor".Localize(),
+        Schema.orcType.armorChild,
+        weaponCategory,
+        "Armors".Localize(),
+        false,
+        collectionEditor
+        ));
+
+orcDescriptors.Add(
+new ChildPropertyDescriptor(
+        "Club".Localize(),
+        Schema.orcType.clubChild,
+        weaponCategory,
+        "Club".Localize(),
+        false,
+        collectionEditor
+        ));
+
+orcDescriptors.Add(
+new ChildPropertyDescriptor(
+        "Orcs".Localize(),
+        Schema.orcType.orcChild,
+        "Children".Localize(),
+        "Orc children".Localize(),
+        false,
+        collectionEditor
+        ));
+```
+
+Note that the <code>ChildPropertyDescriptor</code> is used here, instead of <code>AttributePropertyDescriptor</code>:
+
+```csharp
+public ChildPropertyDescriptor(
+    string name,
+    ChildInfo childInfo,
+    string category,
+    string description,
+    bool isReadOnly,
+    object editor)
+```
+
+The main difference between the descriptors is the addition of the <code>ChildInfo</code> parameter. The values used for this parameter are from the <code>ChildInfo</code> fields in the <code>orcType</code> subclass of <code>Schema</code>:
+
+```csharp
+public static ChildInfo clubChild;
+public static ChildInfo armorChild;
+public static ChildInfo orcChild;
+```
+
+Here's what the "Weapons and Defense" category containing the "armorType" and "clubType" attributes looks like in the <code>EmbeddedCollectionEditor</code>, embedded in the property editor:
+
+[[images/DomPropertyEditorWeaponsAndDefenseAttributes.jpg]]
+
+Note the buttons for "Armor": [[images/EmbeddedCollectionEditorAddButton.jpg]] to add armor items, [[images/EmbeddedCollectionEditorRemoveButton.jpg]] to remove selected armor, and [[images/EmbeddedCollectionEditorMoveUpButton.jpg]] or [[images/EmbeddedCollectionEditorMoveDownButton.jpg]] for moving selected armor items up or down. Clicking one of these buttons invokes the appropriate delegate specified previously for the <code>EmbeddedCollectionEditor</code>.
+
+Similarly, the "Children" category contains an <code>EmbeddedCollectionEditor</code> for managing the collection of orc children. Each child is an "orcType" object, so it contains an <code>EmbeddedCollectionEditor</code> for its own "Weapons and Defense" and "Children" categories, and so on:
+
+[[images/DomPropertyEditorChildrenAttributes_RAW.jpg]]
+
+Finally, notice that the "orcType" object shown above contains a variety of value editors and value converters appropriate for the type of data, such as:
+
+* <code>ColorPickerEditor</code> and <code>IntColorConverter</code> for "skinColor".
+* <code>FileUriEditor</code> for "textureFile".
+* <code>NumericMatrixEditor</code> for "textureTransform", a matrix of 9 <code>float</code> values.
+* <code>ArrayEditor</code> for "textureArray".
+* <code>FolderUriEditor</code> for "resourceFolder".
+
+
+
+== Topics in this section ==
+* [[Circuit Editor Programming Discussion]]
+* [[Code Editor Programming Discussion]]
+* [[Diagram Editor Programming Discussion]]
+* '''[[DOM Property Editor Programming Discussion]]'''
+* [[DOM Tree Editor Programming Discussion]]
+* [[File Explorer Programming Discussion]]
+* [[FSM Editor Programming Discussion]]
+* [[Model Viewer Programming Discussion]]
+* [[Simple DOM Editor Programming Discussion]]
+* [[Simple DOM No XML Editor Programming Discussion]]
+* [[State Chart Editor Programming Discussion]]
+* [[Target Manager Programming Discussion]]
+* [[Timeline Editor Programming Discussion]]
+* [[Tree List Editor Programming Discussion]]
+* [[Using Dom Programming Discussion]]
+* [[WinForms and WPF Apps Programming Discussion]]
