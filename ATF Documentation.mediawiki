@@ -27,7 +27,7 @@ These downloadable documents cover more focused topics. They are also available 
 | 14May13 
 | A presentation that provides an introduction to Authoring Tools Framework 
 |-
-| <a href="files/ATF_DOM-Programmer_Guide.pdf">ATF Programmer’s Guide: Document Object Model (DOM)</a> 
+| <a href="files/ATF_DOM-Programmer_Guide.pdf">ATF Programmerï¿½s Guide: Document Object Model (DOM)</a> 
 | 3.7 
 | 28Jan14 
 | A comprehensive guide to the ATF Document Object Model (DOM) 
