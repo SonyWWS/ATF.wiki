@@ -1,4 +1,4 @@
-[[[[images/view_in_jp.gif]]|ATF Tree List Editor Sample_j]] 
+[[images/view_in_jp.gif]][[ATF Tree List Editor Sample_j|View in Japanese]] 
 == Description ==
 
 TreeListEditor is a sample editor that shows how to use various tree lists.

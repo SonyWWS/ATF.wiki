@@ -1,4 +1,4 @@
-[[[[images/view_in_jp.gif]]|ATF FSM Editor Sample_j]]
+[[images/view_in_jp.gif]][[ATF FSM Editor Sample_j|View in Japanese]]
 == ''Description'' ==
 
 FsmEditor is a sample editor for Finite State Machines (FSM's). It uses an XML Schema to define the data file format, reads and writes XML FSM files, and allows them to be edited using a graphical representation of states and transitions. It uses the AdaptableControl to display and edit the FSM. Multiple documents can be edited simultaneously. Many ATF Editor components are used to implement standard editing commands. FsmEditor uses the PrototypeLister component to allow the user to create a custom clipboard of FSM fragments that can be inserted into documents. Annotations, which are post it-like comments on the document canvas, can be added.

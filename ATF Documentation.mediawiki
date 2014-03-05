@@ -1,11 +1,11 @@
-[[[[images/view_in_jp.gif]]|ATF Documentation_j]]
+[[images/view_in_jp.gif]][[ATF Documentation_j|View in Japanese]]
 
 [[images/NoteIcon.bmp]] '''New''': 
 Documents are updated for ATF 3.7.
 
 ----
 == Wiki-based ==
-[[Getting Started with ATF]] gives a high-level overview and downloading instructions.
+[[ATF Getting Started]] gives a high-level overview and downloading instructions.
 [[ATF Programmer's Guide]] is the index to our comprehensive wiki-based documentation.
 
 == Downloadable ==

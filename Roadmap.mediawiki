@@ -1,4 +1,4 @@
-[[[[images/view_in_jp.gif]]|Roadmap_j]]
+[[images/view_in_jp.gif]][[Roadmap_j|View in Japanese]]
 == Roadmap ==
 
 '''ATF 3.7''' was released on January 30, 2014. ([[Release notes|WWSSDKATF:/2014/01/30/Authoring Tools Framework 3.7 RELEASED]].)
@@ -23,8 +23,8 @@
 ** Circuit Group editing has been improved &ndash; elements can be dragged   in and out of the group in-place, when the group is expanded.
 ** Circuit Templates allow circuits to be referenced, reused, and updated, within a document. References to circuit templates in external  documents will be implemented shortly after this release.
 ** All core implementations have been moved from sample code to the Framework, so that clients don’t have to copy and paste code.
-* Open Sound Control support, with Guerrilla Games. OSC allows game designers to create custom GUIs and macros on the iPad and to use the iPad to edit properties of objects on the PC. See [[here|http://wiki.ship.scea.com/confluence/download/attachments/166364787/OSC_DEMO4_barenonder.mp4]] for a 6 minute video made by Anton Woldhek, a senior sound designer at Guerrilla. See [[here|http://wiki.ship.scea.com/confluence/display/WWSSDKATF/Open+Sound+Control]] for details and instructions.
-* ModelViewer is a new sample app that has been added, for viewing ATGI, Collada, and OBJ formatted models. It uses OpenGL and replaces the Level Editor sample app, which has been removed. We have removed the ATF 3 Level Editor and the Legacy Level Editor projects since they      have evolved into a [[new LevelEditor project|http://wiki.ship.scea.com/confluence/display/WWSSDKLEVELEDITOR/LevelEditor]] in the WWS SDK.
+* Open Sound Control support, with Guerrilla Games. OSC allows game designers to create custom GUIs and macros on the iPad and to use the iPad to edit properties of objects on the PC. See [[here|http://wiki.ship.scea.com/confluence/download/attachments/166364787/OSC_DEMO4_barenonder.mp4]] for a 6 minute video made by Anton Woldhek, a senior sound designer at Guerrilla. See [[Open Sound Control]] for details and instructions.
+* ModelViewer is a new sample app that has been added, for viewing ATGI, Collada, and OBJ formatted models. It uses OpenGL and replaces the Level Editor sample app, which has been removed. We have removed the ATF 3 Level Editor and the Legacy Level Editor projects since they have evolved into a Level Editor in the WWS SDK.
 
 '''ATF 3.4''' was released on July 30, 2012
 * Circuit Editor groups have received months of work, in a joint project with Santa Monica Studios.

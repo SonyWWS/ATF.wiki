@@ -1,4 +1,4 @@
-[[[[images/view_in_jp.gif]]|ATF Technology and Sample App Matrix_j]]
+[[images/view_in_jp.gif]][[ATF Technology and Sample App Matrix_j|View in Japanese]]
 
 |-
 | Tech \ Sample 

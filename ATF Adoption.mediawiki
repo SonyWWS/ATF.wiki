@@ -1,4 +1,4 @@
-[[[[images/view_in_jp.gif]]|ATF Adoption_j]]
+[[images/view_in_jp.gif]][[ATF Adoption_j|View in Japanese]]
 
 These teams, and possibly others not listed, are currently using or have used ATF. [[images/RedStarIcon.jpg]] indicates ATF 3 and [[images/GreenStarIcon.jpg]] indicates ATF 2. Also, see our [[gallery of screenshots|ATF Gallery]].
 
@@ -18,6 +18,7 @@ These teams, and possibly others not listed, are currently using or have used AT
 | [[images/RedStarIcon.jpg]] 
 | Santa Monica Studios 
 | animation blending tool named Creature Editor and Metrics viewer 
+| [[images/RedStarIcon.jpg]] [[images/GreenStarIcon.jpg]] | HumaNature Studios | Conversation Tool for creating dialog trees and game play triggers, SLED, StateMachine Editor, and LAMS (localization tool) | 
 |-
 | [[images/GreenStarIcon.jpg]] 
 | Bend Game Studio 

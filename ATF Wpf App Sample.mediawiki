@@ -1,4 +1,4 @@
-[[[[images/view_in_jp.gif]]|ATF Wpf App Sample_j]]
+[[images/view_in_jp.gif]][[ATF Wpf App Sample_j|View in Japanese]]
 == Description ==
 
 WpfApp is a a basic WPF sample application. It illustrates how to compose a WPF application with ATF components using MEF. It is a starting point for an application, such as an editor, though WpfApp does not offer any editing capabilities.

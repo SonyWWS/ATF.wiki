@@ -1,4 +1,4 @@
-[[[[images/view_in_jp.gif]]|ATF File Explorer Sample_j]]
+[[images/view_in_jp.gif]][[ATF File Explorer Sample_j|View in Japanese]]
 
 == Description ==
 

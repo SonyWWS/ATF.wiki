@@ -1,4 +1,4 @@
-[[[[images/view_in_jp.gif]]|ATF Simple DOM Editor Sample_j]]
+[[images/view_in_jp.gif]][[ATF Simple DOM Editor Sample_j|View in Japanese]]
 == ''Description'' ==
 
 SimpleDomEditor is a sample editor that demonstrates the use of the DOM (Document Object Model). SimpleDomEditor operates on event sequence files, '''.xml or '''.esq files, that contain a sequence of events. The events can contain resources: animations or geometries. Each event sequence file displays in a ListView control, which shows all events and resources that can be selected and edited, as well as the properties on the selected items to be edited. The editor can load multiple event sequence files. The Resources editor tracks the last selected event and displays its resources in another ListView control.
