@@ -1,11 +1,8 @@
 This glossary defines ATF technical terms and utilities.
 
-[#A] [#B] [#C] [#D] [#E] [#F] [#G] [#H] [#I] [#J] [#K] [#L] [#M] [#N] [#O] [#P] [#Q] [#R] [#S] [#T] [#U] [#V] [#W] [#X] [#Y] [#Z]
+[[ATF Glossary#wiki-A|A]] [[ATF Glossary#wiki-B|B]] [[ATF Glossary#wiki-C#C]_[[C#wiki-D|D]] [D]] [[ATF Glossary#wiki-E|E]] [[ATF Glossary#wiki-F|F]] [[ATF Glossary#wiki-G|G]] [[ATF Glossary#wiki-H|H]] [[ATF Glossary#wiki-I|I]] [[ATF Glossary#wiki-J|J]] [[ATF Glossary#wiki-K|K]] [[ATF Glossary#wiki-L|L]] [[ATF Glossary#wiki-M|M]] [[ATF Glossary#wiki-N|N]] [[ATF Glossary#wiki-O|O]] [[ATF Glossary#wiki-P|P]] [[ATF Glossary#wiki-Q|Q]] [[ATF Glossary#wiki-R|R]] [[ATF Glossary#wiki-S|S]] [[ATF Glossary#wiki-T|T]] [[ATF Glossary#wiki-U|U]] [[ATF Glossary#wiki-V|V]] [[ATF Glossary#wiki-W|W]] [[ATF Glossary#wiki-X|X]] [[ATF Glossary#wiki-Y|Y]] [[ATF Glossary#wiki-Z|Z]]
 
-
-h2.
-
-*A*
+== A ==
 
 ===== adaptable control =====
 
@@ -53,7 +50,7 @@ Sony intermediate file format (<code>.atgi</code> extension) for exchanging digi
 
 ===== attribute (DOM) =====
 
-Information describing a type. For example, a type that defines graphical objects could have ìxî and ìyî attributes to specify a coordinate location on a canvas.
+Information describing a type. For example, a type that defines graphical objects could have ‚Äúx‚Äù and ‚Äúy‚Äù attributes to specify a coordinate location on a canvas.
 
 ===== attribute (MEF) =====
 
@@ -64,9 +61,7 @@ A C# decorator for programming entities. In MEF, a class or item can be decorate
 Component that provides facilities to run automated scripts. See ''ScriptingService''.
 
 
-h2.
-
-*B*
+== B ==
 
 ===== BasicPythonService =====
 
@@ -81,9 +76,7 @@ Apple Company implementation of Multicast Domain Name System (mDNS) for zero-con
 Any process that initializes Bonjour and has a name.
 
 
-h2.
-
-*C*
+== C ==
 
 ===== catalog (MEF) =====
 
@@ -165,8 +158,7 @@ Client class that implements the <code>IControlHostClient</code> interface for a
 
 Component in the application shell framework that implements <code>IControlHostService</code> and is responsible for exposing client controls in the application's main form. See ''application shell framework''.
 
-h2.
-{'''}D'''
+== D ==
 
 ===== data model =====
 
@@ -214,7 +206,7 @@ A MEF component you can use to visualize the contents of a DOM node tree. See ''
 
 ===== DOM extension (DOM) =====
 
-A class that extends or adapts a <code>DomNode</code>ís data type to another type. If you adapt a <code>DomNode</code> to a DOM extension, the <code>DomNode</code> is dynamically cast to the DOM extension classís type. An extension can also listen to events on Dom nodes. See ''DOM adapter''.
+A class that extends or adapts a <code>DomNode</code>‚Äôs data type to another type. If you adapt a <code>DomNode</code> to a DOM extension, the <code>DomNode</code> is dynamically cast to the DOM extension class‚Äôs type. An extension can also listen to events on Dom nodes. See ''DOM adapter''.
 
 ===== DomGen (DOM) =====
 
@@ -245,8 +237,7 @@ Metadata class representing the type of a <code>DomNode</code>. See ''DomNode'' 
 Component that records DOM events on the active context and displays them in a list in a window.
 
 
-h2.
-{'''}E'''
+== E ==
 
 ===== edge (graph) =====
 
@@ -260,8 +251,7 @@ A way of representing entities and the relationships between them. For example, 
 
 An attribute indicating that a component is making a class, property, or some item available to other components. See ''import''.
 
-h2.
-{'''}G'''
+== G ==
 
 ===== ghost (timeline) =====
 
@@ -288,8 +278,7 @@ Group of clients subscribing to receive Bonjour messages. Same as ''channel'' or
 Container for zero or more tracks in a timeline. See ''timeline'' and ''track''.
 
 
-h2.
-{'''}H'''
+== H ==
 
 ===== hit =====
 
@@ -300,8 +289,7 @@ A result of a picking operation to click on some object. See ''pick''.
 Encapsulated results of a hit from a picking operation to click on some object. See ''hit'' and ''pick''.
 
 
-h2.
-{'''}I'''
+== I ==
 
 ===== ID attribute (DOM) =====
 
@@ -324,24 +312,21 @@ ATF framework that works with object instances that can be edited, that is, copi
 An event of zero or greater time duration on a single track in a timeline. See ''event'', ''timeline'', and ''track''.
 
 
-h2.
-{'''}K'''
+== K ==
 
 ===== key (timeline) =====
 
 An event of zero-length time duration on a single track in a timeline. See ''event'', ''timeline'', and ''track''.
 
 
-h2.
-{'''}L'''
+== L ==
 
 ===== LiveConnectService =====
 
 Component to initialize and simplify using Bonjour to enable automatic discovery of devices and services on a local network and communicate between them.
 
 
-h2.
-{'''}M'''
+== M ==
 
 ===== Managed Extensibility Framework (MEF) =====
 
@@ -376,8 +361,7 @@ Data describing other data. In the ATF DOM, metadata classes provide information
 Zero configuration host name resolution service, used by Bonjour. For more information, see the Wikipedia article [[Multicast DNS|http://en.wikipedia.org/wiki/Multicast''DNS]]. See _Bonjour''.
 
 
-h2.
-{'''}N'''
+== N ==
 
 ===== node =====
 
@@ -388,8 +372,7 @@ A data point (DomNode) in a tree of application data. An item to be connected in
 Unit-testing framework for all .NET languages. For more information, see the [[NUnit site|http://www.nunit.org]]. 
 
 
-h2.
-{'''}O'''
+== O ==
 
 ===== Open Sound Control (OSC) =====
 
@@ -412,8 +395,7 @@ Any application that receives OSC packets.
 Component that handles OSC messages by getting and setting properties on C# objects.
 
 
-h2.
-{'''}P'''
+== P ==
 
 ===== palette =====
 
@@ -421,7 +403,7 @@ Container for items that can be dragged and dropped onto an application, typical
 
 ===== part creation policy (MEF) =====
 
-An attribute indicating how a component is used by its importers. A component may be "Shared", one copy for all importers; "NonShared", one copy for each importer; or "Any", either ìSharedî or ìNonSharedî.
+An attribute indicating how a component is used by its importers. A component may be "Shared", one copy for all importers; "NonShared", one copy for each importer; or "Any", either ‚ÄúShared‚Äù or ‚ÄúNonShared‚Äù.
 
 ===== persistence =====
 
@@ -464,8 +446,7 @@ A collection of items that can be copied as a named prototype and then be copied
 Component that provides a dockable command console for entering Python statements. See ''BasicPythonService''.
 
 
-h2.
-{'''}R'''
+== R ==
 
 ===== reference =====
 
@@ -479,8 +460,7 @@ Add a command to the user interface that can be executed from a menu item or too
 
 A limitation on data type values that validators in the DOM can automatically check. Restrictions can be defined in the type definition. See ''validator''.
 
-h2.
-{'''}S'''
+== S ==
 
 ===== schema (DOM) =====
 
@@ -530,8 +510,7 @@ Binding a group to a callback that processes messages to that group. See ''Bonjo
 
 Selection inside another selection. For instance, a selected attribute of a selected item, as might be highlighted in a property editor.
 
-h2.
-{'''}T'''
+== T ==
 
 ===== template =====
 
@@ -561,15 +540,13 @@ A file containing type definitions for a data model. See ''data model'', ''type 
 
 See ''schema type loader''.
 
-h2.
-{'''}U'''
+== U ==
 
 ===== UITypeEditor =====
 
 Commonly used base class in <code>System.Drawing.Design</code> for a value editor with a value editing control that drops down a control or displays a modal dialog. See ''value editor'', ''value editing control''.
 
-h2.
-{'''}V'''
+== V ==
 
 ===== validator (DOM) =====
 
@@ -587,8 +564,7 @@ Control class displaying a property value that interacts with a user to change t
 
 Class associated with a property to edit its value, typically associated with one or more value editing controls. May derive from <code>UITypeEditor</code>. See ''value editing control''.
 
-h2.
-{'''}W'''
+== W ==
 
 ===== Windows Forms (WinForms) =====
 
@@ -606,8 +582,7 @@ The graphical subsystem for rendering user interfaces in Microsoft Windows-based
 
 A connection between pins in a circuit graph. See ''connection'', ''circuit''.
 
-h2.
-{'''}X'''
+== X ==
 
 ===== XML Schema Definition Language (XSD), XML Schema =====
 
@@ -616,4 +591,3 @@ An XML-based language for specifying the structure of an XML document. In the AT
 ===== XmlSchemaTypeLoader =====
 
 ATF DOM class that does much of the work of loading and managing an XML schema. See ''schema type loader''.
-
