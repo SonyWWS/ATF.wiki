@@ -1,6 +1,21 @@
 [[images/view_in_jp.gif]][[ATF Technology and Sample App Matrix_j|View in Japanese]]
 
-|| Tech/Sample || [[ATF Circuit Editor Sample|Circuit Editor]] || [[ATF Code Editor Sample|Code Editor]] || [[ATF Diagram Editor Sample|Diagram Editor*]] || [[ATF DOM Tree Editor Sample|DOM Tree Editor]] || [[ATF File Explorer Sample|File Explorer]] || [[ATF Model Viewer Sample|ModelViewer]] || [[ATF DOM Property Editor Sample|DOM Property Editor]] || [[ATF Simple DOM Editor Sample|Simple DOM Editor]] || [[ATF Simple DOM No XML Editor Sample|Simple DOM No XML]] || [[ATF Target Manager Sample|Target Manager]] || [[ATF Timeline Editor Sample|Timeline Editor]] || [[ATF Tree List Editor Sample|Tree List Editor]] || [[ATF Using Dom Sample|Using Dom]] || [[ATF Wpf App Sample|Wpf App]] ||
+{|
+! style="text-align:left;"| Tech/Sample
+! [[Circuit Editor|ATF Circuit Editor Sample]] 
+! [[Code Editor|ATF Code Editor Sample]] 
+! [[Diagram Editor*|ATF Diagram Editor Sample]] 
+! [[DOM Tree Editor|ATF DOM Tree Editor Sample]] 
+! [[File Explorer|ATF File Explorer Sample]] 
+! [[ModelViewer|ATF Model Viewer Sample]] 
+! [[DOM Property Editor|ATF DOM Property Editor Sample]] 
+! [[Simple DOM Editor|ATF Simple DOM Editor Sample]] 
+! [[Simple DOM No XML|ATF Simple DOM No XML Editor Sample]] 
+! [[Target Manager|ATF Target Manager Sample]] 
+! [[Timeline Editor|ATF Timeline Editor Sample]] 
+! [[Tree List Editor|ATF Tree List Editor Sample]] 
+! [[Using Dom|ATF Using Dom Sample]] 
+! [[Wpf App|ATF Wpf App Sample]]
 |-
 | MEF (Managed Extensibility Framework) 
 | [[images/GreenCheckmarkIcon.jpg]] 
@@ -306,8 +321,8 @@
 |  
 | 
 |-
-| [[WWSSDKATF:/2012/02/21/Live Connect
-|Live Connect]] 
+| [[Live Connect
+|WWSSDKATF:/2012/02/21/Live Connect]] 
 | 
 |  
 |  
@@ -373,4 +388,4 @@
 | 
 |}
 
-\* Note that [[ATF Diagram Editor Sample|Diagram Editor]] contains most of [[ATF Circuit Editor Sample|Circuit Editor]], [[ATF FSM Editor Sample|FSM Editor]], and [[ATF State Chart Editor Sample|Statechart Editor]], so the latter two are not listed. [[ATF Win Forms App Sample|Win Forms App]] is not listed either, because it is a basic WinForms application, which is illustrated by all the other samples except [[ATF Using Dom Sample|Using Dom]].
+*Note that [[Diagram Editor|ATF Diagram Editor Sample]] contains most of [[Circuit Editor|ATF Circuit Editor Sample]], [[FSM Editor|ATF FSM Editor Sample]], and [[Statechart Editor|ATF State Chart Editor Sample]], so the latter two are not listed. [[Win Forms App|ATF Win Forms App Sample]] is not listed either, because it is a basic WinForms application, which is illustrated by all the other samples, except [[Using Dom|ATF Using Dom Sample]].
