@@ -1,6 +1,6 @@
 This glossary defines ATF technical terms and utilities.
 
-[[ATF Glossary#wiki-A|A]] [[ATF Glossary#wiki-B|B]] [[ATF Glossary#wiki-C#C]_[[C#wiki-D|D]] [D]] [[ATF Glossary#wiki-E|E]] [[ATF Glossary#wiki-F|F]] [[ATF Glossary#wiki-G|G]] [[ATF Glossary#wiki-H|H]] [[ATF Glossary#wiki-I|I]] [[ATF Glossary#wiki-J|J]] [[ATF Glossary#wiki-K|K]] [[ATF Glossary#wiki-L|L]] [[ATF Glossary#wiki-M|M]] [[ATF Glossary#wiki-N|N]] [[ATF Glossary#wiki-O|O]] [[ATF Glossary#wiki-P|P]] [[ATF Glossary#wiki-Q|Q]] [[ATF Glossary#wiki-R|R]] [[ATF Glossary#wiki-S|S]] [[ATF Glossary#wiki-T|T]] [[ATF Glossary#wiki-U|U]] [[ATF Glossary#wiki-V|V]] [[ATF Glossary#wiki-W|W]] [[ATF Glossary#wiki-X|X]] [[ATF Glossary#wiki-Y|Y]] [[ATF Glossary#wiki-Z|Z]]
+[[ATF Glossary#wiki-A|A]] [[ATF Glossary#wiki-B|B]] [[ATF Glossary#wiki-C|C]] [[ATF Glossary#wiki-D|D]] [[ATF Glossary#wiki-E|E]] [[ATF Glossary#wiki-F|F]] [[ATF Glossary#wiki-G|G]] [[ATF Glossary#wiki-H|H]] [[ATF Glossary#wiki-I|I]] [[ATF Glossary#wiki-J|J]] [[ATF Glossary#wiki-K|K]] [[ATF Glossary#wiki-L|L]] [[ATF Glossary#wiki-M|M]] [[ATF Glossary#wiki-N|N]] [[ATF Glossary#wiki-O|O]] [[ATF Glossary#wiki-P|P]] [[ATF Glossary#wiki-Q|Q]] [[ATF Glossary#wiki-R|R]] [[ATF Glossary#wiki-S|S]] [[ATF Glossary#wiki-T|T]] [[ATF Glossary#wiki-U|U]] [[ATF Glossary#wiki-V|V]] [[ATF Glossary#wiki-W|W]] [[ATF Glossary#wiki-X|X]] [[ATF Glossary#wiki-Y|Y]] [[ATF Glossary#wiki-Z|Z]]
 
 == A ==
 
