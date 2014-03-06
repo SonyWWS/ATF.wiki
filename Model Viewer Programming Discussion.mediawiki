@@ -1,6 +1,5 @@
 __TOC__
 
-
 Games contain graphic models of game objects, such as characters and vehicles. The [[ATF Model Viewer Sample]] renders 3D models of objects in ATGI and Collada format files, with <code>.atgi</code> and <code>.dae</code> extensions. The model can be rendered in variety of ways, as a wireframe, for instance.
 
 Besides rendering model data, this sample illustrates handling documents, commands, and controls in ATF. Although this application does not have its own data model or edit data, it still makes use of the ATF DOM by treating the model data as a tree of DOM nodes.
@@ -23,10 +22,7 @@ ATGI and Collada offer formats for exchanging digital assets among graphics soft
 
 Both provide XML schema defining the formats' types. Collada model files have the extension <code>.dae</code> (digital asset exchange). ATGI model files have the <code>.atgi</code> extension.
 
-For details on Collada, see the [[http://collada.org|Collada page]]. For more information about ATGI, see the [[http://wiki.ship.scea.com/confluence/display/WWSATGI/ATGI|ATGI project page]]. There is a [[http://wiki.ship.scea.com/confluence/display/WWSATGI/MayaToAtgi|MayaToAtgi SDK component]] for a Maya exporter for the ATGI file format.
-
-
-
+For details on Collada, see [http://collada.org]. 
 
 == MEF Initialization ==
 
@@ -68,7 +64,7 @@ The advantage of this latter method is that it first instantiates the components
 
 Model Viewer can view two different kinds of model data: from ATGI and from Collada. Although these two data models are different, they can both be specified in the XML Schema Definition Language (XSD), also known as XML Schemas. The data model defines a set of data types that describe the data in a model file. ATF includes two type definition files in this format, "atgi.xsd" and "collada.xsd".
 
-The ATF DOM can use XML Schemas for its data models, and many of the ATF DOM's facilities are used in the Model Viewer sample. For details, see the ''ATF Programmer’s Guide: Document Object Model (DOM)'', downloadable at [[ATF Documentation]].
+The ATF DOM can use XML Schemas for its data models, and many of the ATF DOM's facilities are used in the Model Viewer sample. For details, see the ''ATF Programmerï¿½s Guide: Document Object Model (DOM)'', downloadable at [[ATF Documentation]].
 
 
 
@@ -567,7 +563,7 @@ Here is the resulting model:
 
 [[images/seymourplaneNoTransform.jpg]]
 
-The propellor is now in the cockpit, which is very bad news for the pilot\! This group of renderable objects was not transformed properly.
+The propellor is now in the cockpit, which is very bad news for the pilot! This group of renderable objects was not transformed properly.
 
 This change to the transformation matrix is undone in <code>PostTraverse()</code>, which is called after post visiting the <code>SceneNode</code> specified by the graph path, so the original transformation matrix state is restored:
 
