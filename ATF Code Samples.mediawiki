@@ -15,23 +15,23 @@ Click each sample's link to view its documentation. Also, it may be helpful to [
 |-
 | [[ATF Code Editor Sample
 |Code Editor]] 
-| This sample is a code editor that uses the ActiproSoftare SyntaxEditor to provide an editing Control. It provides language syntax sensitive editing for plain text, C#, Lua, Squirrel, Python, XML, COLLADA and Cg files. \\ 
+| This sample is a code editor that uses the ActiproSoftare SyntaxEditor to provide an editing Control. It provides language syntax sensitive editing for plain text, C#, Lua, Squirrel, Python, XML, COLLADA and Cg files. 
 |-
 | [[ATF Diagram Editor Sample
 |Diagram Editor]] 
-| This sample editor combines the Circuit, Finite State Machine, and State Chart editors into a single application to show how multiple editors can share an application shell and editor components. Note that not all of the related features of each of the other editors are included, so if you are mainly interested in circuits, for example, please take a look at the Circuit Editor sample app. \\ 
+| This sample editor combines the Circuit, Finite State Machine, and State Chart editors into a single application to show how multiple editors can share an application shell and editor components. Note that not all of the related features of each of the other editors are included, so if you are mainly interested in circuits, for example, please take a look at the Circuit Editor sample app. 
 |-
 | [[ATF DOM Tree Editor Sample
 |DOM Tree Editor]] 
-| This sample is an editor that operates on simple User interface definition files. The UI data is hierarchical and DomTreeEditor displays is in a TreeControl. You can select and edit UI elements in the tree, and you can edit the properties on the selected elements. \\ 
+| This sample is an editor that operates on simple User interface definition files. The UI data is hierarchical and DomTreeEditor displays is in a TreeControl. You can select and edit UI elements in the tree, and you can edit the properties on the selected elements. 
 |-
 | [[ATF File Explorer Sample
 |File Explorer]] 
-| This sample shows how to build a simple Windows Explorer-like application to view the contents of your hard drive. It demonstrates ATF features including the use of MEF to put applications together and develop a file view, use of the application shell framework, use of controls such as TreeControl, use of ATF list components to list files in the selected file folder, use of the UserFeedbackService for bug reporting, and use of the VersionUpdateService for upgrading to the latest SHIP version of the application. \\ 
+| This sample shows how to build a simple Windows Explorer-like application to view the contents of your hard drive. It demonstrates ATF features including the use of MEF to put applications together and develop a file view, use of the application shell framework, use of controls such as TreeControl, use of ATF list components to list files in the selected file folder, use of the UserFeedbackService for bug reporting, and use of the VersionUpdateService for upgrading to the latest SHIP version of the application. 
 |-
 | [[ATF Fsm Editor Sample
 |Fsm Editor]] 
-| This sample is a finite state machine editor. You can drag states from a palette onto a canvas and connect the states with transitions. A list or grid property editor allows you to edit states and transitions. You can create prototypes from selected states and transitions. \\ 
+| This sample is a finite state machine editor. You can drag states from a palette onto a canvas and connect the states with transitions. A list or grid property editor allows you to edit states and transitions. You can create prototypes from selected states and transitions. 
 |-
 | [[ATF Model Viewer Sample
 |Model Viewer]] 
@@ -55,15 +55,15 @@ Click each sample's link to view its documentation. Also, it may be helpful to [
 |-
 | [[ATF Target Manager Sample
 |Target Manager]] 
-| This sample shows how to use the TargetEnumerationService to discover, add, configure and select targets, which are network endpoints, such as TCP/IP addresses, PS3 DevKits (to be added) or Vita DevKits. It demonstrates ATF features, such as using the application shell framework and target plugins. \\ 
+| This sample shows how to use the TargetEnumerationService to discover, add, configure and select targets, which are network endpoints, such as TCP/IP addresses, PS3 DevKits (to be added) or Vita DevKits. It demonstrates ATF features, such as using the application shell framework and target plugins. 
 |-
 | [[ATF Timeline Editor Sample
 |Timeline Editor]] 
-| This sample is a relatively full-featured timeline editor whose components have been used in real production tools. It shows how to use MEF to put an application together using optional components, use of the application shell framework, how to use the timeline manipulators and a manipulator architecture that allows adding or removing a TimelineControl's functionality without modifying the TimelineControl, how to use the Palette as a parts depot for timeline objects, use of the property and grid property editors, sub-document support, how to enable opening multiple documents simultaneously, and copy and paste within and between documents. \\ 
+| This sample is a relatively full-featured timeline editor whose components have been used in real production tools. It shows how to use MEF to put an application together using optional components, use of the application shell framework, how to use the timeline manipulators and a manipulator architecture that allows adding or removing a TimelineControl's functionality without modifying the TimelineControl, how to use the Palette as a parts depot for timeline objects, use of the property and grid property editors, sub-document support, how to enable opening multiple documents simultaneously, and copy and paste within and between documents. 
 |-
 | [[ATF Tree List Editor Sample
 |Tree List Editor]] 
-| This sample editor shows how to create and add entries to various kinds of Tree lists, including a hierarchical list to display selected folders' underlying folders and files. It demonstrates ATF features such as using the application shell framework, use of controls such as TreeListView and use of the SettingsService to persist list column widths. The sample shows adding and removing list items and notifying the user of these events. \\ 
+| This sample editor shows how to create and add entries to various kinds of Tree lists, including a hierarchical list to display selected folders' underlying folders and files. It demonstrates ATF features such as using the application shell framework, use of controls such as TreeListView and use of the SettingsService to persist list column widths. The sample shows adding and removing list items and notifying the user of these events. 
 |-
 | [[ATF Using Direct2D Sample
 |Using Direct2D]] 
@@ -80,3 +80,4 @@ Click each sample's link to view its documentation. Also, it may be helpful to [
 | [[ATF Wpf App Sample
 |Wpf App]] 
 | This is a basic WPF sample application. It illustrates how to compose a WPF application with ATF components using MEF. 
+|}
