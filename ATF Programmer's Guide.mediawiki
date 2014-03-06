@@ -7,11 +7,25 @@ The ''ATF Programmer's Guide'' assists programmers in writing ATF applications. 
 
 Start learning how to use ATF at [[ATF Getting Started]].
 
-[[images/LBP_PSP_2.png]]
-
 This ''Guide'' discusses the ATF Document Object Model (DOM) in the [[DOM in a Nutshell]] section. Some of the concepts discussed here, such as adaptation, apply to the DOM, and you should probably read the sections [[Adaptation in ATF]] and [[ATF Contexts]] before the DOM section. For more details on using the ATF DOM, download the ''ATF Programmer's Guide: Document Object Model (DOM)'' from [[ATF Documentation]].
 
-----
+This guide contains the following sections:
+
+* [[ATF Structure]]: Structure of ATF, guiding you to find what you need to develop specific items in ATF.
+* [[Creating an Application from an ATF Sample]]: Starting with an ATF sample, shows how to develop a new application.
+* [[MEF with ATF]]: Introduction to the Managed Extensibility Framework (MEF), and how to use existing MEF components in ATF and develop your own components.
+* [[ATF Application Basics and Services]]: Information on basic structure of an ATF-based application, for both WinForms and ATF, including discussing the Application Shell Framework.
+* [[Controls in ATF]]: How to use controls in ATF, including the {{ControlHostService}} component, and a survey of ATF custom controls and dialogs.
+* [[Commands in ATF]]: Adding custom commands for application menus, buttons, and other controls, including context menus.
+* [[Adaptation in ATF]]: How to support different kinds of data models and managed data stores, such as a DOM or other CLR objects, by converting objects to other types.
+* [[ATF Contexts]]: Using the variety of ATF contexts, which are logical views of application data presented to a user for viewing or editing.
+* [[Instancing In ATF]]: Using the Instancing Framework, which works with object instances that can be edited, that is, copied, inserted, or deleted.
+* [[Documents in ATF]]: Using components to track documents that a user is working on.
+* [[Property Editing in ATF]]: How to edit properties of application data, setting up property descriptors, value editors, editing controls, and converters, and using property editing components.
+* [[ATF Code Samples Discussions]]: Overview of ATF samples, including their programming.
+* [[ATF Glossary]]: Glossary defining ATF technical terms and utilities.
+
+[[images/LBP_PSP_2.png]]
 
 '''[[ATF Structure]]'''<br/>[[images/bluefade.png]]
 * [[ATF Frameworks]]
