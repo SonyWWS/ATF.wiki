@@ -271,7 +271,7 @@ if (cloneable != null)
     ghostCopy = cloneable.Clone() as ITimelineObject;
 ```
 
-All the timeline object interfaces derive from <code>ITimelineObject</code>, so this adaptation works. For more information about manipulators, see [WinForms Timeline Renderers, Controls, and Manipulators].
+All the timeline object interfaces derive from <code>ITimelineObject</code>, so this adaptation works. For more information about manipulators, see [[WinForms Timeline Renderers, Controls, and Manipulators]].
 
 Some of these DOM adapters also override the base <code>ToString()</code> method for ease of debugging and for tooltip support.
 
@@ -361,7 +361,7 @@ Timeline Editor's document class is <code>TimelineDocument</code>. Every timelin
 
 <code>TimelineDocument</code> is defined as a DOM adapter for the "timelineType" type, which serves as the timeline document type.
 
-A timeline requires a renderer, canvas control, and manipulators to manipulate timeline objects. For details on these ATF timeline classes, see [WinForms Timeline Renderers, Controls, and Manipulators].
+A timeline requires a renderer, canvas control, and manipulators to manipulate timeline objects. For details on these ATF timeline classes, see [[WinForms Timeline Renderers, Controls, and Manipulators]].
 
 === TimelineDocument Interfaces ===
 

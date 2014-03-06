@@ -12,13 +12,10 @@ Start learning how to use ATF at [[ATF Getting Started]].
 This ''Guide'' discusses the ATF Document Object Model (DOM) in the [[DOM in a Nutshell]] section. Some of the concepts discussed here, such as adaptation, apply to the DOM, and you should probably read the sections [[Adaptation in ATF]] and [[ATF Contexts]] before the DOM section. For more details on using the ATF DOM, download the ''ATF Programmer's Guide: Document Object Model (DOM)'' from [[ATF Documentation]].
 
 
-== Feedback ==
-
-The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd like to see included or topics you'd like more information on? Send your feedback to the Owner on [[Authoring Tools Framework]]. You can also raise issues to the entire ATF team with the [[ATF Forum|http://forums.ship.scea.com/jive/forum.jspa?forumID=844]].
-
 ----
 
 '''[[ATF Structure]]'''
+
 [[images/bluefade.png]]
 * [[ATF Frameworks]]
 * [[ATF Namespaces]]
@@ -26,6 +23,7 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[ATF Functional Areas]]
 
 '''[[Creating an Application from an ATF Sample]]'''
+
 [[images/bluefade.png]]
 * [[Choose ATF Sample to Base Application On]]
 * [[Copy ATF Sample and Run It]]
@@ -33,9 +31,10 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[Define Your Application's New Data Model]]
 * [[Modify Your Application's Existing Software]]
 * [[Add New Code and Parts to Your Application]]
-* [Build, Run, and Debug Your Application]
+* [[Build, Run, and Debug Your Application]]
 
 '''[[MEF with ATF]]'''
+
 [[images/bluefade.png]]
 * [[What is MEF|What is MEF]]
 * [[How MEF is Used in ATF]]
@@ -45,8 +44,8 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[Important ATF Components]]
 * [[Finding ATF Components]]
 
-
 '''[[ATF Application Basics and Services]]'''
+
 [[images/bluefade.png]]
 * [[WinForms Application]]
 * [[WPF Application]]
@@ -57,6 +56,7 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[Other ATF Services]]
 
 '''[[Controls in ATF]]'''
+
 [[images/bluefade.png]]
 * [[Using Controls in ATF]]
 * [[ControlInfo and ControlDef Classes]]
@@ -69,6 +69,7 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[ATF Custom Dialogs]]
 
 '''[[Commands in ATF]]'''
+
 [[images/bluefade.png]]
 * [[Using Commands in ATF]]
 * [[CommandInfo and CommandDef Classes]]
@@ -80,6 +81,7 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[Using Context Menus]]
 
 '''[[Adaptation in ATF]]'''
+
 [[images/bluefade.png]]
 * [[What is Adaptation]]
 * [[General Adaptation Interfaces]]
@@ -89,6 +91,7 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[Adapting to All Available Interfaces]]
 
 '''[[ATF Contexts]]'''
+
 [[images/bluefade.png]]
 * [[What is a Context]]
 * [[Context Registry]]
@@ -98,6 +101,7 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[Implementing a Context Interface]]
 
 '''[[DOM in a Nutshell]]'''
+
 [[images/bluefade.png]]
 * [[What is the DOM For]]
 * [[It All Starts With Data]]
@@ -111,6 +115,7 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[DOM Use in Simple DOM Editor]]
 
 '''[[Instancing In ATF]]'''
+
 [[images/bluefade.png]]
 * [[What is Instancing]]
 * [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]
@@ -119,6 +124,7 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[Implementing Instancing]]
 
 '''[[Documents in ATF]]'''
+
 [[images/bluefade.png]]
 * [[What is a Document in ATF]]
 * [[Document Registry and Services]]
@@ -126,6 +132,7 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[Implementing a Document and Its Client]]
 
 '''[[Property Editing in ATF]]'''
+
 [[images/bluefade.png]]
 * [[Using Properties in ATF]]
 * [[Selection Property Editing Context]]
@@ -137,6 +144,7 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[Implementing a Property Editor]]
 
 '''[[Graphs in ATF]]'''
+
 [[images/bluefade.png]]
 * [[What is a Graph in ATF]]
 * [[Graph Data Model]]
@@ -147,13 +155,15 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[Statechart Graph Support]]
 
 '''[[Timelines in ATF]]'''
+
 [[images/bluefade.png]]
 * [[What is a Timeline in ATF]]
 * [[Timeline Interfaces]]
-* [WinForms Timeline Renderers, Controls, and Manipulators]
+* [[WinForms Timeline Renderers, Controls, and Manipulators]]
 * [[General Timeline Classes]]
 
-'''[Development, Debugging, and Testing]'''
+'''[[Development, Debugging, and Testing]]'''
+
 [[images/bluefade.png]]
 * [[Debugging the DOM with Visual Studio]]
 * [[Visual Studio Debugger Display Attributes and Other Features]]
@@ -165,11 +175,13 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[Writing Python Scripts for ATF Applications]]
 
 '''[[Special Topics]]'''
+
 [[images/bluefade.png]]
 * [[LiveConnectService Component]]
 * [[OSC Support]]
 
 '''[[ATF Code Samples Discussions]]'''
+
 [[images/bluefade.png]]
 * [[Circuit Editor Programming Discussion]]
 * [[Code Editor Programming Discussion]]
@@ -189,3 +201,5 @@ The ''ATF Programmer's Guide'' is a work in progress. Are there ATF topics you'd
 * [[WinForms and WPF Apps Programming Discussion]]
 
 '''[[ATF Glossary]]'''
+
+[[images/bluefade.png]]

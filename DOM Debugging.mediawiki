@@ -6,7 +6,7 @@ ATF provides a variety of facilities to make it easier to debug the DOM:
 * [[Using DomExplorer]]: The <code>DomExplorer</code> component allows you to visualize the contents of a <code>DomNode</code> tree in a tree view.
 * [[Using the DomRecorder Component]]: This component records DOM events on the active context and displays them in a list in a window. This topic discusses the DOM events recorded and shows an example.
 
-These topics are a part of the section [Development, Debugging, and Testing], which describes ATF debugging in general.
+These topics are a part of the section [[Development, Debugging, and Testing]], which describes ATF debugging in general.
 
 
 

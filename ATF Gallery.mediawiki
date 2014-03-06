@@ -45,8 +45,14 @@ Also, see our [[list of adopters|ATF Adoption]].
 | [[images/Scream Tool 7.png
 |thumbnail]]  SCREAM Tool   
 | SCREAM Tool   The SCREAM Tool, developed by the SCEA TNT Audio Group, enables sound designers to create and edit sound banks, including multiple sounds and effects, for the SCREAM runtime component. 
-| [[images/AlchscreenShot_1.jpg|thumbnail]]  Alchemy   | Alchemy   Alchemy is a cinematic authoring tool used by the NBA team to develop NBA "The Life" feature. Through Alchemy they sequence the events and actions for playing back real-time rendered story scenes. | 
-| [[images/StateMachineEditor.png|thumbnail]]  StateMachine Editor  | StateMachine Editor  StateMachine was developed by the TNT GameTech Team. It is a suite of generic components designed to facilitate the construction, editing and running of hierarchical (and concurrent) state machines. These machines can be used for any of the typical state machine game uses - with game entity AI/Behavior being provided as one possible usage example. | 
+|-
+| [[images/AlchscreenShot_1.jpg
+|thumbnail]]  Alchemy   
+| Alchemy   Alchemy is a cinematic authoring tool used by the NBA team to develop NBA "The Life" feature. Through Alchemy they sequence the events and actions for playing back real-time rendered story scenes. 
+|-
+| [[images/StateMachineEditor.png
+|thumbnail]]  StateMachine Editor  
+| StateMachine Editor  StateMachine was developed by the TNT GameTech Team. It is a suite of generic components designed to facilitate the construction, editing and running of hierarchical (and concurrent) state machines. These machines can be used for any of the typical state machine game uses - with game entity AI/Behavior being provided as one possible usage example. 
 |-
 |[[images/bend_debugger_snap.jpg
 |thumbnail]]  Bend Debugger   

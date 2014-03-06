@@ -6,6 +6,6 @@ This section shows how to build an application based on an existing ATF sample, 
 * [[Define Your Application's New Data Model]]: Define the types in your application's data in a file and create a schema.
 * [[Modify Your Application's Existing Software]]: Modify the sample's existing code to work for your application.
 * [[Add New Code and Parts to Your Application]]: Add the application’s unique features, using the appropriate ATF classes and components.
-* [Build, Run, and Debug Your Application]: With all code changed and features added, finish development.
+* [[Build, Run, and Debug Your Application]]: With all code changed and features added, finish development.
 
 Download zipped source for the created application <a href="files/ATFDocsProjects.zip">here</a>.
