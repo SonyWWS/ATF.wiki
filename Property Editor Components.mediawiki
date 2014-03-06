@@ -92,7 +92,7 @@ For an example of using it, see the [[ATF DOM Tree Editor Sample]], whose curve 
 
 It creates a <code>System.Windows.Forms.ListView</code> control as its list view. It also creates a <code>ListViewAdapter</code> to adapt the <code>ListView</code> to an <code>IListView</code> interface, which enumerates objects that can be used in each row of the <code>ListView</code>.
 
-Like the [[#GridPropertyEditorComponent] and [PropertyEditor|#wiki-GridPropertyEditor|GridPropertyEditor]] components, its <code>Configure()</code> method sets up the component and can be overridden to configure the list differently, such as with a different kind of list control or adapter:
+Like the [[Property Editor Components#wiki-GridPropertyEditor|GridPropertyEditor]] and [[Property Editor Components#wiki-PropertyEditor|PropertyEditor]] components, its <code>Configure()</code> method sets up the component and can be overridden to configure the list differently, such as with a different kind of list control or adapter:
 
 ```cs
 protected virtual void Configure(

@@ -25,7 +25,7 @@ There are two types of value editors: those that derive from <code>UITypeEditor<
 
 == UITypeEditor Class ==
 
-[[System.Drawing.Design.UITypeEditor|http://msdn.microsoft.com/en-us/library/vstudio/system.drawing.design.uitypeeditor%28v=vs.100%29]] is a base class for a value editor with a value editing control that either drops down, such as a color swatch, or displays a modal dialog, such as a file selection dialog. It may also display no interactive control at all, although this option is not used in ATF. The property editor for this property typically shows either a tab [[images/ValueEditingControlTab.jpg]] or an ellipsis button [[images/EllipsisButton.jpg]] to display either  the drop down control or dialog. The illustration below, for instance, shows the <code>ColorEditor</code> drop down value editing control used in the [[ATF Timeline Editor Sample]].
+[[http://msdn.microsoft.com/en-us/library/vstudio/system.drawing.design.uitypeeditor%28v=vs.100%29|System.Drawing.Design.UITypeEditor]] is a base class for a value editor with a value editing control that either drops down, such as a color swatch, or displays a modal dialog, such as a file selection dialog. It may also display no interactive control at all, although this option is not used in ATF. The property editor for this property typically shows either a tab [[images/ValueEditingControlTab.jpg]] or an ellipsis button [[images/EllipsisButton.jpg]] to display either  the drop down control or dialog. The illustration below, for instance, shows the <code>ColorEditor</code> drop down value editing control used in the [[ATF Timeline Editor Sample]].
 
 [[images/ColorEditor.jpg]]
 
@@ -33,7 +33,7 @@ There are two types of value editors: those that derive from <code>UITypeEditor<
 
 <code>UITypeEditor</code> includes the following methods:
 
-* <code>GetEditStyle()</code>: Get the editor style used by <code>EditValue()</code>, a [[System.Drawing.Design.UITypeEditorEditStyle|http://msdn.microsoft.com/en-us/library/vstudio/system.drawing.design.uitypeeditoreditstyle%28v=vs.100%29]] indicating the displayed control's style: <code>Modal</code>, <code>DropDown</code>, or <code>None</code>.
+* <code>GetEditStyle()</code>: Get the editor style used by <code>EditValue()</code>, a [[http://msdn.microsoft.com/en-us/library/vstudio/system.drawing.design.uitypeeditoreditstyle%28v=vs.100%29|System.Drawing.Design.UITypeEditorEditStyle]] indicating the displayed control's style: <code>Modal</code>, <code>DropDown</code>, or <code>None</code>.
 * <code>EditValue()</code>: Edit the value of the specified object using an appropriate value editing control. This displays the a value editing control or modal dialog and returns the value after user selection.
 * <code>PaintValue()</code>: Paint a representation of the value of the specified object.
 

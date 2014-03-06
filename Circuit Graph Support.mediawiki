@@ -31,7 +31,7 @@ Almost all the circuit core classes are implemented as abstract classes, althoug
 
 == Atf.Gui Assembly Graph Support ==
 
-This assembly contains DOM adapter classes that represent circuit items, such as the important classes <code>Circuit</code> and <code>Group</code>. For more information on these classes, see [[#CircuitClass] and [[Circuit Graph Support#wiki-Group_Class|Group Class]].
+This assembly contains DOM adapter classes that represent circuit items, such as the important classes <code>Circuit</code> and <code>Group</code>. For more information on these classes, see [[Circuit Graph Support#wiki-Circuit_Class|Circuit Class]] and [[Circuit Graph Support#wiki-Group_Class|Group Class]]. It also contains the <code>ICircuitContainer</code> interface and various support classes. For details on this interface, see [[Circuit Graph Support#wiki-ICircuitContainer_Interface|ICircuitContainer Interface]].
 
 
 
@@ -448,7 +448,7 @@ There are several circuit renderers. Note that renderers are not used directly, 
 
 The <code>D2dCircuitRenderer</code> class renders circuit graphs. It draws graph nodes as circuit elements, and edges as wires. Elements have zero or more output pins, where wires originate, and zero or more input pins, where wires end. Input pins are on the left side of elements, output pins on the right.
 
-<code>D2dCircuitRenderer</code> derives from <code>D2dGraphRenderer</code>, which is discussed in [[General Graph Support #wiki-D2dGraphRenderer_Class|D2dGraphRenderer Class]]. <code>D2dCircuitRenderer</code> overrides <code>D2dGraphRenderer</code>'s <code>Draw()</code> methods using Direct2D (<code>D2dGraphics</code> class) to draw the circuit graph, including groups. It also overrides the <code>Pick()</code> methods. For more information about Direct2D, see [[About Direct2D|http://msdn.microsoft.com/en-us/library/dd370987%28v=vs.85%29.aspx]].
+<code>D2dCircuitRenderer</code> derives from <code>D2dGraphRenderer</code>, which is discussed in [[General Graph Support #wiki-D2dGraphRenderer_Class|D2dGraphRenderer Class]]. <code>D2dCircuitRenderer</code> overrides <code>D2dGraphRenderer</code>'s <code>Draw()</code> methods using Direct2D (<code>D2dGraphics</code> class) to draw the circuit graph, including groups. It also overrides the <code>Pick()</code> methods. For more information about Direct2D, see [[http://msdn.microsoft.com/en-us/library/dd370987%28v=vs.85%29.aspx|About Direct2D]].
 
 <code>D2dCircuitRenderer</code> requires a <code>D2dDiagramTheme</code>, a diagram rendering theme class for Direct2D rendering. For more information on this class, see [[FSM Editor Programming Discussion#wiki-Document_Client|Document Client]].
 

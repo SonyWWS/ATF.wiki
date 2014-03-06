@@ -4,7 +4,7 @@ The [[ATF State Chart Editor Sample]] shows another example of using the ATF gra
 
 ATF offers support for statecharts in its graph classes. For more details, see [[Statechart Graph Support]].
 
-Statechart concepts are described in the paper [[+Statecharts: A Visual Formalism for Complex Systems+|http://www.wisdom.weizmann.ac.il/~dharel/SCANNED.PAPERS/Statecharts.pdf]] by David Harel. For information on a statechart oriented state machine tool based on ATF, see the [[StateMachine Home Page|http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/StateMachine]].
+Statechart concepts are described in the paper [[http://www.wisdom.weizmann.ac.il/~dharel/SCANNED.PAPERS/Statecharts.pdf|+Statecharts: A Visual Formalism for Complex Systems+]] by David Harel. For information on a statechart oriented state machine tool based on ATF, see the [[http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/StateMachine|StateMachine Home Page]].
 
 == Programming Overview ==
 
@@ -131,8 +131,8 @@ The following table describes the DOM adapter for each type. Most of these DOM a
 | <code>HistoryState</code> 
 | <code>StateBase</code> 
 | <code>Type</code> 
-| A history pseudostate, which may be shallow or deep. History determines which states become active in a destination state's child state machines when the transition is taken to this destination. For a discussion of how history works in the StateMachine application built from ATF, see [[State Machine History
-|http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/State+Machine+History]]. 
+| A history pseudostate, which may be shallow or deep. History determines which states become active in a destination state's child state machines when the transition is taken to this destination. For a discussion of how history works in the StateMachine application built from ATF, see [[http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/State+Machine+History
+|State Machine History]]. 
 |-
 | prototypeFolderType 
 | <code>PrototypeFolder</code> 
@@ -178,9 +178,9 @@ The following table describes the DOM adapter for each type. Most of these DOM a
 | <code>Transition</code> 
 | <code>Reaction</code>, <code>IGraphEdge<StateBase, BoundaryRoute></code> 
 | <code>FromPosition</code>, <code>FromState</code>, <code>ToPosition</code>, <code>ToState</code> 
-| Transition from a state to a state. For details, see [[#TransitionDOMAdapter]. Also, <code>Transition</code> is similar to <code>Transition</code> in [[ATF Fsm Editor Sample]]; for details, see [Transition  DOM Adapter
-|FSM Editor Programming Discussion#wiki-Transition_DOM_Adapter
-|Transition DOM Adapter]] in [[FSM Editor Programming Discussion]]. 
+| Transition from a state to a state. For details, see [[State Chart Editor Programming Discussion#wiki-Transition_DOM_Adapter
+|Transition DOM Adapter]]. Also, <code>Transition</code> is similar to <code>Transition</code> in [[ATF Fsm Editor Sample]]; for details, see [[FSM Editor Programming Discussion#wiki-Transition__DOM_Adapter
+|Transition  DOM Adapter]] in [[FSM Editor Programming Discussion]]. 
 |-
 | N/A 
 | <code>StateBase</code> 

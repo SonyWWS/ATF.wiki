@@ -1,6 +1,6 @@
-[[[[images/CMN:Images^view_in_jp.png]]|ATF Features & Benefits_j]]
+[[ATF Features & Benefits_j|[[images/CMN:Images^view_in_jp.png]]]]
 
-Highlights of the many features and benefits of the Authoring Tools Framework are outlined below. See also the [[Technology and Samples Matrix|ATF Technology and Sample App Matrix]].
+Highlights of the many features and benefits of the Authoring Tools Framework are outlined below. See also the [[ATF Technology and Sample App Matrix|Technology and Samples Matrix]].
 {|
 ! style="text-align:left;"| '''Feature''' 
 ! '''Benefit''' 

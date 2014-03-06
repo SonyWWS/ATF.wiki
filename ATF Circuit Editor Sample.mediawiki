@@ -4,7 +4,7 @@
 CircuitEditor is a sample editor for circuits, consisting of modules with input and output pins and connections between them. It uses an XML Schema to define the data file format, reads and writes XML circuit files, and allows circuits to be edited using a graphical representation of modules and connections. It uses the AdaptableControl to display and edit the circuit. Multiple documents can be edited simultaneously. CircuitEditor uses several ATF Editor components to implement standard editing commands. CircuitEditor also demonstrates:
 * Prototyping: you can create a custom set of circuit fragments that can be inserted into documents.
 * Layering: you can assign diagram components to layers that can be turned on and off (visible and invisible).
-* [[Circuit Groups and Circuit Templates|WWSSDKATF:Circuit Group Feature]].
+* [[WWSSDKATF:Circuit Group Feature|Circuit Groups and Circuit Templates]].
 
 For details of programming this sample, see [[Circuit Editor Programming Discussion]]. For information about graph handling generally in ATF, see [[Graphs in ATF]].
 
@@ -22,7 +22,7 @@ For details of programming this sample, see [[Circuit Editor Programming Discuss
 * Use of D2dAnnotationAdapter to display annotations and edit their text on the canvas.
 * How to use the global (Windows) clipboard, so that users can copy/paste into other ATF circuit diagram editor samples.
 * Use of PropertyEditor and GridPropertyEditor components to edit properties in list and grid property controls.
-* Circuit Groups and Circuit Templates, which are described [[here|WWSSDKATF:Circuit Group Feature]].
+* Circuit Groups and Circuit Templates, which are described [[WWSSDKATF:Circuit Group Feature|here]].
 
 == ''Modules'' ==
 

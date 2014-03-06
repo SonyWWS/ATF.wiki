@@ -786,7 +786,7 @@ This method's code is very similar to <code>IEditableGraphContainer.CanMove()</c
 
 === LayeringContext and PrototypingContext Classes ===
 
-Both classes derive from classes of the same name in <code>Sce.Atf.Controls.Adaptable.Graphs</code>. These classes simply override properties in the base class to get type metadata from the <code>Schema</code> class. For details on what these base context classes do, see the sections [[Circuit Graph Support#wiki-LayeringContext_Class|LayeringContext Class]] and [[Circuit Graph Support#wiki-PrototypingContext_Class|PrototypingContext Class]] in [[Circuit Graph Support]]. For details on how prototyping works in Circuit Editor, see [[Circuit Editor Programming Discussion#wiki-Prototype_Handling|Prototype Handling]].
+Both classes derive from classes of the same name in <code>Sce.Atf.Controls.Adaptable.Graphs</code>. These classes simply override properties in the base class to get type metadata from the <code>Schema</code> class. For details on what these base context classes do, see the sections [[Circuit Editor Programming Discussion#wiki-LayeringContext_Class|Circuit_Graph_Support#LayeringContextClass]_and_[[Circuit_Graph_Support#wiki-PrototypingContext_Class|PrototypingContext_Class]]_in_[[Circuit_Graph_Support]]._For_details_on_how_prototyping_works_in_Circuit_Editor,_see_[[LayeringContext Class|Circuit Graph Support#wiki-Prototype_Handling|Prototype_Handling]] and [[Circuit Graph Support#wiki-PrototypingContext_Class|PrototypingContext Class]] in [[Circuit Graph Support]]. For details on how prototyping works in Circuit Editor, see [Prototype Handling]].
 
 === TemplatingContext Class ===
 

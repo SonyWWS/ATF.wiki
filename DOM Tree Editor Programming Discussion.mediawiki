@@ -249,7 +249,7 @@ UISchema.controlPointType.Type.Define(new ExtensionInfo<ControlPoint>());
 
 == Palette Implementation ==
 
-DOM Tree Editor creates and uses a palette with its <code>PaletteClient</code> class and palette data set up, described in [[#SchemaLoader]. Palette implementation is very similar to the [[ATF Simple DOM Editor Sample]]. For details on setting up a palette, see [Using a Palette|Simple DOM Editor Programming Discussion#wiki-Schema_Loader|Schema Loader]] in [[Simple DOM Editor Programming Discussion]].
+DOM Tree Editor creates and uses a palette with its <code>PaletteClient</code> class and palette data set up, described in [[DOM Tree Editor Programming Discussion#wiki-Schema_Loader|Schema Loader]]. Palette implementation is very similar to the [[ATF Simple DOM Editor Sample]]. For details on setting up a palette, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]] in [[Simple DOM Editor Programming Discussion]].
 
 
 == Document Handling ==

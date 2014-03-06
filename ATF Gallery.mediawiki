@@ -1,6 +1,6 @@
 [[images/view_in_jp.gif]][[ATF Gallery_j|View in Japanese]]
 
-Also, see our [[list of adopters|ATF Adoption]].
+Also, see our [[ATF Adoption|list of adopters]].
 
 {|
 ! style="text-align:left;"| Thumbnail 

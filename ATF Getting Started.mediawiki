@@ -3,7 +3,7 @@
 [[images/view_in_jp.gif]][[ATF Getting Started_j|View in Japanese]]
 
 == Introduction ==
-The Authoring Tools Framework (ATF) is a collection of C#/.NET components for building game development tools on Windows. ATF has been used as the basis for sound modeling and audio bank tools, level editors, character animation blending tools, scripting language debuggers and timeline/sequence tools. See our [[list of adopters|ATF Adoption]] and [[screenshot gallery|ATF Gallery]]. For more information about ATF:
+The Authoring Tools Framework (ATF) is a collection of C#/.NET components for building game development tools on Windows. ATF has been used as the basis for sound modeling and audio bank tools, level editors, character animation blending tools, scripting language debuggers and timeline/sequence tools. See our [[ATF Adoption|list of adopters]] and [[ATF Gallery|screenshot gallery]]. For more information about ATF:
 * Wiki-based documentation: [[ATF Programmer's Guide]].
 * PDF documentation files: [[WWSSDKATF:ATF Documentation]].
 * A description of our sample projects: [[WWSSDKATF:ATF Code Samples]].
@@ -12,14 +12,14 @@ The Authoring Tools Framework (ATF) is a collection of C#/.NET components for bu
 == Downloading ATF ==
 
 ''GitHub''
-ATF is an open source project on GitHub. The [[ATF GitHub repository|https://github.com/SonyWWS/ATF]] contains the latest public release.
+ATF is an open source project on GitHub. The [[https://github.com/SonyWWS/ATF|ATF GitHub repository]] contains the latest public release.
 
 ''ZIP file''
-For Sony employees and contractors, current and past versions are available as [[ZIP files|http://content.ship.scea.com/share/page/site/AuthoringToolsFramework_ATFSVNTrunkBuilds/documentlibrary]].
+For Sony employees and contractors, current and past versions are available as [[http://content.ship.scea.com/share/page/site/AuthoringToolsFramework_ATFSVNTrunkBuilds/documentlibrary|ZIP files]].
 
 ''Package Manager''
 For Sony employees and contractors, the Package Manager is a good way to get updates, since it can update multiple components of the WWS SDK together, taking into account dependencies.
-# Download the [[Package Manager|http://svn3.ship.scea.com/svn/wws_sdk_packages_full/wwspm.exe]]
+# Download the [[http://svn3.ship.scea.com/svn/wws_sdk_packages_full/wwspm.exe|Package Manager]]
 # Place the <code>wwspm.exe</code> file at the root of your WWS SDK folder.
 # Run the following command from your WWS SDK root folder:
 <code>> wwspm install wws_atf</code>
@@ -46,4 +46,4 @@ The ATF source is organized into a set of Visual Studio solution and project fil
 
 == Joining the ATF Community ==
 
-Ask questions, request features, and report problems on our [[GitHub issue tracker|https://github.com/SonyWWS/ATF/issues]]. Sony employees and contractors can also use the [[private forum|http://forums.ship.scea.com/jive/forum.jspa?forumID=844]].
+Ask questions, request features, and report problems on our [[https://github.com/SonyWWS/ATF/issues|GitHub issue tracker]]. Sony employees and contractors can also use the [[http://forums.ship.scea.com/jive/forum.jspa?forumID=844|private forum]].

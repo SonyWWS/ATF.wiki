@@ -1,4 +1,4 @@
-[[[[images/http://wiki.ship.scea.com/confluence/download/attachments/161288754/view_in_jp.gif]]|ATF Model Viewer Sample_j]]
+[[ATF Model Viewer Sample_j|[[images/http://wiki.ship.scea.com/confluence/download/attachments/161288754/view_in_jp.gif]]]]
 
 
 == Description ==

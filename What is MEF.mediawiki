@@ -8,11 +8,11 @@ It is not in the scope of this reference to discuss MEF in depth, however, it do
 
 You do need to know the basics of MEF to understand how ATF employs it. To learn about MEF, see the following:
 
-* For a brief overview, see [[What is MEF|http://mef.codeplex.com/wikipage?title=Overview&referringTitle=Home]] on CodePlex.
-* For a short introduction showing how to use MEF, see [[5 Minute Tutorial on Managed Extensibility Framework (MEF)|http://www.milkcarton.com/blog/2009/04/04/5+Minute+Tutorial+On+Managed+Extensibility+Framework+MEF.aspx]].
-* For more details on MEF usage, see [[MEF Programming Guide|http://mef.codeplex.com/wikipage?title=Guide]] on CodePlex.
-* For Microsoft's reference, see [[Managed Extensibility Framework|http://msdn.microsoft.com/en-us/library/dd460648]] on the MSDN Web site.
-* For the MEF API Reference, see the [[System.ComponentModel.Composition namespace|http://msdn.microsoft.com/en-us/library/system.componentmodel.composition]] on MSDN.
+* For a brief overview, see [[http://mef.codeplex.com/wikipage?title=Overview&referringTitle=Home|What is MEF]] on CodePlex.
+* For a short introduction showing how to use MEF, see [[http://www.milkcarton.com/blog/2009/04/04/5+Minute+Tutorial+On+Managed+Extensibility+Framework+MEF.aspx|5 Minute Tutorial on Managed Extensibility Framework (MEF)]].
+* For more details on MEF usage, see [[http://mef.codeplex.com/wikipage?title=Guide|MEF Programming Guide]] on CodePlex.
+* For Microsoft's reference, see [[http://msdn.microsoft.com/en-us/library/dd460648|Managed Extensibility Framework]] on the MSDN Web site.
+* For the MEF API Reference, see the [[http://msdn.microsoft.com/en-us/library/system.componentmodel.composition|System.ComponentModel.Composition namespace]] on MSDN.
 
 
 == Topics in this section ==

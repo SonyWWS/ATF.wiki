@@ -1,5 +1,3 @@
-__NOTOC__
-
 This glossary defines ATF technical terms and utilities.
 
 [[ATF Glossary#wiki-A|A]] [[ATF Glossary#wiki-B|B]] [[ATF Glossary#wiki-C|C]] [[ATF Glossary#wiki-D|D]] [[ATF Glossary#wiki-E|E]] [[ATF Glossary#wiki-F|F]] [[ATF Glossary#wiki-G|G]] [[ATF Glossary#wiki-H|H]] [[ATF Glossary#wiki-I|I]] [[ATF Glossary#wiki-J|J]] [[ATF Glossary#wiki-K|K]] [[ATF Glossary#wiki-L|L]] [[ATF Glossary#wiki-M|M]] [[ATF Glossary#wiki-N|N]] [[ATF Glossary#wiki-O|O]] [[ATF Glossary#wiki-P|P]] [[ATF Glossary#wiki-Q|Q]] [[ATF Glossary#wiki-R|R]] [[ATF Glossary#wiki-S|S]] [[ATF Glossary#wiki-T|T]] [[ATF Glossary#wiki-U|U]] [[ATF Glossary#wiki-V|V]] [[ATF Glossary#wiki-W|W]] [[ATF Glossary#wiki-X|X]] [[ATF Glossary#wiki-Y|Y]] [[ATF Glossary#wiki-Z|Z]]
@@ -52,7 +50,7 @@ Sony intermediate file format (<code>.atgi</code> extension) for exchanging digi
 
 ===== attribute (DOM) =====
 
-Information describing a type. For example, a type that defines graphical objects could have ‚Äúx‚Äù and ‚Äúy‚Äù attributes to specify a coordinate location on a canvas.
+Information describing a type. For example, a type that defines graphical objects could have ìxî and ìyî attributes to specify a coordinate location on a canvas.
 
 ===== attribute (MEF) =====
 
@@ -208,7 +206,7 @@ A MEF component you can use to visualize the contents of a DOM node tree. See ''
 
 ===== DOM extension (DOM) =====
 
-A class that extends or adapts a <code>DomNode</code>‚Äôs data type to another type. If you adapt a <code>DomNode</code> to a DOM extension, the <code>DomNode</code> is dynamically cast to the DOM extension class‚Äôs type. An extension can also listen to events on Dom nodes. See ''DOM adapter''.
+A class that extends or adapts a <code>DomNode</code>ís data type to another type. If you adapt a <code>DomNode</code> to a DOM extension, the <code>DomNode</code> is dynamically cast to the DOM extension classís type. An extension can also listen to events on Dom nodes. See ''DOM adapter''.
 
 ===== DomGen (DOM) =====
 
@@ -360,7 +358,7 @@ Data describing other data. In the ATF DOM, metadata classes provide information
 
 ===== Multicast Domain Name System (mDNS) =====
 
-Zero configuration host name resolution service, used by Bonjour. For more information, see the Wikipedia article [[Multicast DNS|http://en.wikipedia.org/wiki/Multicast''DNS]]. See _Bonjour''.
+Zero configuration host name resolution service, used by Bonjour. For more information, see the Wikipedia article [[http://en.wikipedia.org/wiki/Multicast''DNS|Multicast DNS]]. See _Bonjour''.
 
 
 == N ==
@@ -371,14 +369,14 @@ A data point (DomNode) in a tree of application data. An item to be connected in
 
 ===== NUnit =====
 
-Unit-testing framework for all .NET languages. For more information, see the [[NUnit site|http://www.nunit.org]]. 
+Unit-testing framework for all .NET languages. For more information, see the [[http://www.nunit.org|NUnit site]]. 
 
 
 == O ==
 
 ===== Open Sound Control (OSC) =====
 
-Open, transport-independent, message-based protocol developed for communication among computers, sound synthesizers, and other multimedia devices, according to its specification. For a general introduction to OSC on Wikipedia, see [[Open Sound Control|http://en.wikipedia.org/wiki/Open_Sound_Control]] and [[The Open Sound Control 1.0 Specification|http://opensoundcontrol.org/spec-1_0]].
+Open, transport-independent, message-based protocol developed for communication among computers, sound synthesizers, and other multimedia devices, according to its specification. For a general introduction to OSC on Wikipedia, see [[http://en.wikipedia.org/wiki/Open_Sound_Control|Open Sound Control]] and [[http://opensoundcontrol.org/spec-1_0|The Open Sound Control 1.0 Specification]].
 
 ===== OSC client =====
 
@@ -405,7 +403,7 @@ Container for items that can be dragged and dropped onto an application, typical
 
 ===== part creation policy (MEF) =====
 
-An attribute indicating how a component is used by its importers. A component may be "Shared", one copy for all importers; "NonShared", one copy for each importer; or "Any", either ‚ÄúShared‚Äù or ‚ÄúNonShared‚Äù.
+An attribute indicating how a component is used by its importers. A component may be "Shared", one copy for all importers; "NonShared", one copy for each importer; or "Any", either ìSharedî or ìNonSharedî.
 
 ===== persistence =====
 

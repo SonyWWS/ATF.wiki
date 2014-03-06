@@ -23,7 +23,7 @@ ATGI and Collada offer formats for exchanging digital assets among graphics soft
 
 Both provide XML schema defining the formats' types. Collada model files have the extension <code>.dae</code> (digital asset exchange). ATGI model files have the <code>.atgi</code> extension.
 
-For details on Collada, see the [[Collada page|http://collada.org]]. For more information about ATGI, see the [[ATGI project page|http://wiki.ship.scea.com/confluence/display/WWSATGI/ATGI]]. There is a [[MayaToAtgi SDK component|http://wiki.ship.scea.com/confluence/display/WWSATGI/MayaToAtgi]] for a Maya exporter for the ATGI file format.
+For details on Collada, see the [[http://collada.org|Collada page]]. For more information about ATGI, see the [[http://wiki.ship.scea.com/confluence/display/WWSATGI/ATGI|ATGI project page]]. There is a [[http://wiki.ship.scea.com/confluence/display/WWSATGI/MayaToAtgi|MayaToAtgi SDK component]] for a Maya exporter for the ATGI file format.
 
 
 

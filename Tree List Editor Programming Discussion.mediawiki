@@ -78,7 +78,7 @@ The <code>BtnClick()</code> event handler uses <code>Button.Tag</code> to determ
 
 === CommonEditor Control Host Client ===
 
-<code>CommonEditor</code> implements <code>IControlHostClient</code> very simply for the <code>UserControl</code>. Its <code>Activate()</code> method just sets the active context to the <code>TreeListViewEditor.View</code> property, which holds the <code>ITreeListView</code> associated with data displayed in the control. For more information on data handling in the tree, see [[#Editors Derived from CommonEditor] and [Tree Data Generation|#wiki-Editors_Derived_from_CommonEditor|Editors Derived from CommonEditor]].
+<code>CommonEditor</code> implements <code>IControlHostClient</code> very simply for the <code>UserControl</code>. Its <code>Activate()</code> method just sets the active context to the <code>TreeListViewEditor.View</code> property, which holds the <code>ITreeListView</code> associated with data displayed in the control. For more information on data handling in the tree, see [[Tree List Editor Programming Discussion#wiki-Editors_Derived_from_CommonEditor|Editors Derived from CommonEditor]] and [[Tree List Editor Programming Discussion#wiki-Tree_Data_Generation|Tree Data Generation]].
 
 === Editors Derived from CommonEditor ===
 
@@ -312,7 +312,7 @@ First, this method adapts the item to a <code>DataItem</code>. After copying the
 
 <code>IObservableContext</code> contains events for items being changed, added, or removed. This is required so the tree display can be refreshed after items change. These events are raised when data is modified.
 
-When the <code>TreeListViewAdapter.View</code> property is set, <code>TreeListViewAdapter</code> adapts the value of <code>View</code> to <code>IObservableContext</code> and subscribes the adapted value to these events. These events are thus handled by methods in <code>TreeListViewAdapter</code>. Also recall that <code>View</code> contains a <code>DataContainer</code> object. For details, see [[#TreeListViewAdapter View Property] and [IObservableContext Events|#wiki-TreeListViewAdapter_View_Property|TreeListViewAdapter View Property]] in particular. <code>TreeListViewAdapter</code> does the same thing for the <code>IValidationContext</code> interface.
+When the <code>TreeListViewAdapter.View</code> property is set, <code>TreeListViewAdapter</code> adapts the value of <code>View</code> to <code>IObservableContext</code> and subscribes the adapted value to these events. These events are thus handled by methods in <code>TreeListViewAdapter</code>. Also recall that <code>View</code> contains a <code>DataContainer</code> object. For details, see [[Tree List Editor Programming Discussion#wiki-TreeListViewAdapter_View_Property|TreeListViewAdapter View Property]] and [[Tree List Editor Programming Discussion#wiki-IObservableContext_Events|IObservableContext Events]] in particular. <code>TreeListViewAdapter</code> does the same thing for the <code>IValidationContext</code> interface.
 
 ===== ISelectionContext Interface =====
 
@@ -389,7 +389,7 @@ This interface provides events that validators can subscribe to and perform thei
 
 Some of the data generation and modification methods raise these events.
 
-When the <code>TreeListViewAdapter.View</code> property is set, <code>TreeListViewAdapter</code> adapts the value of <code>View</code> to <code>IValidationContext</code> and subscribes the adapted value to these events. These events are thus handled by methods in <code>TreeListViewAdapter</code>. For details, see [[#TreeListViewAdapter View Property] and [IValidationContext Events|#wiki-TreeListViewAdapter_View_Property|TreeListViewAdapter View Property]] in particular. <code>TreeListViewAdapter</code> does the same thing for the <code>IObservableContext</code> interface.
+When the <code>TreeListViewAdapter.View</code> property is set, <code>TreeListViewAdapter</code> adapts the value of <code>View</code> to <code>IValidationContext</code> and subscribes the adapted value to these events. These events are thus handled by methods in <code>TreeListViewAdapter</code>. For details, see [[Tree List Editor Programming Discussion#wiki-TreeListViewAdapter_View_Property|TreeListViewAdapter View Property]] and [[Tree List Editor Programming Discussion#wiki-IValidationContext_Events|IValidationContext Events]] in particular. <code>TreeListViewAdapter</code> does the same thing for the <code>IObservableContext</code> interface.
 
 ==== DataContainer Data Generation Methods ====
 
@@ -426,7 +426,7 @@ The <code>GenerateFlat()</code> method, for instance, has a first parameter of <
 View = new DataContainer();
 ```
 
-For details, see [[#Editors Derived from CommonEditor]. For details on the <code>View</code> property, see [TreeListViewAdapter View Property|#wiki-Editors_Derived_from_CommonEditor|Editors Derived from CommonEditor]].
+For details, see [[Tree List Editor Programming Discussion#wiki-Editors_Derived_from_CommonEditor|Editors Derived from CommonEditor]]. For details on the <code>View</code> property, see [[Tree List Editor Programming Discussion#wiki-TreeListViewAdapter_View_Property|TreeListViewAdapter View Property]].
 
 The second parameter of <code>AddHierarchical()</code> is either <code>null</code> (depending on the tree style) or the last data item selected.
 
@@ -548,7 +548,7 @@ public int Compare(TreeListView.Node x, TreeListView.Node y)
     ...
 ```
 
-The <code>TreeListView.Node.Tag</code> property gets or sets the user data attached to the node, which is a <code>DataItem</code> in this case. For details on how <code>TreeListView.Node.Tag</code> is set to a <code>DataItem</code>, see [[#ItemChanged and ItemRemoved Events] in the section [TreeListViewAdapter Class|#wiki-ItemChanged_and_ItemRemoved_Events|ItemChanged and ItemRemoved Events]].
+The <code>TreeListView.Node.Tag</code> property gets or sets the user data attached to the node, which is a <code>DataItem</code> in this case. For details on how <code>TreeListView.Node.Tag</code> is set to a <code>DataItem</code>, see [[Tree List Editor Programming Discussion#wiki-ItemChanged_and_ItemRemoved_Events|ItemChanged and ItemRemoved Events]] in the section [[Tree List Editor Programming Discussion#wiki-TreeListViewAdapter_Class|TreeListViewAdapter Class]].
 
 
 == TreeListViewAdapter Class ==

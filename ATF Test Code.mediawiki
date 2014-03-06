@@ -1,11 +1,11 @@
 __TOC__
 
-ATF provides test code for its classes and samples. For automation, these tests use <code>NUnit</code>, which is a unit-testing framework for all .NET languages. For more information, see the [[NUnit site|http://www.nunit.org]].
+ATF provides test code for its classes and samples. For automation, these tests use <code>NUnit</code>, which is a unit-testing framework for all .NET languages. For more information, see the [[http://www.nunit.org|NUnit site]].
 
 The <code>Test</code> folder in the ATF distribution contains two folders with different types of tests:
 
 * <code>FunctionalTests</code>: Tests for ATF sample applications using Python scripts and <code>NUnit</code>. For information on these, see [[ATF Test Code#wiki-Python_Functional_Tests|Python Functional Tests]].
-* <code>UnitTests</code>: Tests for ATF classes and capabilities using C# and <code>NUnit</code>. For details, see [[#C#wiki-C#_Unit_Tests|C# Unit Tests]].
+* <code>UnitTests</code>: Tests for ATF classes and capabilities using C# and <code>NUnit</code>. For details, see [[ATF Test Code#wiki-C#_Unit_Tests|C# Unit Tests]].
 
 Code for these tests resides in the Visual Studio solution <code>Everything.sln</code> in the ATF <code>Test</code> folder. This solution builds the test applications executables <code>FunctionalTests.exe</code> and <code>UnitTests.exe</code>.
 
@@ -13,7 +13,7 @@ Code for these tests resides in the Visual Studio solution <code>Everything.sln<
 
 These test applications run in a separate thread from the ATF application being tested.
 
-ATF has several classes to facilitate writing applications that test or otherwise interact with ATF-based applications by using scripts. <code>FunctionalTestBase</code> and <code>TestBase</code> contain base methods that can be used in test applications. <code>FunctionalTestBase</code> is an abstract class that <code>TestBase</code> derives from, so you would use <code>TestBase</code> in your application. For descriptions of these classes' operation, see [[#FunctionalTestBase Class] and [TestBase Class|#wiki-FunctionalTestBase_Class|FunctionalTestBase Class]].
+ATF has several classes to facilitate writing applications that test or otherwise interact with ATF-based applications by using scripts. <code>FunctionalTestBase</code> and <code>TestBase</code> contain base methods that can be used in test applications. <code>FunctionalTestBase</code> is an abstract class that <code>TestBase</code> derives from, so you would use <code>TestBase</code> in your application. For descriptions of these classes' operation, see [[ATF Test Code#wiki-FunctionalTestBase_Class|FunctionalTestBase Class]] and [[ATF Test Code#wiki-TestBase_Class|TestBase Class]].
 
 
 == FunctionalTestBase Class ==

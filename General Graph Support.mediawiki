@@ -92,7 +92,7 @@ The <code>GraphViewCommands</code> component is the command client for zoom comm
 
 === Direct2D Classes ===
 
-These classes are control adapters and renderers for Direct2D controls, such as <code>D2dAdaptableControl</code>. For more information about Direct2D, see the MSDN article [[About Direct2D|http://msdn.microsoft.com/en-us/library/dd370987%28v=vs.85%29.aspx]].
+These classes are control adapters and renderers for Direct2D controls, such as <code>D2dAdaptableControl</code>. For more information about Direct2D, see the MSDN article [[http://msdn.microsoft.com/en-us/library/dd370987%28v=vs.85%29.aspx|About Direct2D]].
 
 
 

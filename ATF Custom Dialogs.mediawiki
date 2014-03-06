@@ -38,8 +38,8 @@ For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using 
 | File Handling 
 | <code>CustomFileDialog</code> 
 | 
-| Abstract base class for a custom file dialog, which <br/><code>CustomSaveFileDialog</code> and <code>CustomOpenFileDialog</code> derive <br/>from. Uses [[System.Windows.Forms.OpenFileDialog
-|http://msdn.microsoft.com/en-us/library/system.windows.forms.openfiledialog%28v=vs.100%29]]. 
+| Abstract base class for a custom file dialog, which <br/><code>CustomSaveFileDialog</code> and <code>CustomOpenFileDialog</code> derive <br/>from. Uses [[http://msdn.microsoft.com/en-us/library/system.windows.forms.openfiledialog%28v=vs.100%29
+|System.Windows.Forms.OpenFileDialog]]. 
 |-
 | 
 | <code>CustomOpenFileDialog</code> 
@@ -69,8 +69,8 @@ For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using 
 | 
 | <code>FolderSelectDialog</code> 
 | 
-| Folder selection dialog that wraps <br/>[[System.Windows.Forms.OpenFileDialog
-|http://msdn.microsoft.com/en-us/library/System.Windows.Forms.OpenFileDialog%28v=vs.100%29]] to make it present a <br/>Vista-style dialog. 
+| Folder selection dialog that wraps <br/>[[http://msdn.microsoft.com/en-us/library/System.Windows.Forms.OpenFileDialog%28v=vs.100%29
+|System.Windows.Forms.OpenFileDialog]] to make it present a <br/>Vista-style dialog. 
 |-
 | 
 | <code>OpenFilteredFileDialog</code> 
@@ -105,8 +105,8 @@ For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using 
 | 
 | <code>ThreadSafeProgressDialog</code> 
 | 
-| Thread-safe dialog to show task progress. Uses <br/>[[System.Windows.Forms.ProgressBar
-|http://msdn.microsoft.com/en-us/library/system.windows.forms.progressbar%28v=vs.100%29]]. 
+| Thread-safe dialog to show task progress. Uses <br/>[[http://msdn.microsoft.com/en-us/library/system.windows.forms.progressbar%28v=vs.100%29
+|System.Windows.Forms.ProgressBar]]. 
 |-
 | Source Control 
 | <code>CheckInForm</code> 
@@ -121,8 +121,8 @@ For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using 
 | Special Purpose 
 | <code>ColorPicker</code> 
 | [[images/ColorPicker.jpg]] 
-| Color picker adapted from the [[Adobe Color Picker Clone
-|http://www.codeproject.com/csharp/adobe_cp_clone_part_1.asp]]. 
+| Color picker adapted from the [[http://www.codeproject.com/csharp/adobe_cp_clone_part_1.asp
+|Adobe Color Picker Clone]]. 
 |-
 | 
 | <code>ConfirmationDialog</code> 
@@ -137,8 +137,8 @@ For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using 
 | 
 | <code>FeedbackForm</code> 
 | [[images/FeedbackForm.jpg]] 
-| Form for submitting bugs to the SourceForge bug tracker. <br/> Note that each project has a unique identifier used to map to<br/> the SourceForge project (for example, "com.scea.screamtool"). <br/> This identifier can be specified with the <br/> <code>ProjectMappingAttribute</code>. For more information, see<br/> [[Bug Submittal
-|http://wiki.ship.scea.com/confluence/display/SUPPORT/Bug+Submit+and+Version+Check+services]]. Used in the <code>UserFeedbackService</code> <br/> component, which is imported by the [[ATF File Explorer Sample]]. 
+| Form for submitting bugs to the SourceForge bug tracker. <br/> Note that each project has a unique identifier used to map to<br/> the SourceForge project (for example, "com.scea.screamtool"). <br/> This identifier can be specified with the <br/> <code>ProjectMappingAttribute</code>. For more information, see<br/> [[http://wiki.ship.scea.com/confluence/display/SUPPORT/Bug+Submit+and+Version+Check+services
+|Bug Submittal]]. Used in the <code>UserFeedbackService</code> <br/> component, which is imported by the [[ATF File Explorer Sample]]. 
 |-
 | 
 | <code>GridControlShowHidePropertiesDialog</code> 

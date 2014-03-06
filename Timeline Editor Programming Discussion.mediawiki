@@ -540,7 +540,7 @@ if (hierarchical != null)
 
 ==== IPaletteClient Interface ====
 
-Timeline Editor provides a palette of timeline objects, and it implements this palette similarly to other samples. <code>IPaletteClient</code>, in particular, provides methods to get information on palette items and to convert a palette item to an instance that can be inserted into the timeline. Palette information is provided in the XML Schema, as discussed in [[#Annotation Information for Interval Objects] and [Annotation Parsing|#wiki-Annotation_Information_for_Interval_Objects|Annotation Information for Interval Objects]].
+Timeline Editor provides a palette of timeline objects, and it implements this palette similarly to other samples. <code>IPaletteClient</code>, in particular, provides methods to get information on palette items and to convert a palette item to an instance that can be inserted into the timeline. Palette information is provided in the XML Schema, as discussed in [[Timeline Editor Programming Discussion#wiki-Annotation_Information_for_Interval_Objects|Annotation Information for Interval Objects]] and [[Timeline Editor Programming Discussion#wiki-Annotation_Parsing|Annotation Parsing]].
 
 Timeline Editor also imports the <code>PaletteService</code> component to manage the palette. In its constructor, it uses the imported palette service to add items to the palette:
 
@@ -656,7 +656,7 @@ This <code>DomNode</code> can be adapted to <code>Timeline</code> and <code>Time
 
 The <code>DomNode</code> events subscribed to occur whenever any <code>DomNode</code> in the tree changes or is inserted or removed anywhere in the tree, since they are subscribed to on the root <code>DomNode</code>. The handlers for these events, in turn, call methods that raise events in <code>IObservableContext</code>.
 
-Drag events for the <code>D2dTimelineControl</code> in <code>m_timelineControl</code> allow handling dragging objects from the palette to the timeline. The insertion of these dragged items into the timeline is handled by the <code>IInstancingContext</code> interface. For details, see [[#Drag and Drop Handling] and also [IInstancingContext Interface|#wiki-Drag_and_Drop_Handling|Drag and Drop Handling]].
+Drag events for the <code>D2dTimelineControl</code> in <code>m_timelineControl</code> allow handling dragging objects from the palette to the timeline. The insertion of these dragged items into the timeline is handled by the <code>IInstancingContext</code> interface. For details, see [[Timeline Editor Programming Discussion#wiki-Drag_and_Drop_Handling|Drag and Drop Handling]] and also [[Timeline Editor Programming Discussion#wiki-IInstancingContext_Interface|IInstancingContext Interface]].
 
 === TimelineContext Interfaces ===
 

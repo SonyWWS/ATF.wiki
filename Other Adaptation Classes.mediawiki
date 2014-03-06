@@ -24,8 +24,8 @@ These classes provide a variety of adaptations. Some of these types of adaptatio
 |-
 | <code>DomNodeListAdapter<T></code> 
 | <code>IList<T></code> 
-| Wrapper that adapts a node child list to a list of <code>T</code> items. The adapted list item type <code>T</code> adapts a <code>DomNode</code> or is a <code>DomNode</code> and should implement <code>IAdaptable</code>. Examples include <code>DomNodeAdapter</code>, <code>DomNode</code>, and <code>IAdapter</code>. For more information on this class, see the [[''ATF Programmer’s Guide: Document Object Model (DOM)''
-|ATF Documentation^ATF_DOM-Programmer_Guide.pdf]]. 
+| Wrapper that adapts a node child list to a list of <code>T</code> items. The adapted list item type <code>T</code> adapts a <code>DomNode</code> or is a <code>DomNode</code> and should implement <code>IAdaptable</code>. Examples include <code>DomNodeAdapter</code>, <code>DomNode</code>, and <code>IAdapter</code>. For more information on this class, see the [[ATF Documentation^ATF_DOM-Programmer_Guide.pdf
+|''ATF Programmer’s Guide: Document Object Model (DOM)'']]. 
 |-
 | <code>ListAdapter<T, U></code> 
 | <code>CollectionAdapter<T, U></code> <br/><code>IList<U></code> 

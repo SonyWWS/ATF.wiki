@@ -1,4 +1,4 @@
-[[[[images/CMN:Images^view_in_jp.png]]|ATF Requirements & Dependencies_j]]
+[[ATF Requirements & Dependencies_j|[[images/CMN:Images^view_in_jp.png]]]]
 
 === Requirements ===
 

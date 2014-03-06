@@ -83,7 +83,7 @@ Two enumerations provide state information.
 * <code>DeepHistory</code>: The deep history pseudostate.
 * <code>Conditional</code>: A conditional pseudostate, which indicates a state with conditions to reduce the number of transitions.
 
-History determines which states become active in a destination state's child state machines when the transition is taken to this destination. For a discussion of how history works in the StateMachine application built from ATF, see [[State Machine History|http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/State+Machine+History]].
+History determines which states become active in a destination state's child state machines when the transition is taken to this destination. For a discussion of how history works in the StateMachine application built from ATF, see [[http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/State+Machine+History|State Machine History]].
 
 
 == Atf.Gui.Winforms Assembly Graph Support ==

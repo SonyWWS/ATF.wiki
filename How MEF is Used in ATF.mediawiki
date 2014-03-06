@@ -1,7 +1,7 @@
 __TOC__
 
 
-The best way to see how ATF uses MEF is to look at the [[ATF samples|ATF Code Samples]] and ATF components. This section examines code in detail to show what's required to use MEF.
+The best way to see how ATF uses MEF is to look at the [[ATF Code Samples|ATF samples]] and ATF components. This section examines code in detail to show what's required to use MEF.
 
 
 

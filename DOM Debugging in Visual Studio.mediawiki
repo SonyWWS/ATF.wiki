@@ -16,7 +16,7 @@ For the sake of completeness, the DomNode extensions (which are almost always Do
 
 There is no change to how the DomNodes store their data or raise events. These changes only add additional information in the debugger watch window.
 
-No new tool needs to be installed. The debugger (in VS2008, VS2010, and VS2012) will find the C# attributes (from System.Diagnostics) on the DomNode that indicate that the displayed names and values should be customized. This [[MSDN article|http://msdn.microsoft.com/en-us/library/ms228992.aspx]] describes these attributes.
+No new tool needs to be installed. The debugger (in VS2008, VS2010, and VS2012) will find the C# attributes (from System.Diagnostics) on the DomNode that indicate that the displayed names and values should be customized. This [[http://msdn.microsoft.com/en-us/library/ms228992.aspx|MSDN article]] describes these attributes.
 
 There are also planned improvements for the DomRecorder.
 
