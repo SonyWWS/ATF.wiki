@@ -1,3 +1,5 @@
+__NOTOC__
+
 This glossary defines ATF technical terms and utilities.
 
 [[ATF Glossary#wiki-A|A]] [[ATF Glossary#wiki-B|B]] [[ATF Glossary#wiki-C|C]] [[ATF Glossary#wiki-D|D]] [[ATF Glossary#wiki-E|E]] [[ATF Glossary#wiki-F|F]] [[ATF Glossary#wiki-G|G]] [[ATF Glossary#wiki-H|H]] [[ATF Glossary#wiki-I|I]] [[ATF Glossary#wiki-J|J]] [[ATF Glossary#wiki-K|K]] [[ATF Glossary#wiki-L|L]] [[ATF Glossary#wiki-M|M]] [[ATF Glossary#wiki-N|N]] [[ATF Glossary#wiki-O|O]] [[ATF Glossary#wiki-P|P]] [[ATF Glossary#wiki-Q|Q]] [[ATF Glossary#wiki-R|R]] [[ATF Glossary#wiki-S|S]] [[ATF Glossary#wiki-T|T]] [[ATF Glossary#wiki-U|U]] [[ATF Glossary#wiki-V|V]] [[ATF Glossary#wiki-W|W]] [[ATF Glossary#wiki-X|X]] [[ATF Glossary#wiki-Y|Y]] [[ATF Glossary#wiki-Z|Z]]
@@ -50,7 +52,7 @@ Sony intermediate file format (<code>.atgi</code> extension) for exchanging digi
 
 ===== attribute (DOM) =====
 
-Information describing a type. For example, a type that defines graphical objects could have “x” and “y” attributes to specify a coordinate location on a canvas.
+Information describing a type. For example, a type that defines graphical objects could have ï¿½xï¿½ and ï¿½yï¿½ attributes to specify a coordinate location on a canvas.
 
 ===== attribute (MEF) =====
 
@@ -206,7 +208,7 @@ A MEF component you can use to visualize the contents of a DOM node tree. See ''
 
 ===== DOM extension (DOM) =====
 
-A class that extends or adapts a <code>DomNode</code>’s data type to another type. If you adapt a <code>DomNode</code> to a DOM extension, the <code>DomNode</code> is dynamically cast to the DOM extension class’s type. An extension can also listen to events on Dom nodes. See ''DOM adapter''.
+A class that extends or adapts a <code>DomNode</code>ï¿½s data type to another type. If you adapt a <code>DomNode</code> to a DOM extension, the <code>DomNode</code> is dynamically cast to the DOM extension classï¿½s type. An extension can also listen to events on Dom nodes. See ''DOM adapter''.
 
 ===== DomGen (DOM) =====
 
@@ -403,7 +405,7 @@ Container for items that can be dragged and dropped onto an application, typical
 
 ===== part creation policy (MEF) =====
 
-An attribute indicating how a component is used by its importers. A component may be "Shared", one copy for all importers; "NonShared", one copy for each importer; or "Any", either “Shared” or “NonShared”.
+An attribute indicating how a component is used by its importers. A component may be "Shared", one copy for all importers; "NonShared", one copy for each importer; or "Any", either ï¿½Sharedï¿½ or ï¿½NonSharedï¿½.
 
 ===== persistence =====
 
