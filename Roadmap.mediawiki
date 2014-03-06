@@ -1,12 +1,12 @@
 [[images/view_in_jp.gif]][[Roadmap_j|View in Japanese]]
 == Roadmap ==
 
-'''ATF 3.7''' was released on January 30, 2014. ([[WWSSDKATF:/2014/01/30/Authoring Tools Framework 3.7 RELEASED|Release notes]].)
+'''ATF 3.7''' was released on January 30, 2014. ([[/2014/01/30/Authoring Tools Framework 3.7 RELEASED|Release notes]].)
 * Many usability and stability enhancements to Circuit Editor, particularly with circuit groups.
 * Most user interface text is now available in Japanese, especially in the Circuit Editor.
 * Added a new sample app, “DOM Property Editor”, that demonstrates the use of all the various property editing controls. This replaces the old Property Editing sample app.
 
-'''ATF 3.6''' was released July 31, 2013. ([[WWSSDKATF:/2013/07/31/Authoring Tools Framework 3.6 RELEASED|Release notes]].)
+'''ATF 3.6''' was released July 31, 2013. ([[/2013/07/31/Authoring Tools Framework 3.6 RELEASED|Release notes]].)
 * Circuit Group work with Santa Monica Studios and Guerrilla Games:
 ** Circuit pins can be made visible or not.
 ** There have been many usability improvements.
@@ -14,7 +14,7 @@
 * Timeline Editor improvements with respect to child documents
 * Recently used documents can be "pinned" so that they are not displaced by more recent documents.
 * DOM debugging improvements:
-** Visual Studio DOM debug visualizer. (See [[WWSSDKATF:/2013/06/04/DOM Debugging in Visual Studio|blog post]].)
+** Visual Studio DOM debug visualizer. (See [[/2013/06/04/DOM Debugging in Visual Studio|blog post]].)
 ** DOM Recorder improvements
 * Many memory leaks related to documents have been fixed and Controls are disposed of sooner. This helps with automated testing and opening hundreds of documents.
 
