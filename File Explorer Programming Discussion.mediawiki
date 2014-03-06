@@ -1,6 +1,5 @@
 __TOC__
 
-
 The [[ATF File Explorer Sample]] shows how to adapt controls to data. The folder view in the main window's left panel uses a <code>TreeControl</code> with a <code>TreeControlAdapter</code>, and the file panel on the right uses a <code>System.Windows.Forms.ListView</code> with a <code>ListViewAdapter</code>.
 
 The sample also shows how to use MEF to add an arbitrary number of components to specify file information to display in a <code>ListView</code>.
@@ -497,7 +496,7 @@ This sample creates the <code>IFileDataExtension</code> interface to define comp
 
 The file <code>FileDataExtension.cs</code> contains several components that export <code>IFileDataExtension</code>. These components are imported by <code>FileViewer</code>, as previously described.
 
-Note that <code>FileViewer</code> imports these components using \[[ImportMany\]], so that an arbitrary number of these components can be imported. In addition, <code>FileViewer</code> iterates through the list of imported <code>IFileDataExtension</code> providers, so that it is easy to add an additional provider.
+Note that <code>FileViewer</code> imports these components using <code>[ImportMany]</code>, so that an arbitrary number of these components can be imported. In addition, <code>FileViewer</code> iterates through the list of imported <code>IFileDataExtension</code> providers, so that it is easy to add an additional provider.
 
 All these components operate pretty much the same. For example, here's the <code>CreationTimeDataExtension</code> component that obtains the creation time:
 
