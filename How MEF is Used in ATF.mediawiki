@@ -1,9 +1,6 @@
 __TOC__
 
-
 The best way to see how ATF uses MEF is to look at the [[ATF Code Samples|ATF samples]] and ATF components. This section examines code in detail to show what's required to use MEF.
-
-
 
 == Creating a Catalog ==
 
@@ -217,13 +214,13 @@ Multiple Export attributes are sometime used, as in this example from <code>Stan
 public class StandardFileExitCommand : ICommandClient, IInitializable, IPartImportsSatisfiedNotification
 ```
 
-ATF often provides a variety of Export attributes on a class, one for each important interface that the class implements, and sometimes for whatever base classes there might be, too. The ATF designers try to anticipate how client code might use ATF components, so ATF provides more Exports than ATF's own code Imports. The attribute <code>[[Export(typeof(IInitializable))]]</code> has an additional purpose, described in [[Initializing Components]].
+ATF often provides a variety of Export attributes on a class, one for each important interface that the class implements, and sometimes for whatever base classes there might be, too. The ATF designers try to anticipate how client code might use ATF components, so ATF provides more Exports than ATF's own code Imports. The attribute <code>[Export(typeof(IInitializable))]</code> has an additional purpose, described in [[Initializing Components]].
 
-<code>[[ExportMetadata()]]</code> is not used.
+<code>[ExportMetadata()]</code> is not used.
 
 === Import ===
 
-<code>[[Import]]</code> is often used, and it only rarely specifies a type, as in the <code>EditLabelCommand</code> component:
+<code>[Import]</code> is often used, and it only rarely specifies a type, as in the <code>EditLabelCommand</code> component:
 
 ```cs
 [Import(typeof(Sce.Atf.Applications.IContextRegistry))]
@@ -243,9 +240,9 @@ For an example of getting a component from an import, see [[SettingsService Comp
 
 === ImportingConstructor ===
 
-Note that during composition, the parameter-less constructor is used by default to instantiate the component. To make the composition engine use a different constructor, mark it with the <code>[[ImportingConstructor]]</code> attribute. ATF often uses this attribute.
+Note that during composition, the parameter-less constructor is used by default to instantiate the component. To make the composition engine use a different constructor, mark it with the <code>ImportingConstructor]</code> attribute. ATF often uses this attribute.
 
-Note also that all the constructor parameters for the constructor decorated with <code>[[ImportingConstructor]]</code> are in effect decorated as <code>[[Import]]</code>.
+Note also that all the constructor parameters for the constructor decorated with <code[ImportingConstructor]</code> are in effect decorated as <code>[Import]</code>.
 
 
 
@@ -277,7 +274,7 @@ ComponentModel provides some other classes that ATF occasionally uses.
 
 === ExportProvider Class ===
 
-The <code>System.ComponentModel.Composition.Hosting.ExportProvider</code> class has methods to get exported components, when it is not convenient to use an <code>[[Import]]</code> attribute for some reason.
+The <code>System.ComponentModel.Composition.Hosting.ExportProvider</code> class has methods to get exported components, when it is not convenient to use an <code>[Import]</code> attribute for some reason.
 
 For example, the [[ATF DOM Property Editor Sample]] uses one of these methods to get references to a component in its <code>Program.cs</code> <code>Main()</code> function. Such components are often used as parameters in an importing constructor.
 
