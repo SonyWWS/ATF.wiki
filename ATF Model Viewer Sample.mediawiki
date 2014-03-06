@@ -1,4 +1,4 @@
-[[ATF Model Viewer Sample_j|[[images/http://wiki.ship.scea.com/confluence/download/attachments/161288754/view_in_jp.gif]]]]
+[[images/view_in_jp.gif]][[ATF Model Viewer Sample_j|View in Japanese]]
 
 
 == Description ==
@@ -32,9 +32,9 @@ A dialog appears with an empty canvas. You can open a model file to view it in t
 ** Open 3D Model...: Open a 3D model file.
 ** Recent Files: Submenu with recent files you can open.
 ** Exit: Exit ModelViewer.
-* Edit:
-'''* Keyboard Shortcuts: Use the '''Customize Keyboard Shortcuts* window to set up keyboard shortcuts.
-'''* Load or Save Settings: Use the '''Load and Save Settings* window to save current ModelViewer application settings or load application settings from a file.
+* Edit
+** Keyboard Shortcuts: Use the *Customize Keyboard Shortcuts* window to set up keyboard shortcuts.
+** Load or Save Settings: Use the *Load and Save Settings* window to save current ModelViewer application settings or load application settings from a file.
 ** Preferences: Set application preferences, such as command icon size.
 * View
 ** Fit: Fit the model object in the window. Keyboard shortcut: F key.
