@@ -701,7 +701,7 @@ control.ResumeLayout();
 
 The <code>DoubleClick</code> event handler displays a window when a group or master is double-clicked. It first ascertains whether the hit element is a subcircuit (master) or group.
 
-If the clicked on item is a master, a new control is created to display the content of the master. It creates an editing context in which the schema loader is specified, to enable copying and pasting to other applications. It creates a <code>ControlInfo</code> for the new control and registers it with the <code>CircuitControlRegistry</code>. For information about this component, see [[Circuit Graph Support #wiki-CircuitControlRegistry_Component|CircuitControlRegistry Component]].
+If the clicked on item is a master, a new control is created to display the content of the master. It creates an editing context in which the schema loader is specified, to enable copying and pasting to other applications. It creates a <code>ControlInfo</code> for the new control and registers it with the <code>CircuitControlRegistry</code>. For information about this component, see [[Circuit Graph Support#wiki-CircuitControlRegistry_Component|CircuitControlRegistry Component]].
 
 If the clicked on item is a group, the process is similar, but a document is not created.
 
@@ -806,7 +806,7 @@ Circuit Editor does very little itself to implement prototyping. As with many of
 
 * <code>Prototype</code>: Circuit prototype, which contains <code>Element</code>s and <code>Wire</code>s that can be copied into a circuit.
 * <code>PrototypeFolder</code>: Folder of <code>Prototype</code>s.
-* <code>PrototypingContext</code>: Editing context for prototypes in the circuit document. For a discussion of this context's base class, see [[Circuit Graph Support #wiki-PrototypingContext_Class|PrototypingContext Class]].
+* <code>PrototypingContext</code>: Editing context for prototypes in the circuit document. For a discussion of this context's base class, see [[Circuit Graph Support#wiki-PrototypingContext_Class|PrototypingContext Class]].
 
 DOM adapters, such as <code>Prototype</code>, are discussed in [[Circuit Editor Programming Discussion#wiki-DOM_Adapters|DOM Adapters]].
 
