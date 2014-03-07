@@ -23,8 +23,6 @@ These specialized circuit items are:
 
 The circuit graph classes are all in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace. The classes are split between two assemblies, just as for general graph support. Both assemblies have a "Circuit" folder containing circuit graph classes, but there are also some circuit classes outside that folder.
 
-
-
 Almost all the circuit core classes are implemented as abstract classes, although their functions are fully implemented in the class. Clients can override a class and fill in the application-specific metadata for DOM attributes and child node types, typically using the classes in a <code>Schema</code> class created by DomGen. The next step is to register these derived class as DOM node extensions, typically in the schema loader class <code>SchemaLoader</code>.
 
 <code>Element</code>, <code>Wire</code>, <code>Circuit</code>, and <code>Group</code> are the building block classes for circuit infrastructure in the circuit graph framework. They are all DOM adapters to bridge application code and data to the ATF circuit model.
@@ -32,8 +30,6 @@ Almost all the circuit core classes are implemented as abstract classes, althoug
 == Atf.Gui Assembly Graph Support ==
 
 This assembly contains DOM adapter classes that represent circuit items, such as the important classes <code>Circuit</code> and <code>Group</code>. For more information on these classes, see [[Circuit Graph Support#wiki-Circuit_Class|Circuit Class]] and [[Circuit Graph Support#wiki-Group_Class|Group Class]]. It also contains the <code>ICircuitContainer</code> interface and various support classes. For details on this interface, see [[Circuit Graph Support#wiki-ICircuitContainer_Interface|ICircuitContainer Interface]].
-
-
 
 === Circuit DOM Adapters ===
 
@@ -47,7 +43,7 @@ This table lists each DOM adapter, its derived class (if not from <code>DomNodeA
 
 {|
 ! style="text-align:left;"| DOM adapter 
-! Derives from <br/>(if not <code>DomNodeAdapter</code>) 
+! Derives from <br/>(if not <code>DomNodeAdapter</code>)
 ! Implements 
 ! Description 
 |-
@@ -59,14 +55,12 @@ This table lists each DOM adapter, its derived class (if not from <code>DomNodeA
 | <code>Circuit</code> 
 | 
 | <code>IGraph<Element, Wire, ICircuitPin></code>, <br/><code>IAnnotatedDiagram</code>, <code>ICircuitContainer</code> 
-| Collection of <code>Element</code>s, <code>Wire</code>s, <code>Annotation</code>s, and <code>LayerFolder</code>s representing a circuit. For more information, see [[Circuit Graph Support#wiki-Circuit_Class
-|Circuit Class]]. 
+| Collection of <code>Element</code>s, <code>Wire</code>s, <code>Annotation</code>s, and <code>LayerFolder</code>s representing a circuit. For more information, see [[Circuit Graph Support#wiki-Circuit_Class|Circuit Class]]. 
 |-
 | <code>Element</code> 
 | 
 | <code>ICircuitElement</code>, <code>IVisible</code> 
-| The base circuit element containing <code>Pin</code>s that connect to other <code>Pin</code>s. For more details, see [[Circuit Graph Support#wiki-Element_Class
-|Element Class]]. 
+| The base circuit element containing <code>Pin</code>s that connect to other <code>Pin</code>s. For more details, see [[Circuit Graph Support#wiki-Element_Class|Element Class]]. 
 |-
 | <code>ElementRef</code> 
 | 
@@ -76,8 +70,7 @@ This table lists each DOM adapter, its derived class (if not from <code>DomNodeA
 | <code>Group</code> 
 | <code>Element</code> 
 | <code>ICircuitGroupType<Element, Wire, ICircuitPin></code>, <br/><code>IGraph<Element, Wire, ICircuitPin></code>, <br/><code>IAnnotatedDiagram</code>, <code>ICircuitContainer</code> 
-| Collection of <code>Element</code>s, <code>Wire</code>s, and <code>Annotation</code>s. For more information, see [[Circuit Graph Support#wiki-Group_Class
-|Group Class]]. 
+| Collection of <code>Element</code>s, <code>Wire</code>s, and <code>Annotation</code>s. For more information, see [[Circuit Graph Support#wiki-Group_Class|Group Class]]. 
 |-
 | <code>GroupPin</code> 
 | <code>Pin</code> 
@@ -97,14 +90,12 @@ This table lists each DOM adapter, its derived class (if not from <code>DomNodeA
 | <code>Prototype</code> 
 | 
 | 
-| Circuit prototype, which contains <code>Element</code>s and <code>Wire</code>s that can be copied into a circuit. For a discussion of handling prototypes in the [[ATF Circuit Editor Sample]], see [[Circuit Editor Programming Discussion#wiki-Prototype_Handling
-|Prototype Handling]]. 
+| Circuit prototype, which contains <code>Element</code>s and <code>Wire</code>s that can be copied into a circuit. For a discussion of handling prototypes in the [[ATF Circuit Editor Sample]], see [[Circuit Editor Programming Discussion#wiki-Prototype_Handling|Prototype Handling]]. 
 |-
 | <code>PrototypeFolder</code> 
 | 
 | 
-| Folder of <code>Prototype</code>s. For a discussion of handling prototypes in the [[ATF Circuit Editor Sample]], see [[Circuit Editor Programming Discussion#wiki-Prototype_Handling
-|Prototype Handling]]. 
+| Folder of <code>Prototype</code>s. For a discussion of handling prototypes in the [[ATF Circuit Editor Sample]], see [[Circuit Editor Programming Discussion#wiki-Prototype_Handling|Prototype Handling]]. 
 |-
 | <code>SubCircuit</code> 
 | <code>Circuit</code> 
@@ -119,8 +110,7 @@ This table lists each DOM adapter, its derived class (if not from <code>DomNodeA
 | <code>Wire</code> 
 | 
 | <code>IGraphEdge<Element, ICircuitPin></code> 
-| Connection between pins of <code>Element</code>s. For more details, see [[Circuit Graph Support#wiki-Wire_Class
-|Wire Class]]. 
+| Connection between pins of <code>Element</code>s. For more details, see [[Circuit Graph Support#wiki-Wire_Class|Wire Class]]. 
 |}
 
 ==== General Characteristics ====
@@ -448,7 +438,7 @@ There are several circuit renderers. Note that renderers are not used directly, 
 
 The <code>D2dCircuitRenderer</code> class renders circuit graphs. It draws graph nodes as circuit elements, and edges as wires. Elements have zero or more output pins, where wires originate, and zero or more input pins, where wires end. Input pins are on the left side of elements, output pins on the right.
 
-<code>D2dCircuitRenderer</code> derives from <code>D2dGraphRenderer</code>, which is discussed in [[General Graph Support #wiki-D2dGraphRenderer_Class|D2dGraphRenderer Class]]. <code>D2dCircuitRenderer</code> overrides <code>D2dGraphRenderer</code>'s <code>Draw()</code> methods using Direct2D (<code>D2dGraphics</code> class) to draw the circuit graph, including groups. It also overrides the <code>Pick()</code> methods. For more information about Direct2D, see [[http://msdn.microsoft.com/en-us/library/dd370987%28v=vs.85%29.aspx|About Direct2D]].
+<code>D2dCircuitRenderer</code> derives from <code>D2dGraphRenderer</code>, which is discussed in [[General Graph Support#wiki-D2dGraphRenderer_Class|D2dGraphRenderer Class]]. <code>D2dCircuitRenderer</code> overrides <code>D2dGraphRenderer</code>'s <code>Draw()</code> methods using Direct2D (<code>D2dGraphics</code> class) to draw the circuit graph, including groups. It also overrides the <code>Pick()</code> methods. For more information about Direct2D, see [http://msdn.microsoft.com/en-us/library/dd370987%28v=vs.85%29.aspx About Direct2D].
 
 <code>D2dCircuitRenderer</code> requires a <code>D2dDiagramTheme</code>, a diagram rendering theme class for Direct2D rendering. For more information on this class, see [[FSM Editor Programming Discussion#wiki-Document_Client|Document Client]].
 
