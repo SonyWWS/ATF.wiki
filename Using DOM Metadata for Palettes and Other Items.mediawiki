@@ -1,6 +1,6 @@
 __TOC__
 
-''You can add metadata to'' <code>{''}DomNodeType{''</code>} ''objects to do various things, such as setting up a palette.''
+''You can add metadata to <code>DomNodeType</code> objects to do various things, such as setting up a palette.''
 
 
 Besides adding information to <code>DomNodeType</code> objects to specify property descriptors for attributes, as shown in [[DOM Property Descriptors]], you can add information that serves other purposes, such as describing objects in a palette. Add this information by calling the <code>NamedMetadata.SetTag()</code> method.
