@@ -84,7 +84,7 @@ For an example of using it, see the [[ATF DOM Tree Editor Sample]], whose curve 
 
 [[images/CurveEditor.jpg]]
 
-
+For details on the Curve Editor, see <a href="files/Atf-CurveEditor-User_Prog_Guide.pdf">''ATF Curve Editor User and Programming Guide''</a>.
 
 == ListViewEditor Component ==
 
