@@ -7,7 +7,7 @@ ATF provides services for documents and also has a registry to keep track of doc
 
 == IDocumentRegistry Interface and DocumentRegistry Component ==
 
-The ''document registry'''s purpose is to keep track of all the documents an application has open. A document in this context is any object implementing <code>IDocument</code>.
+The purpose of the ''document registry'' is to keep track of all the documents an application has open. A document in this context is any object implementing <code>IDocument</code>.
 
 
 The <code>IDocumentRegistry</code> provides the following properties:
