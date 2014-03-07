@@ -17,7 +17,7 @@ For more information on the ATF DOM, see the ''ATF Programmer’s Guide: Document 
 
 
 == Topics in this section ==
-* [[What is a Graph in ATF?]]
+* [[What is a Graph in ATF]]
 * '''[[Graph Data Model]]'''
 * [[Types of Graphs]]
 * [[ATF Graph Interfaces]]

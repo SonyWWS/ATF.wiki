@@ -202,7 +202,7 @@ public void Close(IDocument document)
 
 
 == Topics in this section ==
-* [[What is a Document in ATF?]]
+* [[What is a Document in ATF]]
 * [[Document Registry and Services]]
 * [[Document Handling Components]]
 * '''[[Implementing a Document and Its Client]]'''

@@ -205,7 +205,7 @@ Do not use the following obsolete classes, which have been superseded by their D
 
 
 == Topics in this section ==
-* [[What is a Graph in ATF?]]
+* [[What is a Graph in ATF]]
 * [[Graph Data Model]]
 * [[Types of Graphs]]
 * [[ATF Graph Interfaces]]

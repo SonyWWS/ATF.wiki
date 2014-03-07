@@ -83,7 +83,7 @@ Two enumerations provide state information.
 * <code>DeepHistory</code>: The deep history pseudostate.
 * <code>Conditional</code>: A conditional pseudostate, which indicates a state with conditions to reduce the number of transitions.
 
-History determines which states become active in a destination state's child state machines when the transition is taken to this destination. For a discussion of how history works in the StateMachine application built from ATF, see [[http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/State+Machine+History|State Machine History]].
+History determines which states become active in a destination state's child state machines when the transition is taken to this destination.
 
 
 == Atf.Gui.Winforms Assembly Graph Support ==
@@ -102,7 +102,7 @@ Like the other rendering classes, <code>D2dStatechartRenderer</code> works with 
 
 
 == Topics in this section ==
-* [[What is a Graph in ATF?]]
+* [[What is a Graph in ATF]]
 * [[Graph Data Model]]
 * [[Types of Graphs]]
 * [[ATF Graph Interfaces]]

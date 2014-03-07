@@ -292,7 +292,7 @@ The dialog performs several other functions:
 * Modify the application's local IP address and port number.
 * Modify the destination's local IP address and port number. Use this to send OSC messages to a device at this IP address. This adds this destination to the <code>OscService.DestinationEndpoints</code>, property, which holds the current list of known IP endpoints (IP address and port number) to broadcast to. For more information on this and other <code>OscService</code> properties, see [[OSC Support#wiki-OscService_Properties|OscService Properties]].
 * Clicking the '''To Clipboard''' button formats and copies information in the top part of the dialog, such as the application's local IP address, to the clipboard.
-* Clicking the '''OK''' button sets the application's and destination's local IP addresses and port numbers that were entered in the dialog's fields.
+* Clicking the *OK* button sets the application's and destination's local IP addresses and port numbers that were entered in the dialog's fields.
 
 This dialog allows you to perform any necessary configuration of the OSC-enabled ATF application. You may need to do other configuration, such as setting up firewalls to permit sending and receiving UDP packets on the appropriate port number.
 

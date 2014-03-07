@@ -200,7 +200,7 @@ Note that <code>GetActiveContext()</code> returns the actual context object. It 
 
 
 == Topics in this section ==
-* [[What is a Context?]]
+* [[What is a Context]]
 * '''[[Context Registry]]'''
 * [[Context Interfaces]]
 * [[Context Classes]]

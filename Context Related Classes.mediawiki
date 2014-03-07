@@ -139,7 +139,7 @@ A few other classes that use contexts are mentioned here.
 
 
 == Topics in this section ==
-* [[What is a Context?]]
+* [[What is a Context]]
 * [[Context Registry]]
 * [[Context Interfaces]]
 * [[Context Classes]]

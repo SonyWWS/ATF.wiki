@@ -123,7 +123,7 @@ The other editing cases in <code>ICommandClient.DoCommand()</code> are similar t
 
 
 == Topics in this section ==
-* [[What is Instancing?]]
+* [[What is Instancing]]
 * [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]
 * '''[[StandardEditCommands and Instancing]]'''
 * [[Drag and Drop and Instancing]]

@@ -136,7 +136,7 @@ For more information on <code>IHistoryContext</code>, <code>ITransactionContext<
 
 
 == Topics in this section ==
-* [[What is a Context?]]
+* [[What is a Context]]
 * [[Context Registry]]
 * [[Context Interfaces]]
 * '''[[Context Classes]]'''

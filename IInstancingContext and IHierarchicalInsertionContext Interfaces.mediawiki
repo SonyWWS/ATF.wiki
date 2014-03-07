@@ -46,7 +46,7 @@ The visibility of lower layers is controlled its parent layers' visibility.
 
 
 == Topics in this section ==
-* [[What is Instancing?]]
+* [[What is Instancing]]
 * '''[[IInstancingContext and IHierarchicalInsertionContext Interfaces]]'''
 * [[StandardEditCommands and Instancing]]
 * [[Drag and Drop and Instancing]]

@@ -94,7 +94,7 @@ These interfaces are for objects in timelines. All of these objects are based on
 
 
 == Topics in this section ==
-* [[What is a Timeline in ATF?]]
+* [[What is a Timeline in ATF]]
 * '''[[Timeline Interfaces]]'''
 * [[WinForms Timeline Renderers, Controls, and Manipulators]]
 * [[General Timeline Classes]]

@@ -539,7 +539,7 @@ For more information on <code>IEdgeStyleProvider</code>, see [[ATF Graph Interfa
 
 
 == Topics in this section ==
-* [[What is a Graph in ATF?]]
+* [[What is a Graph in ATF]]
 * [[Graph Data Model]]
 * [[Types of Graphs]]
 * [[ATF Graph Interfaces]]

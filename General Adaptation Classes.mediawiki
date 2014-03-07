@@ -272,7 +272,7 @@ DomNodeType.BaseOfAllTypes.AddAdapterCreator(new AdapterCreator<CustomTypeDescri
 
 
 == Topics in this section ==
-* [[What is Adaptation?]]
+* [[What is Adaptation]]
 * [[General Adaptation Interfaces]]
 * '''[[General Adaptation Classes]]'''
 * [[Control Adapters]]

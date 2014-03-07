@@ -69,7 +69,7 @@ The class provides methods to add path-rectangle pairs, to obtain the rectangle 
 
 
 == Topics in this section ==
-* [[What is a Timeline in ATF?]]
+* [[What is a Timeline in ATF]]
 * [[Timeline Interfaces]]
 * [[WinForms Timeline Renderers, Controls, and Manipulators]]
 * '''[[General Timeline Classes]]'''

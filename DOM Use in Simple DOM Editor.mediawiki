@@ -290,7 +290,7 @@ For a general description of these classes, see [[DOM Persistence]]. For details
 
 
 == Topics in this section ==
-* [[What is the DOM For?]]
+* [[What is the DOM For]]
 * [[It All Starts With Data]]
 * [[DomNodes and DOM Metadata Classes]]
 * [[Type Loaders]]

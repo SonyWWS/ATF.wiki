@@ -25,7 +25,7 @@ You can also use <code>IInstancingContext</code> with drag and drop editing. To 
 
 
 == Topics in this section ==
-* [[What is Instancing?]]
+* [[What is Instancing]]
 * [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]
 * [[StandardEditCommands and Instancing]]
 * [[Drag and Drop and Instancing]]

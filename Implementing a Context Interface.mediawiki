@@ -114,7 +114,7 @@ The [[ATF Simple DOM Editor Sample]] implements several context interfaces. For 
 
 
 == Topics in this section ==
-* [[What is a Context?]]
+* [[What is a Context]]
 * [[Context Registry]]
 * [[Context Interfaces]]
 * [[Context Classes]]

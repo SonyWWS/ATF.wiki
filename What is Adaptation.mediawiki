@@ -15,3 +15,11 @@ The Adaptation Framework’s interfaces and classes are in two namespaces:
 * <code>Sce.Atf.Adaptation</code>: contains general interfaces and classes.
 * <code>Sce.Atf.Controls.Adaptable</code>: has the interfaces and classes for control adapters.
 
+
+== Topics in this section ==
+* '''[[What is Adaptation]]'''
+* [[General Adaptation Interfaces]]
+* [[General Adaptation Classes]]
+* [[Control Adapters]]
+* [[Other Adaptation Classes]]
+* [[Adapting to All Available Interfaces]]
