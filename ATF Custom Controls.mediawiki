@@ -61,8 +61,7 @@ ATF offers a variety of controls to augment standard .NET controls. You can use 
 |-
 | Property Editors 
 | <code>GridControl</code> 
-| Wrapper control for the spreadsheet-style <code>GridView</code> control, combining it with a toolbar. Use this as a replacement for the .NET <code>System.Windows.Forms.DataGridView</code> control. Used in the <code>GridPropertyEditor</code> component. For more information, see [[Property Editor Components#wiki-GridPropertyEditor_Component_
-|GridPropertyEditor Component ]]. 
+| Wrapper control for the spreadsheet-style <code>GridView</code> control, combining it with a toolbar. Use this as a replacement for the .NET <code>System.Windows.Forms.DataGridView</code> control. Used in the <code>GridPropertyEditor</code> component. For more information, see [[Property Editor Components#wiki-GridPropertyEditor_Component|GridPropertyEditor Component]]. 
 |-
 | 
 | <code>GridView</code> 
@@ -74,8 +73,7 @@ ATF offers a variety of controls to augment standard .NET controls. You can use 
 |-
 | 
 | <code>PropertyGrid</code> 
-| Wrapper control for a two-column <code>PropertyGridView</code> control combined with a toolbar. Use this as a replacement for the .NET <code>System.Windows.Forms.PropertyGrid</code> control. Used in the <code>PropertyEditor</code> component. For more information, see [[Property Editor Components#wiki-PropertyEditor_Component_
-|PropertyEditor Component ]]. 
+| Wrapper control for a two-column <code>PropertyGridView</code> control combined with a toolbar. Use this as a replacement for the .NET <code>System.Windows.Forms.PropertyGrid</code> control. Used in the <code>PropertyEditor</code> component. For more information, see [[Property Editor Components#wiki-PropertyEditor_Component|PropertyEditor Component]]. 
 |-
 | 
 | <code>PropertyGridView</code> 
