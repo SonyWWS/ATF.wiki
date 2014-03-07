@@ -128,7 +128,7 @@ This table describes value converters associated with value editors.
 | Various 
 | <code>FloatArrayConverter</code> 
 | No 
-| Convert <code>float\[[]</code> to or from a string of the form "c1,c2,...,cN". Used in [ATF DOM Tree Editor Sample]]. 
+| Convert <code>float[]</code> to or from a string of the form "c1,c2,...,cN". Used in [[ATF DOM Tree Editor Sample]]. 
 |-
 | Various 
 | <code>ReadOnlyConverter</code> 
@@ -138,10 +138,8 @@ This table describes value converters associated with value editors.
 | Various 
 | <code>UniformFloatArrayConverter</code> 
 | No 
-| Convert a uniform <code>float\[]</code> to or from a string of the form "c1,c2,...,cN". This is useful for uniform scale vectors, for example. 
+| Convert a uniform <code>float[]</code> to or from a string of the form "c1,c2,...,cN". This is useful for uniform scale vectors, for example. 
 |}
-
-
 
 == Writing a Value Converter ==
 
