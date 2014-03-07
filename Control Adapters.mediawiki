@@ -328,7 +328,7 @@ Some of these adapters operation on graphs in an adaptable control. For more inf
 |-
 | <code>KeyboardIOGraphNavigator</code> 
 | 
-| Allows for navigating an "input-output" graph using the arrow keys. This kind of graph has inputs on only one side of a node and outputs on the other side. It requires that the adaptable control's context be adaptable to <code>ISelectionContext</code> and <code>IGraph</code>. Optionally, this context should be adaptable to <code>IViewingContext</code>. It requires that the adaptable control can be adapted to <code>IPickingAdapter2</code>. \\ 
+| Allows for navigating an "input-output" graph using the arrow keys. This kind of graph has inputs on only one side of a node and outputs on the other side. It requires that the adaptable control's context be adaptable to <code>ISelectionContext</code> and <code>IGraph</code>. Optionally, this context should be adaptable to <code>IViewingContext</code>. It requires that the adaptable control can be adapted to <code>IPickingAdapter2</code>. 
 |-
 | <code>LabelEditAdapter</code> 
 | <code>ILabelEditAdapter</code>, <code>IDisposable</code> 
@@ -336,7 +336,7 @@ Some of these adapters operation on graphs in an adaptable control. For more inf
 |-
 | <code>MouseLayoutManipulator</code> 
 | <code>DraggingControlAdapter</code> 
-| Adapter to add a layout adorner to complex states, such as marking states as selected. \\ 
+| Adapter to add a layout adorner to complex states, such as marking states as selected. 
 |-
 | <code>MouseTransformManipulator</code> 
 | 
