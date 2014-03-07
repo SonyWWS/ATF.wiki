@@ -53,7 +53,7 @@ For details, see [[Creating Control Clients]].
 
 The <code>IControlHostService</code> interface differs slightly for WinForms and WPF, and their <code>ControlHostService</code> components also differ. To register a control, use a <code>ControlInfo</code> object in WinForms and a <code>ControlDef</code> object in WPF. Though these components and interfaces differ somewhat, both offer comparable capability.
 
-The <code>IControlHostClient</code> interfaces are also very similar for both. For details, see ?[[Creating Control Clients]].
+The <code>IControlHostClient</code> interfaces are also very similar for both. For details, see [[Creating Control Clients]].
 
 
 == Topics in this section ==
