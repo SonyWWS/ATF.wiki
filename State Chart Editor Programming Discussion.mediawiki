@@ -4,7 +4,7 @@ The [[ATF State Chart Editor Sample]] shows another example of using the ATF gra
 
 ATF offers support for statecharts in its graph classes. For more details, see [[Statechart Graph Support]].
 
-Statechart concepts are described in the paper [[http://www.wisdom.weizmann.ac.il/~dharel/SCANNED.PAPERS/Statecharts.pdf|+Statecharts: A Visual Formalism for Complex Systems+]] by David Harel. For information on a statechart oriented state machine tool based on ATF, see the [[http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/StateMachine|StateMachine Home Page]].
+Statechart concepts are described in the paper by David Harel ''A Visual Formalism for Complex Systems'' at [http://www.wisdom.weizmann.ac.il/~dharel/SCANNED.PAPERS/Statecharts.pdf]. A statechart oriented state machine tool based on ATF has also been developed.
 
 == Programming Overview ==
 
@@ -289,7 +289,7 @@ m_diagramTheme.FillBrush = D2dFactory.CreateSolidBrush(Color.WhiteSmoke);
 m_statechartRenderer = new D2dStatechartRenderer<StateBase, Transition>(m_diagramTheme);
 ```
 
-<code>D2dStatechartRenderer</code> , which derives from <code>D2dGraphRenderer</code>, is the class to handle rendering and hit testing on statechart graphs. For information about this renderer, see [[Statechart Graph Support #wiki-D2dStatechartRenderer_Class|D2dStatechartRenderer Class]]. <code>D2dStatechartRenderer</code> takes a <code>D2dDiagramTheme</code> parameter to specify its theme. Fsm Editor's renderer also used a <code>D2dDiagramTheme</code>; for more information about <code>D2dDiagramTheme</code>, see [[FSM Editor Programming Discussion#wiki-Document_Client|Document Client]]. Here the <code>D2dDiagramTheme</code> is configured by setting its <code>FillGradientBrush</code> and <code>FillBrush</code> properties. The <code>FillGradientBrush</code> draws a gradient, using the specified <code>D2dGradientStop</code> array, between the colors specified in this array.
+<code>D2dStatechartRenderer</code> , which derives from <code>D2dGraphRenderer</code>, is the class to handle rendering and hit testing on statechart graphs. For information about this renderer, see [[Statechart Graph Support#wiki-D2dStatechartRenderer_Class|D2dStatechartRenderer Class]]. <code>D2dStatechartRenderer</code> takes a <code>D2dDiagramTheme</code> parameter to specify its theme. Fsm Editor's renderer also used a <code>D2dDiagramTheme</code>; for more information about <code>D2dDiagramTheme</code>, see [[FSM Editor Programming Discussion#wiki-Document_Client|Document Client]]. Here the <code>D2dDiagramTheme</code> is configured by setting its <code>FillGradientBrush</code> and <code>FillBrush</code> properties. The <code>FillGradientBrush</code> draws a gradient, using the specified <code>D2dGradientStop</code> array, between the colors specified in this array.
 
 To return to the adapter, <code>StatechartGraphAdapter</code> is a custom class deriving from <code>D2dGraphAdapter</code>:
 
