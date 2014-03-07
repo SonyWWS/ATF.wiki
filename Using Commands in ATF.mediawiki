@@ -40,11 +40,11 @@ You can register a command with a <code>CommandInfo</code> (WinForms) or <code>C
 
 ''Appearance'' specifies what text, tool tips, and icons are associated with the command.
 
-<code>CommandInfo</code> can also specify keyboard shortcuts. Also set up accelerator keys (as in '''Help >''' '''{+}A{+}{'''}{'''}bout''') by using the "&" character before the designating character in the menu name text. On the other hand, <code>CommandDef</code> can specify an <code>InputGesture</code>, which describes input device gestures.
+<code>CommandInfo</code> can also specify keyboard shortcuts. Also set up accelerator keys (as in '''Help ><u>A</u>bout''') by using the "&" character before the designating character in the menu name text. On the other hand, <code>CommandDef</code> can specify an <code>InputGesture</code>, which describes input device gestures.
 
 For more information about <code>CommandInfo</code> and <code>CommandDef</code>, see [[CommandInfo and CommandDef Classes]].
 
-Tool strips can also contain text entry and combo box controls for commands. These controls are registered through <code>CommandService</code>. How are these handled???
+Tool strips can also contain text entry and combo box controls for commands. These controls are registered through <code>CommandService</code>. 
 
 To learn how to register commands, see [[Registering Menus and Commands]].
 
