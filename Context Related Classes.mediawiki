@@ -44,7 +44,7 @@ These classes provide commands for applications.
 |-
 | <code>LayeringCommands</code> 
 | <code>LayeringContext</code> 
-| Component to add an "Add Layer" command to an application. \\ 
+| Component to add an "Add Layer" command to an application. 
 |-
 | <code>SourceControlCommands</code> 
 | <code>ISourceControlContext</code> 
