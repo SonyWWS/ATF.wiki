@@ -13,7 +13,7 @@ ATF supports general purpose and specialized graphs, such as circuits and statec
 
 The simplest graph has nodes and connecting edges, as in the [[ATF Fsm Editor Sample]], representing a simple state machine. In this graph, states are the nodes and transitions are the connecting edges:
 
-[[images/http://wiki.ship.scea.com/confluence/download/attachments/143661949/FsmEditor.png]]
+[[images/FsmEditor.png]]
 
 In ATF, the general interface for a graph is
 
@@ -27,13 +27,13 @@ These parameters are:
 * <code>IGraphEdge<IGraphNode, IEdgeRoute></code>: Interface for edges in a graph.
 * <code>IEdgeRoute</code>: Interface for edge routes, which act as sources and destinations for graph edges.
 
-For more information on the general purpose <code>IGraph</code> interface, see [[ATF Graph Interfaces#wiki-IGraph_and_Related_Interfaces|IGraph and Related Interfaces]].
+For more information on the general purpose <code>IGraph</code> interface, see [[ATF Graph Interfaces#wiki-IGraphandRelatedInterfaces|IGraph and Related Interfaces]].
 
 == Circuit Graphs ==
 
 ATF provides extensive support for circuit graphs. In a circuit, nodes are circuit elements, such as OR gates, that define input and output "pins", and edges are connecting wires connecting input pins to output pins. The [[ATF Circuit Editor Sample]] exercises the ATF circuit graph classes, and is illustrated in this figure:
 
-[[images/http://wiki.ship.scea.com/confluence/download/attachments/143661941/CircuitEditor.png]]
+[[images/CircuitEditor.png]]
 
 The <code>Circuit</code> class specializes the <code>IGraph</code> interface:
 
