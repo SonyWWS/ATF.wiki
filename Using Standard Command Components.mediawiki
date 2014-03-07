@@ -11,7 +11,7 @@ These components handle all the command registration, so you only need to implem
 
 Each of these components is used in at least one sample.
 
-The following table shows the ATF components that add standard commands and the commands they add. The "Added Command" column contains the <code>StandardCommand</code> <code>enum</code> for the command unless marked with an asterisk \*, in which case it is an <code>enum</code> internal to the defining class.
+The following table shows the ATF components that add standard commands and the commands they add. The "Added Command" column contains the <code>StandardCommand</code> <code>enum</code> for the command unless marked with an asterisk "*", in which case it is an <code>enum</code> internal to the defining class.
 
 {|
 ! style="text-align:left;"| Component 
@@ -25,28 +25,28 @@ The following table shows the ATF components that add standard commands and the 
 | Provide default commands related to document tab controls 
 | Context menu 
 | '''Close''' 
-| \*CloseCurrentTab 
+| <nowiki>*</nowiki>CloseCurrentTab 
 | Close the current Tab panel 
 |-
 | 
 | 
 | 
 | '''Close All But This''' 
-| \*CloseOtherTabs 
+| <nowiki>*</nowiki>CloseOtherTabs 
 | Close all but the current Tab panel 
 |-
 | 
 | 
 | 
 | '''Copy Full Path''' 
-| \*CopyFullPath 
+| <nowiki>*</nowiki>CopyFullPath 
 | Copy the file path for the tab's document 
 |-
 | 
 | 
 | 
 | '''Open Containing Folder''' 
-| \*OpenContainingFolder 
+| <nowiki>*</nowiki>OpenContainingFolder 
 | Open the folder containing the tab's document in Windows Explorer 
 |-
 | HelpAboutCommand 
@@ -60,35 +60,35 @@ The following table shows the ATF components that add standard commands and the 
 | Provide property editing commands that can be used inside <code>PropertyGrid</code>-like controls, such as property editors 
 | Context menu 
 | '''Reset Current''' 
-| \*ResetCurrent 
+| <nowiki>*</nowiki>ResetCurrent 
 | Reset the current property to its default value 
 |-
 | 
 | 
 | 
 | '''Reset All''' 
-| \*ResetAll 
+| <nowiki>*</nowiki>ResetAll 
 | Reset all properties to their default values 
 |-
 | 
 | 
 | 
 | '''Copy Property''' 
-| \*Copy 
+| <nowiki>*</nowiki>Copy 
 | Copy this property's value to the clipboard 
 |-
 | 
 | 
 | 
 | '''Paste Property''' 
-| \*Paste 
+| <nowiki>*</nowiki>Paste 
 | Paste the clipboard into this property's value 
 |-
 | 
 | 
 | 
 | '''View In Text Editor''' 
-| \*ViewInTextEditor 
+| <nowiki>*</nowiki>ViewInTextEditor 
 | Open the file in the associated text editor 
 |-
 | RecentDocumentCommands 
@@ -102,63 +102,63 @@ The following table shows the ATF components that add standard commands and the 
 | 
 | '''File''' 
 | '''Pin''' active document name 
-| \*Pin 
+| <nowiki>*</nowiki>Pin 
 | Pin the active document to the recently used list 
 |-
 | RenameCommand 
 | Define a mass rename command 
 | '''Edit''' 
 | '''Rename...''' 
-| \*Rename 
+| <nowiki>*</nowiki>Rename 
 | Rename selected objects 
 |-
 | SourceControlCommands 
 | Implement source control commands 
 | '''File > Source Control''' 
 | '''Enable''' 
-| \*Enabled 
+| <nowiki>*</nowiki>Enabled 
 | Enable source control 
 |-
 | 
 | 
 | 
 | '''Open Connection...''' 
-| \*Connection 
+| <nowiki>*</nowiki>Connection 
 | Open the source control connection 
 |-
 | 
 | 
 | 
 | '''Add''' 
-| \*Add 
+| <nowiki>*</nowiki>Add 
 | Add to source control 
 |-
 | 
 | 
 | 
 | '''Check In''' 
-| \*CheckIn 
+| <nowiki>*</nowiki>CheckIn 
 | Check in to source control 
 |-
 | 
 | 
 | 
 | '''Check Out''' 
-| \*CheckOut 
+| <nowiki>*</nowiki>CheckOut 
 | Check out from source control 
 |-
 | 
 | 
 | 
 | '''Get Latest Version''' 
-| \*Sync 
+| <nowiki>*</nowiki>Sync 
 | Get latest version from source control 
 |-
 | 
 | 
 | 
 | '''Revert''' 
-| \*Revert 
+| <nowiki>*</nowiki>Revert 
 | Revert add or check out from source control 
 |-
 | 
@@ -172,7 +172,7 @@ The following table shows the ATF components that add standard commands and the 
 | 
 | 
 | '''Reconcile Offline Work...''' 
-| \*Reconcile 
+| <nowiki>*</nowiki>Reconcile 
 | Reconcile offline work 
 |-
 | StandardEditCommands 
@@ -445,15 +445,15 @@ The following table shows the ATF components that add standard commands and the 
 | Provide menu options and GUIs for managing and using layouts 
 | '''Window''' 
 | '''Layouts > Save Layout As...''' 
-| \*SaveLayoutAs 
-| Save layout in selected file \\ 
+| <nowiki>*</nowiki>SaveLayoutAs 
+| Save layout in selected file 
 |-
 | 
 | 
 | 
 | '''Layouts > Manage Layouts...''' 
 | \'''ManageLayouts 
-| Display *Manage Layouts''' dialog \\ 
+| Display '''Manage Layouts''' dialog
 |}
 
 
