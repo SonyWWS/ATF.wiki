@@ -1,4 +1,4 @@
-[[ATF Requirements & Dependencies_j|[[images/CMN:Images^view_in_jp.png]]]]
+[[images/view_in_jp.gif]][[ATF Requirements & Dependencies_j|View in Japanese]]
 
 === Requirements ===
 
