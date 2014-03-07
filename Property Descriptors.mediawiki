@@ -14,7 +14,7 @@ The property descriptors ATF uses all derive from the <code>System.ComponentMode
 * ReadOnly (<code>bool</code>): Whether or not the property is read-only.
 * Editor (<code>object</code>): The value editor used to edit the property. For details on value editors, see [[Value Editors]].
 * Type converter (<code>System.ComponentModel.TypeConverter</code>): The value type converter used for this property. For more information, see [[Value converters]].
-* Attributes (<code>System.Attribute\[[Property Descriptors#wiki-]</code>):_An_array_of_<code>System.Attribute</code>_custom_attributes._These_may_be_provided,_but_are_not_used_by_ATF._Instead,_attributes_are_specified_in_the_<code>AttributePropertyDescriptor</code>_class,_as_described_in_[AttributePropertyDescriptor_Class|]</code>): An array of <code>System.Attribute</code> custom attributes. These may be provided, but are not used by ATF. Instead, attributes are specified in the <code>AttributePropertyDescriptor</code> class, as described in [AttributePropertyDescriptor Class]].
+* Attributes (<code>System.Attribute[]</code>): An array of <code>System.Attribute</code> custom attributes. These may be provided, but are not used by ATF. Instead, attributes are specified in the <code>AttributePropertyDescriptor</code> class, as described in [[Property Descriptors#wiki-AttributePropertyDescriptor_Class|AttributePropertyDescriptor Class]].
 
 Note that the "Editor" and "Type converter" objects, when provided, indicate precisely which value editor and value type converter to use for the property.
 
@@ -32,7 +32,7 @@ In addition to the parameters for <code>PropertyDescriptor</code>, the <code>Att
 
 == ChildPropertyDescriptor Class ==
 
-In the DOM, data elements are stored in a tree of DOM nodes. A data type can specify that it has children of a certain type &mdash; <code>ChildPropertyDescriptor</code> describes properties of types of child nodes. Child information includes the child’s data type and whether the child is a list of nodes. <code>ChildInfo</code> also contains any restriction rules, such as limits on the number of children.
+In the DOM, data elements are stored in a tree of DOM nodes. A data type can specify that it has children of a certain type &mdash; <code>ChildPropertyDescriptor</code> describes properties of types of child nodes. Child information includes the child's data type and whether the child is a list of nodes. <code>ChildInfo</code> also contains any restriction rules, such as limits on the number of children.
 
 == ParseXml Method ==
 
@@ -41,7 +41,7 @@ When an application uses the XML Schema Definition (XSD) language to specify the
 
 == Specifying Property Descriptors ==
 
-You can specify property descriptors two ways: constructing property descriptors directly or, with the ATF DOM, using XML Schema annotations. For more information, see [[DOM Property Descriptors]] and the ''ATF Programmer’s Guide: Document Object Model (DOM)''.
+You can specify property descriptors two ways: constructing property descriptors directly or, with the ATF DOM, using XML Schema annotations. For more information, see [[DOM Property Descriptors]] and the ''ATF Programmer's Guide: Document Object Model (DOM)''.
 
 
 
@@ -227,7 +227,7 @@ The <code><scea.dom.editors.attribute></code> tags define the property descripto
 
 The first three <code><scea.dom.editors.attribute></code> tags only specify three properties:
 
-* "name": the attribute’s name.
+* "name": the attribute's name.
 * "displayName": the property name, displayed in the value editor.
 * "description": an optional full description of the attribute.
 
