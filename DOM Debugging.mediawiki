@@ -1,4 +1,4 @@
-''While debugging, you can view'' <code>{''}DomNode{''</code>} ''data and events using ATF tools.''
+''While debugging, you can view <code>DomNode</code> data and events using ATF tools.''
 
 ATF provides a variety of facilities to make it easier to debug the DOM:
 
