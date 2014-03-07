@@ -12,7 +12,7 @@ The <code>ControlHostService</code> component is responsible for exposing client
 
 The <code>ControlHostService</code> component, or one like it, is useful to any application that has a GUI and is used by nearly all the ATF samples. Because it is a component, applications simply need to add <code>ControlHostService</code> to the MEF <code>TypeCatalog</code>. Applications also need to add the <code>CommandService</code> and <code>SettingsService</code> components, because <code>ControlHostService</code> imports <code>ICommandService</code> and <code>ISettingsService</code>.
 
-For WinForms, <code>ControlHostService</code> also imports <code>IContextMenuCommandProvider</code>, which is used for getting a list of commands to present on a context menu. <code>IContextMenuCommandProvider</code> is imported using an \[[ImportMany\]] attribute, and you don't have to provide such an import for <code>ControlHostService</code> to work. This import is provided in case there are any controls in the application that have context menus.
+For WinForms, <code>ControlHostService</code> also imports <code>IContextMenuCommandProvider</code>, which is used for getting a list of commands to present on a context menu. <code>IContextMenuCommandProvider</code> is imported using an <code>[ImportMany]</code> attribute, and you don't have to provide such an import for <code>ControlHostService</code> to work. This import is provided in case there are any controls in the application that have context menus.
 
 For more information on satisfying components' import needs, see [[Using ATF Components]].
 
