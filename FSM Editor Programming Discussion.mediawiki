@@ -2,7 +2,7 @@ __TOC__
 
 The [[ATF Fsm Editor Sample]] shows how to use the ATF graph facilities to create a finite state machine (FSM) editor, so it has some similarities to the [[ATF Circuit Editor Sample]], which is described in [[Circuit Editor Programming Discussion]]. You can drag states from a palette onto a canvas and then connect them with transitions. You can also drag comment windows onto the canvas to enter explanatory text. You can copy items and paste them onto the '''Prototypes''' window for later reuse by dragging them back onto the canvas.
 
-For information on a fully functional state machine tool based on ATF, see the [[http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/StateMachine|StateMachine Home Page]].
+A fully functional state machine tool based on ATF has been developed.
 
 == Programming Overview ==
 
