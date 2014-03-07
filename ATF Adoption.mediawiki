@@ -1,6 +1,6 @@
 [[images/view_in_jp.gif]][[ATF Adoption_j|View in Japanese]]
 
-These teams, and possibly others not listed, are currently using or have used ATF. [[images/RedStarIcon.jpg]] indicates ATF 3 and [[images/GreenStarIcon.jpg]] indicates ATF 2. Also, see our [[gallery of screenshots|ATF Gallery]].
+These teams, and possibly others not listed, are currently using or have used ATF. [[images/RedStarIcon.jpg]] indicates ATF 3 and [[images/GreenStarIcon.jpg]] indicates ATF 2. Also, see our [[ATF Gallery|gallery of screenshots]].
 
 {|
 ! style="text-align:left;"| ATF 
@@ -183,18 +183,12 @@ Martin Froehlich (LittleBigPlanet PSP for Cambridge Studio) wrote:
 
 Herbert Law (Collada Asset Manager and Collada Animator for SCEA USR&D) wrote:
 
-* The plugin system for data format allows Collada and ATGi to coexist
-and provide a great potential for data migration between formats.
+* The plugin system for data format allows Collada and ATGi to coexist and provide a great potential for data migration between formats.
 * RenderState allow Collada plugin to support Collada FX using Cg Shader.
 * The DomEditor architecture lets me create SkinningEngine, AnimationEngine and PhysicsEngine easily.
-* With ATF - THC support, I can sent camera orientation from the tool to
-PS3 and view my assets by controlling my camera from ATF. This leads to
-potential WYSIWYG authoring between ATF and my target rendering engine.
-* DomCurveEditor makes a good tool to author animation data in Collada
-along with Animation Engine and Playback Commands.
-* With DomTextEditor, I can edit and view my Collada xml and Cg Shaders
-with a beautiful code visual style and view my result in Design Control.
+* With ATF - THC support, I can sent camera orientation from the tool to PS3 and view my assets by controlling my camera from ATF. This leads to potential WYSIWYG authoring between ATF and my target rendering engine.
+* DomCurveEditor makes a good tool to author animation data in Collada along with Animation Engine and Playback Commands.
+* With DomTextEditor, I can edit and view my Collada xml and Cg Shaders with a beautiful code visual style and view my result in Design Control.
 * Subversion and Perforce integration is great for asset management.
-* ATF is schema independent, that means I have the flexibility and total
-control of my data format.
+* ATF is schema independent, that means I have the flexibility and total control of my data format.
 * I can and did recreate most of Max and Maya using ATF.
