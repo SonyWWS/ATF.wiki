@@ -1,5 +1,3 @@
-
-
 [[images/view_in_jp.gif]][[ATF Getting Started_j|View in Japanese]]
 
 == Introduction ==
@@ -11,39 +9,45 @@ The Authoring Tools Framework (ATF) is a collection of C#/.NET components for bu
 
 == Downloading ATF ==
 
-''GitHub''
-ATF is an open source project on GitHub. The [[https://github.com/SonyWWS/ATF|ATF GitHub repository]] contains the latest public release.
+=== GitHub ===
 
-''ZIP file''
-For Sony employees and contractors, current and past versions are available as [[http://content.ship.scea.com/share/page/site/AuthoringToolsFramework_ATFSVNTrunkBuilds/documentlibrary|ZIP files]].
+ATF is an open source project on GitHub. The [https://github.com/SonyWWS/ATF ATF GitHub repository] contains the latest public release.
 
-''Package Manager''
+=== ZIP file ===
+
+For Sony employees and contractors, current and past versions are available as [http://content.ship.scea.com/share/page/site/AuthoringToolsFramework_ATFSVNTrunkBuilds/documentlibrary ZIP files].
+
+=== Package Manager ===
+
 For Sony employees and contractors, the Package Manager is a good way to get updates, since it can update multiple components of the WWS SDK together, taking into account dependencies.
-# Download the [[http://svn3.ship.scea.com/svn/wws_sdk_packages_full/wwspm.exe|Package Manager]]
+# Download the [http://svn3.ship.scea.com/svn/wws_sdk_packages_full/wwspm.exe Package Manager].
 # Place the <code>wwspm.exe</code> file at the root of your WWS SDK folder.
 # Run the following command from your WWS SDK root folder:
-<code>> wwspm install wws_atf</code>
+
+<code> >wwspm install wws_atf</code>
+
 Or, if you are updating an existing installation:
-<code>> wwspm update wws_atf</code>
+
+<code> >wwspm update wws_atf</code>
 
 == Directory Contents ==
 
 The ATF release package contains the following subdirectories:
 
-* DevTools: Tools to help our clients set-up, port, and manage their ATF projects.
-* Docs: [[ATF Documentation]] including programmer and reference documentation.
-* Framework: Reusable .Net components, written in C#, for building your applications. Clients should avoid modifying this code.
-* Legacy: ATF 2.0 framework and tutorials. As much as possible, ATF 2 types derive from or make use of ATF 3 types, to avoid duplicate code.
-* Samples:  Code for sample applications that demonstrate various aspects of the ATF and its features. Clients are encouraged to start with a sample app and then modify it.
-* Test: Unit tests and Everything.sln, which is our one solution file that references all source code in an ATF distribution.
-* ThirdParty: pre-compiled managed and unmanaged dlls that are licensed to be used by ATF.
+* <code>DevTools</code>: Tools to help our clients set-up, port, and manage their ATF projects.
+* <code>Docs</code>: [[ATF Documentation]] including programmer and reference documentation.
+* <code>Framework</code>: Reusable .NET components, written in C#, for building your applications. Clients should avoid modifying this code.
+* <code>Legacy</code>: ATF 2.0 framework and tutorials. As much as possible, ATF 2 types derive from or make use of ATF 3 types, to avoid duplicate code.
+* <code>Samples</code>: Code for sample applications that demonstrate various aspects of the ATF and its features. Clients are encouraged to start with a sample app and then modify it.
+* <code>Test</code>: Unit tests and Everything.sln, which is our one solution file that references all source code in an ATF distribution.
+* <code>ThirdParty</code>: Pre-compiled managed and unmanaged DLLs that are licensed to be used by ATF.
 
 == Building ATF ==
 
 The ATF source is organized into a set of Visual Studio solution and project files. The main solution files are:
-* \Samples\Samples.sln &ndash; includes all of the ATF 3 samples and framework.
-* \Test\Everything.sln &ndash; includes ATF 3 and ATF 2 framework and samples, as well as unit tests and development tools.
+* <code>\Samples\Samples.sln</code>: includes all of the ATF 3 samples and framework.
+* <code>\Test\Everything.sln</code>: includes ATF 3 and ATF 2 framework and samples, as well as unit tests and development tools.
 
 == Joining the ATF Community ==
 
-Ask questions, request features, and report problems on our [[https://github.com/SonyWWS/ATF/issues|GitHub issue tracker]]. Sony employees and contractors can also use the [[http://forums.ship.scea.com/jive/forum.jspa?forumID=844|private forum]].
+Ask questions, request features, and report problems on our [https://github.com/SonyWWS/ATF/issues GitHub issue tracker]. Sony employees and contractors can also use the [http://forums.ship.scea.com/jive/forum.jspa?forumID=844 private forum].
