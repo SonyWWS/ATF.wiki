@@ -19,9 +19,14 @@ This guide contains the following sections:
 * [[Commands in ATF]]: Adding custom commands for application menus, buttons, and other controls, including context menus.
 * [[Adaptation in ATF]]: How to support different kinds of data models and managed data stores, such as a DOM or other CLR objects, by converting objects to other types.
 * [[ATF Contexts]]: Using the variety of ATF contexts, which are logical views of application data presented to a user for viewing or editing.
+* [[DOM in a Nutshell]]: What you need to know to use the ATF Document Object Model (DOM), which is a framework for managing application data as a tree of nodes that can be adapted to other objects, edited, monitored, and stored persistently.
 * [[Instancing In ATF]]: Using the Instancing Framework, which works with object instances that can be edited, that is, copied, inserted, or deleted.
 * [[Documents in ATF]]: Using components to track documents that a user is working on.
 * [[Property Editing in ATF]]: How to edit properties of application data, setting up property descriptors, value editors, editing controls, and converters, and using property editing components.
+* [[Graphs in ATF]]: Description of graph support in ATF, such as in circuits and statecharts.
+* [[Timelines in ATF]]: Discussion of timelines, which are graphical representations of time-sequences.
+* [[Development, Debugging, and Testing]]: Discusses techniques for developing, debugging, and testing applications developed using ATF.
+* [[Special Topics]]: Covers topics of special interest to some developers.
 * [[ATF Code Samples Discussions]]: Overview of ATF samples, including their programming.
 * [[ATF Glossary]]: Glossary defining ATF technical terms and utilities.
 
