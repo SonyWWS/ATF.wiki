@@ -1,6 +1,6 @@
 __TOC__
 
-''This section shows how the'' ''[[ATF Simple DOM Editor Sample]]'' ''uses DOM concepts and operations discussed in the previous sections of'' ''[[DOM in a Nutshell]]''''.''
+''This section shows how the [[ATF Simple DOM Editor Sample]] uses DOM concepts and operations discussed in the previous sections of [[DOM in a Nutshell]].''
 
 
 The [[Simple DOM Editor Programming Discussion]] section in [[ATF Code Samples Discussions]] explains how this sample works in general. The topic here goes into the specifics of how this sample uses the DOM, and references the appropriate parts of the more general section.
