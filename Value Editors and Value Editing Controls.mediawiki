@@ -7,7 +7,7 @@ A value editing control is embedded in a complex property editing control, such 
 
 
 
-Some value editing controls contain a button ( [[images/ellipsisButton.jpg]] or [[images/valueEditingControlTab.jpg]]) to display a dialog or drop down to get information. For example, clicking the button in the value editing control for <code>FolderUriEditor</code> displays a folder selection dialog. Similarly, the <code>ColorEditor</code>'s value editing control drops down color swatches on tabs.
+Some value editing controls contain a button ([[images/ellipsisButton.jpg]] or [[images/valueEditingControlTab.jpg]]) to display a dialog or drop down to get information. For example, clicking the button in the value editing control for <code>FolderUriEditor</code> displays a folder selection dialog. Similarly, the <code>ColorEditor</code>'s value editing control drops down color swatches on tabs.
 
 The value editing control is specified by the value editor &mdash; not the property descriptor. As noted in [[Value Editors]], a value editor can specify the value editing control in two ways:
 
@@ -31,79 +31,79 @@ The tables show the value editors and their associated controls in various categ
 |-
 | <code>BoolEditor</code> 
 | <code>BoolControl</code> <br/>(private class) 
-| [[images/BoolEditor.jpg]] 
+| [[images/BoolEditor.jpg|width=216px]] 
 | <code>IPropertyEditor</code> 
 | Edit a Boolean value using a <code>CheckBox</code>. Used in several <br/>samples, such as [[ATF FSM Editor Sample]]. 
 |-
 | <code>BoundedFloat</code>- <br/><code>Editor</code> 
 | <code>BoundedFloat</code>- <br/><code>Control</code> 
-| [[images/BoundedFloatEditor.jpg]] 
+| [[images/BoundedFloatEditor.jpg|width=216px]] 
 | <code>IPropertyEditor</code> <br/><code>UITypeEditor</code> 
 | Edit a bounded <code>float</code> value. It displays a slider and <br/><code>TextBox</code> in the GUI. Used in [[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>BoundedInt</code>- <br/><code>Editor</code> 
 | <code>BoundedInt</code>- <br/><code>Control</code> 
-| [[images/BoundedIntEditor.jpg]] 
+| [[images/BoundedIntEditor.jpg|width=216px]] 
 | <code>IPropertyEditor</code> <br/><code>UITypeEditor</code> 
 | Edit a bounded <code>int</code> value. It displays a slider and <code>TextBox</code> <br/>in the GUI. Used in [[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>ColorEditor</code> 
 | Uses control in <br/><code>System.</code> <br/><code>Drawing.</code> <br/><code>Design.</code> <br/><code>ColorEditor.</code> <br/><code>EditValue()</code> 
-| [[images/ColorEditor.jpg]] 
+| [[images/ColorEditor.jpg|width=216px]] 
 | <code>UITypeEditor</code> 
-| Derives from <code>System.Drawing.Design.ColorEditor</code>. <br/>Edit color values. Clicking the button ( [[images/valueEditingControlTab.jpg]]) drops down color <br/>swatches on tabs to select another color. Used in <br/>[[ATF Timeline Editor Sample]]. 
+| Derives from <code>System.Drawing.Design.ColorEditor</code>. <br/>Edit color values. Clicking the button ([[images/valueEditingControlTab.jpg]]) drops down color <br/>swatches on tabs to select another color. Used in <br/>[[ATF Timeline Editor Sample]]. 
 |-
 | <code>ColorPicker</code>- <br/><code>Editor</code> 
 | <code>ColorPicker</code> 
-| [[images/ColorPicker1.jpg]]<br/>[[images/ColorPickerAdobe.jpg]] 
+| [[images/ColorPicker1.jpg|width=216px]]<br/>[[images/ColorPickerAdobe.jpg|width=216px]] 
 | <code>UITypeEditor</code> 
 | Edit colors, derived from <br/><code>System.Drawing.Design.ColorEditor</code>. <code>ColorPicker</code> <br/>is similar to <code>ColorEditor</code>'s value editor, displaying a color <br/>button and color components including alpha, shown in the top <br/>figure. Clicking the button ( [[images/ellipsisButton.jpg]]) in the control displays an Adobe <br/>color picker clone dialog, shown in the bottom figure. In addition, <br/>the <code>Sce.Atf.Controls.PropertyEditing.</code> <br/><code>ColorPickerEditor</code> derived from this value editor allows <br/>using color stored as an ARGB <code>int</code>. Used in<br/> [[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>DateTime</code>- <br/><code>Editor</code> 
 | Uses control in <code>System.</code> <br/><code>ComponentModel.</code> <br/><code>Design.</code> <br/><code>DateTimeEditor.</code> <br/><code>EditValue()</code> 
-| [[images/DateTimeEditor.jpg]] 
+| [[images/DateTimeEditor.jpg|width=216px]] 
 | <code>UITypeEditor</code> 
 | Edit date and time values. Used in [[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>EnumUIType</code>- <br/><code>Editor</code> 
 | <code>ListBox</code> 
-| [[images/EnumUITypeEditor.jpg]] 
+| [[images/EnumUITypeEditor.jpg|width=216px]] 
 | <code>UITypeEditor</code> 
 | Handle dynamic enumerations, where display names are <br/>associated with integer values. Used in several samples, <br/>such as [[ATF Simple DOM Editor Sample]]. 
 |-
 | <code>FileUri</code>- <br/><code>Editor</code> 
 | <code>OpenFileDialog</code> 
-| [[images/FileUriEditor.jpg]] 
+| [[images/FileUriEditor.jpg|width=216px]] 
 | <code>UITypeEditor</code> 
 | Use file open dialog box to allow the user to select a path <br/>as a string or URI. Used by [[ATF DOM Tree Editor Sample]] <br/>and in <code>PropertyEditingCommands</code> component. 
 |-
 | <code>FlagsUIType</code>- <br/><code>Editor</code> 
 | <code>CheckedListBox</code> 
-| [[images/FlagsUITypeEditor.jpg]] 
+| [[images/FlagsUITypeEditor.jpg|width=216px]] 
 | <code>UITypeEditor</code> 
 | Handle dynamic flag enumerations, selecting as many flags <br/>as desired in a list box. Used in [[ATF Timeline Editor Sample]]. 
 |-
 | <code>FolderBrowser</code>- <br/><code>Dialog</code>- <br/><code>UITypeEditor</code> 
 | <code>FolderBrowser</code>- <br/><code>Dialog</code> 
-| [[images/FolderBrowserDialogUITypeEditor.jpg]] 
+| [[images/FolderBrowserDialogUITypeEditor.jpg|width=216px]] 
 | <code>UITypeEditor</code> 
 | Select folder in folder browser dialog. Used in <br/>[[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>FolderUri</code>- <br/><code>Editor</code> 
 | <code>FolderBrowser</code>- <br/><code>Dialog</code> 
-| [[images/FolderUriEditor.jpg]] 
+| [[images/FolderUriEditor.jpg|width=216px]] 
 | <code>UITypeEditor</code> 
 | Select folder path (stored as string or URI). Used in <br/>[[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>LongEnum</code>- <br/><code>Editor</code> 
 | <code>LongEnum</code>- <br/><code>Control</code>- <br/><code>Wrapper</code> <br/>(private class) 
-| [[images/LongEnumEditor.jpg]] 
+| [[images/LongEnumEditor.jpg|width=216px]] 
 | <code>IPropertyEditor</code> 
 | Edit long enum-like attributes and values with an autocomplete <br/><code>ComboBox</code>. The enum list can be updated programmatically. <br/>Used in [[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>NumericEditor</code> 
 | <code>NumericTextBox</code> <br/>(private class) 
-| [[images/NumericEditor.jpg]] 
+| [[images/NumericEditor.jpg|width=216px]] 
 | <code>IPropertyEditor</code> 
 | Text box for entering numeric values. Used in <br/>[[ATF DOM Tree Editor Sample]]. 
 |}
@@ -119,31 +119,31 @@ The tables show the value editors and their associated controls in various categ
 |-
 | <code>ArrayEditor</code> 
 | <code>ArrayEditing</code>- <br/><code>Control</code> 
-| [[images/ArrayEditor.jpg]] 
+| [[images/ArrayEditor.jpg|width=216px]] 
 | <code>IPropertyEditor</code> 
 | Edit the size, order, and values of an array whose elements are <br/>numeric. Used in [[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>Collection</code>- <br/><code>Editor</code> 
 | <code>Collection</code>- <br/><code>Editing</code>- <br/><code>Control</code> 
-| [[images/CollectionEditor3.jpg]] 
+| [[images/CollectionEditor3.jpg|width=216px]] 
 | <code>IPropertyEditor</code> 
 | Editor that provides collection editing controls. Entering text <br/>selects the item with a matching first character. Used in <br/>[[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>NumericMatrix</code>- <br/><code>Editor</code> 
 | <code>NumericMatrix</code>- <br/><code>Control</code> 
-| [[images/NumericMatrixEditor.jpg]] 
+| [[images/NumericMatrixEditor.jpg|width=216px]] 
 | <code>IPropertyEditor</code> <br/><code>UITypeEditor</code> 
 | Edit numeric matrices. Supports all numeric types except <code>Decimal</code>. <br/>Can be used with the standard .NET <code>PropertyGrid</code>, <code>DataGrid</code>, <br/>and <code>DataGridView</code>, as well as ATF's <code>GridControl</code> and <br/><code>PropertyGrid</code> controls that the <code>GridPropertyEditor</code> and <br/><code>PropertyEditor</code> components are built on. Used in <br/>[[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>NumericTuple</code>- <br/><code>Editor</code> 
 | <code>NumericTuple</code>- <br/><code>Control</code> 
-| [[images/NumericTupleEditor.jpg]] 
+| [[images/NumericTupleEditor.jpg|width=216px]] 
 | <code>IPropertyEditor</code> <br/><code>UITypeEditor</code> 
 | Edit a numeric tuple (vector) of arbitrary dimensions. All numeric <br/>types except <code>Decimal</code> are supported. Can be used with the <br/>standard .NET <code>PropertyGrid</code>, <code>DataGrid</code>, and <code>DataGridView</code>, <br/>as well as ATF's <code>GridControl</code> and <code>PropertyGrid</code> controls that <br/>the <code>GridPropertyEditor</code> and <code>PropertyEditor</code> components <br/>are built on. Used in [[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>UniformArray</code>- <br/><code>Editor</code> 
 | <code>UniformArray</code>- <br/><code>TextBox</code> 
-| [[images/UniformArrayEditor.jpg]] 
+| [[images/UniformArrayEditor.jpg|width=216px]] 
 | <code>IPropertyEditor</code> 
 | Edit an array (of arbitrary length) of ''identical'' numeric values of the <br/>same type; the control displays only the single value. Used in <br/>[[ATF DOM Tree Editor Sample]]. 
 |}
@@ -159,14 +159,14 @@ The tables show the value editors and their associated controls in various categ
 |-
 | <code>Embedded</code>- <br/><code>Collection</code>- <br/><code>Editor</code> 
 | <code>Collection</code>- <br/><code>Control</code> 
-| [[images/CustomPropertyEditorEbc.jpg]] 
+| [[images/CustomPropertyEditorEbc.jpg|width=216px]] 
 | <code>IPropertyEditor</code> 
 | Embedded property editor for adding, removing, and editing items in a <br/>collection. Supports multiple item inserter functions, allowing you to <br/>insert child items of various types (typically derived from a common <br/>base class). Used in [[ATF DOM Property Editor Sample]]. For a discussion <br/>and illustration of this editor in the sample, see <br/>[[DOM Property Editor Programming Discussion#wiki-EmbeddedCollectionEditor_Class
 |EmbeddedCollectionEditor Class]]. 
 |-
 | <code>Nested</code>- <br/><code>Collection-</code> <br/><code>Editor</code> 
 | <code>Nested</code>- <br/><code>Collection</code>- <br/><code>EditorForm</code> 
-| [[images/NestedCollectionEditorFormAddCtrls.jpg]] 
+| [[images/NestedCollectionEditorFormAddCtrls.jpg|width=216px]] 
 | <code>UITypeEditor</code> 
 | Nested collections editor form. Used in [[ATF Tree List Editor Sample]]. 
 |}
