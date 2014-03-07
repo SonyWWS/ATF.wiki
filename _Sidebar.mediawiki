@@ -1,4 +1,4 @@
-Authoring Tools Framework
+= Authoring Tools Framework =
 
 == About ==
 
