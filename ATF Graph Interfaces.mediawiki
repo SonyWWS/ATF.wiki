@@ -106,8 +106,7 @@ This table lists the other graph interfaces and their derivation. It includes In
 |-
 | <code>ICircuitContainer</code> 
 | 
-| Interface for container of circuit items. The container should support element addition, removal, and insertion. For details, see [[Circuit Graph Support#wiki-ICircuitContainer_Interface
-|ICircuitContainer Interface]]. 
+| Interface for container of circuit items. The container should support element addition, removal, and insertion. For details, see [[Circuit Graph Support#wiki-ICircuitContainer_Interface|ICircuitContainer Interface]]. 
 |-
 | <code>ICircuitElement</code> 
 | <code>IGraphNode</code> 
@@ -115,7 +114,7 @@ This table lists the other graph interfaces and their derivation. It includes In
 |-
 | <code>ICircuitElementType</code> 
 | 
-| Interface for circuit element types, containing properties to define the appearance, inputs, and outputs of an element. For instance, the <code>Image</code> property gets an element image. \\ 
+| Interface for circuit element types, containing properties to define the appearance, inputs, and outputs of an element. For instance, the <code>Image</code> property gets an element image. 
 |-
 | <code>ICircuitGroupPin<out TElement></code> <br/>    <code>where TElement : class, ICircuitElement</code> 
 | <code>ICircuitPin</code> 
@@ -123,35 +122,31 @@ This table lists the other graph interfaces and their derivation. It includes In
 |-
 | <code>ICircuitGroupType<TElement, TWire, TPin></code> <br/>    <code>where TElement : class, IGraphNode</code> <br/>    <code>where TWire : class, IGraphEdge<TElement, TPin></code> <br/>    <code>where TPin : class, IEdgeRoute</code> 
 | <code>IHierarchicalGraphNode<TElement, TWire, TPin></code>, <br/><code>ICircuitElementType</code> 
-| Interface for hierarchical circuit group element types. For more information on this interface, see [[Circuit Graph Support#wiki-Group_Class
-|Group Class]]. 
+| Interface for hierarchical circuit group element types. For more information on this interface, see [[Circuit Graph Support#wiki-Group_Class|Group Class]]. 
 |-
 | <code>ICircuitPin</code> 
 | <code>IEdgeRoute</code> 
-| Interface for pins, which are the sources and destinations for wires between circuit elements. Its properties get the name, type, and pin index. \\ 
+| Interface for pins, which are the sources and destinations for wires between circuit elements. Its properties get the name, type, and pin index. 
 |-
 | <code>IComplexState<TNode, TEdge></code> <br/>    <code>where TNode : class, IState</code> <br/>    <code>where TEdge : class, IGraphEdge<TNode, BoundaryRoute></code> 
 | <code>IHierarchicalGraphNode<TNode, TEdge, BoundaryRoute></code> 
-| Interface for states in statechart diagrams that are non-pseudo-states. For more information, see [[Statechart Graph Support#wiki-Statechart_Interfaces
-|Statechart Interfaces]]. 
+| Interface for states in statechart diagrams that are non-pseudo-states. For more information, see [[Statechart Graph Support#wiki-Statechart_Interfaces|Statechart Interfaces]]. 
 |-
 | <code>IEdgeStyleProvider</code> 
 | 
-| Provide information about an edge's shape and appearance in an <code>EdgeStyle</code> enumeration or <code>EdgeStyleData</code>. For more information, see [[General Graph Support#wiki-EdgeStyleData_Class
-|EdgeStyleData Class]]. 
+| Provide information about an edge's shape and appearance in an <code>EdgeStyle</code> enumeration or <code>EdgeStyleData</code>. For more information, see [[General Graph Support#wiki-EdgeStyleData_Class|EdgeStyleData Class]]. 
 |-
 | <code>IEditableGraph<in TNode, TEdge, in TEdgeRoute></code> <br/>    <code>where TNode : class, IGraphNode</code> <br/>    <code>where TEdge : class, IGraphEdge<TNode, TEdgeRoute></code> <br/>    <code>where TEdgeRoute : class, IEdgeRoute</code> 
 | 
-| Interface for a graph that can be edited by a control.Contains methods to change node connections. \\ 
+| Interface for a graph that can be edited by a control.Contains methods to change node connections. 
 |-
 | <code>IEditableGraphContainer<in TNode, TEdge, in TEdgeRoute></code> <br/>    <code>where TNode : class, IGraphNode</code> <br/>    <code>where TEdge : class, IGraphEdge<TNode, TEdgeRoute></code> <br/>    <code>where TEdgeRoute : class, IEdgeRoute</code> 
 | <code>IEditableGraph<TNode, TEdge, TEdgeRoute></code> 
-| Interface for container of graph objects. Its methods allow moving items in and out of the container and resizing it. For information on its use, see [[Circuit Graph Support#wiki-CircuitEditingContext_Class
-|CircuitEditingContext Class]]. 
+| Interface for container of graph objects. Its methods allow moving items in and out of the container and resizing it. For information on its use, see [[Circuit Graph Support#wiki-CircuitEditingContext_Class|CircuitEditingContext Class]]. 
 |-
 | <code>IGraphAdapter<TNode, TEdge, TEdgeRoute></code> <br/>    <code>where TNode : class, IGraphNode</code> <br/>    <code>where TEdge : class, IGraphEdge<TNode, TEdgeRoute></code> <br/>    <code>where TEdgeRoute : class, IEdgeRoute</code> 
 | 
-| Interface for graph adapters, which manage rendering and picking for a graph in the adapted control. This is currently unused. \\ 
+| Interface for graph adapters, which manage rendering and picking for a graph in the adapted control. This is currently unused. 
 |-
 | <code>IGraphNodeOptionsProvider</code> 
 | 
@@ -163,13 +158,11 @@ This table lists the other graph interfaces and their derivation. It includes In
 |-
 | <code>IHierarchicalGraphNode<out TNode, TEdge, TEdgeRoute></code> <br/>    <code>where TNode : class, IGraphNode</code> <br/>    <code>where TEdge : class, IGraphEdge<TNode, TEdgeRoute></code> <br/>    <code>where TEdgeRoute : class, IEdgeRoute</code> 
 | <code>IGraphNode</code> 
-| Interface for hierarchical nodes in a graph, which contain sub-nodes. For more information on this interface, see [[Circuit Graph Support#wiki-Group_Class
-|Group Class]]. 
+| Interface for hierarchical nodes in a graph, which contain sub-nodes. For more information on this interface, see [[Circuit Graph Support#wiki-Group_Class|Group Class]]. 
 |-
 | <code>IState</code> 
 | <code>IGraphNode</code> 
-| Interface for states in state-transition diagrams, such as statecharts. For more information, see [[Statechart Graph Support#wiki-Statechart_Interfaces
-|Statechart Interfaces]]. 
+| Interface for states in state-transition diagrams, such as statecharts. For more information, see [[Statechart Graph Support#wiki-Statechart_Interfaces|Statechart Interfaces]]. 
 |}
 
 
