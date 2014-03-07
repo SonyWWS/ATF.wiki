@@ -26,9 +26,9 @@ There is usually a hierarchy of data types. Data can be hierarchical in a couple
 
 In the process of developing the application's data model, you precisely specify the model in some ''data definition language''. You save this definition in a ''type definition file''.
 
-By default, ATF supports the ''XML Schema Definition (XSD)'' language, or ''XML Schema'' for short, as the type definition language to describe the application’s data model. This language allows you to specify the data types that are used in application data. You can describe the type's attributes, the primitive types of data in types, what type of elements of other types can be contained in the type, which type this type is based on, restrictions on the data, and so on. The language itself is in XML.
+By default, ATF supports the ''XML Schema Definition (XSD)'' language, or ''XML Schema'' for short, as the type definition language to describe the applicationï¿½s data model. This language allows you to specify the data types that are used in application data. You can describe the type's attributes, the primitive types of data in types, what type of elements of other types can be contained in the type, which type this type is based on, restrictions on the data, and so on. The language itself is in XML.
 
-You can also use a type definition language other than XML schema to describe your data model (DDL, IDL, or custom languages). You can use the ATF DOM without using an XML Schema, but you will have more work to do. For information on XML schema concepts, see the W3Schools tutorial on XSD at [[http://www.w3schools.com/schema|XML Schema Tutorial]].
+You can also use a type definition language other than XML schema to describe your data model (DDL, IDL, or custom languages). You can use the ATF DOM without using an XML Schema, but you will have more work to do. For information on XML schema concepts, see the W3Schools tutorial on XSD at [http://www.w3schools.com/schema XML Schema Tutorial].
 
 Following the object-oriented paradigm, you generally define a type for each kind of object in your application data. Every <code>DomNode</code> has one of these types.
 
