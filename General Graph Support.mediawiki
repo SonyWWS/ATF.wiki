@@ -88,13 +88,11 @@ The <code>GraphViewCommands</code> component is the command client for zoom comm
 
 <code>NumberedRoute</code> is used to route directed graph edges, so that multiple edges connecting the same nodes do not overlap in rendering. An index indicates the degree of curving: route 0 is a straight line between nodes, route 1 is a slight arc, route 2 is a more curved arc, and so on. This illustration shows how multiple edges are displayed in the [[ATF FSM Editor Sample]] between "State1" and "State2" in the group of nodes at the bottom:
 
-[[images/http://wiki.ship.scea.com/confluence/download/attachments/143661949/FsmEditor.png]]
+[[images/FsmEditor.png]]
 
 === Direct2D Classes ===
 
-These classes are control adapters and renderers for Direct2D controls, such as <code>D2dAdaptableControl</code>. For more information about Direct2D, see the MSDN article [[http://msdn.microsoft.com/en-us/library/dd370987%28v=vs.85%29.aspx|About Direct2D]].
-
-
+These classes are control adapters and renderers for Direct2D controls, such as <code>D2dAdaptableControl</code>. For more information about Direct2D, see the MSDN article [http://msdn.microsoft.com/en-us/library/dd370987%28v=vs.85%29.aspx About Direct2D].
 
 ==== Direct2D Adapters ====
 
