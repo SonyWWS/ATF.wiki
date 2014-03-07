@@ -17,182 +17,182 @@ For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using 
 |-
 | About 
 | <code>AboutDialog</code> 
-| [[images/AboutDialog.jpg]] 
+| [[images/AboutDialog.jpg|width=216px]] 
 | A "Help About..." dialog, with Sony Logo and assembly list. <br/>Used in numerous samples, such as [[ATF Circuit Editor Sample]]. 
 |-
 | 
 | <code>AboutSysInfoDialog</code> 
-| [[images/AboutSysInfoDialog.jpg]] 
+| [[images/AboutSysInfoDialog.jpg|width=216px]] 
 | A system information dialog, with Sony Logo and assembly list. 
 |-
 | Errors 
 | <code>ErrorDialog</code> 
-| [[images/ErrorDialog.jpg]] 
+| [[images/ErrorDialog.jpg|width=216px]] 
 | Dialog to display error messages to a user. It is used by the <br/><code>ErrorDialogService</code> component, which is imported by several <br/>samples, such as [[ATF Fsm Editor Sample]]. 
 |-
 | 
 | <code>UnhandledExceptionDialog</code> 
-| [[images/UnhandledExceptionDialog.jpg]] 
+| [[images/UnhandledExceptionDialog.jpg|width=216px]] 
 | Unhandled exception dialog, which is used by the <br/><code>UnhandledExceptionService</code> component employed in several <br/>samples, such as [[ATF Diagram Editor Sample]]. 
 |-
 | File Handling 
 | <code>CustomFileDialog</code> 
-| 
+| None
 | Abstract base class for a custom file dialog, which <br/><code>CustomSaveFileDialog</code> and <code>CustomOpenFileDialog</code> derive <br/>from. Uses [[http://msdn.microsoft.com/en-us/library/system.windows.forms.openfiledialog%28v=vs.100%29
 |System.Windows.Forms.OpenFileDialog]]. 
 |-
 | 
 | <code>CustomOpenFileDialog</code> 
-| [[images/CustomOpenFileDialog.jpg]] 
+| [[images/CustomOpenFileDialog.jpg|width=216px]] 
 | Custom open file dialog derived from <code>CustomFileDialog</code>. This <br/>class behaves the same as the <br/><code>System.Windows.Forms.OpenFileDialog</code> class. Allows <br/>setting "Read Only" check box. Can indicate whether supports <br/>multiple file name selections. Used by <code>FileDialogService</code> <br/>component, which <br/>is used by numerous samples like [[ATF Code Editor Sample]]. 
 |-
 | 
 | <code>CustomSaveFileDialog</code> 
-| [[images/CustomSaveFileDialog.jpg]] 
+| [[images/CustomSaveFileDialog.jpg|width=216px]] 
 | Custom save file dialog derived from <code>CustomFileDialog</code>. This <br/>class behaves the same as the <br/><code>System.Windows.Forms.SaveFileDialog</code> class. Allows <br/>promptinguserwhen file does not exist and when file already exists. <br/>Used by the<code>{}FileDialogService</code> component, which is imported <br/>by numeroussamples like [[ATF Code Editor Sample]]. 
 |-
 | 
 | <code>FilteredFileDialogBase</code> 
-| [[images/FilteredFileDialogBase.jpg]] 
+| [[images/FilteredFileDialogBase.jpg|width=216px]] 
 | Base class for filtered file dialogs, including <br/><code>OpenFilteredFileDialog</code>. Its properties are equivalent to those <br/>with the same names in <code>System.Windows.Forms.FileDialog</code>. <br/>Unlike <code>System.Windows.Forms.FileDialog</code> or <br/><code>Sce.Atf.CustomFileDialog</code>, this is a Windows Forms <br/>implementation that does not use Win32 methods. It has a <br/><code>CustomFileFilter</code> callback, which can be used to exclude <br/>files in the dialog's <code>ListView</code> of files. \\ 
 |-
 | 
 | <code>FindFileDialog</code> 
-| [[images/FindFileDialog.jpg]] 
+| [[images/FindFileDialog.jpg|width=216px]] 
 | Dialog to assist the user in finding a missing file. 
 |-
 | 
 | <code>FindFileWithSuggestionDialog</code> 
-| [[images/FindFileWithSuggestionDialog.jpg]] 
+| [[images/FindFileWithSuggestionDialog.jpg|width=216px]] 
 | Dialog for finding missing files that allows the user to suggest a path. 
 |-
 | 
 | <code>FolderSelectDialog</code> 
-| 
+| None
 | Folder selection dialog that wraps <br/>[[http://msdn.microsoft.com/en-us/library/System.Windows.Forms.OpenFileDialog%28v=vs.100%29
 |System.Windows.Forms.OpenFileDialog]] to make it present a <br/>Vista-style dialog. 
 |-
 | 
 | <code>OpenFilteredFileDialog</code> 
-| [[images/FilteredFileDialogBase.jpg]] 
+| [[images/FilteredFileDialogBase.jpg|width=216px]] 
 | Open file dialog with a filter, derived from <br/><code>FilteredFileDialogBase</code>. This class behaves the same as the <code>System.Windows.Forms.OpenFileDialog</code> class, but allows a <br/>custom file filter to be added to exclude files in the dialog's <br/><code>ListView</code> of files. Use it for importing assets, for example. 
 |-
 | Perforce 
 | <code>Connections</code> 
-| [[images/Connections.jpg]] 
+| [[images/Connections.jpg|width=216px]] 
 | Form for connecting to a Perforce server. Used in the <br/><code>PerforceService</code> component. 
 |-
 | 
 | <code>LoginDialog</code> 
-| [[images/LoginDialog.jpg]] 
+| [[images/LoginDialog.jpg|width=216px]] 
 | Login dialog to a Perforce server. Used in the <br/><code>PerforceService</code> component. 
 |-
 | 
 | <code>UsersList</code> 
-| [[images/UsersList.jpg]] 
+| [[images/UsersList.jpg|width=216px]] 
 | Perforce server users list dialog. 
 |-
 | 
 | <code>WorkspaceList</code> 
-| [[images/WorkspaceList.jpg]] 
+| [[images/WorkspaceList.jpg|width=216px]] 
 | Perforce workspace list dialog. 
 |-
 | Progress 
 | <code>ProgressDialog</code> 
-| [[images/ProgressDialog.jpg]] 
+| [[images/ProgressDialog.jpg|width=216px]] 
 | Dialog to show progress of a task. 
 |-
 | 
 | <code>ThreadSafeProgressDialog</code> 
-| 
+| None
 | Thread-safe dialog to show task progress. Uses <br/>[[http://msdn.microsoft.com/en-us/library/system.windows.forms.progressbar%28v=vs.100%29
 |System.Windows.Forms.ProgressBar]]. 
 |-
 | Source Control 
 | <code>CheckInForm</code> 
-| [[images/CheckInForm.jpg]] 
+| [[images/CheckInForm.jpg|width=216px]] 
 | Source control check-in form. Used in the <br/><code>SourceControlCommands</code> component, which is imported in <br/>the [[ATF Code Editor Sample]]. 
 |-
 | 
 | <code>ReconcileForm</code> 
-| [[images/ReconcileForm.jpg]] 
+| [[images/ReconcileForm.jpg|width=216px]] 
 | Source control reconcile form. Used in the <br/><code>SourceControlCommands</code> component, which is imported in <br/>the [[ATF Code Editor Sample]]. 
 |-
 | Special Purpose 
 | <code>ColorPicker</code> 
-| [[images/ColorPicker.jpg]] 
+| [[images/ColorPicker.jpg|width=216px]] 
 | Color picker adapted from the [[http://www.codeproject.com/csharp/adobe_cp_clone_part_1.asp
 |Adobe Color Picker Clone]]. 
 |-
 | 
 | <code>ConfirmationDialog</code> 
-| [[images/ConfirmationDialog.jpg]] 
+| [[images/ConfirmationDialog.jpg|width=216px]] 
 | Simple customizable "Yes/No/Cancel" dialog box. Used by the <br/><code>FileDialogService</code> component, which is imported by <br/> numerous samples like [[ATF Code Editor Sample]]. 
 |-
 | 
 | <code>CustomizeKeyboardDialog</code> 
-| [[images/CustomizeKeyboardDialog.jpg]] 
+| [[images/CustomizeKeyboardDialog.jpg|width=216px]] 
 | Dialog to edit and assign keyboard shortcuts to registered <br/> commands. Used in <code>CommandService</code> component, that <br/> is imported by nearly all  the samples, such as <br/> [[ATF Circuit Editor Sample]]. 
 |-
 | 
 | <code>FeedbackForm</code> 
-| [[images/FeedbackForm.jpg]] 
+| [[images/FeedbackForm.jpg|width=216px]] 
 | Form for submitting bugs to the SourceForge bug tracker. <br/> Note that each project has a unique identifier used to map to<br/> the SourceForge project (for example, "com.scea.screamtool"). <br/> This identifier can be specified with the <br/> <code>ProjectMappingAttribute</code>. For more information, see<br/> [[http://wiki.ship.scea.com/confluence/display/SUPPORT/Bug+Submit+and+Version+Check+services
 |Bug Submittal]]. Used in the <code>UserFeedbackService</code> <br/> component, which is imported by the [[ATF File Explorer Sample]]. 
 |-
 | 
 | <code>GridControlShowHidePropertiesDialog</code> 
-| [[images/GridControlShowHidePropertiesDialog.jpg]] 
+| [[images/GridControlShowHidePropertiesDialog.jpg|width=216px]] 
 | Grid control with check boxes to show or hide properties. 
 |-
 | 
 | <code>HoverBase</code> 
-| [[images/HoverBase.jpg]] 
+| [[images/HoverBase.jpg|width=216px]] 
 | Base class for tool tips that appear when the mouse hovers <br/> over an item. Used in [[ATF Circuit Editor Sample]]. 
 |-
 | 
 | <code>HoverLabel</code> 
-| [[images/HoverLabel.jpg]] 
+| [[images/HoverLabel.jpg|width=216px]] 
 | Control to display a string when the mouse hovers over an item. <br/>Derives from <code>HoverBase</code>. Used in [[ATF Circuit Editor Sample]], <br/> [[ATF Fsm Editor Sample]], and [[ATF State Chart Editor Sample]]. 
 |-
 | 
 | <code>NestedCollectionEditorForm</code> 
-| [[images/NestedCollectionEditorForm.jpg]] 
+| [[images/NestedCollectionEditorForm.jpg|width=216px]] 
 | Nested collections editor form. Used by the <br/><code>NestedCollectionEditor</code> editor class. 
 |-
 | 
 | <code>OscDialog</code> 
-| [[images/OscDialog2.png]] 
+| [[images/OscDialog2.png|width=216px]] 
 | Dialog for Open Sound Control (OSC), which allows devices <br/> to get or set properties on C# objects. It is used by <br/><code>OscCommands</code>, a component that provides menu commands<br/>for users of the <code>OscService</code> component. 
 |-
 | 
 | <code>RenameCommandDialog</code> 
-| [[images/RenameCommandDialog.jpg]] 
+| [[images/RenameCommandDialog.jpg|width=216px]] 
 | Rename command dialog used to perform the action provided <br/> by the <code>RenameCommand</code> component that defines a mass <br/> rename command. 
 |-
 | 
 | <code>TabbedControlSelectorDialog</code> 
-| [[images/TabbedControlSelectorDialog.jpg]] 
+| [[images/TabbedControlSelectorDialog.jpg|width=216px]] 
 | Dialog displayed by the <code>TabbedControlSelector</code> component, <br/>which enables a user to switch focus between controls <br/> accessible to a specified <br/> <code>IControlHostService</code>. <code>TabbedControlSelector</code> is used<br/> in several samples, such as [[ATF Circuit Editor Sample]] and <br/> [[ATF Code Editor Sample]] 
 |-
 | Target Handling 
 | <code>TargetDialog</code> 
-| [[images/TargetDialog.jpg]] 
+| [[images/TargetDialog.jpg|width=216px]] 
 | Dialog to add or edit a target device, such as a PS3 controller. <br/> Used in the <code>TargetService</code> component. 
 |-
 | 
 | <code>TargetEditDialog</code> 
-| [[images/TargetEditDialog.jpg]] 
+| [[images/TargetEditDialog.jpg|width=216px]] 
 | Form for editing target devices. 
 |-
 | Window Layout 
 | <code>WindowLayoutManageDialog</code> 
-| [[images/WindowLayoutManageDialog.jpg]] 
+| [[images/WindowLayoutManageDialog.jpg|width=216px]] 
 | Dialog to manage window layouts. Used by the <br/><code>WindowLayoutServiceCommands</code> component, which is imported <br/> by numerous samples, such as the [[ATF Circuit Editor Sample]]. 
 |-
 | 
 | <code>WindowLayoutNewDialog</code> 
-| [[images/WindowLayoutNewDialog.jpg]] 
+| [[images/WindowLayoutNewDialog.jpg|width=216px]] 
 | New window layout dialog. Used by the <br/><code>WindowLayoutServiceCommands</code> component, which is<br/> imported by numerous samples, such as the [
 |ATF Circuit Editor Sample]<br/> <br/>[[ATF Circuit Editor Sample]]. 
 |}
@@ -207,7 +207,7 @@ For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using 
 ! Description 
 |-
 | <code>AboutDialog</code> 
-| [[images/WPFAboutDialog.jpg]] 
+| [[images/WPFAboutDialog.jpg|width=216px]] 
 | About dialog. 
 |-
 | <code>CommonDialog</code> 
@@ -215,23 +215,23 @@ For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using 
 | Base class for WPF dialogs. 
 |-
 | <code>ErrorDialog</code> 
-| [[images/WPFErrorDialog.jpg]] 
+| [[images/WPFErrorDialog.jpg|width=216px]] 
 | Error dialog. 
 |-
 | <code>MessageBoxDialog</code> 
-| [[images/WPFMessageBoxDialog.jpg]] 
+| [[images/WPFMessageBoxDialog.jpg|width=216px]] 
 | Message boxes. An alternative to the native Win32 message box if WPF styling is required. 
 |-
 | <code>OutputView</code> 
-| [[images/WPFOutputView.jpg]] 
+| [[images/WPFOutputView.jpg|width=216px]] 
 | Dialog for text output to user. Used in the WPF <code>OutputService</code> component. 
 |-
 | <code>ProgressDialog</code> 
-| [[images/WPFProgressDialog.jpg]] 
+| [[images/WPFProgressDialog.jpg|width=216px]] 
 | Dialog to show progress of a task. 
 |-
 | <code>UnhandledExceptionDialog</code> 
-| [[images/WPFUnhandledExceptionDialog.jpg]] 
+| [[images/WPFUnhandledExceptionDialog.jpg|width=216px]] 
 | Unhandled exception dialog. Used in the WPF <code>UnhandledExceptionService</code> component. 
 |}
 
