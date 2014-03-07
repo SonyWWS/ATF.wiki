@@ -1,12 +1,11 @@
 [[images/view_in_jp.gif]][[Roadmap_j|View in Japanese]]
-== Roadmap ==
 
-'''ATF 3.7''' was released on January 30, 2014. ([[/2014/01/30/Authoring Tools Framework 3.7 RELEASED|Release notes]].)
+'''ATF 3.7''' was released on January 30, 2014. ([[Authoring Tools Framework 3.7 RELEASED|Release notes]].)
 * Many usability and stability enhancements to Circuit Editor, particularly with circuit groups.
 * Most user interface text is now available in Japanese, especially in the Circuit Editor.
-* Added a new sample app, ìDOM Property Editorî, that demonstrates the use of all the various property editing controls. This replaces the old Property Editing sample app.
+* Added a new sample app, ‚ÄúDOM Property Editor‚Äù, that demonstrates the use of all the various property editing controls. This replaces the old Property Editing sample app.
 
-'''ATF 3.6''' was released July 31, 2013. ([[/2013/07/31/Authoring Tools Framework 3.6 RELEASED|Release notes]].)
+'''ATF 3.6''' was released July 31, 2013. ([[Authoring Tools Framework 3.6 RELEASED|Release notes]].)
 * Circuit Group work with Santa Monica Studios and Guerrilla Games:
 ** Circuit pins can be made visible or not.
 ** There have been many usability improvements.
@@ -14,15 +13,15 @@
 * Timeline Editor improvements with respect to child documents
 * Recently used documents can be "pinned" so that they are not displaced by more recent documents.
 * DOM debugging improvements:
-** Visual Studio DOM debug visualizer. (See [[/2013/06/04/DOM Debugging in Visual Studio|blog post]].)
+** Visual Studio DOM debug visualizer. (See [[DOM Debugging in Visual Studio|blog post]].)
 ** DOM Recorder improvements
 * Many memory leaks related to documents have been fixed and Controls are disposed of sooner. This helps with automated testing and opening hundreds of documents.
 
 '''ATF 3.5''' was released January 23, 2013
-* Circuit Groups and Templates, with Santa Monica Studios. See [[http://wiki.ship.scea.com/confluence/display/WWSSDKATF/Circuit+Group+Feature|here]] for details.
+* Circuit Groups and Templates, with Santa Monica Studios. See [[Circuit+Group+Feature|here]] for details.
 ** Circuit Group editing has been improved &ndash; elements can be dragged   in and out of the group in-place, when the group is expanded.
 ** Circuit Templates allow circuits to be referenced, reused, and updated, within a document. References to circuit templates in external  documents will be implemented shortly after this release.
-** All core implementations have been moved from sample code to the Framework, so that clients donít have to copy and paste code.
+** All core implementations have been moved from sample code to the Framework, so that clients don‚Äôt have to copy and paste code.
 * Open Sound Control support, with Guerrilla Games. OSC allows game designers to create custom GUIs and macros on the iPad and to use the iPad to edit properties of objects on the PC. See [[http://wiki.ship.scea.com/confluence/download/attachments/166364787/OSC_DEMO4_barenonder.mp4|here]] for a 6 minute video made by Anton Woldhek, a senior sound designer at Guerrilla. See [[Open Sound Control]] for details and instructions.
 * ModelViewer is a new sample app that has been added, for viewing ATGI, Collada, and OBJ formatted models. It uses OpenGL and replaces the Level Editor sample app, which has been removed. We have removed the ATF 3 Level Editor and the Legacy Level Editor projects since they have evolved into a Level Editor in the WWS SDK.
 
@@ -35,13 +34,13 @@
 * IronPython has been updated from 2.6.1 to 2.7.3.
 
 '''ATF 3.3''' was released on February 1, 2012
-* SkinService is a new component that allows for easy customization of an applicationís appearance by using inheritable properties that can be applied at run-time and loaded from *.skn (XML format) files. Skin files can affect any public property of any control in an application. This release of SkinService should be considered preliminary because not all of ATFís own Controls are customizable yet.
+* SkinService is a new component that allows for easy customization of an application‚Äôs appearance by using inheritable properties that can be applied at run-time and loaded from *.skn (XML format) files. Skin files can affect any public property of any control in an application. This release of SkinService should be considered preliminary because not all of ATF‚Äôs own Controls are customizable yet.
 * Circuit Editor and the Circuit Control has been enhanced for usability:
 ** Wire connecting can be done with left-mouse-button clicks
 ** Wire-snapping to pins now aids in connecting wires
 ** Middle mouse button can pan the view
 ** Keyboard navigation and been ported over from ATF 2
-* Live Connect Service is a new component that wraps the WWS SDKís Live Connect, and makes broadcasting and listening to messages on a local network very simple. Please see the Timeline Editor and Level Editor sample apps.
+* Live Connect Service is a new component that wraps the WWS SDK‚Äôs Live Connect, and makes broadcasting and listening to messages on a local network very simple. Please see the Timeline Editor and Level Editor sample apps.
 * Array Editor is a property editor for editing arrays of simple types.
 * TargetEnumerationService is a new component to display and edit target platform Deci4p and TCP/IP connections. This is a redesigned and improved version of the old TargetService. Please use TargetEnumerationService for new development and avoid using both TargetEnumerationService and TargetService in the same application, because both services will present targets in their respective UI that are not related to each other. Please see the new sample app, TargetManager.
 * The spreadsheet-style Grid Property Editor has received many usability improvements, including the removal of the duplicate row when editing, 2 mouse clicks instead of 3 to get to editing a cell, better keyboard navigation, some bug fixes.
