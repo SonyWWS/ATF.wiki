@@ -1,12 +1,8 @@
 __TOC__
 
-''A type loader reads a type definition file and stores type information in metadata class objects like'' <code>{''}DomNodeType{''</code>} ''for access by the rest of the DOM and performs other functions like associating types with DOM adapters.''
-
-
+''A type loader reads a type definition file and stores type information in metadata class objects like  <code>DomNodeType</code> for access by the rest of the DOM and performs other functions like associating types with DOM adapters.''
 
 ATF provides the type loader base class <code>XmlSchemaTypeLoader</code>, which is also called a ''schema type loader'', because it uses an XML Schema for its type definition. If you use some other type definition language, you must implement your own type loader, but you may be able to modify <code>XmlSchemaTypeLoader</code> to use your type definition format.
-
-
 
 == Functions of the Type Loader ==
 
