@@ -1,7 +1,6 @@
 __TOC__
 
-''DOM adapters derive from'' <code>{''}DomNodeAdapter{''</code>} ''and allow you to adapt'' <code>{''}DomNode{''</code>}{''}s of a given type to other types of objects so you can easily manipulate the underlying application data and also monitor'' <code>{''}DomNode{''</code>} ''changes for validation and synchronization.''
-
+''DOM adapters derive from <code>DomNodeAdapter</code> and allow you to adapt <code>DomNode</code>s of a given type to other types of objects so you can easily manipulate the underlying application data and also monitor <code>DomNode</code> changes for validation and synchronization.''
 
 ''DOM extensions'' are classes that "extend" a <code>DomNode</code>'s capabilities. Extensions have two basic functions: adapting a <code>DomNode</code>'s data type to another type, and listening to events on nodes and their children.
 
@@ -410,17 +409,32 @@ Override the methods for events you want to follow in the <code>Validator</code>
 |-
 | <code>RemoveNode()</code> 
 | Perform custom actions for any node removed from the tree. 
-| * Removed <code>DomNode</code> 
-| <code>OnAttributeChanged()</code> | Called when an attribute in a <code>DomNode</code> in the tree has changed. Overriding this method is the same as listening to the <code>DomNode.AttributeChanged</code> event. | * <code>DomNode</code> at root of tree
-* <code>AttributeEventArgs</code> |
-| <code>OnBeginning()</code> | Called at the start of a validation transaction. | * <code>IValidationContext</code> <code>object</code>
-* <code>System.EventArgs</code> |
-| <code>OnCancelled()</code> | Called if the validation was cancelled. | * <code>IValidationContext</code> <code>object</code>
-* <code>System.EventArgs</code> |
-| <code>OnEnding()</code> | Called just before the validation transaction ends. | * <code>IValidationContext</code> <code>object</code>
-* <code>System.EventArgs</code> |
-| <code>OnEnded()</code> | Called after validation has ended. | * <code>IValidationContext</code> <code>object</code>
-* <code>System.EventArgs</code> |
+| * Removed <code>DomNode</code>
+|-
+| <code>OnAttributeChanged()</code> 
+| Called when an attribute in a <code>DomNode</code> in the tree has changed. Overriding this method is the same as listening to the <code>DomNode.AttributeChanged</code> event. 
+| * <code>DomNode</code> at root of tree 
+* <code>AttributeEventArgs</code>
+|-
+| <code>OnBeginning()</code> 
+| Called at the start of a validation transaction. 
+| * <code>IValidationContext</code> <code>object</code> 
+* <code>System.EventArgs</code>
+|-
+| <code>OnCancelled()</code> 
+| Called if the validation was cancelled. 
+| * <code>IValidationContext object</code> 
+* <code>System.EventArgs</code>
+|-
+| <code>OnEnding()</code>
+| Called just before the validation transaction ends. 
+| * <code>IValidationContext object</code> 
+* <code>System.EventArgs</code> 
+|-
+| <code>OnEnded()</code> 
+| Called after validation has ended. 
+| * <code>IValidationContext object</code> 
+* <code>System.EventArgs</code>
 |}
 
 These methods use the <code>AttributeEventArgs</code> and <code>System.EventArgs</code> classes to provide event information, such as the changed <code>DomNode</code> and <code>AttributeInfo</code>. For more about <code>DomNode</code> events, see [[DomNodes and DOM Metadata Classes#wiki-DomNode_Class|DomNode Class]].
