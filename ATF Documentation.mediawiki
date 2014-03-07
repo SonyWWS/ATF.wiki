@@ -27,7 +27,7 @@ These downloadable documents cover more focused topics. They are also available 
 | 14May13 
 | A presentation that provides an introduction to Authoring Tools Framework 
 |-
-| <a href="files/ATF_DOM-Programmer_Guide.pdf">ATF Programmer’s Guide: Document Object Model (DOM)</a> 
+| <a href="files/ATF_DOM-Programmer_Guide.pdf">ATF Programmerâ€™s Guide: Document Object Model (DOM)</a> 
 | 3.7 
 | 28Jan14 
 | A comprehensive guide to the ATF Document Object Model (DOM) 
@@ -52,5 +52,5 @@ These downloadable documents cover more focused topics. They are also available 
 
 All PDF documents have a search index that allows you to search all of them at once. The search hits list all documents found and each instance of the search string, allowing you to go immediately to the page with the found text highlighted.
 
-First, download the <a href="files/ATFDocs.zip">search index</a> and unzip it into the folder with the PDF documents. To start searching, select '''Edit > Advanced Search''' in Reader or Acrobat. For more information, see [[http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/Advanced+Searching+PDF+Documents|Advanced Searching PDF Documents]].
+First, download the <a href="files/ATFDocs.zip">search index</a> and unzip it into the folder with the PDF documents. To start searching, select '''Edit > Advanced Search''' in Reader or Acrobat. For more information, see [[Advanced Searching PDF Documents]].
 
