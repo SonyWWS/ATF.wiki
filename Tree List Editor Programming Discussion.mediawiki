@@ -478,7 +478,7 @@ Notice that <code>GenerateFlat()</code> raises the <code>IValidationContext</cod
 
 A <code>System.Random</code> object is used repeatedly in data generation to randomize the number of objects generated and the lengths of strings. For instance, the loop generates between 5 and 16 items, using the <code>CreateItem()</code> method to create <code>DataItem</code> objects.
 
-The <code>ItemChanged</code> event is subscribed to for the new <code>DataItem</code> with the handler <code>DataItemChanged</code>. This handler raises the <code>ItemChanged</code> event of the <code>IObservableContext</code> interface. This is key to updating the tree with this new data. For details, see [[Tree List Editor Programming Discussion#wiki-?ItemChanged_and_ItemRemoved_Events|?ItemChanged and ItemRemoved Events]].
+The <code>ItemChanged</code> event is subscribed to for the new <code>DataItem</code> with the handler <code>DataItemChanged</code>. This handler raises the <code>ItemChanged</code> event of the <code>IObservableContext</code> interface. This is key to updating the tree with this new data. For details, see [[Tree List Editor Programming Discussion#wiki-ItemChanged_and_ItemRemoved_Events|ItemChanged and ItemRemoved Events]].
 
 <code>CreateItem()</code> creates all the <code>DataItem</code> objects:
 
