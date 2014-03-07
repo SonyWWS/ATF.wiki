@@ -604,7 +604,7 @@ switch ((Command)commandTag)
     ...
 ```
 
-First, the command's target is obtained from the context registry's <code>GetCommandTarget()</code> method, which is the last selected <code>ITimelineObject</code>. The method then attempts to adapt the selected object to various timeline object interfaces, described in [[Timeline Interfaces #wiki-Timeline_Object_Interfaces|Timeline Object Interfaces]]. An <code>ITransactionContext</code> object is obtained from the <code>D2dTimelineControl</code> to use with commands so they go into the history stack and are undoable.
+First, the command's target is obtained from the context registry's <code>GetCommandTarget()</code> method, which is the last selected <code>ITimelineObject</code>. The method then attempts to adapt the selected object to various timeline object interfaces, described in [[Timeline Interfaces#wiki-Timeline_Object_Interfaces|Timeline Object Interfaces]]. An <code>ITransactionContext</code> object is obtained from the <code>D2dTimelineControl</code> to use with commands so they go into the history stack and are undoable.
 
 The group is removed in a delegate inside the <code>TransactionContexts.DoTransaction()</code> method. The active group is removed from the list of groups in the timeline held in the <code>ITimeline.Groups</code> property.
 
