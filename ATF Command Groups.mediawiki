@@ -6,7 +6,7 @@ ATF defines a standard set of groups, and you can define your own groups. Each g
 
 == Standard Command Groups ==
 
-The ?<code>StandardCommandGroup</code> enumeration specifies ATF's standard command groups, used for both WinForms and WPF. ATF's standard command components, such as <code>StandardFileCommands</code>, use these groups, and you can use these groups for commands you define.
+The <code>StandardCommandGroup</code> enumeration specifies ATF's standard command groups, used for both WinForms and WPF. ATF's standard command components, such as <code>StandardFileCommands</code>, use these groups, and you can use these groups for commands you define.
 
 The group is named after the group's first command. For instance, the "FileSave" command group contains the '''FileSave''', '''FileSaveAs''', '''FileSaveAll''', and '''FileClose''' standard commands.
 
@@ -38,7 +38,7 @@ You can add any command to a group, standard or custom. In general, the added co
 | New commands are added before this command. 
 |}
 
-This table does not show all command groups; consult the ?<code>StandardCommandGroup.cs</code> file for the current list.
+This table does not show all command groups; consult the <code>StandardCommandGroup.cs</code> file for the current list.
 
 The command groups include groups for miscellaneous commands in the group, such as the <code>FileOther</code> and <code>EditOther</code> groups.
 
