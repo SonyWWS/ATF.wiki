@@ -1,6 +1,7 @@
-[[ATF Features & Benefits_j|[[images/CMN:Images^view_in_jp.png]]]]
+[[images/view_in_jp.gif]][[ATF Features & Benefits_j|View in Japanese]]
 
 Highlights of the many features and benefits of the Authoring Tools Framework are outlined below. See also the [[ATF Technology and Sample App Matrix|Technology and Samples Matrix]].
+
 {|
 ! style="text-align:left;"| '''Feature''' 
 ! '''Benefit''' 
@@ -31,3 +32,4 @@ Highlights of the many features and benefits of the Authoring Tools Framework ar
 |-
 | Many rich sample applications 
 | The ATF includes many sample applications available in source code form including a complex fully-featured CircuitEditor. Complete, running sample applications enable you to modify an existing application for your own uses rather than starting entirely from scratch. 
+|}
