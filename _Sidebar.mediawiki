@@ -1,13 +1,13 @@
-= Authoring Tools Framework =
+== Authoring Tools Framework ==
 
-== About ==
+=== About ===
 
 * [[Home|ATF Home]]
 * [[ATF Features & Benefits|Features & Benefits]]
 * [[ATF Adoption|Adoption]]
 * [[Roadmap]]
 
-== Reference ==
+=== Reference ===
 
 * [[ATF Getting Started|Getting Started]]
 * [[ATF Requirements & Dependencies|Requirements & Dependencies]]
