@@ -1,6 +1,6 @@
 __TOC__
 
-''You can persist application data with the'' <code>{''}DomXmlWriter{''</code>} ''and'' <code>{''}DomXmlReader{''</code>} ''classes.''
+''You can persist application data with the <code>DomXmlWriter</code> and <code>DomXmlReader</code> classes.''
 
 
 It's not very useful to create application data if it can't be persisted, that is, stored in some form that can be read back into the application later for further work. ATF provides classes to write application data to XML and then read it back into the application. It is easiest to do this if your DOM uses an XML Schema for its type definitions and a schema loader based on <code>XmlSchemaTypeLoader</code>.
