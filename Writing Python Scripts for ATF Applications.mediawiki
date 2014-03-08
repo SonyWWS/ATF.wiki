@@ -60,7 +60,7 @@ When the active context changes, the delegate defined here sets variables for ot
 
 The <code>AtfScriptVariables</code>'s purpose is to set variables for objects commonly found in ATF applications. In particular, it adds the variable <code>atfDocService</code> for the object implementing <code>IDocumentService</code>.
 
-For the full list of variables, see [[General ATF Scripting Support #wiki-AtfScriptVariables_Component|AtfScriptVariables Component]].
+For the full list of variables, see [[General ATF Scripting Support#wiki-AtfScriptVariables_Component|AtfScriptVariables Component]].
 
 
 == Creating Test Fixtures ==
@@ -221,7 +221,7 @@ This function's first line uses the <code>global</code> variables <code>SchemaLo
 public DomNodeType GetNodeType(string name)
 ```
 
-As noted in [[Scripting Applications with Python #wiki-BasicPythonService_Component|BasicPythonService Component]], <code>BasicPythonService</code>'s <code>Initialize()</code> method imports all the types from a list of namespaces, including "Sce.Atf.Dom". Thus the constructor for <code>DomNode</code> is available to create a <code>DomNode</code> object, as in the second statement.
+As noted in [[Scripting Applications with Python#wiki-BasicPythonService_Component|BasicPythonService Component]], <code>BasicPythonService</code>'s <code>Initialize()</code> method imports all the types from a list of namespaces, including "Sce.Atf.Dom". Thus the constructor for <code>DomNode</code> is available to create a <code>DomNode</code> object, as in the second statement.
 
 
 The last two script statements set the <code>DomNode</code>'s attributes, invoking the <code>DomNode.SetAttribute()</code> method on the new <code>DomNode</code>:
@@ -290,7 +290,7 @@ Test.Equal(2, circuitContainer.Elements.Count, "verify 1st button copy/pasted")
 
 This script imports, opens a new document, adds a button element and verifies it, just like <code>AddAllItems</code>.
 
-The last group of lines test something else: copying and pasting. The <code>atfEdit</code> variable is set to a <code>StandardEditCommands</code> object by the <code>AtfScriptVariables</code> component, as shown in [[General ATF Scripting Support #wiki-AtfScriptVariables_Component|AtfScriptVariables Component]].
+The last group of lines test something else: copying and pasting. The <code>atfEdit</code> variable is set to a <code>StandardEditCommands</code> object by the <code>AtfScriptVariables</code> component, as shown in [[General ATF Scripting Support#wiki-AtfScriptVariables_Component|AtfScriptVariables Component]].
 
 The last added object should be selected, so <code>StandardEditCommands.Copy()</code> should copy it to the clipboard. <code>StandardEditCommands.Paste()</code> should paste that copy onto the circuit. The script checks that the <code>Count</code> property of the <code>ICircuitContainer.Elements</code> property is now 2 to reflect the pasted copy.
 
