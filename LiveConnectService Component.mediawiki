@@ -1,6 +1,6 @@
 __TOC__
 
-<code>LiveConnectService</code> provides a simple zero-configuration communications technology between computers on a network subnet or between programs on a single computer. The underlying technology is ''multicast DNS'' (mDNS). Apple popularized this network protocol with their Bonjour product, and Bonjour is currently required to be installed in order for <code>LiveConnectService</code> to work. For more information about mDNS and Bonjour, see the Wikipedia article [[http://en.wikipedia.org/wiki/Multicast_DNS|Multicast DNS]]. To install Bonjour, the easiest way is to download and install iTunes. Sony developers with a SHIP account can get the Bonjour installer from <code>\NoDistro\ThirdParty\Wws.LiveConnect</code> in the <code>wws_atf</code> directory.
+<code>LiveConnectService</code> provides a simple zero-configuration communications technology between computers on a network subnet or between programs on a single computer. The underlying technology is ''multicast DNS'' (mDNS). Apple popularized this network protocol with their Bonjour product, and Bonjour is currently required to be installed in order for <code>LiveConnectService</code> to work. For more information about mDNS and Bonjour, see the Wikipedia article [http://en.wikipedia.org/wiki/Multicast_DNS Multicast DNS]. To install Bonjour, the easiest way is to download and install iTunes. Sony developers with a SHIP account can get the Bonjour installer from <code>\NoDistro\ThirdParty\Wws.LiveConnect</code> in the <code>wws_atf</code> directory.
 
 
 
@@ -35,15 +35,15 @@ Assuming <code>Init()</code> succeeds, it also calls <code>Subscribe()</code> to
 <code>LiveConnectService</code> offers a simple interface to send and receive messages:
 
 * <code>void Send(string message)</code>: Broadcast a <code>string</code> message.
-* <code>Send(byte\[[\]] bytes)</code>: Broadcast a <code>byte</code> array message.
+* <code>Send(byte[] bytes)</code>: Broadcast a <code>byte</code> array message.
 * <code>SendTo(uint senderId, string message)</code>: Send a <code>string</code> message to a particular process that previously broadcast a message. The sender ID is from a previous message's <code>LiveConnectMessageArgs</code>.
-* <code>SendTo(uint senderId, byte\[[\]] bytes)</code>: Send a <code>byte</code> array message to a particular process that previously broadcast a message. The sender ID is from a previous message's <code>LiveConnectMessageArgs</code>.
+* <code>SendTo(uint senderId, byte[] bytes)</code>: Send a <code>byte</code> array message to a particular process that previously broadcast a message. The sender ID is from a previous message's <code>LiveConnectMessageArgs</code>.
 * <code>event EventHandler<LiveConnectMessageArgs> MessageReceived</code>: Event for receiving broadcasted messages. This event is triggered by the <code>GotMessage()</code> callback that was associated with receiving messages broadcast to the channel <code>AtfGlobalChannel</code>. Message information is placed in a <code>LiveConnectMessageArgs</code> object.
 
 The message arguments class <code>LiveConnectMessageArgs</code> provides the following properties and method to access message information:
 
 * <code>string MessageString</code>: Get the message as a string. It is <code>null</code> if the payload was not sent as a string using <code>LiveConnectService</code>.
-* <code>byte\[[\]] MessageBytes</code>: Get the message as a <code>byte</code> array.
+* <code>byte[] MessageBytes</code>: Get the message as a <code>byte</code> array.
 * <code>uint SenderId</code>: Get the sender's ID. This can be used to respond directly to this sender by calling <code>SentTo()</code>. This ID is typically the hash code, using <code>FNV1Hash()</code>, of the sender's name.
 * <code>string SenderName</code>: Get the computer name and port number that sent this message.
 * <code>bool CheckMessageId(string id)</code>: Return whether or not this message's ID matches the given <code>id</code> parameter. This may be useful when receiving messages from non-ATF applications that are using Bonjour directly.
