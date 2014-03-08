@@ -28,7 +28,7 @@ This override method makes the Visual Studio debugger display the <code>DomNode<
 
 == Defining Properties to Display Information ==
 
-You can define properties as convenient holders for all the information you want to display about a class. The <code>DomNode</code> class does this with its <code>\_DebugInfo</code> property:
+You can define properties as convenient holders for all the information you want to display about a class. The <code>DomNode</code> class does this with its <code>_DebugInfo</code> property:
 
 ```csharp
 private DomNodeDebugger _DebugInfo
@@ -114,7 +114,7 @@ private class DomNodeDebugger
 
 <code>DomNodeDebugger</code> consists of a set of properties containing <code>DomNode</code> information. Note that the property getters return an <code>IList<T></code>, because that displays much more nicely in the debugger than an <code>IEnumerable<T></code>. Each property returns an <code>IList<T></code> of a another special debugging class that is a data container, such as <code>AttributeDebugger</code>. These secondary classes can contain further information to display in their properties and fields. For details on how such classes are defined, see [[Visual Studio Debugger Display Attributes and Other Features#wiki-DebuggerDisplayAttribute_Class|DebuggerDisplayAttribute Class]].
 
-Simply having the <code>\_DebugInfo</code> property that displays the contents of the <code>DomNodeDebugger</code> class is a major improvement over the default view of <code>DomNode</code> in the debugger. However, this display can be enhanced even further by using debugger attributes. For details, see [[Visual Studio Debugger Display Attributes and Other Features#wiki-Debugger_Display_Attributes|Debugger Display Attributes]].
+Simply having the <code>_DebugInfo</code> property that displays the contents of the <code>DomNodeDebugger</code> class is a major improvement over the default view of <code>DomNode</code> in the debugger. However, this display can be enhanced even further by using debugger attributes. For details, see [[Visual Studio Debugger Display Attributes and Other Features#wiki-Debugger_Display_Attributes|Debugger Display Attributes]].
 
 Note that <code>DomNodeDebugger</code> overrides <code>ToString()</code> to create an explanatory object label, which appears as the <code>DomNodeDebugger</code> object's value, as described in [[Visual Studio Debugger Display Attributes and Other Features#wiki-Overriding_ToString()_Method|Overriding ToString() Method]].
 
