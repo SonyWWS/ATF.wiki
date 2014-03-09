@@ -1,11 +1,11 @@
 [[images/view_in_jp.gif]][[Videos_j|View in Japanese]]
 
 === ATF Overview ===
-An introduction by Ron Little about the great features and options in ATF:
+An introduction about the great features and options in ATF:
 
 [http://www.youtube.com/watch?v=zfhlc_YpDyc]
 
 === iPad OSC Demo by Guerrilla Games ===
-Anton Woldhek, Sound Designer at Guerrilla Games, shows how they use an iPad with Open Sound Control in their ATF based CoreText Editor:
+Guerrilla Games shows how they use an iPad with Open Sound Control in their ATF based CoreText Editor:
 
 [http://www.youtube.com/watch?v=DqrY7Msf_JU]
