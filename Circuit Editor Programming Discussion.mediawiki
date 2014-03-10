@@ -281,7 +281,7 @@ As previously mentioned, nearly all the types in Circuit Editor have DOM adapter
 | moduleTemplateRefType 
 | <code>ModuleInstance</code> 
 | <code>IReference<Module></code>, <br/><code>IReference<DomNode></code> 
-| <code>CircuitEditorSample.Module</code> \\ 
+| <code>CircuitEditorSample.Module</code> 
 | 
 |-
 | moduleType 
