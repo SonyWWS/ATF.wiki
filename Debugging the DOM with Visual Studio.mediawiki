@@ -1,17 +1,17 @@
 __TOC__
 
-The <code>DomNode</code> class has the <code>\_DebugInfo</code> property that gathers information about the node's contents and formats it so the information is easier to access. The illustration shows this property for a <code>DomNode</code>:
+The <code>DomNode</code> class has the <code>_DebugInfo</code> property that gathers information about the node's contents and formats it so the information is easier to access. The illustration shows this property for a <code>DomNode</code>:
 
 [[images/Dom debugging 2.png]]
 
 Note that the value of the <code>DomNode</code> itself (<code>this</code>) shows a hash code along with the node's <code>DomNodeType</code>. Hash codes are the equivalent of unique IDs for the current debugging session; they are unique to the <code>AppDomain</code>, the application domain that is an isolated environment where applications execute.
 
-The <code>\_DebugInfo</code> property contains several categories of information, shown in the figure. You can also open nodes under <code>\_DebugInfo</code> in the debugger to get more information on the displayed data.
+The <code>_DebugInfo</code> property contains several categories of information, shown in the figure. You can also open nodes under <code>_DebugInfo</code> in the debugger to get more information on the displayed data.
 
 
 == DomNode Event Listeners ==
 
-You can find out what objects subscribe to any of the six <code>DomNode</code> events listed under <code>\_DebugInfo</code>:
+You can find out what objects subscribe to any of the six <code>DomNode</code> events listed under <code>_DebugInfo</code>:
 
 * <code>AttributeChanged</code> under <code>AttributeChangedListeners</code>.
 * <code>AttributeChanging</code> under <code>AttributeChangingListeners</code>
@@ -57,7 +57,7 @@ The value has three parts:
 
 == Enhancing Visual Studio ==
 
-The information under <code>\_DebugInfo</code> is provided by creating new classes in <code>DomNode</code> and marking these classes with special attributes. You can use these techniques to enhance the display of your own classes and data. For details, see [[Visual Studio Debugger Display Attributes and Other Features]].
+The information under <code>_DebugInfo</code> is provided by creating new classes in <code>DomNode</code> and marking these classes with special attributes. You can use these techniques to enhance the display of your own classes and data. For details, see [[Visual Studio Debugger Display Attributes and Other Features]].
 
 
 

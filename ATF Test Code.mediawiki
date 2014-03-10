@@ -1,6 +1,6 @@
 __TOC__
 
-ATF provides test code for its classes and samples. For automation, these tests use <code>NUnit</code>, which is a unit-testing framework for all .NET languages. For more information, see the [[http://www.nunit.org|NUnit site]].
+ATF provides test code for its classes and samples. For automation, these tests use <code>NUnit</code>, which is a unit-testing framework for all .NET languages. For more information, see the [http://www.nunit.org NUnit site].
 
 The <code>Test</code> folder in the ATF distribution contains two folders with different types of tests:
 

@@ -99,9 +99,12 @@ This table describes the Direct2D manipulators:
 |-
 | <code>D2dMoveManipulator</code> 
 | A timeline manipulator for moving <code>IEvent</code> objects, such as markers, keys, and intervals. 
-| <code>D2dScaleManipulator</code> | Creates the scale manipulator, a horizontal bar on top of the scale bar. It has handles at each end, bracketing the selection set. It has two distinct modes:
+|-
+| <code>D2dScaleManipulator</code> 
+| Creates the scale manipulator, a horizontal bar on top of the scale bar. It has handles at each end, bracketing the selection set. It has two distinct modes:
 # Individual interval scaling occurs when the left or right border of an interval is scaled. In this case, the entire selection of intervals is scaled "in place". That is, their starting locations do not change. Only intervals are affected.
-# If the handles on the scaling manipulator are dragged, the portion of the timeline that is bracketed by the first selected object to the last selected object is scaled in time. <br/>Everything selected is scaled&ndash;keys, markers, and intervals. |
+# If the handles on the scaling manipulator are dragged, the portion of the timeline that is bracketed by the first selected object to the last selected object is scaled in time. 
+Everything selected is scaled&ndash;keys, markers, and intervals.
 |-
 | <code>D2dScrubberManipulator</code> 
 | Creates the scrubber manipulator, a vertical bar that can slide left and right by grabbing the handle on top. 
@@ -131,26 +134,38 @@ This is the recommended order in which manipulators should be constructed.
 
 Follow these steps to create a timeline with these classes.
 
-# Construct the <code>D2dDefaultTimelineRenderer</code>. Its constructor takes no parameters, so it is easy:
-<br/>```csharp
+<ol>
+<li>Construct the <code>D2dDefaultTimelineRenderer</code>. Its constructor takes no parameters, so it is easy:
+```csharp
 m_renderer = new D2dDefaultTimelineRenderer();
 ```
-# Create the <code>D2dTimelineControl</code>, as in this statement:
-<br/>```csharp
+</li>
+
+<li>Create the <code>D2dTimelineControl</code>, as in this statement:
+```csharp
 m_timelineControl = new D2dTimelineControl(null, m_renderer, new TimelineConstraints(), false);
 ```
-<br/>Recall that the first argument is an <code>ITimelineDocument</code>, which can be <code>null</code>. The second argument is a <code>D2dTimelineRenderer</code>; if <code>null</code>, a new <code>D2dDefaultTimelineRenderer</code> is constructed and used. The third argument is a <code>TimelineConstraints</code>, which can be constructed in-line. For more information, see [[General Timeline Classes#wiki-TimelineConstraints_Class|TimelineConstraints Class]].
-# Set the <code>D2dTimelineControl</code>'s <code>TimelineDocument</code> property to the <code>ITimelineDocument</code>, if there is one.
-# Attach manipulators to the control by constructing them with the <code>D2dTimelineControl</code>, as in:
-<br/>```csharp
+Recall that the first argument is an <code>ITimelineDocument</code>, which can be <code>null</code>. The second argument is a <code>D2dTimelineRenderer</code>; if <code>null</code>, a new <code>D2dDefaultTimelineRenderer</code> is constructed and used. The third argument is a <code>TimelineConstraints</code>, which can be constructed in-line. For more information, see [[General Timeline Classes#wiki-TimelineConstraints_Class|TimelineConstraints Class]].
+</li>
+
+<li>Set the <code>D2dTimelineControl</code>'s <code>TimelineDocument</code> property to the <code>ITimelineDocument</code>, if there is one.
+</li>
+
+<li>Attach manipulators to the control by constructing them with the <code>D2dTimelineControl</code>, as in:
+```csharp
 D2dMoveManipulator moveManipulator = new D2dMoveManipulator(m_timelineControl);
 ```
-<br/>Construct manipulators in the recommended order. For more details, see [[WinForms Timeline Renderers, Controls, and Manipulators#wiki-Timeline_Manipulators|Timeline Manipulators]].
-# Initialize the <code>D2dDefaultTimelineRenderer</code> with the <code>D2dGraphics</code> object from the <code>D2dTimelineControl</code>, as in this code. Here <code>m_renderer</code> contains the renderer, <code>document</code> is the <code>ITimelineDocument</code>, which has a <code>TimelineControl</code> property containing the timeline control:
-<br/>```csharp
+Construct manipulators in the recommended order. For more details, see [[WinForms Timeline Renderers, Controls, and Manipulators#wiki-Timeline_Manipulators|Timeline Manipulators]].
+</li>
+
+<li>Initialize the <code>D2dDefaultTimelineRenderer</code> with the <code>D2dGraphics</code> object from the <code>D2dTimelineControl</code>, as in this code. Here <code>m_renderer</code> contains the renderer, <code>document</code> is the <code>ITimelineDocument</code>, which has a <code>TimelineControl</code> property containing the timeline control:
+```csharp
 m_renderer.Init(document.TimelineControl.D2dGraphics);
 ```
-<br/>The <code>D2dGraphics</code> object is obtained from the <code>D2dGraphics</code> property of the control.
+
+The <code>D2dGraphics</code> object is obtained from the <code>D2dGraphics</code> property of the control.
+</li>
+</ol>
 
 The <code>TimelineEditor</code> component and <code>TimelineDocument</code> class of the [[ATF Timeline Editor Sample]] perform these steps. For more information on how these controls are used, see [[Timeline Editor Programming Discussion]].
 

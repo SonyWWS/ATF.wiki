@@ -10,9 +10,9 @@ A message to an OSC server contains an address, a description of its arguments, 
 
 In the future, the name Open Sound Control may change to ''Open Systems Control'' to reflect the fact that the standard is device-agnostic. Although the OSC standard addresses shortcomings of MIDI and can replace it, there is nothing in OSC limiting it to musical devices. For this reason, ATF support class names simply use the prefix "OSC". This document also refers to OSC, rather than spelling out its full name.
 
-Not all of the features of OSC 1.0 are supported in ATF. The '\'''' and '?' wildcard characters are not supported robustly in the OSC address; '\'''' only works at the end of an address, and '?' is not supported at all. Also, ATF does not support the extended features of OSC 1.1, such as using "//" as a wildcard for paths in the OSC Address.
+Not all of the features of OSC 1.0 are supported in ATF. The '\' and '?' wildcard characters are not supported robustly in the OSC address; '\' only works at the end of an address, and '?' is not supported at all. Also, ATF does not support the extended features of OSC 1.1, such as using "//" as a wildcard for paths in the OSC Address.
 
-For a general introduction to OSC on Wikipedia, see [[http://en.wikipedia.org/wiki/Open_Sound_Control|Open Sound Control]]. For the OSC 1.0 specification, see [[http://opensoundcontrol.org/spec-1_0|The Open Sound Control 1.0 Specification]]. For information on version 1.1, see [[http://cnmat.berkeley.edu/publication/features_and_future_open_sound_control_version_1_1_nime|Features and Future of Open Sound Control version 1.1 for NIME]]. For OSC in general, see [[http://opensoundcontrol.org/]]. For OSC best practices, see [[http://opensoundcontrol.org/files/osc-best-practices-final.pdf|Best Practices for Open Sound Control]].
+For a general introduction to OSC on Wikipedia, see [http://en.wikipedia.org/wiki/Open_Sound_Control Open Sound Control]. For the OSC 1.0 specification, see [http://opensoundcontrol.org/spec-1_0 The Open Sound Control 1.0 Specification]. For information on version 1.1, see [http://cnmat.berkeley.edu/publication/features_and_future_open_sound_control_version_1_1_nime Features and Future of Open Sound Control version 1.1 for NIME]. For OSC in general, see [http://opensoundcontrol.org/]. For OSC best practices, see [http://opensoundcontrol.org/files/osc-best-practices-final.pdf Best Practices for Open Sound Control].
 
 
 
@@ -30,7 +30,7 @@ CoreText Editor's <code>NodeTypePaletteItem</code> from the <code>DomNodeTypes</
 
 Guerrilla Games prepared this video to show how they are using OSC:
 
-{link-window:http://wiki.ship.scea.com/confluence/download/attachments/144316548/ATF-OSC_Demo3_1280x720.mp4|type=popup|width=1280px|height=735px} [[images/http://wiki.ship.scea.com/confluence/download/attachments/144316548/Guerrilla-StartButton.png]]{link-window}
+[[ATF-OSC_Demo3_1280x720.mp4|Video]]
 
 
 == Overview of ATF OSC Coverage ==
@@ -40,7 +40,7 @@ ATF's OSC support includes these items:
 
 * <code>IOscService</code>: Interface for using the OSC protocol to communicate with OSC-compatible devices. This interface allows for sending and receiving name-value pairs, asynchronously. For a discussion, see [[OSC Support#wiki-IOscService_Interface|IOscService Interface]].
 * <code>OscService</code>: Component that allows OSC devices to get and set properties on C# objects. This is the main component supporting OSC.
-* <code>LemurOscService</code>: Component that provides OSC support compatible with the Lemur iPad application.  If you want to communicate with the Liine Lemur iPad application, consider using <code>LemurOscService</code> (which derives from <code>OscService</code>) instead of <code>OscService</code>. For more information on using Lemur, see the [[OSC Support#wiki-Lemur_site|http://liine.net/en/products/lemur/]._For_more_details_on_this_component,_see_[[Lemur site|http://liine.net/en/products/lemur/|LemurOscService_Component]]. For more details on this component, see [LemurOscService Component]].
+* <code>LemurOscService</code>: Component that provides OSC support compatible with the Lemur iPad application.  If you want to communicate with the Liine Lemur iPad application, consider using <code>LemurOscService</code> (which derives from <code>OscService</code>) instead of <code>OscService</code>. For more information on using Lemur, see the [http://liine.net/en/products/lemur/ Lemur site]. For more details on this component, see [[OSC Support#wiki-LemurOscService_Component|LemurOscService Component]].
 * <code>OscCommandReceiver</code>: Component that listens for OSC messages and can trigger the execution of commands in the application.
 * <code>OscCommands</code>: Component that provides menu commands that may be useful for users of <code>OscService</code>.
 * <code>OscDialog</code>: Dialog to display information about OSC operation in the application.
@@ -84,7 +84,7 @@ When the <code>IInitializable.Initialize()</code> method runs for this component
 
 If you want to communicate with the Liine Lemur iPad application, you should probably use <code>LemurOscService</code> instead of <code>OscService</code>; for details, see [[OSC Support#wiki-LemurOscService_Component|LemurOscService Component]]. Consider also using the <code>OscCommands</code> component to process commands; for more information, see [[OSC Support#wiki-OscCommands_Component|OscCommands Component]]. The <code>OscCommandReceiver</code> component can trigger the execution of commands, so it may also be useful in your application; for details, see [[OSC Support#wiki-OscCommandReceiver_Component|OscCommandReceiver Component]].
 
-<code>OscService</code> uses the Bespoke Open Sound Control Library for a UDP server and to send and receive OSC messages. For information, see its description at [[http://www.bespokesoftware.org/wordpress/?page_id=69|Open Sound Control]]. Also see [[http://bespokeosc.codeplex.com/|Bespoke Open Sound Control Library]].
+<code>OscService</code> uses the Bespoke Open Sound Control Library for a UDP server and to send and receive OSC messages. For information, see its description at [http://www.bespokesoftware.org/wordpress/?page_id=69 Open Sound Control]. Also see [http://bespokeosc.codeplex.com/ Bespoke Open Sound Control Library].
 
 === Setting C# Properties from Messages Received ===
 
@@ -200,7 +200,7 @@ protected override object ObservableToCommon(object observable)
 
 == LemurOscService Component ==
 
-<code>LemurOscService</code> provides OSC support that is compatible with the Lemur iPad application, from the Liine company. For more information on Lemur, see the [[http://liine.net/en/products/lemur/|Lemur site]].
+<code>LemurOscService</code> provides OSC support that is compatible with the Lemur iPad application, from the Liine company. For more information on Lemur, see the [http://liine.net/en/products/lemur/ Lemur site]].
 
 <code>LemurOscService</code> derives from <code>OscService</code> and overrides several of its methods to perform special processing:
 

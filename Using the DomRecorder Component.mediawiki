@@ -39,24 +39,35 @@ Changes to all <code>DomNode</code> trees and transaction events are recorded. A
 ! Log format 
 |-
 | <code>DomNode.DiagnosticAttributeChanged</code> 
-| \[[<Modified <code>DomNode</code>>; id <<code>DomNode</code> ID or hash code>\]]: set \[[<Attribute name>\]] from \[[<Old value>\]] to \[[<New value>\]]. For example: <br/>\[[0x3717a0e, [http://sony.com/gametech/circuits/1_0:buttonType]]; id Button_3\]: set \[[name\]] from \[[\]] to \[[Button_3\]] 
+| <code>[<Modified DomNode>; id <DomNode ID or hash code>]: set [<Attribute name>] from [<Old value>] to [<New value>]</code>.<br/> 
+For example: <br/>
+<code>[0x3717a0e, http://sony.com/gametech/circuits/1_0:buttonType; id Button_3]: set [name] from [] to [Button_3]</code>
 |-
 | <code>DomNode.DiagnosticChildInserted</code> 
-| \[[<Child <code>DomNode</code>>; id <Child <code>DomNode</code> ID or hash code>\]]: add to \[[<Parent <code>DomNode</code>>; id <Parent <code>DomNode</code> ID or hash code>\]] at index <index>. For example: <br/>\[[0x3717a0e, [http://sony.com/gametech/circuits/1_0:buttonType]]; id Button_3\]: add to \[[0x15b0aa4, [http://sony.com/gametech/circuits/1_0:circuitDocumentType]]; id 15B0AA4\] at index 0 
+| <code>[<Child DomNode>; id <Child DomNode ID or hash code>]: add to [<Parent DomNode>; id <Parent DomNode ID or hash code>] at index <index></code>. <br/>
+For example: <br/>
+<code>[0x3717a0e, http://sony.com/gametech/circuits/1_0:buttonType; id Button_3]: </code><br/>
+<code>add to [0x15b0aa4, http://sony.com/gametech/circuits/1_0:circuitDocumentType; id 15B0AA4] at index 0</code>
 |-
 | <code>DomNode.DiagnosticChildRemoved</code> 
-| \[[<Child <code>DomNode</code>>; id <Child <code>DomNode</code> ID or hash code>\]]: remove from \[[<Parent <code>DomNode</code>>; id <Parent <code>DomNode</code> ID or hash code>\]] at index <index>. For example: <br/>\[[0x1a23c51, [http://sony.com/gametech/circuits/1_0:subCircuitInstanceType]]; id MasterInstance_2\]: remove from \[[0x15b0aa4, [http://sony.com/gametech/circuits/1_0:circuitDocumentType]] id 15B0AA4\] at index 6 
+| <code>[<Child DomNode>; id <Child DomNode ID or hash code>]:</code><br/>
+<code>remove from [<Parent DomNode>; id <Parent DomNode ID or hash code>] at index <index></code>. <br/>
+For example: <br/>
+<code>[0x1a23c51, http://sony.com/gametech/circuits/1_0:subCircuitInstanceType; id MasterInstance_2]:</code><br/>
+<code>remove from [0x15b0aa4, http://sony.com/gametech/circuits/1_0:circuitDocumentType id 15B0AA4] at index 6</code>
 |-
 | <code>IValidationContext.Beginning</code> 
-| Transaction began : \[[<Transaction name>\]]. For example: <br/>Transaction began : \[[Drag and Drop\]] 
+| <code>Transaction began : [<Transaction name>]</code>.<br/>
+For example: <code>Transaction began : [Drag and Drop]</code>
 |-
 | <code>IValidationContext.Cancelled</code> 
-| Transaction cancelled : \[[<Transaction name>\]]. For example: <br/>Transaction cancelled : \[[Delete\]] 
+| <code>Transaction cancelled : [<Transaction name>]</code>.<br/>
+For example: <code>Transaction cancelled : [Delete]</code>
 |-
 | <code>IValidationContext.Ended</code> 
-| Transaction ended : \[[<Transaction name>\]]. For example: <br/>Transaction ended : \[[Drag Items\]] 
+| <code>Transaction ended : [<Transaction name>]</code>.<br/>
+For example: <code>Transaction ended : [Drag Items]</code>
 |}
-
 
 == DomRecorder API ==
 
@@ -85,9 +96,9 @@ Deep analysis can be time-consuming, but can be useful when debugging event hand
 
 Here is a sample analysis message:
 
-{source}
+```
 # of listeners: 13. DUPLICATE LISTENER: DomNode_ChildInserted on Sce.Atf.Dom.Observer. # of IHistoryContext: 2. # recording: 2
-{source}
+```
 
 Because it is time-consuming, Deep Analysis is disabled by default. If you need to analyze events that occur during application start up, you can modify the <code>m_analysisEnabled</code> field to set its original value to <code>true</code>:
 
@@ -110,11 +121,33 @@ None of these events are part of a transaction, and so no transaction events are
 
 Note that the transaction number is now 1. Four events are bounded by the transaction that all refer to the same added <code>DomNode</code>:
 
-# The"andType" <code>DomNode</code>'s "name" attribute is set to "And": \[[0x6bcd0c, [http://sony.com/gametech/circuits/1_0:andType]]; id And\]: set \[[name\]] from \[[\]] to \[[And\]]. # of listeners: 0
-# The <code>DomNode</code> is added as a child to another <code>DomNode</code> of "circuitDocumentType" at index 12: \[[0x6bcd0c, [http://sony.com/gametech/circuits/1_0:andType]]; id And\]: add to \[[0x980051, [http://sony.com/gametech/circuits/1_0:circuitDocumentType]]; id 980051\] at index 12. # of listeners: 13. # of IHistoryContext: 2. # recording: 2
-# The <code>DomNode</code>'s "x" attribute is set to "-64" to reflect the dragged And gate's canvas x-coordinate: \[[0x6bcd0c, [http://sony.com/gametech/circuits/1_0:andType]]; id And\]: set \[[x\]] from \[[0\]] to \[[-64\]]. # of listeners: 14. # of IHistoryContext: 2. # recording: 2
-# The <code>DomNode</code>'s "y" attribute is set to "160" to reflect the dragged And gate's canvas y-coordinate: \[[0x6bcd0c, [http://sony.com/gametech/circuits/1_0:andType]]; id And\]: set \[[y\]] from \[[0\]] to \[[160\]]. # of listeners: 14. # of IHistoryContext: 2. # recording: 2
-
+<ol>
+<li>The "andType" <code>DomNode</code>'s "name" attribute is set to "And": 
+```
+[0x6bcd0c, http://sony.com/gametech/circuits/1_0:andType; id And]: set [name] from [] to [And].
+# of listeners: 0
+```
+</li>
+<li>The <code>DomNode</code> is added as a child to another <code>DomNode</code> of "circuitDocumentType" at index 12: 
+```
+[0x6bcd0c, http://sony.com/gametech/circuits/1_0:andType; id And]: add to 
+[0x980051, http://sony.com/gametech/circuits/1_0:circuitDocumentType; id 980051] at index 12.
+# of listeners: 13. # of IHistoryContext: 2. # recording: 2
+```
+</li>
+<li>The <code>DomNode</code>'s "x" attribute is set to "-64" to reflect the dragged And gate's canvas x-coordinate:
+```
+[0x6bcd0c, http://sony.com/gametech/circuits/1_0:andType; id And]: set [x] from [0] to [-64]. 
+# of listeners: 14. # of IHistoryContext: 2. # recording: 2
+```
+</li>
+<li>The <code>DomNode</code>'s "y" attribute is set to "160" to reflect the dragged And gate's canvas y-coordinate: 
+```
+[0x6bcd0c, http://sony.com/gametech/circuits/1_0:andType; id And]: set [y] from [0] to [160]. 
+# of listeners: 14. # of IHistoryContext: 2. # recording: 2
+```
+</li>
+</ol>
 According to the '''Deep Analysis''' column, there are no event listeners until the <code>DomNode</code> is actually added. Afterwards, there are 14 listeners, two of which derive from <code>HistoryContext</code> and are recording commands on the history stack.
 
 
