@@ -30,7 +30,7 @@ CoreText Editor's <code>NodeTypePaletteItem</code> from the <code>DomNodeTypes</
 
 Guerrilla Games prepared this video to show how they are using OSC:
 
-[[ATF-OSC_Demo3_1280x720.mp4|Video]]
+[https://www.youtube.com/watch?v=s123eCd0RUY [[images/Guerrilla-StartButton.png]]]
 
 
 == Overview of ATF OSC Coverage ==
@@ -200,7 +200,7 @@ protected override object ObservableToCommon(object observable)
 
 == LemurOscService Component ==
 
-<code>LemurOscService</code> provides OSC support that is compatible with the Lemur iPad application, from the Liine company. For more information on Lemur, see the [http://liine.net/en/products/lemur/ Lemur site]].
+<code>LemurOscService</code> provides OSC support that is compatible with the Lemur iPad application, from the Liine company. For more information on Lemur, see the [http://liine.net/en/products/lemur/ Lemur site].
 
 <code>LemurOscService</code> derives from <code>OscService</code> and overrides several of its methods to perform special processing:
 
