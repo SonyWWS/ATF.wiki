@@ -64,7 +64,7 @@ The advantage of this latter method is that it first instantiates the components
 
 Model Viewer can view two different kinds of model data: from ATGI and from Collada. Although these two data models are different, they can both be specified in the XML Schema Definition Language (XSD), also known as XML Schemas. The data model defines a set of data types that describe the data in a model file. ATF includes two type definition files in this format, "atgi.xsd" and "collada.xsd".
 
-The ATF DOM can use XML Schemas for its data models, and many of the ATF DOM's facilities are used in the Model Viewer sample. For details, see the ''ATF Programmer�s Guide: Document Object Model (DOM)'', downloadable at [[ATF Documentation]].
+The ATF DOM can use XML Schemas for its data models, and many of the ATF DOM's facilities are used in the Model Viewer sample. For details, see the ''ATF Programmer's Guide: Document Object Model (DOM)'', downloadable at [[ATF Documentation]].
 
 
 
@@ -317,7 +317,7 @@ The loop attempts to resolve the URI using all the <code>IResourceResolver</code
 
 == Rendering Components ==
 
-The resource resolver components <code>AtgiResolver</code> and <code>ColladaResolver</code> load a model file and create a tree of <code>DomNode</code> objects. Each <code>DomNode</code> represents an object that can be rendered. During the rendering process, these ?<code>DomNode</code> objects are adapted to various interfaces, such as <code>IRenderObject</code>, through which rendering ultimately occurs.
+The resource resolver components <code>AtgiResolver</code> and <code>ColladaResolver</code> load a model file and create a tree of <code>DomNode</code> objects. Each <code>DomNode</code> represents an object that can be rendered. During the rendering process, these <code>DomNode</code> objects are adapted to various interfaces, such as <code>IRenderObject</code>, through which rendering ultimately occurs.
 
 Two Model Viewer components facilitate model rendering.
 
@@ -547,7 +547,7 @@ m_node = this.Cast<ITransformable>();
 
 <code>m_node</code> is a node with transformation information obtained from its <code>Transform</code> property, which contains a local transformation matrix. This transformation information comes from the original <code>DomNode</code>.
 
-This node basically specifies that any of its child node renderable objects??? should be transformed using the given matrix.
+This node basically specifies that any of its child node renderable objects should be transformed using the given matrix.
 
 To demonstrate what this means, this figure shows a model drawn using the transformations performed by this DOM adapter:
 
