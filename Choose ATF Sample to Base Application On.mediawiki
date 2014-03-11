@@ -1,6 +1,6 @@
 Start with the specification (in some form) that you have for your new application.
 
-Pick a sample that most closely matches your new application’s features. Look at the [[ATF Code Samples]] and their descriptions and the [[ATF Technology and Sample App Matrix]] showing which samples use various pieces of ATF technology to help you pick the most suitable sample.
+Pick a sample that most closely matches your new application's features. Look at the [[ATF Code Samples]] and their descriptions and the [[ATF Technology and Sample App Matrix]] showing which samples use various pieces of ATF technology to help you pick the most suitable sample.
 
 You might find that several samples have features close to your new application, and you can incorporate parts from several samples in your application. It's easiest to build upon one sample though.
 
