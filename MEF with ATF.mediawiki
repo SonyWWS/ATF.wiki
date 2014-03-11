@@ -1,4 +1,4 @@
-ATF makes extensive use of Microsoft’s Managed Extensibility Framework (MEF) to organize applications. This section shows how ATF uses MEF and how you can use it in your applications with existing ATF MEF components or your own MEF components.
+ATF makes extensive use of Microsoft's Managed Extensibility Framework (MEF) to organize applications. This section shows how ATF uses MEF and how you can use it in your applications with existing ATF MEF components or your own MEF components.
 
 * [[What is MEF|What is MEF]] Brief description of MEF with links to more detailed information.
 * [[How MEF is Used in ATF]]: Examine how ATF is used in sample applications to compose components and how components are decorated.

@@ -150,7 +150,7 @@ This section discusses the target provider components and their auxiliary classe
 * <code>Protocol</code>: Type of protocol the target can use. Currently, this is either "Tcp" or "Deci4p".
 * <code>Scope</code>: <code>TargetScope</code> enumeration indicating how the target is persisted for applications that use Target Manager:
 ** <code>PerApp</code>: Save target data for the current application. All users on this computer see this target when they run this application. Other applications that use Target Manager do not see this target. This is the default value for TCP targets.
-** <code>PerUser</code>: Save target data for the current user. Other applications that use the Target Manager can see this target for this user; other users won’t see this target in any application.
+** <code>PerUser</code>: Save target data for the current user. Other applications that use the Target Manager can see this target for this user; other users won't see this target in any application.
 ** <code>AllUsers</code>: Save the target data for all users and applications, so this target is visible for all users in any application that uses the Target Manager framework.
 
 <code>TargetInfo</code> implements <code>INotifyPropertyChanged</code>, which contains one event, <code>PropertyChanged</code>. It has the method <code>OnPropertyChanged()</code> that simply raises this event.

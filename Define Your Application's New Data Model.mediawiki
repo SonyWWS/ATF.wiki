@@ -5,7 +5,7 @@ __TOC__
 
 Most applications have a data model, because a typical application allows a user to create, modify, and save some kind of data, whether it's plain text or graphic objects in a scene. If your application works with data, you need to define its data model, that is, specify the types of the data it uses. The new <code>LandscapeGuide</code> application allows a user to enter data, so this is a necessary step.
 
-ATF provides a Document Object Model (DOM) framework for managing application data. For details of using the ATF DOM, see the ''ATF Programmer’s Guide: Document Object Model (DOM)'', downloadable from [[ATF Documentation]].
+ATF provides a Document Object Model (DOM) framework for managing application data. For details of using the ATF DOM, see the ''ATF Programmer's Guide: Document Object Model (DOM)'', downloadable from [[ATF Documentation]].
 
 In ATF, the simplest way to define the data model is to create a  type definition file in the XML Schema Definition (XSD) language (or XML schema for short), because ATF provides built-in support for XSD. <code>SimpleDomEditor</code> uses XSD and provides its type definition in the <code>eventSequence.xsd</code> schema file, and <code>LandscapeGuide</code> also takes this approach.
 

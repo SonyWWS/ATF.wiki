@@ -1,7 +1,6 @@
 __TOC__
 
-''The fundamental'' <code>{''}DomNode{''</code>} ''class represents an individual tree node containing application data, and related classes like'' <code>{''}DomNodeType{''</code>} ''describe node metadata.''
-
+''The fundamental <code>DomNode</code> class represents an individual tree node containing application data, and related classes like <code>DomNodeType</code> describe node metadata.''
 
 Note that ''all'' application data is contained in <code>DomNode</code>s. This means that much of the application's data handling can be done by working with <code>DomNode</code>s.
 

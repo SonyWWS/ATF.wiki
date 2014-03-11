@@ -20,7 +20,7 @@ Setting the <code>ActiveContext</code> property also adds the context to the reg
 
 == ContextRegistry Component ==
 
-ATF’s <code>ContextRegistry</code> component implements the <code>IContextRegistry</code> interface. Most applications need to use this component or one like it, so they can determine what operations are meaningful in any given context. You can create your own <code>ContextRegistry</code> component by implementing the <code>IContextRegistry</code> interface.
+ATF's <code>ContextRegistry</code> component implements the <code>IContextRegistry</code> interface. Most applications need to use this component or one like it, so they can determine what operations are meaningful in any given context. You can create your own <code>ContextRegistry</code> component by implementing the <code>IContextRegistry</code> interface.
 
 <code>ContextRegistry</code> uses <code>AdaptableActiveCollection</code>, an extension of <code>ActiveCollection</code>, as a container for contexts. <code>ActiveCollection</code> handles the collection per se. <code>AdaptableActiveCollection</code> allows adapting contexts to other types, because a given context object may implement several context interfaces.
 

@@ -21,9 +21,9 @@ The following components provide menus, a document registry, and other services:
 
 * <code>StandardFileCommands</code>: implement '''File''' menu commands that modify the document registry: '''New''', '''Open''', Save, '''SaveAs''', '''Save All''', and '''Close'''.
 * <code>AutoDocumentService</code>: open documents from the previous application session or create an empty document when an application starts.
-* <code>RecentDocumentCommands</code>: add recently opened documents to the application’s '''File > Recent Documents''' submenu.
+* <code>RecentDocumentCommands</code>: add recently opened documents to the application's '''File > Recent Documents''' submenu.
 * <code>DocumentRegistry</code>: track open documents in an application. It can retrieve the active document or most recently active document of a given type.
-* <code>MainWindowTitleService</code>: update the main dialog’s title to reflect the current document and its state, that is, modified or not.
+* <code>MainWindowTitleService</code>: update the main dialog's title to reflect the current document and its state, that is, modified or not.
 
 For more information, see [[Documents in ATF]].
 

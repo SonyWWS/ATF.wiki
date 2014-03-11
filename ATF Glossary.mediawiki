@@ -52,7 +52,7 @@ Sony intermediate file format (<code>.atgi</code> extension) for exchanging digi
 
 ===== attribute (DOM) =====
 
-Information describing a type. For example, a type that defines graphical objects could have �x� and �y� attributes to specify a coordinate location on a canvas.
+Information describing a type. For example, a type that defines graphical objects could have "x" and "y" attributes to specify a coordinate location on a canvas.
 
 ===== attribute (MEF) =====
 
@@ -208,7 +208,7 @@ A MEF component you can use to visualize the contents of a DOM node tree. See ''
 
 ===== DOM extension (DOM) =====
 
-A class that extends or adapts a <code>DomNode</code>�s data type to another type. If you adapt a <code>DomNode</code> to a DOM extension, the <code>DomNode</code> is dynamically cast to the DOM extension class�s type. An extension can also listen to events on Dom nodes. See ''DOM adapter''.
+A class that extends or adapts a <code>DomNode</code>'s data type to another type. If you adapt a <code>DomNode</code> to a DOM extension, the <code>DomNode</code> is dynamically cast to the DOM extension class's type. An extension can also listen to events on Dom nodes. See ''DOM adapter''.
 
 ===== DomGen (DOM) =====
 
@@ -405,7 +405,7 @@ Container for items that can be dragged and dropped onto an application, typical
 
 ===== part creation policy (MEF) =====
 
-An attribute indicating how a component is used by its importers. A component may be "Shared", one copy for all importers; "NonShared", one copy for each importer; or "Any", either �Shared� or �NonShared�.
+An attribute indicating how a component is used by its importers. A component may be "Shared", one copy for all importers; "NonShared", one copy for each importer; or "Any", either "Shared" or "NonShared".
 
 ===== persistence =====
 

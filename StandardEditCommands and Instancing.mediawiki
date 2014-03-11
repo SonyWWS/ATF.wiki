@@ -1,7 +1,7 @@
 __TOC__
 
 
-The Instancing Framework’s component is <code>StandardEditCommands</code> (in the <code>Sce.Atf.Applications</code> namespace), which provides editing commands. <code>StandardEditCommands</code> implements the standard '''Edit''' menu's '''Cut''', '''Copy''', '''Paste''', and '''Delete''' commands.
+The Instancing Framework's component is <code>StandardEditCommands</code> (in the <code>Sce.Atf.Applications</code> namespace), which provides editing commands. <code>StandardEditCommands</code> implements the standard '''Edit''' menu's '''Cut''', '''Copy''', '''Paste''', and '''Delete''' commands.
 
 <code>StandardEditCommands</code> also provides edit commands on a context menu. For details on how it does this, see [[Using Context Menus]].
 

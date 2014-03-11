@@ -72,7 +72,7 @@ Some of the attributes in the schema definition have <code>scea.dom.editors.attr
 
 This annotation defines a property descriptor for the "SpriteType" attribute of the type "UISpriteType". It specifies <code>LongEnumEditor</code> as the value editor for this attribute, which has the type "spriteEnumType", shown just before the "UISpriteType" definition. This attribute must have an enumeration type to be able to use <code>LongEnumEditor</code> as its value editor. The "SpriteType" attribute has a stub enumeration definition; the actual enumeration values are listed as parameters with the value editor specification. <code>LongEnumEditor</code> implements <code>IAnnotatedParams</code>, so it takes a list of enumeration value parameters. Note also that the value editor's path name is fully qualified, and its assembly "Atf.Gui.WinForms" is also spelled out. Specifying the wrong path or assembly results in the schema not being loaded, because the value editor can't be located. The annotation also gives the value converter <code>EnumTypeConverter</code> that converts the parameters to the enumeration's values, and this converter is required for <code>LongEnumEditor</code>.
 
-For more details on specifying attribute property descriptors in annotations, see the ''ATF Programmer’s Guide: Document Object Model (DOM)'', which can be downloaded at [[ATF Documentation]].
+For more details on specifying attribute property descriptors in annotations, see the ''ATF Programmer's Guide: Document Object Model (DOM)'', which can be downloaded at [[ATF Documentation]].
 
 
 
@@ -362,7 +362,7 @@ The other validators do the following:
 * <code>ReferenceValidator</code>: Track references and reference holders to ensure integrity of references within the DOM data.
 * <code>UniqueIdValidator</code>: Ensure that every <code>DomNode</code> in a subtree has a unique ID.
 
-For a general discussion of validators, see the ''ATF Programmer’s Guide: Document Object Model (DOM)''.
+For a general discussion of validators, see the ''ATF Programmer's Guide: Document Object Model (DOM)''.
 
 == Property Descriptors in DOM Tree Editor ==
 
@@ -505,7 +505,7 @@ The method <code>XmlSchemaTypeLoader.Load()</code> loads the schema from the typ
 The inner loop in <code>ParseAnnotations()</code> must do special processing to ensure that property descriptors specified by both an annotation and a property descriptor constructor are both added to the <code>PropertyDescriptorCollection</code> collection for the property. Otherwise, the property descriptors set in <code>OnSchemaSetLoaded()</code> would be overwritten by the ones <code>ParseAnnotations()</code> sets. If a property descriptor was found in the annotation, <code>ParseAnnotations()</code> gets any property descriptors already found for the type and adds them to the <code>PropertyDescriptorCollection</code> for the type.
 
 
-For more information on parsing annotations, see the ''ATF Programmer’s Guide: Document Object Model (DOM)''.
+For more information on parsing annotations, see the ''ATF Programmer's Guide: Document Object Model (DOM)''.
 
 
 == Topics in this section ==
