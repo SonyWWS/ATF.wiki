@@ -22,7 +22,7 @@ The rest of this section discusses how to implement property editors for applica
 
 When using an ATF DOM, you create a type definition file describing all the data types and their attributes/properties. You can do this in a variety of ways, but ATF provides the best support for property editors (and other things) when you define the data using the XML Schema Definition (XSD) language. [[ATF Simple DOM Editor Sample]] and [[ATF Simple DOM No XML Editor Sample]] both show using property editors with DOM data, with and without using an XML Schema. For details on these samples, see [[Simple DOM Editor Programming Discussion]] and [[Simple DOM No XML Editor Programming Discussion]].
 
-For details on using the ATF DOM for your data model, see the ''ATF Programmer�s Guide: Document Object Model (DOM)'', which you can download at [[ATF Documentation]].
+For details on using the ATF DOM for your data model, see the ''ATF Programmer's Guide: Document Object Model (DOM)'', which you can download at [[ATF Documentation]].
 
 == Set up Property Editing Context ==
 
