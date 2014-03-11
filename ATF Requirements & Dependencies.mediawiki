@@ -1,4 +1,4 @@
-[[images/view_in_jp.gif]][[ATF Requirements & Dependencies_j|View in Japanese]]
+<a href="ATF Requirements & Dependencies_j"><img src="images/view_in_jp.gif"/></a>
 
 === Requirements ===
 
