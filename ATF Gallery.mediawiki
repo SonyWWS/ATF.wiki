@@ -1,4 +1,4 @@
-[[images/view_in_jp.gif]][[ATF Gallery_j|View in Japanese]]
+<a href="ATF Gallery_j"><img src="images/view_in_jp.gif"/></a>
 
 Also, see our [[ATF Adoption|list of adopters]].
 
