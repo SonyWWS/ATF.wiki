@@ -1,4 +1,5 @@
-[[images/view_in_jp.gif]][[ATF Code Editor Sample_j|View in Japanese]] 
+<a href="ATF Code Editor Sample_j"><img src="images/view_in_jp.gif"/></a>
+
 == Description ==
 
 CodeEditor is a code editor that uses the ActiproSoftare SyntaxEditor to provide an editing Control. It provides language syntax sensitive editing for plain text, C#, Lua, Squirrel, Python, XML, COLLADA and Cg files. 
