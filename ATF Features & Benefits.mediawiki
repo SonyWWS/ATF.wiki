@@ -1,4 +1,4 @@
-[[images/view_in_jp.gif]][[ATF Features & Benefits_j|View in Japanese]]
+<a href="ATF Features & Benefits_j"><img src="images/view_in_jp.gif"/></a>
 
 Highlights of the many features and benefits of the Authoring Tools Framework are outlined below. See also the [[ATF Technology and Sample App Matrix|Technology and Samples Matrix]].
 
