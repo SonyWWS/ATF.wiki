@@ -1,7 +1,7 @@
 __TOC__
 
 
-Add the application’s unique features, using the appropriate ATF classes and components, starting with the most important features. This can entail creating components of your own, although it doesn't for <code>LandscapeGuide</code>.
+Add the application's unique features, using the appropriate ATF classes and components, starting with the most important features. This can entail creating components of your own, although it doesn't for <code>LandscapeGuide</code>.
 
 Because it is simple and similar to <code>SimpleDOMEditor</code>, the only remaining things to add to <code>LandscapeGuide</code> are resources for the plant and ornamentation icons.
 
@@ -31,7 +31,7 @@ public static readonly string OrnamentationImage;
 
 == Add Data Persistence ==
 
-You generally want to save user edited data some way, usually in a file. <code>SimpleDOMEditor</code> does this by using ATF DOM classes for data persistence. The XML schema data model specified in the type definition file also specifies the XML format of saved data. If you want to use the ATF DOM and XML to save user data, you don't need to change anything. If you want to save data in some other format, you have additional code to write. You can base what you do on the ATF DOM <code>DomXmlReader</code> and <code>DomXmlWriter</code> classes. For information on data persistence with the ATF DOM, see the ''ATF Programmer’s Guide: Document Object Model (DOM)''.
+You generally want to save user edited data some way, usually in a file. <code>SimpleDOMEditor</code> does this by using ATF DOM classes for data persistence. The XML schema data model specified in the type definition file also specifies the XML format of saved data. If you want to use the ATF DOM and XML to save user data, you don't need to change anything. If you want to save data in some other format, you have additional code to write. You can base what you do on the ATF DOM <code>DomXmlReader</code> and <code>DomXmlWriter</code> classes. For information on data persistence with the ATF DOM, see the ''ATF Programmer's Guide: Document Object Model (DOM)''.
 
 
 == Topics in this section ==
