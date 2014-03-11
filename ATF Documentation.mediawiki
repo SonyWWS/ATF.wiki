@@ -1,4 +1,4 @@
-[[images/view_in_jp.gif]][[ATF Documentation_j|View in Japanese]]
+<a href="ATF Documentation_j"><img src="images/view_in_jp.gif"/></a>
 
 [[images/NoteIcon.bmp]] '''New''': 
 Documents are updated for ATF 3.7.
