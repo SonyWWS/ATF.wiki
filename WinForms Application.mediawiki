@@ -48,7 +48,7 @@ If the application uses the ATF DOM, the call to <code>AddAdapterCreator</code> 
 
 This statement enables metadata-driven property editing in the application. That is, the properties that appear in property editors are determined by the metadata provided about the properties in property descriptors. If this statement were removed, the properties visible in a property editor for an object would be properties of the object and classes it derives from&mdash;not the properties you provide in your type definition.
 
-For more details, see "Defining DOM Extensions and Adapters" in ''ATF Programmer’s Guide: Document Object Model (DOM)''. For information on property editors and descriptors, see [[Property Editing in ATF]].
+For more details, see "Defining DOM Extensions and Adapters" in ''ATF Programmer's Guide: Document Object Model (DOM)''. For information on property editors and descriptors, see [[Property Editing in ATF]].
 
 == MEF Processing ==
 
@@ -58,7 +58,7 @@ This MEF handling is from the [[ATF Target Manager Sample]]. It includes part of
 var catalog = new TypeCatalog(
     typeof(SettingsService),            // persistent settings and user preferences dialog
     typeof(FileDialogService),          // proivdes standard Windows file dialogs, to let the user open and close files. Used by SkinService.
-    typeof(SkinService),                // allows for customization of an application’s appearance by using inheritable properties that can be applied at run-time
+    typeof(SkinService),                // allows for customization of an application's appearance by using inheritable properties that can be applied at run-time
     typeof(StatusService),              // status bar at bottom of main Form
     typeof(CommandService),             // handles commands in menus and toolbars
     typeof(ControlHostService),         // docking control host
