@@ -755,7 +755,7 @@ There are several ways in which objects may be instanced:
 
 Note that dragging a timeline object from one location on the timeline to another is not handled by instancing &mdash; it's handled by the <code>D2dMoveManipulator</code>. For more information on manipulators, see [[WinForms Timeline Renderers, Controls, and Manipulators#wiki-Timeline_Manipulators|Timeline Manipulators]].
 
-==== IInstancingContext Non-Insert Methods ====
+==== IInstancingContext Non Insert Methods ====
 
 The implementation of <code>IInstancingContext</code>'s methods is very timeline specific but fairly simple &mdash; except for <code>Insert()</code>. For example, here is <code>CanInsert()</code>:
 
@@ -826,7 +826,7 @@ private void timelineControl_DragDrop(object sender, DragEventArgs e)
 }
 ```
 
-This calls <code>IInstancingContext.CanInsert</code>, which was discussed in [[Timeline Editor Programming Discussion#wiki-IInstancingContext_Non-Insert_Methods|IInstancingContext Non-Insert Methods]]. If the insertion is OK, it calls <code>OnDragDrop()</code> to drop the item onto the timeline:
+This calls <code>IInstancingContext.CanInsert</code>, which was discussed in [[Timeline Editor Programming Discussion#wiki-IInstancingContext_Non_Insert_Methods|IInstancingContext Non Insert Methods]]. If the insertion is OK, it calls <code>OnDragDrop()</code> to drop the item onto the timeline:
 
 ```csharp
 protected virtual void OnDragDrop(DragEventArgs e)

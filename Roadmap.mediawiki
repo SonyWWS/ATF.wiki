@@ -22,7 +22,7 @@
 ** Circuit Group editing has been improved &ndash; elements can be dragged   in and out of the group in-place, when the group is expanded.
 ** Circuit Templates allow circuits to be referenced, reused, and updated, within a document. References to circuit templates in external  documents will be implemented shortly after this release.
 ** All core implementations have been moved from sample code to the Framework, so that clients don’t have to copy and paste code.
-* Open Sound Control support, with Guerrilla Games. OSC allows game designers to create custom GUIs and macros on the iPad and to use the iPad to edit properties of objects on the PC. See [[http://wiki.ship.scea.com/confluence/download/attachments/166364787/OSC_DEMO4_barenonder.mp4|here]] for a 6 minute video made by Anton Woldhek, a senior sound designer at Guerrilla.
+* Open Sound Control support, with Guerrilla Games. OSC allows game designers to create custom GUIs and macros on the iPad and to use the iPad to edit properties of objects on the PC. See [https://www.youtube.com/watch?v=aU-9vzFELxc here] for a 6 minute video made by Anton Woldhek, a senior sound designer at Guerrilla.
 * ModelViewer is a new sample app that has been added, for viewing ATGI, Collada, and OBJ formatted models. It uses OpenGL and replaces the Level Editor sample app, which has been removed. We have removed the ATF 3 Level Editor and the Legacy Level Editor projects since they have evolved into a Level Editor in the WWS SDK.
 
 '''ATF 3.4''' was released on July 30, 2012
@@ -85,8 +85,8 @@
 
 '''ATF 3.0''' released May, 2010
 This is a major release that contains better implementations of large aspects of ATF 2's functionality while still being backwards compatible and while keeping duplicate code within ATF to a minimum. We don't anticipate any breaking API changes for ATF 2 based code. The changes in ATF 3 are user-driven in the most part and tailored to address lessons learned in previous releases and from user feedback. Major features/enhancements (as currently envisaged) include...
-* Reworking the file structure of scea_wip/ATF to put the \'''.csproj and \'''.sln files in a consistent location.
-* A tool to automatically fix existing client \'''.sln files to refer to the new location of our \'''.csproj files.
+* Reworking the file structure of scea_wip/ATF to put the <code>.csproj</code> and <code>.sln</code> files in a consistent location.
+* A tool to automatically fix existing client <code>.sln</code> files to refer to the new location of our <code>.csproj</code> files.
 * A new DOM (current DOM still available so existing apps dont break on recompile)
 * A new editing framework for ATF3
 * MEF (Managed Extensibility Framework). Rewrite the PluginDictionary to work on top of MEF so that existing client code and new plugins work together seamlessly and without any breaking changes.

@@ -30,7 +30,7 @@ CoreText Editor's <code>NodeTypePaletteItem</code> from the <code>DomNodeTypes</
 
 Guerrilla Games prepared this video to show how they are using OSC:
 
-[[ATF-OSC_Demo3_1280x720.mp4|Video]]
+[https://www.youtube.com/watch?v=s123eCd0RUY [[images/Guerrilla-StartButton.png]]]
 
 
 == Overview of ATF OSC Coverage ==
@@ -78,7 +78,7 @@ This event argument class derives from <code>HandledEventArgs</code> and provide
 
 <code>OscService</code> is the main item used in ATF OSC support.
 
-<code>OscService</code> processes OSC messages by getting and setting properties on C# objects. <code>OscService</code> allows you to associate an OSC address with a particular property of a class. Objects with properties that have an OSC address associated with them are known as ''addressable''. For details, see [[OSC Support#wiki-Mapping_an_OSC_Address_onto_a_C#_Class_Property|Mapping an OSC Address onto a C# Class Property]].
+<code>OscService</code> processes OSC messages by getting and setting properties on C# objects. <code>OscService</code> allows you to associate an OSC address with a particular property of a class. Objects with properties that have an OSC address associated with them are known as ''addressable''. For details, see [[OSC Support#wiki-Mapping_an_OSC_Address_onto_a_C_Sharp_Class_Property|Mapping an OSC Address onto a C Sharp Class Property]].
 
 When the <code>IInitializable.Initialize()</code> method runs for this component, it starts a UDP server. UDP is the main protocol used with OSC.
 
@@ -86,9 +86,9 @@ If you want to communicate with the Liine Lemur iPad application, you should pro
 
 <code>OscService</code> uses the Bespoke Open Sound Control Library for a UDP server and to send and receive OSC messages. For information, see its description at [http://www.bespokesoftware.org/wordpress/?page_id=69 Open Sound Control]. Also see [http://bespokeosc.codeplex.com/ Bespoke Open Sound Control Library].
 
-=== Setting C# Properties from Messages Received ===
+=== Setting C Sharp Properties from Messages Received ===
 
-<code>OscService</code> receives OSC messages in a separate thread from the main application thread. <code>OscService</code> can set a C# property when it receives and processes an OSC message. The message's OSC address specifies the class and property. If the OSC address has no property associated with it, the message is ignored. The message's arguments specify the new value of the property. <code>OscService</code> attempts to convert the arguments to the right type of object for the property. If no arguments are supplied or the wrong type of arguments, the property is not set. You can specify a converter for these values; for a description, see [[OSC Support#wiki-Mapping_an_OSC_Address_onto_a_C#_Class_Property|Mapping an OSC Address onto a C# Class Property]].
+<code>OscService</code> receives OSC messages in a separate thread from the main application thread. <code>OscService</code> can set a C# property when it receives and processes an OSC message. The message's OSC address specifies the class and property. If the OSC address has no property associated with it, the message is ignored. The message's arguments specify the new value of the property. <code>OscService</code> attempts to convert the arguments to the right type of object for the property. If no arguments are supplied or the wrong type of arguments, the property is not set. You can specify a converter for these values; for a description, see [[OSC Support#wiki-Mapping_an_OSC_Address_onto_a_C_Sharp_Class_Property|Mapping an OSC Address onto a C Sharp Class Property]].
 
 When <code>OscService</code> receives a message from a device, the device is added to the listeners list, which is kept in the <code>DestinationEndpoints</code> property. A listener can also be specified in the OSC Dialog created by <code>OscDialog</code>. For information on what this dialog can do, see [[OSC Support#wiki-OscDialog_Class|OscDialog Class]].
 
@@ -98,7 +98,7 @@ For example, an OSC device, such as an iPad running Lemur, could have a slider c
 
 By using the <code>OscCommandReceiver</code> component, you can also send an OSC message to an ATF OSC-enabled application that executes an ATF command, rather than setting a C# property. For more information, see [[OSC Support#wiki-OscCommandReceiver_Component|OscCommandReceiver Component]].
 
-=== Getting C# Properties and Sending Messages ===
+=== Getting C Sharp Properties and Sending Messages ===
 
 <code>OscService</code> sends messages in the main application thread. <code>OscService</code> sends property value data OSC messages to all listening OSC applications/devices in response to several context change events. <code>OscService</code> maintains contexts in these properties:
 
@@ -114,11 +114,11 @@ These properties are typically set when the <code>ActiveContextChanged</code> ev
 
 Property values are sent only if the property has an OSC address associated with it. The OSC message sent has the OSC address of the property, followed by an argument description of the value and the value itself, as a set of one or more arguments.
 
-This means that all OSC receivers broadcast to should be prepared to receive such messages. If these receivers include ATF applications implementing <code>OscService</code>, the application should map OSC addresses to the desired properties, if any, for which they would be receiving messages. Applications can map OSC addresses onto different properties and classes than the application/device sending the OSC messages. Keep in mind that receiving and processing OSC messages with <code>OscService</code> results in their associated properties changing. For more details on mapping OSC addresses, see [[OSC Support#wiki-Mapping_an_OSC_Address_onto_a_C#_Class_Property|Mapping an OSC Address onto a C# Class Property]].
+This means that all OSC receivers broadcast to should be prepared to receive such messages. If these receivers include ATF applications implementing <code>OscService</code>, the application should map OSC addresses to the desired properties, if any, for which they would be receiving messages. Applications can map OSC addresses onto different properties and classes than the application/device sending the OSC messages. Keep in mind that receiving and processing OSC messages with <code>OscService</code> results in their associated properties changing. For more details on mapping OSC addresses, see [[OSC Support#wiki-Mapping_an_OSC_Address_onto_a_C_Sharp_Class_Property|Mapping an OSC Address onto a C Sharp Class Property]].
 
 If these selected objects can be adapted as <code>DomNode</code>s, sending these OSC messages has much better performance than otherwise.
 
-=== Mapping an OSC Address onto a C# Class Property ===
+=== Mapping an OSC Address onto a C Sharp Class Property ===
 
 For <code>OscService</code> to get or set property values, a correspondence between an OSC address and a property in a class must be specified. This is an essential step for any OSC server.
 
@@ -190,7 +190,7 @@ protected override object ObservableToCommon(object observable)
 }
 ```
 * <code>object SelectedToCommon(object selected)</code>: Convert a type of object from an <code>ISelectionContext</code> into a type of object that is compatible with an object from <code>IObservableContext</code> (after passing through <code>ObservableToCommon()</code>). The default is to assume that no conversion is necessary. For some applications, it may be necessary to convert the object, for example, adapting it to a <code>DomNode</code>.
-* <code>IEnumerable<Tuple<string, object>> GetCustomDataToSend(object common)</code>: Get a set of OSC addresses and associated data to send in messages, along with the other messages sent after a context change, as discussed in [[OSC Support#wiki-Getting_C#_Properties_and_Sending_Messages|Getting C# Properties and Sending Messages]]. The <code>LemurOscService</code> component overrides this method.
+* <code>IEnumerable<Tuple<string, object>> GetCustomDataToSend(object common)</code>: Get a set of OSC addresses and associated data to send in messages, along with the other messages sent after a context change, as discussed in [[OSC Support#wiki-Getting_C_Sharp_Properties_and_Sending_Messages|Getting C Sharp Properties and Sending Messages]]. The <code>LemurOscService</code> component overrides this method.
 * <code>object PrepareDataForSending(object data, object common, OscAddressInfo info)</code>: Transform the property data, if necessary, before sending it to a connected OSC device. The default is to not change the data; the <code>LemurOscService</code> component overrides this method.
 * <code>void SendSynchronously(IList<Tuple<string, object>> addressesAndData)</code>: Send pairs of OSC addresses and property data objects to the current destination endpoints immediately, on the current thread. The <code>LemurOscService</code> component overrides this method.
 * <code>void SendPacket(IList<Tuple<string, object>> addressesAndData, int first, int count)</code>: Send a single packet synchronously to each destination device in <code>DestinationEndpoints</code>, with the given pairs of OSC addresses and data objects.
@@ -200,7 +200,7 @@ protected override object ObservableToCommon(object observable)
 
 == LemurOscService Component ==
 
-<code>LemurOscService</code> provides OSC support that is compatible with the Lemur iPad application, from the Liine company. For more information on Lemur, see the [http://liine.net/en/products/lemur/ Lemur site]].
+<code>LemurOscService</code> provides OSC support that is compatible with the Lemur iPad application, from the Liine company. For more information on Lemur, see the [http://liine.net/en/products/lemur/ Lemur site].
 
 <code>LemurOscService</code> derives from <code>OscService</code> and overrides several of its methods to perform special processing:
 
@@ -306,7 +306,7 @@ In addition to the configuration mentioned in [[OSC Support#wiki-OscDialog_Class
 To create a button in Lemur that can execute commands in the ATF OSC-enabled application:
 
 # Set the button's behavior mode to "Pad".
-# For every ATF application command you want to use, set the OSC address to be the command name, which usually looks something like "/File/Save". If the command name has spaces in it, remove the spaces, because these are removed by <code>OscService</code>, as mentioned in [[OSC Support#wiki-Mapping_an_OSC_Address_onto_a_C#_Class_Property|Mapping an OSC Address onto a C# Class Property]].
+# For every ATF application command you want to use, set the OSC address to be the command name, which usually looks something like "/File/Save". If the command name has spaces in it, remove the spaces, because these are removed by <code>OscService</code>, as mentioned in [[OSC Support#wiki-Mapping_an_OSC_Address_onto_a_C_Sharp_Class_Property|Mapping an OSC Address onto a C Sharp Class Property]].
 # Set the trigger condition to be when the value goes from 0 to positive. This prevents the command from being executed twice on each button click.
 
 [[images/Creating Command Buttons in Lemur.png|thumbnail,border=1]]

@@ -41,11 +41,6 @@ These downloadable documents cover more focused topics. They are also available 
 | 3.7 
 | 28Jan14 
 | Compares ATF and Qt for developing game tools 
-|-
-| <a href="files/AtfRefactorUserGuide.pdf">ATF Refactor User Guide</a> 
-| 3.3 
-| 30Jul12 
-| Using the ATF Refactor auto-update tool, for migrating your application from one version of ATF to the next 
 |}
 
 == PDF Searching ==

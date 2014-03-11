@@ -39,7 +39,6 @@ The ATF release package contains the following subdirectories:
 * <code>DevTools</code>: Tools to help our clients set-up, port, and manage their ATF projects.
 * <code>Docs</code>: ATF Documentation including programmer and reference documentation.
 * <code>Framework</code>: Reusable .NET components, written in C#, for building your applications. Clients should avoid modifying this code.
-* <code>Legacy</code>: ATF 2.0 framework and tutorials. As much as possible, ATF 2 types derive from or make use of ATF 3 types, to avoid duplicate code.
 * <code>Samples</code>: Code for sample applications that demonstrate various aspects of the ATF and its features. Clients are encouraged to start with a sample app and then modify it.
 * <code>Test</code>: Unit tests and Everything.sln, which is our one solution file that references all source code in an ATF distribution.
 * <code>ThirdParty</code>: pre-compiled managed and unmanaged dlls that are licensed to be used by ATF.

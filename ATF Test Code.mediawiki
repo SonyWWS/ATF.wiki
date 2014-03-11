@@ -5,7 +5,7 @@ ATF provides test code for its classes and samples. For automation, these tests 
 The <code>Test</code> folder in the ATF distribution contains two folders with different types of tests:
 
 * <code>FunctionalTests</code>: Tests for ATF sample applications using Python scripts and <code>NUnit</code>. For information on these, see [[ATF Test Code#wiki-Python_Functional_Tests|Python Functional Tests]].
-* <code>UnitTests</code>: Tests for ATF classes and capabilities using C# and <code>NUnit</code>. For details, see [[ATF Test Code#wiki-C#_Unit_Tests|C# Unit Tests]].
+* <code>UnitTests</code>: Tests for ATF classes and capabilities using C# and <code>NUnit</code>. For details, see [[ATF Test Code#wiki-C_Sharp_Unit_Tests|C Sharp Unit Tests]].
 
 Code for these tests resides in the Visual Studio solution <code>Everything.sln</code> in the ATF <code>Test</code> folder. This solution builds the test applications executables <code>FunctionalTests.exe</code> and <code>UnitTests.exe</code>.
 
@@ -81,7 +81,7 @@ public virtual void TearDown()
 ```
 
 
-== C# Unit Tests ==
+== C Sharp Unit Tests ==
 
 The unit test files are gathered in the <code>UnitTests</code> Visual Studio project. Its <code>Program.cs</code> file contains the <code>Main()</code> function that runs all the tests, displaying results in a Windows Command Prompt. This project uses <code>NUnit</code> as the framework for running the tests.
 
