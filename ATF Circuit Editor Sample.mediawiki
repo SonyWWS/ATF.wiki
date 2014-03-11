@@ -1,4 +1,5 @@
-[[images/view_in_jp.gif]][[ATF Circuit Editor Sample_j|View in Japanese]]
+<a href="ATF Circuit Editor Sample_j"><img src="images/view_in_jp.gif"/></a>
+
 == ''Description'' ==
 
 CircuitEditor is a sample editor for circuits, consisting of modules with input and output pins and connections between them. It uses an XML Schema to define the data file format, reads and writes XML circuit files, and allows circuits to be edited using a graphical representation of modules and connections. It uses the AdaptableControl to display and edit the circuit. Multiple documents can be edited simultaneously. CircuitEditor uses several ATF Editor components to implement standard editing commands. CircuitEditor also demonstrates:
