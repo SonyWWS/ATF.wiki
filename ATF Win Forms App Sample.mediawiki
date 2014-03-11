@@ -1,4 +1,5 @@
-[[images/view_in_jp.gif]][[ATF Win Forms App Sample_j|View in Japanese]]
+<a href="ATF Win Forms App Sample_j"><img src="images/view_in_jp.gif"/></a>
+
 == Description ==
 
 WinFormsApp is a a basic WinForms sample application. It illustrates how to compose a WinForms application with ATF components using MEF. It is a starting point for an application, such as an editor, though WinFormsApp does not offer any editing capabilities.
