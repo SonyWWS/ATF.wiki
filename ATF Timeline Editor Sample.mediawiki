@@ -1,4 +1,5 @@
-[[images/view_in_jp.gif]][[ATF Timeline Editor Sample_j|View in Japanese]]
+<a href="ATF Timeline Editor Sample_j"><img src="images/view_in_jp.gif"/></a>
+
 == ''Description'' ==
 
 TimelineEditor is a relatively full-featured timeline editor whose components have been used in real production tools.
