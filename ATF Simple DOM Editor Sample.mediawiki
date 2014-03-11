@@ -1,4 +1,3 @@
-[[images/view_in_jp.gif]][[ATF Simple DOM Editor Sample_j|View in Japanese]]
 <a href="ATF Simple DOM Editor Sample_j"><img src="images/view_in_jp.gif"/></a>
 
 == ''Description'' ==
