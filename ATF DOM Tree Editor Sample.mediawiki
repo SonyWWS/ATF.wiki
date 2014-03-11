@@ -1,4 +1,4 @@
-[[images/view_in_jp.gif]][[ATF DOM Tree Editor Sample_j|View in Japanese]]
+<a href="ATF DOM Tree Editor Sample_"><img src="images/view_in_jp.gif"/></a>
 
 == Description ==
 
