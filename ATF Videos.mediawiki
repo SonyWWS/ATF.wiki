@@ -1,4 +1,4 @@
-[[images/view_in_jp.gif]][[Videos_j|View in Japanese]]
+<a href="Videos_j"><img src="images/view_in_jp.gif"/></a>
 
 === ATF Overview ===
 An introduction about the great features and options in ATF:
