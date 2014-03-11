@@ -39,7 +39,7 @@ To find what you need in various functional areas, see the namespaces and framew
 | DOM 
 | <code>Sce.Atf.Dom</code> 
 | Document Object Model (DOM) Framework 
-| ''ATF Programmer’s Guide: Document Object Model (DOM)'', downloadable from [[ATF Documentation]] 
+| ''ATF Programmer's Guide: Document Object Model (DOM)'', downloadable from [[ATF Documentation]] 
 |-
 | Property editing 
 | <code>Sce.Atf.Controls.PropertyEditing</code> 
