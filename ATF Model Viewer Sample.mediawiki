@@ -1,5 +1,4 @@
-[[images/view_in_jp.gif]][[ATF Model Viewer Sample_j|View in Japanese]]
-
+<a href="ATF Model Viewer Sample_j"><img src="images/view_in_jp.gif"/></a>
 
 == Description ==
 
