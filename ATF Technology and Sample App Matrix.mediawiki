@@ -369,8 +369,7 @@
 |  
 | 
 |-
-| [[Open Sound Control
-|Open Sound Control]] 
+| Open Sound Control
 | 
 |  
 |  
