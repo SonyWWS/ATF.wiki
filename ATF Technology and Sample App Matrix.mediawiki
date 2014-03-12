@@ -386,4 +386,4 @@
 | 
 |}
 
-*Note that [[ATF Diagram Editor Sample|Diagram Editor]] contains most of [[ATF Circuit Editor Sample|Circuit Editor]], [[ATF FSM Editor Sample|FSM Editor]], and [[ATF State Chart Editor Sample|Statechart Editor]], so the latter two are not listed. [[ATF Win Forms App Sample|Win Forms App]] is not listed either, because it is a basic WinForms application, which is illustrated by all the other samples, except [[ATF Using Dom Sample|Using Dom]].
+(*) Note that [[ATF Diagram Editor Sample|Diagram Editor]] contains most of [[ATF Circuit Editor Sample|Circuit Editor]], [[ATF FSM Editor Sample|FSM Editor]], and [[ATF State Chart Editor Sample|Statechart Editor]], so the latter two are not listed. [[ATF Win Forms App Sample|Win Forms App]] is not listed either, because it is a basic WinForms application, which is illustrated by all the other samples, except [[ATF Using Dom Sample|Using Dom]].
