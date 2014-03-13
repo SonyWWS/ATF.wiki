@@ -7,6 +7,9 @@ The Authoring Tools Framework (ATF) is a collection of C#/.NET components for bu
 * A description of our sample projects: [[ATF Code Samples]].
 * The list of key technologies and the sample apps that demonstrate them: [[ATF Technology and Sample App Matrix]].
 
+[[images/LBP_PSP_2.png]]
+The LittleBigPlanet Level Editor shown here was developed by Cambridge Studio using ATF. For other applications like this, see the [[ATF Gallery]].
+
 == Downloading ATF ==
 
 === GitHub ===
@@ -49,5 +52,3 @@ The ATF source is organized into a set of Visual Studio solution and project fil
 
 * <code>\Samples\Samples.sln</code>: includes all of the ATF 3 samples and framework.
 * <code>\Test\Everything.sln</code>: includes ATF 3 and ATF 2 framework and samples, as well as unit tests and development tools.
-
-[[images/LBP_PSP_2.png]]
