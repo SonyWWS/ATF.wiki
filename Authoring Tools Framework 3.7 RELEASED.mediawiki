@@ -72,7 +72,7 @@ Circuits/Circuit Groups:
 * Make group resizing undoable in Circuit Editor
 * Fixed crash on dragging a node out of a group when the node has connections to other nodes in the group.
 * Made resizing groups by dragging their edges work correctly.
-* Fixed a crash when toggling "Hide unconnected pins" on a template instance using rapid mouse clicks(WWSATF-1450)
+* Fixed a crash when toggling "Hide unconnected pins" on a template instance using rapid mouse clicks ([http://tracker.ship.scea.com/jira/browse/WWSATF-1450])
 * Circuit group added explicit implementation of ICircuitElementType.Name to differentiate the group node type name from group node name. Removed ProxyElementType class which was backported from Creature Editor for customizing group type names but caused other problems ([http://tracker.ship.scea.com/jira/browse/WWSATF-1453]). Explicit implementation solves the same problem in a simpler way.
 * D2dCircuitRenderer initializes MaxCollapsedGroupPinNameLength to 25. The value was left to default 0 previously, caused text trimming even for short group pin names ([http://tracker.ship.scea.com/jira/browse/WWSATF-1454])
 * The Element’s AllInputPins and AllOutputPins properties are now virtual, and are overridden by the Group. The Group now considers hidden pins in these overrides, in order to fix a crash. ([http://tracker.ship.scea.com/jira/browse/WWSATF-1452])
@@ -233,7 +233,7 @@ Sce.Atf.Dom.TemplateReference は簡単すぎて実用には不十分であり�
 * Circuit Editor でのグループのリサイズを不可にしました。
 * グループ内のほかのノードに接続を持つノードを、グループ外にドラッグするとクラッシュする問題を修正しました。
 * グループの端のドラッグによるリサイズが、正常に機能するようになりました。
-* テンプレートインスタンスで \[接続されていないピンを隠す\] を、早いマウスクリックで切り替えた場合に起きるクラッシュを修正しました。(WWSATF-1450)
+* テンプレートインスタンスで \[接続されていないピンを隠す\] を、早いマウスクリックで切り替えた場合に起きるクラッシュを修正しました。([http://tracker.ship.scea.com/jira/browse/WWSATF-1450])
 * グループノード型の名前とグループノードの名前を区別するために、回路グループに ICircuitElementType.Name の明示的な実装を追加しました。 グループ型の名前をカスタマイズするために Creature Editor からバックポートされ、ほかの問題が起きる原因となっていた ProxyElementType クラスは削除されました。(http://tracker.ship.scea.com/jira/browse/WWSATF-1453) 明示的な実装により、問題が簡単な方法で解決されます。
 * D2dCircuitRenderer が MaxCollapsedGroupPinNameLength を 25 に初期化します。以前はこの値はデフォルトの 0 のままであったため、グループピンが短い名前の場合でもテキストが切られていました。(http://tracker.ship.scea.com/jira/browse/WWSATF-1454)
 * Element の AllInputPins プロパティおよび AllOutputPins プロパティは仮想プロパティになり、Group にオーバーライドされます。 クラッシュを修正するために、Group はオーバーライド時に非表示のピンも考慮するようになりました。 ([http://tracker.ship.scea.com/jira/browse/WWSATF-1452])

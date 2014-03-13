@@ -242,7 +242,7 @@ For an example of getting a component from an import, see [[SettingsService Comp
 
 Note that during composition, the parameter-less constructor is used by default to instantiate the component. To make the composition engine use a different constructor, mark it with the <code>ImportingConstructor]</code> attribute. ATF often uses this attribute.
 
-Note also that all the constructor parameters for the constructor decorated with <code[ImportingConstructor]</code> are in effect decorated as <code>[Import]</code>.
+Note also that all the constructor parameters for the constructor decorated with <code>[ImportingConstructor]</code> are in effect decorated as <code>[Import]</code>.
 
 
 
