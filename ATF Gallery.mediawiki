@@ -1,4 +1,4 @@
-[[images/view_in_jp.gif]][[ATF Gallery_j|View in Japanese]]
+<a href="ATF Gallery_j"><img src="images/view_in_jp.gif"/></a>
 
 Also, see our [[ATF Adoption|list of adopters]].
 
@@ -6,64 +6,64 @@ Also, see our [[ATF Adoption|list of adopters]].
 ! style="text-align:left;"| Image 
 !  Description 
 |-
-| [[images/NaughtyDog_charter-gompa-gate01.jpg|width=216px]]  
-| Charter level editor. Naughty Dog's Charter level editor uses ATF 1. 
+| [[images/NaughtyDog_charter-gompa-gate01.jpg|width=216px]] <br/>Charter level editor  
+| Naughty Dog's Charter level editor uses ATF 1. 
 |-
-| [[images/NaughtyDog_surfer.png|width=216px]] 
-| Surfer shader editor. Naughty Dog's shader editor uses ATF 2. 
+| [[images/NaughtyDog_surfer.png|width=216px]] <br/>Surfer shader editor
+| Naughty Dog's shader editor uses ATF 2. 
 |-
-| [[images/Guerrilla_CoreTextEditor.png|width=216px]] 
-| CoreText Editor. CoreText Editor, developed by Guerrilla, is a cinematic sequence editor. It uses ATF 3. 
+| [[images/Guerrilla_CoreTextEditor.png|width=216px]] <br/>CoreText Editor
+| CoreText Editor, developed by Guerrilla, is a cinematic sequence editor. It uses ATF 3. 
 |-
-| [[images/SantaMonicaStudios_CreatureEditor.jpg|width=216px]] 
-| Creature Editor. Creature Editor, developed by Santa Monica Studios, is an animation blending tool. It was written using ATF 3. 
+| [[images/SantaMonicaStudios_CreatureEditor.jpg|width=216px]] <br/>Creature Editor
+| Creature Editor, developed by Santa Monica Studios, is an animation blending tool. It was written using ATF 3. 
 |-
-| [[images/LBP_PSP_2.png|width=216px]] 
-| LittleBigPlanet PSP Level Editor. LittleBigPlanet PSP Level Editor, developed by Cambridge Studio. Was written using ATF 2's Level Editor. 
+| [[images/LBP_PSP_2.png|width=216px]] <br/>LittleBigPlanet PSP Level Editor
+| LittleBigPlanet PSP Level Editor, developed by Cambridge Studio. Was written using ATF 2's Level Editor. 
 |-
-| [[images/Home_Repertoire_2.jpg|width=216px]]  
-| Repertoire. Repertoire is an animation logic editor (somewhat like a state machine), developed by Ryan Wallace of the Home team. This tool was written using ATF 3. 
+| [[images/Home_Repertoire_2.jpg|width=216px]] <br/>Repertoire
+| Repertoire is an animation logic editor (somewhat like a state machine), developed by Ryan Wallace of the Home team. This tool was written using ATF 3. 
 |-
-| [[images/ATG_Sulpha.png|width=216px]]  
-| Sulpha. The Sulpha Tool, developed by Daniel Radford of the Advanced Technology Group (ATG), enables sound designers to visualize and edit sound effects. This tool was written using ATF 3, modified to work with Windows Presentation Foundation (WPF). 
+| [[images/ATG_Sulpha.png|width=216px]] <br/>Sulpha
+| The Sulpha Tool, developed by Daniel Radford of the Advanced Technology Group (ATG), enables sound designers to visualize and edit sound effects. This tool was written using ATF 3, modified to work with Windows Presentation Foundation (WPF). 
 |-
-| [[images/TNT_GAW.png|width=216px]]  
-| Game Audio Workstation. Game Audio Workstation (GAW) is designed to replace the SCREAM desktop application while maintaining compatibility with the SCREAM run-time. Uses ATF 3 and Windows Presentation Foundation (WPF). Developed by TNT Audio Group. 
+| [[images/TNT_GAW.png|width=216px]] <br/>Game Audio Workstation
+| Game Audio Workstation (GAW) is designed to replace the SCREAM desktop application while maintaining compatibility with the SCREAM run-time. Uses ATF 3 and Windows Presentation Foundation (WPF). Developed by TNT Audio Group. 
 |-
-| [[images/MetricsViewer.png|width=216px]]  
-| Metrics Viewer. The Metrics Viewer, developed by the TNT Game Tech Group, enables real-time viewing and analysis of large streams of metric data running on the target platform. Built using ATF 3. 
+| [[images/MetricsViewer.png|width=216px]] <br/>Metrics Viewer
+| The Metrics Viewer, developed by the TNT Game Tech Group, enables real-time viewing and analysis of large streams of metric data running on the target platform. Built using ATF 3. 
 |-
-| [[images/Scream Tool 7.png|width=216px]] 
-| SCREAM Tool. The SCREAM Tool, developed by the SCEA TNT Audio Group, enables sound designers to create and edit sound banks, including multiple sounds and effects, for the SCREAM runtime component. 
+| [[images/Scream Tool 7.png|width=216px]] <br/>SCREAM Tool
+| The SCREAM Tool, developed by the SCEA TNT Audio Group, enables sound designers to create and edit sound banks, including multiple sounds and effects, for the SCREAM runtime component. 
 |-
-| [[images/AlchscreenShot_1.jpg|width=216px]]  
-| Alchemy. Alchemy is a cinematic authoring tool used by the NBA team to develop NBA "The Life" feature. Through Alchemy they sequence the events and actions for playing back real-time rendered story scenes. 
+| [[images/AlchscreenShot_1.jpg|width=216px]] <br/>Alchemy
+| Alchemy is a cinematic authoring tool used by the NBA team to develop NBA "The Life" feature. Through Alchemy they sequence the events and actions for playing back real-time rendered story scenes. 
 |-
-| [[images/StateMachineEditor.png|width=216px]]  
-| StateMachine Editor. StateMachine was developed by the TNT GameTech Team. It is a suite of generic components designed to facilitate the construction, editing and running of hierarchical (and concurrent) state machines. These machines can be used for any of the typical state machine game uses - with game entity AI/Behavior being provided as one possible usage example. 
+| [[images/StateMachineEditor.png|width=216px]] <br/>StateMachine Editor
+| StateMachine was developed by the TNT GameTech Team. It is a suite of generic components designed to facilitate the construction, editing and running of hierarchical (and concurrent) state machines. These machines can be used for any of the typical state machine game uses - with game entity AI/Behavior being provided as one possible usage example. 
 |-
-|[[images/bend_debugger_snap.jpg|width=216px]] 
-| Bend Debugger. This visual scripting tool provides development and debugging capabilities, using standard capabilities of the ATF text editor, including syntax highlighting, function folding, and more. 
+|[[images/bend_debugger_snap.jpg|width=216px]] <br/>Bend Debugger
+| This visual scripting tool provides development and debugging capabilities, using standard capabilities of the ATF text editor, including syntax highlighting, function folding, and more. 
 |-
-| [[images/nexus.jpg|width=216px]] 
-| Nexus. Nexus provides a suite of tools for creation of finite state machines for character animation. The toolset allows you to define animation state machines (FSMs) composed of blended keyframe animations, and view those animations live as you edit.  The Nexus editing tool is based on ATF and makes extensive use of the Circuit component.. 
+| [[images/nexus.jpg|width=216px]] <br/>Nexus
+| Nexus provides a suite of tools for creation of finite state machines for character animation. The toolset allows you to define animation state machines (FSMs) composed of blended keyframe animations, and view those animations live as you edit.  The Nexus editing tool is based on ATF and makes extensive use of the Circuit component.. 
 |-
-| [[images/SLEDshot2_big.jpg|width=216px]] 
-| SCEA LUA Editor/Debugger (SLED). The SCEA LUA Editor/Debugger (SLED) is a part of the SCEA Lua Toolkit.  Developed by the Platform Group of SCEA Tools & Technology, SLED provides full featured editing with syntax checking, collapsible functions, and more.  In addition to LUA scripting support, SLED provides a plug-in architecture for supporting other languages. 
+| [[images/SLEDshot2_big.jpg|width=216px]] <br/>SCEA LUA Editor/Debugger (SLED)
+| The SCEA LUA Editor/Debugger (SLED) is a part of the SCEA Lua Toolkit.  Developed by the Platform Group of SCEA Tools & Technology, SLED provides full featured editing with syntax checking, collapsible functions, and more.  In addition to LUA scripting support, SLED provides a plug-in architecture for supporting other languages. 
 |-
-| [[images/Home_SceneEditor_1.png|width=216px]] 
-| Home Scene Editor. The Home Scene Editor is a level editor based on the ATF Level Editor. 
+| [[images/Home_SceneEditor_1.png|width=216px]] <br/>Home Scene Editor
+| The Home Scene Editor is a level editor based on the ATF Level Editor. 
 |-
-| [[images/ATF 3 Level Editor.png|width=216px]] 
-| ATF 3 Level Editor. The ATF 3 Level Editor is a relatively full-featured sample application developed by the ATF team. It is a successor to the ATF 2 Level Editor. The ATF 2 Level Editor has been used as the basis for customized tools at many studios, such as Sony Bend and Naughty Dog. 
+| [[images/ATF 3 Level Editor.png|width=216px]] <br/>ATF 3 Level Editor
+| The ATF 3 Level Editor is a relatively full-featured sample application developed by the ATF team. It is a successor to the ATF 2 Level Editor. The ATF 2 Level Editor has been used as the basis for customized tools at many studios, such as Sony Bend and Naughty Dog. 
 |-
-| [[images/ColladaAnimation_1.png|width=216px]] 
-| Collada Animation Editor   U.S. R&D's Collada Animation viewer and editor tool, using ATF 2. 
+| [[images/ColladaAnimation_1.png|width=216px]] <br/>Collada Animation Editor
+| U.S. R&D's Collada Animation viewer and editor tool, using ATF 2. 
 |-
-| [[images/WholeLevel.jpg|width=216px]] 
-| Zipper's Atlas Level Editor. Zipper's ATF 3 based Level Editor, in development, and not yet used in production as of November, 2010. 
+| [[images/WholeLevel.jpg|width=216px]] <br/>Zipper's Atlas Level Editor
+| Zipper's ATF 3 based Level Editor, in development, and not yet used in production as of November, 2010. 
 |-
-| [[images/ResWatch_memory-map.png|width=216px]]  
-| ResWatch. TNT Platform's resource watcher. Uses ATF 2.5. 
+| [[images/ResWatch_memory-map.png|width=216px]] <br/>ResWatch
+| TNT Platform's resource watcher. Uses ATF 2.5. 
 |}
 

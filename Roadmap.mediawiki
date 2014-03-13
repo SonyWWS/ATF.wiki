@@ -1,4 +1,4 @@
-[[images/view_in_jp.gif]][[Roadmap_j|View in Japanese]]
+<a href="Roadmap_j"><img src="images/view_in_jp.gif"/></a>
 
 '''ATF 3.7''' was released on January 30, 2014. ([[Authoring Tools Framework 3.7 RELEASED|Release notes]].)
 * Many usability and stability enhancements to Circuit Editor, particularly with circuit groups.

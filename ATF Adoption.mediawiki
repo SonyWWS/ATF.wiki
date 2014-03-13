@@ -1,4 +1,4 @@
-[[images/view_in_jp.gif]][[ATF Adoption_j|View in Japanese]]
+<a href="ATF Adoption_j"><img src="images/view_in_jp.gif"/></a>
 
 These teams, and possibly others not listed, are currently using or have used ATF. [[images/RedStarIcon.jpg]] indicates ATF 3 and [[images/GreenStarIcon.jpg]] indicates ATF 2. Also, see our [[ATF Gallery|gallery of screenshots]].
 

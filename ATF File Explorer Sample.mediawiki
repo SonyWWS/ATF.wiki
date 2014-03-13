@@ -1,4 +1,4 @@
-[[images/view_in_jp.gif]][[ATF File Explorer Sample_j|View in Japanese]]
+<a href="ATF File Explorer Sample_j"><img src="images/view_in_jp.gif"/></a>
 
 == Description ==
 

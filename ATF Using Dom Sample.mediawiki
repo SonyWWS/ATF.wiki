@@ -1,4 +1,5 @@
-[[images/view_in_jp.gif]][[ATF Using Dom Sample_j|View in Japanese]]
+<a href="ATF Using Dom Sample_j"><img src="images/view_in_jp.gif"/></a>
+
 == Description ==
 
 The sample application UsingDom is a simple demo of basic DOM use. It illustrates loading a schema with a schema loader, creating a game using DomNodes then saving the game data using the schema loader. It has no UI, running in a command prompt window.

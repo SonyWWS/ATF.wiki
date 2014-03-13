@@ -1,4 +1,4 @@
-[[ATF DOM Property Editor Sample_j|view_in_jp.gif]]
+<a href="ATF DOM Property Editor Sample_j"><img src="images/view_in_jp.gif"/></a>
 
 This sample app demonstrates property editing, with a large variety of property editing controls and property descriptors. The values of the properties are stored in the DOM (Document Object Model).
 

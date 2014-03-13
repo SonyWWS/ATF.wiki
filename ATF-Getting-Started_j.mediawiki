@@ -1,0 +1,49 @@
+<a href="ATF Getting Started"><img src="images/view_in_en.gif"/></a>
+
+== はじめに ==
+Authoring Tools Framework (ATF) は、Windows マシン上でゲーム開発ツールを作成するための C#/.NET コンポーネントの集まりです。ATF は、サウンドモデリングとオーディオバンクのツール、レベルエディター、キャラクターアニメーションのブレンドツール、スクリプト言語デバッガ、タイムライン/シーケンスツールのベースとして使用されてきました。[[ATF Adoption_j|導入状況|]]および[[ATF Gallery_j|スクリーンショットギャラリー]]を参照してください。ほかの情報は次のとおりです。
+* [[ATF Programmer's Guide|ウィキベースのプログラマーズガイド]]
+* [[ATF Documentation_j|PDF 形式のドキュメント]]
+* [[ATF Code Samples_j|サンプルプロジェクトの説明]]
+* [[ATF Technology and Sample App Matrix_j|主要なテクノロジーと、その例を示すサンプルアプリケーションの一覧表]]
+
+== ATF のダウンロード ==
+
+=== GitHub ===
+ATF は GitHub 上で公開されているオープンソースプロジェクトです。最新の公開リリースが、[https://github.com/SonyWWS/ATF ATF GitHub リポジトリ]に含まれています。
+
+=== ZIP ファイルのダウンロード ===
+SCE の内部ポータル「SHIP」へのアクセスが可能な場合は、過去から現在までのバージョンを [http://content.ship.scea.com/share/page/site/AuthoringToolsFramework_ATFSVNTrunkBuilds/documentlibrary ZIP ファイル]の形式で入手可能です。
+
+=== パッケージマネージャーを使用 ===
+SCE の内部ポータル「SHIP」へのアクセスが可能な場合は、アップデートの取得にはパッケージマネージャーを使用すると便利です。依存関係を考慮しながら複数の WWS SDK コンポーネントを同時にアップデートします。
+# [http://svn3.ship.scea.com/svn/wws_sdk_packages_full/wwspm.exe パッケージマネージャー]をダウンロードします。
+# <code>wwspm.exe</code> ファイルを WWS SDK フォルダーのルートに配置します。
+# WWS SDK ルートフォルダーから次のコマンドを実行します。
+
+<code>> wwspm install wws_atf</code>
+
+インストール済みの ATF をアップデートする場合は、次のコマンドを実行します。
+
+<code>> wwspm update wws_atf</code>
+
+== ディレクトリの内容 ==
+
+ATF リリースパッケージには、以下のサブディレクトリが含まれます。
+
+* DevTools:  セットアップ、移植、ATF プロジェクトの管理に役立つツール。
+* Docs:  プログラマのドキュメントやリファレンス資料を含む [[ATF Documentation|ATF ドキュメント]]。
+* Framework:  アプリケーション作成のための、C# で書かれ再利用可能な .NET コンポーネント。このコードの変更は避けてください。
+* Samples:   ATF の多様な面とその機能を示すサンプルアプリケーションのコード。サンプルアプリケーションからはじめてそれを修正することを推奨します。
+* Test:  ユニットテストと Everything.sln。ATF 配布に含まれるすべてのソースコードを参照するソリューションファイルです。
+* ThirdParty:  ATF で使用できるようにライセンスを受けているコンパイル済みの管理 DLL と非管理 DLL。
+
+== ATF のビルド ==
+
+ATF ソースは、Visual Studio のソリューションファイルとプロジェクトファイルのセットで構成されています。主要なソリューションファイルは、以下のとおりです。
+* \Samples\Samples.sln -- ATF 3 のサンプルとフレームワークをすべて含む。
+* \Test\Everything.sln -- ATF 3 と ATF 2 のフレームワークとサンプル、およびユニットテストと開発ツールを含む。
+
+== ATF コミュニティへの参加 ==
+
+質問、機能要望、問題報告は、[https://github.com/SonyWWS/ATF/issues GitHub 課題トラッカー]でどうぞ。SCE の内部ポータル「SHIP」へのアクセスが可能な場合は、[http://forums.ship.scea.com/jive/forum.jspa?forumID=844 SHIP の ATF フォーラム]も利用できます。

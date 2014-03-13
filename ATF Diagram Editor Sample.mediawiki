@@ -1,4 +1,5 @@
-[[images/view_in_jp.gif]][[ATF Diagram Editor Sample_j|View in Japanese]]
+<a href="ATF Diagram Editor Sample_j"><img src="images/view_in_jp.gif"/></a>
+
 == Description ==
 
 DiagramEditor combines the Circuit, FSM, and Statechart editors in a single application to show how multiple editors can share an application shell.
