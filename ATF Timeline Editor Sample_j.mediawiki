@@ -4,6 +4,8 @@
 
 TimelineEditor は、比較的機能豊富なタイムラインエディタで、そのコンポーネントは製品用ツールに実際に使用されています。
 
+このサンプルの内容は、[[Timeline Editor Programming Discussion]] を参照してください。
+
 == TimelineEditor が示す ATF の機能 ==
 
 * MEF (Managed Extensibility Framework) を使用して、オプションのコンポーネントを使用するアプリケーションをまとめる。
