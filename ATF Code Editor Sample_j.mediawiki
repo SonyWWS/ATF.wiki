@@ -4,6 +4,8 @@
 
 CodeEditor は、Actipro Software 社の SyntaxEditor を使用して編集コントロールを提供するコードエディタです。書式なしテキスト、C#、Lua、Squirrel、Python、XML、COLLADA、および Cg ファイルのための言語構文依存型編集機能を提供します。
 
+このサンプルの内容は、[[Code Editor Programming Discussion]] を参照してください。
+
 == CodeEditor が示す ATF の機能 ==
 
 * MEF (Managed Extensibility Framework) を使用した、アプリケーションのまとめ。
