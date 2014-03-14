@@ -4,6 +4,8 @@
 
 FileExplorer は、ユーザのファイル階層とファイルを表示するサンプルビューワです。
 
+このサンプルの内容は、[[File Explorer Programming Discussion]] を参照してください。
+
 == FileExplorer が示す ATF の機能 ==
 
 * Managed Extensibility Framework (MEF) を使用した、アプリケーションのまとめとファイル表示の展開。
