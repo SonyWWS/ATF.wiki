@@ -6,6 +6,8 @@ SimpleDomNoXmlEditor は、ドキュメントオブジェクトモデル (DOM) �
 
 SimpleDomNoXmlEditor は SimpleDOMEditor サンプルにとてもよく似ていますが、XMLを使用しません。
 
+このサンプルの内容は、[[Simple DOM No Xml Editor Programming Discussion]] を参照してください。
+
 == SimpleDomNoXmlEditor が示す ATF の機能 ==
 
 * XML スキーマを使用しないカスタムデータモデルを定義する。SimpleDOMEditor と異なり、SimpleDomNoXmlEditor ではアプリケーションデータにも XML を使用しません。
