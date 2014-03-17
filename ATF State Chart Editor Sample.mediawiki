@@ -1,12 +1,12 @@
 <a href="ATF State Chart Editor Sample_j"><img src="images/view_in_jp.gif"/></a>
 
-== ''Description'' ==
+== Description ==
 
 StatechartEditor is a sample editor for statecharts. It uses an XML Schema to define the data file format, reads and writes XML statechart files, and allows them to be edited using a graphical representation of states and transitions. It uses the AdaptableControl to display and edit the statechart. Annotations, which are post it-like comments on the document canvas, can be added. Multiple documents can be edited simultaneously. Many ATF Editor components are used to implement standard editing commands. StatechartEditor also demonstrates prototyping: how the user can create a custom set of statechart fragments that can be inserted into documents.
 
 For details on the internals of this sample, see [[State Chart Editor Programming Discussion]].
 
-== ''ATF Features Demonstrated by StatechartEditor'' ==
+== ATF Features Demonstrated by StatechartEditor ==
 
 * How to define a data model in Statechart.xsd.
 * Use of DOM to store a data model in memory.
@@ -23,7 +23,7 @@ For details on the internals of this sample, see [[State Chart Editor Programmin
 * Use of AnnotationAdapter to display annotations and edit their text on the statechart canvas.
 * PrototypingContext.cs shows how to implement IPrototypingContext, and uses PrototypeLister to allow prototyping.
 
-== ''Run StatechartEditor'' ==
+== Run StatechartEditor ==
 
 # Double-click the StatechartEditor.exe in ATF\Samples\StatechartEditor\bin\Release.
 # The StatechartEditor window appears.
@@ -45,6 +45,6 @@ The menu bar contains:
 * Format:determine the alignment and size of state elements.
 * Window: toggle the panes on and off; organize the document panes.
 
-== ''How to Use StatechartEditor'' ==
+== How to Use StatechartEditor ==
 
 StatechartEditor opens with an empty canvas grid. Drag statechart elements from the Palette onto the canvas to work with them. Click the tabs for the various panes to view and edit statechart and statechart element properties.
