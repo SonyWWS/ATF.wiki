@@ -7,6 +7,8 @@ CircuitEditor は、入力ピンと出力ピンを持つモジュールとモジ
 * レイヤー化: オン/オフ (表示/非表示) にできるレイヤーに図コンポーネントを割り当てることができます。
 * [[Circuit Group Feature|回路グループおよび回路テンプレート]]。
 
+このサンプルの内容は、[[Circuit Editor Programming Discussion]] を参照してください。
+
 == CircuitEditor が示す ATF の機能 ==
 
 * Circuit.xsd XML スキーマを使用するデータモデルを定義する。

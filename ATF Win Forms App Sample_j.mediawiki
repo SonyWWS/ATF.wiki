@@ -6,6 +6,8 @@ WinFormsApp は、基本的な WinForms サンプルのアプリケーション�
 
 WinFormsApp サンプルのコードの多くは WpfApp サンプルと共通であるため、この 2 つが提供する機能のセットは似ています。 実際、この 2 つのアプリケーションは 2、3 のファイルが異なるだけで、アプリケーションコードの大部分は共通です。 このため、ATF アプリケーションを開発して WinForms と WPF 間で容易に変換できます。
 
+このサンプルの内容は、[[WinForms and WPF Apps Programming Discussion]] を参照してください。
+
 == WinFormsApp が示す ATF の機能 ==
 
 * MEF (Managed Extensibility Framework) を使用して、アプリケーションをまとめる。

@@ -4,6 +4,8 @@
 
 TreeListEditor はさまざまなツリーリストの使用法を示すサンプルエディタです。
 
+このサンプルの内容は、[[Tree List Editor Programming Discussion]] を参照してください。
+
 == TreeListEditor が示す ATF の機能 ==
 
 * Managed Extensibility Framework (MEF) を使用した、アプリケーションのまとめとツリーリスト表示の展開。

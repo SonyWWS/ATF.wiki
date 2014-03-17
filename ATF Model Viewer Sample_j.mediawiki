@@ -3,3 +3,5 @@
 == 説明 ==
 
 ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用して読み込み、OpenGL を使用してレンダリングする方法を示します。
+
+このサンプルの内容は、[[Model Viewer Programming Discussion]] を参照してください。

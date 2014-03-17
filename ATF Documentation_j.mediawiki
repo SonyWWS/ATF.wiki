@@ -6,8 +6,8 @@
 ----
 
 == ウィキ形式のドキュメント ==
-[Getting Started with ATF]: 概要と、ダウンロード手順が示されています。
-[ATF Programmer's Guide]: 包括的なウィキ形式ドキュメントのカタログです。
+* [[ATF Getting Started]]: 概要と、ダウンロード手順が示されています。
+* [[ATF Programmer's Guide]]: 包括的なウィキ形式ドキュメントのカタログです。
 
 == ダウンロード可能なドキュメント ==
 これらのドキュメントの内容は、特定のトピックに、より焦点が絞られています。ATF リリースパッケージの {{ATF/Docs}} ディレクトリにも含まれています。
@@ -32,14 +32,14 @@
 | <a href="files/ATF_DOM-Programmer_Guide.pdf">ATF プログラマーズガイド: ドキュメントオブジェクトモデル (DOM)</a>
 | 3.7 
 | 2014/1/28 
-| ATF Document Object Model (DOM) の総合ガイド。日本語版最新は、[3.1|http://content.ship.scea.com/share/proxy/alfresco/api/node/content/workspace/SpacesStore/cac41030-fe38-4ed0-8153-7a8fc6f87162/ATF3_Programmers_Guide_DOM_j.pdf] です。
+| ATF Document Object Model (DOM) の総合ガイド。日本語版最新は、<a href="files/ATF3_Programmers_Guide_DOM_j.pdf">3.1</a> です。
 |-
 | <a href="files/Atf-CurveEditor-User_Prog_Guide.pdf">ATF Curve Editor User and Programming Guide</a> 
 | 3.7 
 | 2014/1/28 
 | ATF Curve Editor のコンポーネントの使用およびプログラミングのための手引き 
 |-
-| <a href="files/ATF Qt Comparison.pdf">
+| <a href="files/ATF Qt Comparison.pdf">ATF Qt Comparison</a>
 | 3.7 
 | 2014/1/28 
 | ゲーム開発のための ATF と Qt の比較 
@@ -49,4 +49,4 @@
 
 PDF ドキュメントにはすべて検索インデックスが作成されており、まとめて検索できるようになっています。検索結果のリストには検索されたドキュメントすべてと検索文字列の各インスタンスが含まれ、該当のページを直接表示できるようになっています。検出されたテキストはハイライト表示されます。
 
-検索インデックスを使用するには、[検索インデックスをダウンロード|http://wiki.ship.scea.com/confluence/download/attachments/143662079/ATFDocs.zip] し、PDF ドキュメントと同じディレクトリ内に解凍してください。検索をするには、Reader または Acrobat で \[編集] > \[高度な検索] を選択します。詳細は、[Advanced Searching PDF Documents|http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/Advanced+Searching+PDF+Documents] を参照してください。
+検索インデックスを使用するには、<a href="files/ATFDocs.zip">検索インデックスをダウンロード</a> し、PDF ドキュメントと同じディレクトリ内に解凍してください。検索をするには、Reader または Acrobat で \[編集] > \[高度な検索] を選択します。詳細は、[[Advanced Searching PDF Documents]] を参照してください。

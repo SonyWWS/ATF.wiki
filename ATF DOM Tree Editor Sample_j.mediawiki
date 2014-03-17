@@ -4,6 +4,8 @@
 
 DomTreeEditor は、単純なユーザインタフェース定義ファイルを操作するサンプルエディタです。UI データは階層構造で、DomTreeEditor では TreeControl に表示されます。ツリー内の UI 要素を選択して編集できます。選択した要素のプロパティも編集できます。
 
+このサンプルの内容は、[[DOM Tree Editor Programming Discussion]] を参照してください。
+
 == DomTreeEditor が示す ATF の機能 ==
 
 * UISchema.xsd XML スキーマを使用するデータモデルを定義する。
