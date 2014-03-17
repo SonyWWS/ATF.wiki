@@ -19,7 +19,7 @@
 ! 説明 
 |-
 |-
-| <a href="files/Atf-GettingStarted.pdf">Getting Started with ATF</a>
+| <a href="../tree/master/Docs/Atf-GettingStarted.pdf">Getting Started with ATF</a>
 | 3.7 
 | 2014/1/28 
 | ATF の最も重要なコンポーネントの使用手順と説明 
@@ -29,17 +29,17 @@
 | 2013/5/14 
 | ATF を紹介するプレゼン 
 |-
-| <a href="files/ATF_DOM-Programmer_Guide.pdf">ATF プログラマーズガイド: ドキュメントオブジェクトモデル (DOM)</a>
+| <a href="../tree/master/Docs/ATF_DOM-Programmer_Guide.pdf">ATF プログラマーズガイド: ドキュメントオブジェクトモデル (DOM)</a>
 | 3.7 
 | 2014/1/28 
 | ATF Document Object Model (DOM) の総合ガイド。日本語版最新は、<a href="files/ATF3_Programmers_Guide_DOM_j.pdf">3.1</a> です。
 |-
-| <a href="files/Atf-CurveEditor-User_Prog_Guide.pdf">ATF Curve Editor User and Programming Guide</a> 
+| <a href="../tree/master/Docs/Atf-CurveEditor-User_Prog_Guide.pdf">ATF Curve Editor User and Programming Guide</a> 
 | 3.7 
 | 2014/1/28 
 | ATF Curve Editor のコンポーネントの使用およびプログラミングのための手引き 
 |-
-| <a href="files/ATF Qt Comparison.pdf">ATF Qt Comparison</a>
+| <a href="../tree/master/Docs/ATF Qt Comparison.pdf">ATF Qt Comparison</a>
 | 3.7 
 | 2014/1/28 
 | ゲーム開発のための ATF と Qt の比較 
