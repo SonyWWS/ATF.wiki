@@ -41,7 +41,7 @@ When an application uses the XML Schema Definition (XSD) language to specify the
 
 == Specifying Property Descriptors ==
 
-You can specify property descriptors two ways: constructing property descriptors directly or, with the ATF DOM, using XML Schema annotations. For more information, see [[DOM Property Descriptors]] and the ''ATF Programmer's Guide: Document Object Model (DOM)''.
+You can specify property descriptors two ways: constructing property descriptors directly or, with the ATF DOM, using XML Schema annotations. For more information, see [[DOM Property Descriptors]] and the ''ATF Programmer’s Guide: Document Object Model (DOM)'', which you can download at [[ATF Documentation]].
 
 
 
