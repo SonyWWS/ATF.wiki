@@ -48,7 +48,7 @@ If the application uses the ATF DOM, the call to <code>AddAdapterCreator</code> 
 
 This statement enables metadata-driven property editing in the application. That is, the properties that appear in property editors are determined by the metadata provided about the properties in property descriptors. If this statement were removed, the properties visible in a property editor for an object would be properties of the object and classes it derives from&mdash;not the properties you provide in your type definition.
 
-For more details, see "Defining DOM Extensions and Adapters" in ''ATF Programmer's Guide: Document Object Model (DOM)''. For information on property editors and descriptors, see [[Property Editing in ATF]].
+For more details, see "Defining DOM Extensions and Adapters" in the ''ATF Programmer’s Guide: Document Object Model (DOM)'', which you can download at [[ATF Documentation]]. For information on property editors and descriptors, see [[Property Editing in ATF]].
 
 == MEF Processing ==
 
