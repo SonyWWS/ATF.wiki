@@ -143,7 +143,7 @@ EventSequenceContext : EditingContext
 Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequenceContext>());
 ```
 
-For details on using adaptation in the DOM, see the <a href="files/ATF_DOM-Programmer_Guide.pdf">''ATF Programmer’s Guide: Document Object Model (DOM)''</a>.
+For details on using adaptation in the DOM, see the ''ATF Programmer’s Guide: Document Object Model (DOM)'', which you can download at [[ATF Documentation]].
 
 == Adapter Class ==
 
