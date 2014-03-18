@@ -1,19 +1,19 @@
 <a href="ATF FSM Editor Sample_j"><img src="images/view_in_jp.gif"/></a>
 
-== ''Description'' ==
+== Description ==
 
 FsmEditor is a sample editor for Finite State Machines (FSM's). It uses an XML Schema to define the data file format, reads and writes XML FSM files, and allows them to be edited using a graphical representation of states and transitions. It uses the AdaptableControl to display and edit the FSM. Multiple documents can be edited simultaneously. Many ATF Editor components are used to implement standard editing commands. FsmEditor uses the PrototypeLister component to allow the user to create a custom clipboard of FSM fragments that can be inserted into documents. Annotations, which are post it-like comments on the document canvas, can be added.
 
 To learn about the internals of this sample, see [[FSM Editor Programming Discussion]].
 
-== ''ATF Features Demonstrated by FsmEditor'' ==
+== ATF Features Demonstrated by FsmEditor ==
 
 * Define a data model using an FSM.xsd XML schema.
 * Use DOM to store a data model in memory.
 * Use ContextRegistry to track the active editing context, so that application components always apply where the user is editing.
 * Use AdaptableControl to display and edit a finite state machine using graph abstractions.
 
-== ''Run FsmEditor Sample'' ==
+== Run FsmEditor Sample ==
 
 # Double-click the FsmEditor.exe in ATF\Samples\FsmEditor\bin\Release.
 # The FsmEditor window appears. 
@@ -50,7 +50,7 @@ The menu bar contains:
 ** List of checked menu items; check to display the corresponding control.
 * Help: its About menu item displays a dialog describing FsmEditor.
 
-== ''How to Use FsmEditor'' ==
+== How to Use FsmEditor ==
 
 FsmEditor opens with an empty canvas grid. Drag and drop State elements from the palette FSM tab onto the grid, select and drag states to position them on the grid. Click either the Property Editor or the Grid Property Editor to view and edit state properties of the selected item. 
 
@@ -60,7 +60,7 @@ You can then click on a state to select it and click on a selected state's label
 
 Drag Comment elements onto State elements to annotate the states. 
 
-== ''FsmEditor Modules'' ==
+== FsmEditor Modules ==
 
 Modules perform these functions:
 

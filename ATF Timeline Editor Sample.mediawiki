@@ -1,12 +1,12 @@
 <a href="ATF Timeline Editor Sample_j"><img src="images/view_in_jp.gif"/></a>
 
-== ''Description'' ==
+== Description ==
 
 TimelineEditor is a relatively full-featured timeline editor whose components have been used in real production tools.
 
 To learn about the programming of this sample, see [[Timeline Editor Programming Discussion]].
 
-== ''ATF Features Demonstrated by TimelineEditor'' ==
+== ATF Features Demonstrated by TimelineEditor ==
 
 * Use of MEF (Managed Extensibility Framework) to put an application together using optional components.
 * Use of the application shell framework, including CommandService, SettingsService, StatusService, and ControlHostService.
@@ -18,7 +18,7 @@ To learn about the programming of this sample, see [[Timeline Editor Programming
 * Multiple documents being opened simultaneously.
 * Copy and paste within a document and between documents.
 
-== ''Run TimelineEditor'' ==
+== Run TimelineEditor ==
 
 # Double-click the TimelineEditor.exe in ATF\Samples\TimelineEditor\bin\Release.
 # The TimelineEditor window appears.
@@ -48,11 +48,11 @@ The menu bar contains:
 * View: Fit in Active View: ensure that the current selection is visible on the canvas.
 * Window: select and deselect panes, organize multiple document panes
 
-== ''How to Use TimelineEditor'' ==
+== How to Use TimelineEditor ==
 
 TimelineEditor opens with an empty canvas. Choose File > New Timeline or click the button to create a new timeline document, or choose File > Open Timeline or click the button to open an existing timeline document. Drag elements from the Palette onto the canvas to work with them. Click the tabs for the various panes to view and edit element properties.
 
-== ''Working with Timeline Reference Documents'' ==
+== Working with Timeline Reference Documents ==
 
 You can include other timeline documents in the current timeline by dragging a Reference object from the Palette onto the canvas. Timeline reference documents are also called timeline sub-documents. The timeline sub-document can contain additional timeline sub-documents. When you reference a timeline document, it is loaded into the current timeline document.
 
@@ -60,24 +60,24 @@ You cannot edit the timeline sub-document file within the current timeline docum
 # Click the reference to select it. The timeline reference properties appear in the Property Editor and Grid Property Editor panes.
 # Click the FileName property, and then browse to the timeline file.
 
-== ''Working with the Scrubber'' ==
+== Working with the Scrubber ==
 
 The scrubber is a vertical black line that is visible when you work with your timeline. The scrubber is not part of the document. There are events that are raised when you move the scrubber, and your application can take some action in response to the events. For example, if the timeline editor is attached to a game, moving the scrubber changes the time in the game. You can have the application take whatever action you want; you're basically saying, "I'm setting the current time to be something new". You could use the scrubber in conjunction with a play and pause button, for example.
 
-== ''Working with the Tools'' ==
+== Working with the Tools ==
 
 
-=== ''Pan and Zoom'' ===
+=== Pan and Zoom ===
 Use the Alt-left mouse and alt-right mouse buttons to pan and zoom the view of the timeline on the canvas.
 
-=== ''Interval Splitting Mode'' ===
+=== Interval Splitting Mode ===
 To use Interval Splitting Mode:
 # Select an interval.
 # Enter "S" (just plain "S"). The interval splits in half. You can split multiple intervals.
 
 You can also choose Edit > Interval Splitting Mode
 
-=== ''Scaling'' ===
+=== Scaling ===
 
 There are two types of scaling:
 * Drag the left or right border of a selected interval. If you have several intervals that represent the same event, you can drag the left or right edge of any selected intervals. The selected intervals scale by the same amount. Note that the scaling is not proportional: the selected intervals scale by the same distance along the timeline.

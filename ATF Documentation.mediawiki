@@ -17,7 +17,7 @@ These downloadable documents cover more focused topics. They are also available 
 ! Version Date 
 ! Description 
 |-
-| <a href="files/Atf-GettingStarted.pdf">Getting Started with ATF</a> 
+| <a href="../tree/master/Docs/Atf-GettingStarted.pdf">Getting Started with ATF</a> 
 | 3.7 
 | 28Jan14 
 | Provides an introduction and a description of the most important components of the Authoring Tools Framework 
@@ -27,17 +27,17 @@ These downloadable documents cover more focused topics. They are also available 
 | 14May13 
 | A presentation that provides an introduction to Authoring Tools Framework 
 |-
-| <a href="files/ATF_DOM-Programmer_Guide.pdf">ATF Programmer’s Guide: Document Object Model (DOM)</a> 
+| <a href="../tree/master/Docs/ATF_DOM-Programmer_Guide.pdf">ATF Programmer’s Guide: Document Object Model (DOM)</a> 
 | 3.7 
 | 28Jan14 
 | A comprehensive guide to the ATF Document Object Model (DOM) 
 |-
-| <a href="files/Atf-CurveEditor-User_Prog_Guide.pdf">ATF Curve Editor User and Programming Guide</a> 
+| <a href="../tree/master/Docs/Atf-CurveEditor-User_Prog_Guide.pdf">ATF Curve Editor User and Programming Guide</a> 
 | 3.7 
 | 28Jan14 
 | A guide to using the ATF Curve Editor component and programming it 
 |-
-| <a href="files/ATF Qt Comparison.pdf">ATF Qt Comparison</a> 
+| <a href="../tree/master/Docs/ATF Qt Comparison.pdf">ATF Qt Comparison</a> 
 | 3.7 
 | 28Jan14 
 | Compares ATF and Qt for developing game tools 

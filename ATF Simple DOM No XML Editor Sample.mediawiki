@@ -1,6 +1,6 @@
 <a href="ATF Simple DOM No Xml Editor Sample_j"><img src="images/view_in_jp.gif"/></a>
 
-== ''Description'' ==
+== Description ==
 
 SimpleDomNoXmlEditor is a sample editor that demonstrates the use of the DOM (Document Object Model). SimpleDomNoXmlEditor operates on event sequence files, *.SimpleDomTxt files, that contain a sequence of events. The events can contain resources: animations or geometries. Each event sequence file displays in a ListView control, which shows all events and resources that can be selected and edited, as well as the properties on the selected items to be edited. The editor can load multiple event sequence files. The Resources editor tracks the last selected event and displays its resources in another ListView control. 
 
@@ -8,7 +8,7 @@ SimpleDomNoXmlEditor is very similar to the SimpleDOMEditor sample, but does not
 
 For information about programming in this sample, see [[Simple DOM No XML Editor Programming Discussion]].
 
-== ''ATF Features Demonstrated by SimpleDomNoXmlEditor'' ==
+== ATF Features Demonstrated by SimpleDomNoXmlEditor ==
 
 * Define a custom data model, not using an XML schema. It does not use XML for application data either, which SimpleDOMEditor does.
 * Use of adapters to decorate the DOM to create event sequence data models.
@@ -20,7 +20,7 @@ For information about programming in this sample, see [[Simple DOM No XML Editor
 * Use of the interfaces IInstancingContext, ISelectionContext, and IHistoryContext to adapt data for editing commands.
 * Use of ATF PropertyEditor and GridPropertyEditor components to allow property editing on selected UI elements.
 
-== ''Run SimpleDomNoXmlEditor'' ==
+== Run SimpleDomNoXmlEditor ==
 
 # Double-click the SimpleDomNoXmlEditor.exe in ATF\Samples\SimpleDomNoXmlEditor\bin\Release.
 # The SimpleDomNoXmlEditor window appears.
@@ -36,7 +36,7 @@ SimpleDomNoXmlEditor has the following window panes:
 
 The toolbar and menu bar contain standard items for file management: save, create new, open existing files, and so on; for locking/unlocking the UI window panes; and for editing: cut, copy, paste, delete, undo/redo. The Edit menu provides the standard editing functions as well as keyboard shortcuts, load or save UI window settings, and preferences. You can use Window menu items to activate and rearrange window panes. Help provides information about SimpleDomNoXmlEditor.
 
-== ''How to Use SimpleDomNoXmlEditor'' ==
+== How to Use SimpleDomNoXmlEditor ==
 
 To start:
 # Create an event sequence file. Use the initial "Untitled.SimpleDomText" window, or choose File > New Event Sequence in the SimpleDomNoXmlEditor toolbar. An empty sequence file opens in the editing canvas.
@@ -47,7 +47,7 @@ To add resources:
 # Drag and drop resources (Animation or Geometry) onto the Resource pane.
 # Click the tabs for the various panes to view and edit resource properties.
 
-== ''TreeListEditor Modules'' ==
+== TreeListEditor Modules ==
 
 Modules perform these functions:
 

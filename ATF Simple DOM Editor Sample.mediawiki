@@ -1,12 +1,12 @@
 <a href="ATF Simple DOM Editor Sample_j"><img src="images/view_in_jp.gif"/></a>
 
-== ''Description'' ==
+== Description ==
 
 SimpleDomEditor is a sample editor that demonstrates the use of the DOM (Document Object Model). SimpleDomEditor operates on event sequence files, *.xml or *.esq files, that contain a sequence of events. The events can contain resources: animations or geometries. Each event sequence file displays in a ListView control, which shows all events and resources that can be selected and edited, as well as the properties on the selected items to be edited. The editor can load multiple event sequence files. The Resources editor tracks the last selected event and displays its resources in another ListView control.
 
 For information about programming in this sample, see [[Simple DOM Editor Programming Discussion]].
 
-== ''ATF Features Demonstrated by SimpleDomEditor'' ==
+== ATF Features Demonstrated by SimpleDomEditor ==
 
 * Define a data model using an EventSequence.xsd XML schema. XML is also used for application data.
 * Use of DomGen to autogenerate DOM metadata for use by adapters.
@@ -19,7 +19,7 @@ For information about programming in this sample, see [[Simple DOM Editor Progra
 * Use of the interfaces IInstancingContext, ISelectionContext, and IHistoryContext to adapt data for editing commands.
 * Use of ATF PropertyEditor and GridPropertyEditor components to allow property editing on selected UI elements.
 
-== ''Run SimpleDomEditor'' ==
+== Run SimpleDomEditor ==
 
 # Double-click the SimpleDomEditor.exe in ATF\Samples\SimpleDomEditor\bin\Release.
 # If the Event sequence file window that shows the edited file was closed without opening another file when SimpleDomEditor ran the last time, a Save As window appears. In this case, choose the location and new file name for your event sequence file, then click Save. You can also create or open a file using toolbar buttons or the File menu item.
@@ -38,7 +38,7 @@ SimpleDomEditor has the following windows:
 
 The toolbar and menu bar contain standard buttons for file management: save, create new, open existing, and so on, and editing: cut, copy, paste, delete, undo/redo, lock/unlock. The Edit menu item also provides the standard editing functions as well as keyboard shortcuts, load or save settings, and preferences. Use the Window menu item to select and deselect panes. Help provides information about SimpleDomEditor.
 
-== ''How to Use SimpleDomEditor'' ==
+== How to Use SimpleDomEditor ==
 
 To start:
 # Create an event sequence file. Use the initial "Untitled.xml", or choose File > New Event Sequence in the SimpleDomEditor toolbar. A Save As window appears. Choose location and new file name for your event sequence file, then click OK. An empty sequence file opens in the editing canvas.
@@ -49,7 +49,7 @@ To add resources:
 # Drag and drop resources (Animation or Geometry) onto the Resource pane.
 # Click the tabs for the various panes to view and edit resource properties.
 
-== ''SimpleDomEditor Modules'' ==
+== SimpleDomEditor Modules ==
 
 Modules perform these functions:
 

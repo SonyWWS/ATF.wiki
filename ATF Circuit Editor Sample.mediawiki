@@ -1,6 +1,6 @@
 <a href="ATF Circuit Editor Sample_j"><img src="images/view_in_jp.gif"/></a>
 
-== ''Description'' ==
+== Description ==
 
 CircuitEditor is a sample editor for circuits, consisting of modules with input and output pins and connections between them. It uses an XML Schema to define the data file format, reads and writes XML circuit files, and allows circuits to be edited using a graphical representation of modules and connections. It uses the AdaptableControl to display and edit the circuit. Multiple documents can be edited simultaneously. CircuitEditor uses several ATF Editor components to implement standard editing commands. CircuitEditor also demonstrates:
 * Prototyping: you can create a custom set of circuit fragments that can be inserted into documents.
@@ -9,7 +9,7 @@ CircuitEditor is a sample editor for circuits, consisting of modules with input 
 
 For details of programming this sample, see [[Circuit Editor Programming Discussion]]. For information about graph handling generally in ATF, see [[Graphs in ATF]].
 
-== ''ATF Features Demonstrated by CircuitEditor'' ==
+== ATF Features Demonstrated by CircuitEditor ==
 
 * Define a data model using a Circuit.xsd XML schema.
 * Use of DOM to store a data model in memory.
@@ -25,7 +25,7 @@ For details of programming this sample, see [[Circuit Editor Programming Discuss
 * Use of PropertyEditor and GridPropertyEditor components to edit properties in list and grid property controls.
 * Circuit Groups and Circuit Templates, which are described [[Circuit Group Feature|here]].
 
-== ''Modules'' ==
+== Modules ==
 
 * Editor.cs implements IDocumentClient and uses document framework to manage multiple documents. It implements File menu commands, auto-new and open documents on startup.
 * ModulePlugin.cs shows how to implement IPaletteClient and uses IPaletteService to create the Circuit Module parts palette.
@@ -34,7 +34,7 @@ For details of programming this sample, see [[Circuit Editor Programming Discuss
 * GroupingCommands.cs shows how to implement group/ungroup commands: replace selected modules with a single module that contains the original modules and preserves all connections and the reverse process.
 * MasteringCommands.cs shows how to implement master/un-master commands: create a new module type from the selection, replace the selection with an instance of the new module type, and the reverse process.
 
-== ''Run CircuitEditor'' ==
+== Run CircuitEditor ==
 
 # Double-click the CircuitEditor.exe in ATF\Samples\CircuitEditor\bin\Release.
 # The CircuitEditor window appears.
@@ -66,7 +66,7 @@ The menu bar contains:
 * Window: set layouts, choose pane tiling, and show and hide panes.
 * Help: display About dialog describing the application.
 
-== ''How to Use CircuitEditor'' ==
+== How to Use CircuitEditor ==
 
 CircuitEditor opens with an empty canvas grid.
 
