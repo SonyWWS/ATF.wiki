@@ -1,4 +1,4 @@
-[[images/view_in_jp.gif]]<a href="Home_j"><img src="images/view_in_jp.gif"/></a>
+[[images/flag_jp.png]][[Home_j|(日本語で表示)]]
 
 == Introduction ==
 
