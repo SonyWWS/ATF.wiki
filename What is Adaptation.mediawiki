@@ -6,7 +6,7 @@ Adapters implement the <code>IAdapter</code> interface. Adaptees implement the <
 
 Adaptation is a powerful tool used widely in ATF. Adaptation gives you the ability to extend the behavior of objects without using inheritance. To add new functionality to an object's class, you don't need to make it implement an interface or derive from another class: simply add an adapter with the new capabilities.
 
-''DOM adapters'' are one of the most important kinds of adapters. For more information, see the <a href="files/ATF_DOM-Programmer_Guide.pdf">''ATF Programmer’s Guide: Document Object Model (DOM)''</a>.
+''DOM adapters'' are one of the most important kinds of adapters. For more information, see the ''ATF Programmer’s Guide: Document Object Model (DOM)'', which you can download at [[ATF Documentation]].
 
 You can also use adaptation with controls. <code>AdaptableControl</code>, and its Direct2D version <code>D2dAdaptableControl</code>, are base controls that can take ''control adapters''. Classes that derive from <code>ControlAdapter</code> add new functions to controls without changing the controls. ATF has a large set of <code>ControlAdapter</code> classes, and you can create your own by deriving from <code>ControlAdapter</code> or one of its ancestors.
 
