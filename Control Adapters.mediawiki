@@ -1,20 +1,16 @@
 __TOC__
 
-
 ''Control adapters'' give you an easy way to add abilities to certain controls without changing the control at all. ATF has a large number of control adapters performing a variety of functions that you can use on your controls.
 
 These adapters and their interfaces are in the <code>Sce.Atf.Controls.Adaptable</code> namespace.
-
 
 == Using Control Adapters ==
 
 To understand how control adapters work, consider how they are used.
 
-Control adapters are used on ''adaptable controls'', which derive from <code>AdaptableControl</code>. ATF provides two: <code>AdaptableControl</code> itself and <code>D2dAdaptableControl</code>, which is the one that is most used.
+Control adapters are used on ''adaptable controls'', which derive from <code>AdaptableControl</code>. ATF provides two: <code>AdaptableControl</code> itself and <code>D2dAdaptableControl</code>, which is the one that is most used, because many of the non-Direct2D classes are deprecated.
 
 Consider this simple example from the <code>Editor</code> class's constructor in [[ATF Circuit Editor Sample]]. It sets up a control that is displayed when the cursor hovers over a subcircuit in a circuit:
-
-
 
 ```csharp
 m_d2dHoverControl = new D2dAdaptableControl();
@@ -28,7 +24,7 @@ m_d2dHoverControl.Adapt(xformAdapter,
 After the <code>D2dAdaptableControl</code> is constructed and configured, the control adapter <code>TransformAdapter</code> is created to provide transform information about the control. Next, <code>AdaptableControl.Adapt()</code> is called with a list of the adapters to add to the control. This adds the <code>TransformAdapter</code> plus a <code>D2dGraphAdapter</code> constructed inside the <code>Adapt()</code> call. This is all you need to do to get the benefits of the adapters for the control.
 
 
-For further discussion, see [[Adaptable Controls]].
+For further discussion of adaptable controls and control adapters, see [[Adaptable Controls]].
 
 
 == ControlAdapter Class ==
@@ -90,24 +86,21 @@ public void Adapt(params IControlAdapter[] adapters)
 }
 ```
 
-The first section of this method removes any previous binding, calling the <code>Unbind()</code> for each control adapter. It calls <code>Bind()</code> for each adapter in the order they were specified, and then calls <code>BindReverse()</code> for each adapter in the ''reverse'' order specified.
+The first section of this method removes any previous binding, calling <code>Unbind()</code> for each control adapter. It calls <code>Bind()</code> for each adapter in the order they were specified, and then calls <code>BindReverse()</code> for each adapter in the ''reverse'' order specified.
 
-The desired order depends on whether the control adapter handles painting or mouse events. For painting events, the order is bottom up, because the top layer covers lower layers. For mouse events, the order is top up, because top layers handle events before layers below. Typically, a painting type adapter overrides only the <code>Bind()</code> method, while a mouse type adapter overrides only the <code>BindReverse()</code> method. It's just a matter of convention, however. The benefit of offering both <code>Bind()</code> and <code>BindReverse()</code> that are called in reverse orders is that you can put both kinds of control adapters in a single list and order them the way you want. For instance, you could put all the painting control adapters first in the list in the order that you want, followed by the mouse control adapters in their desired order.
-
+The desired order depends on whether the control adapter handles painting or mouse events. For painting events, the order is bottom up, because a higher layer covers lower layers. For mouse events, the order is top up, because higher layers handle events before layers below them. Typically, a painting type adapter overrides only the <code>Bind()</code> method, while a mouse event adapter overrides only the <code>BindReverse()</code> method. It's just a matter of convention, however. The benefit of offering both <code>Bind()</code> and <code>BindReverse()</code> that are called in reverse orders is that you can put both kinds of control adapters in a single list and order them the way you want. For instance, you could put all the painting control adapters first in the list in the order that you want, followed by the mouse control adapters in their desired order.
 
 
 === AdaptableControl Adapter Methods ===
 
-The <code>ControlAdapters</code> property gets a list of all the adapters in their specified order.
+The <code>ControlAdapters</code> property gets a list of all the control adapters in their defined order.
 
-Adapters are also retrieved and handled by these methods:
+Control adapters are also retrieved and handled by these methods:
 
-* <code>T As<T>()</code>: Get an adapter of the specified type, or <code>null</code> if none is available.
-* <code>T Cast<T>()</code>: Get an adapter of the specified type, throwing an exception if none is available.
-* <code>bool Is<T>()</code>: Return whether the control has the specified adapter of type <code>T</code>.
-* <code>IEnumerable<T> AsAll<T>() where T : class</code>: Get all adapters of the specified type, or <code>null</code> if none.
-
-The <code>AdaptableControl</code> can be converted into any of its adapters using the <code>IAdaptable.As()</code> method.
+* <code>T As<T>()</code>: Get a control adapter of the specified type, or <code>null</code> if none is available.
+* <code>T Cast<T>()</code>: Get a control adapter of the specified type, throwing an exception if none is available.
+* <code>bool Is<T>()</code>: Return whether the control has the specified control adapter of type <code>T</code>.
+* <code>IEnumerable<T> AsAll<T>() where T : class</code>: Get all control adapters of the specified type, or <code>null</code> if none.
 
 These convenience methods are implemented using utility private methods, like <code>As()</code>, that looks through the adapter list to find what's desired:
 
@@ -151,16 +144,16 @@ Adaptable controls have a <code>Context</code> property so their users can speci
 control.Context = editingContext;
 ```
 
-In addition, a preferred context for a type (adapter) can be specified with the <code>RegisterContextAdapter(Type type, object adapter)</code> method. Once that's done, an adapter for a specified context can be obtained with these methods:
+In addition, a preferred adapter for a context can be specified with the <code>RegisterContextAdapter(Type type, object adapter)</code> method. An adapter for a specified context can be obtained with these methods:
 
 * <code>T ContextAs<T>()</code>: Get an adapter to the context of the given type, or <code>null</code> if none is available.
 * <code>T ContextCast<T>()</code>: Get an adapter to the context of the given type. If none is available, throw an <code>AdaptationException</code>.
-* <code>bool ContextIs<T>()</code>: Return whether the context can be adapted.
+* <code>bool ContextIs<T>()</code>: Return whether the context can be adapted to the given type.
 
 
 == Control Adapter Examples ==
 
-Examine <code>MouseWheelManipulator</code>, a simple adapter that scales the adaptable control viewing area when the user turns the mouse wheel. The constructor for this adapter takes an <code>ITransformAdapter</code>:
+Consider <code>MouseWheelManipulator</code>, a simple adapter that scales the adaptable control viewing area when the user turns the mouse wheel. The constructor for this adapter takes an <code>ITransformAdapter</code>:
 
 ```csharp
 public MouseWheelManipulator(ITransformAdapter transformAdapter)
@@ -181,7 +174,6 @@ protected override void Unbind(AdaptableControl control)
 ```
 
 <code>BindReverse()</code> simply subscribes to the <code>MouseWheel</code> event; <code>Unbind()</code> unsubscribes. Note that <code>MouseWheelManipulator</code> does ''not'' override <code>IControlAdapter.Bind()</code>: control adapters typically override one but not both. This is a mouse event adapter, so it overrides <code>BindReverse()</code> rather than <code>Bind()</code>.
-
 
 The event handler <code>control_MouseWheel</code> changes the view's scale by manipulating the <code>ITransformAdapter</code> implementer it was given in its constructor.
 
@@ -213,7 +205,7 @@ This method, too, obtains an <code>ITransformAdapter</code> using <code>Adaptabl
 
 == Control Adapter Interfaces ==
 
-This table describes the interfaces various control adapters use.
+ATF provides a set of interfaces control adapters can use for various purposes. This table describes these interfaces and lists the control adapters that use them.
 
 {|
 ! style="text-align:left;"| Control adapter interface 
@@ -221,7 +213,7 @@ This table describes the interfaces various control adapters use.
 ! Used by control adapters 
 |-
 | <code>IAutoTranslateAdapter</code> 
-| For auto-translate adapters, which track the mouse when enabled and adjust any <code>ITransformAdapter</code>. 
+| For auto-translate adapters, which track the mouse when enabled and adjust an <code>ITransformAdapter</code>. 
 | <code>AutoTranslateAdapter</code>, <code>D2dAnnotationAdapter</code>, <code>D2dGraphEdgeEditAdapter</code>, <code>D2dGraphNodeEditAdapter</code>, <code>GraphEdgeEditAdapter</code>, <code>MouseLayoutManipulator</code>, <code>RectangleDragSelector</code> 
 |-
 | <code>ICanvasAdapter</code> 
@@ -229,11 +221,11 @@ This table describes the interfaces various control adapters use.
 | <code>CoordinateAxisAdapter</code>, <code>ScrollbarAdapter</code> 
 |-
 | <code>IDragSelector</code> 
-| For drag-selecting adapters. Uses <code>DragSelectionEventArgs</code> for drag selection event data. 
+| For adapters that select objects by dragging. Uses <code>DragSelectionEventArgs</code> for drag selection event data. 
 | <code>RectangleDragSelector</code>, <code>SelectionAdapter</code> 
 |-
 | <code>IItemDragAdapter</code> 
-| For control adapters that can drag items. This interface provides a mechanism for any control adapter that can drag items to initiate drags of items in other layers at the same time. In this way, all selected items may be dragged together even if they are managed by different adapter layers. 
+| For control adapters that can drag items. This interface provides a mechanism for any control adapter that can drag items to initiate drags of items in other layers at the same time. This way, all selected items may be dragged together even if they are managed by different adapter layers. 
 | <code>D2dAnnotationAdapter</code>, <code>D2dGraphNodeEditAdapter</code>, <code>SelectionAdapter</code> 
 |-
 | <code>ILabelEditAdapter</code> 
@@ -241,7 +233,7 @@ This table describes the interfaces various control adapters use.
 | <code>LabelEditAdapter</code> 
 |-
 | <code>IPickingAdapter2</code> 
-| For control adapters that perform picking. '''NOTE''': Use this instead of the obsolete <code>IPickingAdapter</code>. 
+| For control adapters that perform picking. '''Note''': Use this instead of the obsolete <code>IPickingAdapter</code>. 
 | <code>ContextMenuAdapter</code>, <code>D2dAnnotationAdapter</code>, <code>D2dGraphAdapter</code>, <code>KeyboardGraphNavigator</code>, <code>KeyboardIOGraphNavigator</code>, <code>HoverAdapter</code>, <code>SelectionAdapter</code>, <code>ViewingAdapter</code> 
 |-
 | <code>ISelectionAdapter</code> 
@@ -256,9 +248,9 @@ This table describes the interfaces various control adapters use.
 
 == Control Adapter Descriptions ==
 
-The table lists the control adapters, what they derive from (if not <code>ControlAdapter</code>) and implement, and a description.
+The table lists the control adapters, what they derive from (if not <code>ControlAdapter</code>) and implement, and their description.
 
-Some of these adapters operation on graphs in an adaptable control. For more information on graphs, see [[Graphs in ATF]]. Also see the discussions of samples that use graphs, such as [[Circuit Editor Programming Discussion]].
+Some of these adapters, such as <code>D2dGraphEdgeEditAdapter</code>, operate on graphs in an adaptable control. For more information on graphs, see [[Graphs in ATF]]. Also see the discussions of samples that use graphs, such as [[Circuit Editor Programming Discussion]].
 
 {|
 ! style="text-align:left;"| Control adapter 
@@ -319,8 +311,7 @@ Some of these adapters operation on graphs in an adaptable control. For more inf
 |-
 | <code>HoverAdapter</code> 
 | <code>IDisposable</code> 
-| Adapter that uses an <code>IPickingAdapter</code> and a timer to generate events when the user hovers over items. For a discussion of how to use this adapter, see [[State Chart Editor Programming Discussion#wiki-Hover_Adapter
-|Hover Adapter]]. 
+| Adapter that uses an <code>IPickingAdapter</code> and a timer to generate events when the user hovers over items. For a discussion of how to use this adapter, see [[State Chart Editor Programming Discussion#wiki-Hover_Adapter|Hover Adapter]]. 
 |-
 | <code>KeyboardGraphNavigator</code> 
 | 
@@ -367,34 +358,33 @@ Some of these adapters operation on graphs in an adaptable control. For more inf
 | Adapter that defines a viewing context on the adapted control. It requires an <code>ITransformAdapter</code>. 
 |}
 
-The following control adapters are considered obsolete and are replaced by Direct2D classes.
+The following control adapters are considered obsolete and are replaced by the given Direct2D classes.
 
 {|
-! style="text-align:left;"| Control adapter 
+! style="text-align:left;"| Obsolete control adapter 
 ! Derived from, Implements 
-! Use 
+! Direct2D version to use
 |-
 | <code>AnnotationAdapter</code> 
 | <code>DraggingControlAdapter</code> <br/><code>IPickingAdapter</code>, <code>IPrintingAdapter</code>, <code>IItemDragAdapter</code>, <code>IDisposable</code> 
-| Use <code>D2dAnnotationAdapter</code> instead. 
+| <code>D2dAnnotationAdapter</code> 
 |-
 | <code>GraphAdapter</code> 
 | <code>IGraphAdapter</code>, <code>IPickingAdapter</code>, <code>IPrintingAdapter</code>, <code>IDisposable</code> 
-| Use <code>D2dGraphAdapter</code> instead. 
+| <code>D2dGraphAdapter</code> 
 |-
 | <code>GraphEdgeEditAdapter</code> 
 | <code>DraggingControlAdapter</code> 
-| Use <code>D2dGraphEdgeEditAdapter</code> instead. 
+| <code>D2dGraphEdgeEditAdapter</code> 
 |-
 | <code>GraphNodeEditAdapter</code> 
 | <code>DraggingControlAdapter</code> <br/><code>IItemDragAdapter</code> 
-| Use <code>D2dGraphNodeEditAdapter</code> instead. 
+| <code>D2dGraphNodeEditAdapter</code> 
 |-
 | <code>GridAdapter</code> 
 | <code>ILayoutConstraint</code> 
-| Use <code>D2dGridAdapter</code> instead. 
+| <code>D2dGridAdapter</code> 
 |}
-
 
 
 == Topics in this section ==
