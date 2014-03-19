@@ -44,7 +44,7 @@ The <code>Adapter</code> class implements <code>IAdapter</code>.
 * <code>bool CanAdapt(object adaptee, Type type)</code>: can an adapter of the desired type be created for this potential adaptee?
 * <code>object GetAdapter(object adaptee, Type type)</code>: get an adapter of the given type for the adaptee or <code>null</code> if none is available.
 
-The <code>AdapterCreator</code> class implements <code>IAdapterCreator</code>. <code>AdapterCreator</code> can be used to make property editors show the attributes listed in property descriptor definitions. For more information, see [[WinForms Application#wiki-Metadata-Driven_Property_Editing|Metadata-Driven Property Editing]]. 
+The <code>AdapterCreator</code> class implements <code>IAdapterCreator</code>. <code>AdapterCreator</code> can be used to make property editors show the attributes listed in property descriptor definitions. For more information, see [[WinForms Application#wiki-Metadata_Driven_Property_Editing|Metadata Driven Property Editing]]. 
 
 The class <code>Sce.Atf.Dom.TypeAdapterCreator<T></code> implements <code>IAdapterCreator</code> for <code>DomNode</code>s. 
 
