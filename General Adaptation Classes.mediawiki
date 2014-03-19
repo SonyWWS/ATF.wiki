@@ -263,7 +263,7 @@ Several <code>Sce.Atf.Adaptation</code> classes operate on collections:
 DomNodeType.BaseOfAllTypes.AddAdapterCreator(new AdapterCreator<CustomTypeDescriptorNodeAdapter>());
 ```
 
-<code>AdapterCreator</code> is used here to make property editors show the attributes listed in the property descriptor definitions. For more information, see [[WinForms Application#wiki-Metadata-Driven_Property_Editing|Metadata-Driven Property Editing]].
+<code>AdapterCreator</code> is used here to make property editors show the attributes listed in the property descriptor definitions. For more information, see [[WinForms Application#wiki-Metadata_Driven_Property_Editing|Metadata Driven Property Editing]].
 
 
 == AdaptablePath Class ==
