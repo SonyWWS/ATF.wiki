@@ -232,7 +232,7 @@ As noted previously, <code>UITypeEditor</code> classes, of which <code>BoundedIn
 
 Property editors, containing value editors, ultimately derive from the <code>PropertyView</code> class. When a selection occurs, <code>PropertyView</code> calls <code>PropertyDescriptor.GetEditor()</code> to get the value editor (for a property of an item in the selection) and determines if it implements <code>IPropertyEditor</code>. If it does, <code>IPropertyEditor.GetEditingControl()</code> is called to get the value editing control, which is used to edit the value. Otherwise, <code>UITypeEditor.EditValue()</code> gets called to edit the value. Thus the <code>IPropertyEditor</code> value editing control has priority and would be used &mdash; in ATF. However, a <code>UITypeEditor</code> can be used with a .NET Framework two-column style property editor, because <code>UITypeEditor</code> is a .NET Framework class. In this case, the control specified in the <code>UITypeEditor.EditValue()</code> method would be used.
 
-== Non-UITypeEditor Value Editors ==
+== Non UITypeEditor Value Editors ==
 
 If a value editor does not derive from <code>UITypeEditor</code>, it must implement <code>IPropertyEditor</code> to specify the value editing control.
 
