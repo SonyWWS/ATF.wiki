@@ -236,7 +236,7 @@ Property editors, containing value editors, ultimately derive from the <code>Pro
 
 If a value editor does not derive from <code>UITypeEditor</code>, it must implement <code>IPropertyEditor</code> to specify the value editing control.
 
-=== Implementing a Non-UITypeEditor ===
+=== Implementing a Non UITypeEditor ===
 
 Such editors need to implement <code>IPropertyEditor.GetEditingControl()</code>, which is demonstrated here with <code>BoolEditor</code>.
 
