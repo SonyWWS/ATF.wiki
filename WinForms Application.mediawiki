@@ -42,7 +42,7 @@ These methods are called early so that user-readable strings are localized corre
 
 
 
-=== Metadata-Driven Property Editing ===
+=== Metadata Driven Property Editing ===
 
 If the application uses the ATF DOM, the call to <code>AddAdapterCreator</code> ensures that you can edit the properties of data types defined in the DOM for the application data. This statement (used in several samples) adds a DOM adapter to allow all DOM nodes to adapt to an appropriate property descriptor, if any. The adapter is called on <code>BaseOfAllTypes</code>, so it applies to all types.
 
