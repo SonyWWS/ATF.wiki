@@ -94,7 +94,7 @@ DomNodeType.BaseOfAllTypes.AddAdapterCreator(new AdapterCreator<CustomTypeDescri
 
 Doing this guarantees that the properties you set up in the property descriptors are the ones that appear in the property editors. If this statement were removed, the properties visible in a property editor for an item would be properties of the selected object and classes it derives from &mdash; not the properties you provide in your property descriptor.
 
-For more information, see [[WinForms Application#wiki-Metadata-Driven_Property_Editing|Metadata-Driven Property Editing]].
+For more information, see [[WinForms Application#wiki-Metadata_Driven_Property_Editing|Metadata Driven Property Editing]].
 
 
 == Topics in this section ==
