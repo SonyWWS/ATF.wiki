@@ -1,4 +1,4 @@
-[[images/flag_jp.png]][[Home_j|(日本語で表示)]]
+[[Home_j|日本語で表示]][[images/flag_jp.png]]
 
 == Introduction ==
 
