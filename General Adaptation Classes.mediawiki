@@ -1,12 +1,14 @@
 __TOC__
 
-The namespace <code>Sce.Atf.Adaptation</code> offers several classes fundamental to adaptation.
+The namespace <code>Sce.Atf.Adaptation</code> provides several classes fundamental to adaptation.
 
 == Adapters Class ==
 
-The <code>Adapters</code> class contains the key adaptation methods that actually get adapters. <code>Adapters</code> provides these methods as extension methods. Note that these extension methods are on the base class <code>object</code>, so they apply to ''any'' object. Simply adding <code>using Sce.Atf.Adaptation;</code> to a file makes these extension methods available.
+The <code>Adapters</code> class contains the key adaptation methods that actually get adapters. <code>Adapters</code> provides these methods as extension methods. These extension methods are on the base class <code>object</code>, so they apply to ''any'' object. Simply adding <code>using Sce.Atf.Adaptation;</code> to a file makes these extension methods available.
 
 === As Methods ===
+
+The <code>As()</code> methods are the adaptation workhorses, doing the basic work of finding adapters and called by all the other <code>Adapters</code> methods.
 
 The <code>As()</code> method attempts to return an adapter for the object it is invoked on. Examining this method in detail illuminates how adaptation works. Here's the entire method:
 
