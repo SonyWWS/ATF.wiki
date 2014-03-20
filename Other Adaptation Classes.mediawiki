@@ -1,4 +1,4 @@
-These classes provide a variety of adaptations. Some of these types of adaptation, as in <code>CommandServiceAdapter</code>, are different from the adaptation of one class to another previously discussed. The ICommandService, IControlHostService, and IStatusService
+These classes provide a variety of adaptations. Some of these types of adaptation, as in <code>CommandServiceAdapter</code>, are different from the adaptation of one class to another previously discussed.
 
 {|
 ! style="text-align:left;"| Adapter class 
@@ -13,11 +13,11 @@ These classes provide a variety of adaptations. Some of these types of adaptatio
 | <code>ICommandService</code> in<br/><code>Sce.Atf.Applications</code>
 | Present commands in menu and toolbar controls. This class adapts <code>Sce.Atf.Wpf.Applications.ICommandService</code> to <code>Sce.Atf.Applications.ICommandService</code>. This allows legacy code to run in a WPF based application. For more information, see [[Using WinForms Commands in WPF]]. 
 |-
-| <code>ControlHostServiceAdapter</code> 
+| <code>ControlHostService</code>-<br/><code>Adapter</code> 
 | <code>IControlHostService</code> in<br/><code>Sce.Atf.Applications</code>
 | Provide control host services. Class to adapt <code>Sce.Atf.Wpf.Applications.IControlHostService</code> to <code>Sce.Atf.Applications.IControlHostService</code>. This allows WinForms-based applications to run in a WPF based application. For more information, see [[Using WinForms Commands in WPF]]. 
 |-
-| <code>CustomTypeDescriptorNodeAdapter</code> 
+| <code>CustomTypeDescriptor</code>-<br/><code>NodeAdapter</code> 
 | <code>DomNodeAdapter</code> <br/><code>ICustomTypeDescriptor</code> 
 | Node adapter to get <code>PropertyDescriptor</code>s from a <code>DomNodeType</code> and other metadata. This is very useful for metadata-driven property editing in property editors. For more details, see [[General Adaptation Classes#wiki-AdapterCreator_Class|AdapterCreator Class]]. 
 |-
@@ -41,7 +41,7 @@ These classes provide a variety of adaptations. Some of these types of adaptatio
 | <code>IMainWindow</code>, <code>IInitializable</code> 
 | Component to manage lifetime and notifications for the main window. For an example of its use, see [[Using WinForms Controls in WPF]]. 
 |-
-| <code>RetrieveVirtualNodeAdapter</code> 
+| <code>RetrieveVirtual</code>-<br/><code>NodeAdapter</code>
 | <code>EventArgs</code> 
 | Wrapper around <code>ListView</code>'s <code>RetrieveVirtualItem</code> to allow client code to supply adapted user data. This is used when the underlying <code>TreeListView</code>'s style is set to <code>VirtualList</code> and the underlying <code>ListView</code> is requesting an item that it doesn't know about. It makes a data query of the <code>TreeListView</code>, which then queries the <code>TreeListViewAdapter</code> for the data. 
 |-
