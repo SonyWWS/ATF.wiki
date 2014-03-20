@@ -43,7 +43,9 @@ The <code>Adapter</code> class implements <code>IAdapter</code>.
 
 The <code>AdapterCreator</code> class implements <code>IAdapterCreator</code>. <code>AdapterCreator</code> can be used to make property editors show the attributes listed in property descriptor definitions. For more information, see [[WinForms Application#wiki-Metadata_Driven_Property_Editing|Metadata Driven Property Editing]]. 
 
-The class <code>Sce.Atf.Dom.TypeAdapterCreator<T></code> implements <code>IAdapterCreator</code> for <code>DomNode</code>s. 
+The class <code>Sce.Atf.Dom.TypeAdapterCreator<T></code> implements <code>IAdapterCreator</code> for <code>DomNode</code>s.
+
+<code>IAdapterCreator</code> is also used in making lists of DOM adapters for each <code>DomNodeType</code>. For this discussion, see [[Adapting to All Available Interfaces]].
 
 
 == Topics in this section ==
