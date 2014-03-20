@@ -105,7 +105,7 @@ Some methods in <code>Adapters</code> work on an <code>IEnumerable</code> of ada
 
 == Using Adaptation Methods ==
 
-The adaptation methods in <code>Adapters</code> are widely used in ATF, especially for the ATF DOM. It is very common to use the <code>As<>T()</code> and <code>Cast<>T()</code> methods to cast a <code>DomNode</code> to another type for which it has a DOM adapter&mdash;an object that adapts the <code>DomNode</code>. The DOM adapter class <code>DomNodeAdapter</code> implements the adaptation interfaces:
+The adaptation methods in <code>Adapters</code> are widely used in ATF, especially for the ATF DOM. It is very common to use the <code>As<>T()</code> and <code>Cast<>T()</code> methods to adapt a <code>DomNode</code> to another type for which it has a DOM adapter&mdash;an object that adapts the <code>DomNode</code> to the specified type. The fundamental DOM adapter class <code>DomNodeAdapter</code> implements the adaptation interfaces previously discussed:
 
 ```csharp
 public abstract class DomNodeAdapter : IAdapter, IAdaptable, IDecoratable
