@@ -1,7 +1,6 @@
 __TOC__
 
-
-The namespace <code>Sce.Atf.Adaptation</code> contains several general purpose, simple interfaces for adaptation.
+The namespace <code>Sce.Atf.Adaptation</code> contains several general purpose, simple interfaces for adaptation. These interfaces are implemented by classes that want to have adapters or be adapters.
 
 == IAdaptable Interface ==
 
@@ -10,8 +9,6 @@ The namespace <code>Sce.Atf.Adaptation</code> contains several general purpose, 
 ```csharp
 object GetAdapter(Type type);
 ```
-
-
 
 This method returns the adapter for the given type. Note that the object returned is of the type specified, so by definition, it provides the desired interface for its type. Only one adapter is returned. The <code>IDecoratable</code> interface can be used to get a collection of adapters. Also, the <code>Adapters.AsAll()</code> method returns all adapters for a type. For information on this class, see [[General Adaptation Classes#wiki-Adapters_Class|Adapters Class]].
 
