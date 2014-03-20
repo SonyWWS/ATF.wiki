@@ -6,7 +6,7 @@ The namespace <code>Sce.Atf.Adaptation</code> offers several classes fundamental
 
 The <code>Adapters</code> class contains the key adaptation methods that actually get adapters. <code>Adapters</code> provides these methods as extension methods. Note that these extension methods are on the base class <code>object</code>, so they apply to ''any'' object. Simply adding <code>using Sce.Atf.Adaptation;</code> to a file makes these extension methods available.
 
-=== As() Methods ===
+=== As Methods ===
 
 The <code>As()</code> method attempts to return an adapter for the object it is invoked on. Examining this method in detail illuminates how adaptation works. Here's the entire method:
 
@@ -79,13 +79,13 @@ The method <code>As<T>(this IAdaptable adaptable)</code> is almost the same as t
 
 Note that the <code>As()</code> methods always return an object of the type requested, or a type that is assignable from that type.
 
-=== Cast() Methods ===
+=== Cast Methods ===
 
 The <code>Cast()</code> methods are almost the same as their <code>As()</code> counterparts, returning an adapter, and are implemented by calling <code>As()</code> methods. The only difference is that if no adapter is found, they raise an exception instead of returning <code>null</code>.
 
 Like <code>As()</code> methods, <code>Cast()</code> methods always return an object of the type requested, or a type that is assignable from that type.
 
-=== Is() Methods ===
+=== Is Methods ===
 
 <code>Is()</code> methods simply determine whether an adapter is available. The are implemented by calling the appropriate <code>As()</code> method and checking whether <code>null</code> is returned or not.
 
