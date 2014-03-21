@@ -7,7 +7,6 @@ Note that many of these classes are DOM adapters. The samples often define these
 Because <code>Sce.Atf.Dom.EditingContext</code> is widely used in the samples, it merits special mention.
 
 
-
 == Context Classes ==
 
 This table describes classes that provide services for a context.
@@ -35,8 +34,7 @@ This table describes classes that provide services for a context.
 | A general editing context, which is a history context with a selection, providing a basic, self-contained editing context. There may be multiple <code>EditingContext</code>s in a document. Derives from <code>HistoryContext</code>. 
 | Yes 
 | <code>ISelectionContext</code> 
-| Various samples, including [[ATF DOM Tree Editor Sample]], [[ATF Simple DOM Editor Sample]], [[ATF State Chart Editor Sample]], [[ATF Timeline Editor Sample]]. For a further discussion, see [[Context Classes#wiki-Sce.Atf.Dom.EditingContext_Class
-|Sce.Atf.Dom.EditingContext Class]]. 
+| Various samples, including [[ATF DOM Tree Editor Sample]], [[ATF Simple DOM Editor Sample]], [[ATF State Chart Editor Sample]], [[ATF Timeline Editor Sample]]. For a further discussion, see [[Context Classes#wiki-Sce.Atf.Dom.EditingContext_Class|Sce.Atf.Dom.EditingContext Class]]. 
 |-
 | <code>GlobalHistoryContext</code> 
 | Adapter that implements a single global history on a DOM tree containing multiple local <code>HistoryContext</code>s. The adapter tracks all other <code>HistoryContext</code>s in the subtree rooted at a <code>DomNode</code> and passes their transactions to the global <code>HistoryContext</code>, which must be on the same <code>DomNode</code> as this adapter. 
