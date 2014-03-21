@@ -109,7 +109,7 @@ Both ATGI and Collada schema files are loaded when the <code>AtgiSchemaTypeLoade
 
 
 
-==== IResourceResolver.Resolve() Method ====
+==== IResourceResolver.Resolve Method ====
 
 Once the schema describing model files has been loaded into the application, Model Viewer can load model files.
 
