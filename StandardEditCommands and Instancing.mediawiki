@@ -34,7 +34,7 @@ bool ICommandClient.CanDoCommand(object commandTag)
 
 <code>CanDoCommand()</code> uses the <code>ContextRegistry</code> to get the current context to determine whether that context supports editing or not. The current context must implement <code>IInstancingContext</code> for edit commands to be executed. For the "Cut" command case shown, when <code>instancingContext</code> is non-<code>null</code>, <code>instancingContext</code> is used to invoke its <code>IInstancingContext.CanCopy()</code> and <code>IInstancingContext.CanDelete()</code> methods. Both these methods must return true to be able to perform a cut operation. The other editing commands in <code>ICommandClient.CanDoCommand()</code> are similar to "Cut".
 
-=== ICommandClient.DoCommand() Implementation ===
+=== ICommandClient.DoCommand Implementation ===
 
 Next, look at the "Cut" case in <code>ICommandClient.DoCommand()</code>:
 
