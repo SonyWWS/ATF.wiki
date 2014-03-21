@@ -2,7 +2,7 @@ __TOC__
 
 You can enhance debugging in Visual Studio by using debugger display attributes and other facilities in C#. This section shows how the <code>DomNode</code> information display, described in [[Debugging the DOM with Visual Studio]], was implemented using these features.
 
-== Overriding ToString() Method ==
+== Overriding ToString Method ==
 
 The <code>string</code> returned from an object's <code>ToString()</code> method is displayed in the object's "Value" column in Visual Studio, so you can display a different value by overriding <code>ToString()</code> for the object's class.
 
@@ -116,7 +116,7 @@ private class DomNodeDebugger
 
 Simply having the <code>_DebugInfo</code> property that displays the contents of the <code>DomNodeDebugger</code> class is a major improvement over the default view of <code>DomNode</code> in the debugger. However, this display can be enhanced even further by using debugger attributes. For details, see [[Visual Studio Debugger Display Attributes and Other Features#wiki-Debugger_Display_Attributes|Debugger Display Attributes]].
 
-Note that <code>DomNodeDebugger</code> overrides <code>ToString()</code> to create an explanatory object label, which appears as the <code>DomNodeDebugger</code> object's value, as described in [[Visual Studio Debugger Display Attributes and Other Features#wiki-Overriding_ToString()_Method|Overriding ToString() Method]].
+Note that <code>DomNodeDebugger</code> overrides <code>ToString()</code> to create an explanatory object label, which appears as the <code>DomNodeDebugger</code> object's value, as described in [[Visual Studio Debugger Display Attributes and Other Features#wiki-Overriding_ToString_Method|Overriding ToString Method]].
 
 
 == Debugger Display Attributes ==
