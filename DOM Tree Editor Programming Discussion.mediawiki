@@ -1,6 +1,5 @@
 __TOC__
 
-
 The [[ATF DOM Tree Editor Sample]] is an editor for UI elements, which are hierarchical and displayed as a tree in the main editing window. The data is handled by the ATF DOM. The application's data types' attributes are designed with enough variety to demonstrate the various value editors and controls ATF offers. For more information on value editors, see [[Property Editing in ATF]].
 
 The sample also illustrates the <code>CurveEditor</code> component, which allows you to draw curves in a window. For more information on using it, see [[Property Editor Components#wiki-CurveEditor_Component|CurveEditor Component]].
@@ -19,25 +18,19 @@ Over half the classes in this sample are DOM adapters, most for the various data
 The sample uses its <code>TreeLister</code> and <code>TreeView</code> component and class to display and edit its data. The <code>EditingContext</code> class provides the context for editing data, as in drag and drop operations from the UI element palette. The palette's implementation closely resembles other samples.
 
 
-
 == DOM Tree Editor Data Model ==
 
 The data model uses the ATF DOM. It also defines property descriptors for its data types' attributes, so the attributes appear properly in property editors. The <code>GenSchemaDef.bat</code> command file runs DomGen to generate the <code>UISchema.cs</code> file containing the <code>UISchema</code> class with its metadata classes.
 
-
-
 === DOM Tree Editor Data Definition ===
 
 DOM Tree Editor defines its types in an XML Schema type definition file <code>UISchema.xsd</code> for UI element types. This file includes <code>CurveSchema.xsd</code>, which defines the control point and curve types for curves in the <code>CurveEditor</code> window.
-
 
 The base type is "UIObjectType" representing UI elements; most of the other types are based on "UIObjectType", including the root type "UIType". The root type is the type of the root <code>DomNode</code> in the tree. Most of the objects, such as animations and textures, are of "UIObjectType". A couple types, "UISpriteType" and "UITextItemType", are of type "UIControlType" &mdash; also based on "UIObjectType". This figure from the Visual Studio XML Schema Explorer shows the type base relations:
 
 [[images/DOMTreeEditorDataTypes.jpg]]
 
 This figure also shows the containment relationships: all the object types that can contain objects of other types have their nodes opened to show their child types. For instance, the root type "UIType" can contain an object of "UIPackageType", which can contain objects of types "UIFormType", "UIShaderType", "UITextureType", and "UIFontType". These relationships are enforced by the DOM Tree Editor when you drag objects from the palette onto other objects, as described in [[DOM Tree Editor Programming Discussion#wiki-Context_Handling|Context Handling]]. The first object you can drag onto the editing window is a package, for example, because the root type "UIType" only contains "UIPackageType".
-
-
 
 ==== Property Descriptor Annotations ====
 
@@ -420,7 +413,7 @@ The paths for the value editor <code>BoundedIntEditor</code> and converter <code
 
 Note that this annotation only specifies the property descriptor for ''one'' of the three attributes of this property. The rest are specified in property descriptor constructors, described in the next section.
 
-To process annotations in the XML Schema, you must provide override the base <code>XmlSchemaTypeLoader.ParseAnnotations()</code> method, which is described in [[DOM Tree Editor Programming Discussion#wiki-ParseAnnotations()_Method|ParseAnnotations() Method]].
+To process annotations in the XML Schema, you must provide override the base <code>XmlSchemaTypeLoader.ParseAnnotations()</code> method, which is described in [[DOM Tree Editor Programming Discussion#wiki-ParseAnnotations_Method|ParseAnnotations Method]].
 
 ==== Property Descriptor Constructors ====
 
@@ -461,10 +454,7 @@ public AttributePropertyDescriptor(
 
 Constructors are provided for the value editors <code>FileUriEditor</code> and <code>NumericEditor</code> used to edit the attributes in property editors.
 
-
-
-
-==== ParseAnnotations() Method ====
+==== ParseAnnotations Method ====
 
 <code>ParseAnnotations()</code> parses annotations in XML schemas to create property descriptors from information in annotations. This method is overridden here, because the base method does not call <code>PropertyDescriptor.ParseXml()</code>, which processes <code><scea.dom.editors.attribute></code> annotations for property descriptors. This override does call <code>ParseXml()</code>:
 
@@ -503,7 +493,6 @@ protected override void ParseAnnotations(
 The method <code>XmlSchemaTypeLoader.Load()</code> loads the schema from the type definition file. In <code>Load()</code>, <code>OnSchemaSetLoaded()</code> is called first, followed by <code>ParseAnnotations()</code>. <code>OnSchemaSetLoaded()</code> is where property descriptor constructors are processed, and property descriptor annotations get handled in <code>ParseAnnotations()</code>.
 
 The inner loop in <code>ParseAnnotations()</code> must do special processing to ensure that property descriptors specified by both an annotation and a property descriptor constructor are both added to the <code>PropertyDescriptorCollection</code> collection for the property. Otherwise, the property descriptors set in <code>OnSchemaSetLoaded()</code> would be overwritten by the ones <code>ParseAnnotations()</code> sets. If a property descriptor was found in the annotation, <code>ParseAnnotations()</code> gets any property descriptors already found for the type and adds them to the <code>PropertyDescriptorCollection</code> for the type.
-
 
 For more information on parsing annotations, see the ''ATF Programmer's Guide: Document Object Model (DOM)''.
 
