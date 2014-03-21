@@ -72,7 +72,7 @@ Tree List Editor demonstrates all these styles in its five editor windows.
 
 The <code>flags</code> parameter tells <code>CommonEditor</code> which buttons to add to the tree control. The parameter is a flag bit mask, so it can specify any combination of buttons. Each button is created with the <code>CreateButton()</code> method, which creates a new <code>Button</code> with the desired text, sizing it to fit the text, and positioning it on the <code>UserControl</code>. All the buttons have the same <code>Click</code> event handler <code>BtnClick()</code>, but have their <code>Tag</code> property set to the <code>Buttons</code> enumeration value for that button. The constructor invokes <code>RegisterControl()</code> with the Control Host Registry for the <code>UserControl</code>.
 
-=== BtnClick() Method ===
+=== BtnClick Method ===
 
 The <code>BtnClick()</code> event handler uses <code>Button.Tag</code> to determine what function to perform. Some of these functions generate data and place it in the tree. For a discussion of data generation, see [[Tree List Editor Programming Discussion#wiki-Tree_Data_Generation|Tree Data Generation]].
 
@@ -224,7 +224,7 @@ public class PropertyPropertyDescriptor : PropertyDescriptor
 
 <code>PropertyPropertyDescriptor</code> derives from <code>System.ComponentModel.PropertyDescriptor</code>.
 
-==== GetProperties() Method ====
+==== GetProperties Method ====
 
 When a selection of tree items occurs, through a chain of events, a collection of property descriptors is requested by calling the <code>GetProperties()</code> method for each selected item that implements <code>ICustomTypeDescriptor</code>, which is <code>DataItem</code> in Tree List Editor. This eventually results in the properties for the last selected item being displayed in the '''Property Editor''' window by the <code>PropertyEditor</code> component.
 
@@ -393,7 +393,7 @@ When the <code>TreeListViewAdapter.View</code> property is set, <code>TreeListVi
 
 ==== DataContainer Data Generation Methods ====
 
-The event handler method <code>BtnClick()</code> handles clicking buttons on the tree windows, as described in [[Tree List Editor Programming Discussion#wiki-BtnClick()_Method|BtnClick() Method]]. <code>BtnClick()</code> calls <code>DataContainer</code>'s data generation methods for some of the buttons, as seen in this section of the method:
+The event handler method <code>BtnClick()</code> handles clicking buttons on the tree windows, as described in [[Tree List Editor Programming Discussion#wiki-BtnClick_Method|BtnClick Method]]. <code>BtnClick()</code> calls <code>DataContainer</code>'s data generation methods for some of the buttons, as seen in this section of the method:
 
 ```csharp
 private void BtnClick(object sender, EventArgs e)
@@ -754,7 +754,7 @@ public object LastHit
 
 This finally explains how the <code>Tag</code> property gets set to the data object, which is a <code>DataItem</code> instance.
 
-===== Reloaded Event and Load() Method =====
+===== Reloaded Event and Load Method =====
 
 The <code>Reloaded</code> event occurs when the data for a tree has been reloaded, and its event handler merely calls the <code>Load()</code> method:
 
