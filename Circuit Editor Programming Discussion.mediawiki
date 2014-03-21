@@ -367,7 +367,7 @@ protected override AttributeInfo TextAttribute
 Nearly all Circuit Editor's DOM adapters override base class properties in this way. Half the adapters, such as <code>Annotation</code>, <code>LayerFolder</code>, <code>Module</code>, and <code>Pin</code>, do nothing more than this.
 
 
-==== Call OnNodeSet() Method ====
+==== Call OnNodeSet Method ====
 
 Every DOM adapter has an <code>OnNodeSet()</code> method. Most of the DOM adapters in Circuit Editor use their base class's <code>OnNodeSet()</code>, but some of the DOM adapters provide their own, such as <code>Group</code>:
 
@@ -914,7 +914,7 @@ public abstract class TemplatingContext : SelectionContext,
 
 <code>TemplatingContext</code> also gets notified if a template is removed and turns any template references into instances in that case.
 
-=== Master (Subcircuit) Handling ===
+=== Master Handling ===
 
 Mastering is similar to templating, in that it creates a master from selected circuit items, that is, a subcircuit, creating a new type of circuit element. Any changes to this master element affect all instances of it. Mastering differs from templating in that any selection of items in the circuit can be converted to a master, not just a module or group. The master appears as a module displaying whatever pins were not internally connected. There is no Mastering window.
 
