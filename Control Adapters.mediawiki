@@ -45,7 +45,7 @@ Note that the binding related methods get the control they are binding to as a p
 
 <code>AdaptableControl</code> augments <code>Control</code>, from which it derives. It has events before and after when adapters are adapted. It also overrides the base <code>Control</code> <code>OnMouseDown()</code> and <code>OnMouseMove()</code> methods. It overrides the <code>WndProc()</code> method so that it can call its overridden <code>OnPainting()</code> method.
 
-=== Adapt() Method ===
+=== Adapt Method ===
 
 The main thing the <code>Adapt()</code> method does is bind the control adapters to the control:
 
