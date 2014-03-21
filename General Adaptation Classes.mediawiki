@@ -8,7 +8,11 @@ The <code>Adapters</code> class contains the key adaptation methods that actuall
 
 === As Methods ===
 
-The <code>As()</code> methods are the adaptation workhorses, doing the basic work of finding adapters and called by all the other <code>Adapters</code> methods.
+The <code>As()</code> methods are the adaptation workhorses, doing the basic work of finding adapters and called by all the other <code>Adapters</code> methods. They take the following forms, all invoked on the object to be adapted:
+
+* <code>object As(this object reference, Type type)</code>: Parameter specifies the type.
+* <code>T As<T>(this object reference)</code>: Type is the generic parameter.
+* <code>T As<T>(this IAdaptable adaptable)</code>: Type is the generic parameter; invoked on object implementing <code>IAdaptable</code>.
 
 The <code>As()</code> method attempts to return an adapter for the object it is invoked on. Examining this method in detail illuminates how adaptation works. Here's the entire method:
 
@@ -83,13 +87,48 @@ Note that the <code>As()</code> methods always return an object of the type requ
 
 === Cast Methods ===
 
-The <code>Cast()</code> methods are almost the same as their <code>As()</code> counterparts, returning an adapter, and are implemented by calling <code>As()</code> methods. The only difference is that if no adapter is found, they raise an exception instead of returning <code>null</code>.
+The <code>Cast()</code> methods are almost the same as their <code>As()</code> counterparts, returning an adapter, and are implemented by calling <code>As()</code> methods. The only difference is that if no adapter is found, they raise an exception instead of returning <code>null</code>. The available forms are similar to <code>As()</code>:
+
+* <code>object Cast(this object reference, Type type)</code>: Parameter specifies the type.
+* <code>T Cast<T>(this object reference)</code>: Type is the generic parameter.
+* <code>T Cast<T>(this IAdaptable adaptable)</code>: Type is the generic parameter; invoked on object implementing <code>IAdaptable</code>.
 
 Like <code>As()</code> methods, <code>Cast()</code> methods always return an object of the type requested, or a type that is assignable from that type.
 
 === Is Methods ===
 
-<code>Is()</code> methods simply determine whether an adapter is available. The are implemented by calling the appropriate <code>As()</code> method and checking whether <code>null</code> is returned or not.
+<code>Is()</code> methods simply determine whether an adapter is available. The are implemented by calling the appropriate <code>As()</code> method and checking whether <code>null</code> is returned or not. Their forms are similar to <code>As()</code> and <code>Cast()</code>, and all return true if and only if the object is adaptable to the given type:
+
+* <code>bool Is(this object reference, Type type)</code>: Parameter specifies the type.
+* <code>bool Is<T>(this object reference)</code>: Type is the generic parameter.
+* <code>bool Is<T>(this IAdaptable adaptable)</code>: Type is the generic parameter; invoked on object implementing <code>IAdaptable</code>.
+
+For example, suppose the following classes are defined:
+
+```csharp
+public class Prince
+{
+    ...
+}
+
+public class PrinceMorph : Prince
+{
+    ...
+}
+
+public void Test()
+{
+    Prince Ralph;
+    PrinceMorph Frog = null;
+    Ralph = Frog;
+    if (Frog.Is<Prince>())
+    {
+        ...
+    }
+}
+```
+
+Because <code>Frog</code>'s class derives from <code>Prince</code>, <code>Prince</code> is assignable from <code>Frog</code>, and the assignment above is valid. So, in this case, the answer to the question <code>Frog.Is<Prince>()</code>? is true.
 
 === IEnumerable Adaption Methods ===
 
