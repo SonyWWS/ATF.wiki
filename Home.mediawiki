@@ -52,5 +52,5 @@ The ATF release package contains the following subdirectories:
 
 The ATF source is organized into a set of Visual Studio solution and project files. The main solution files are:
 
-* <code>\Samples\Samples.sln</code>: includes all of the ATF 3 samples and framework.
-* <code>\Test\Everything.sln</code>: includes ATF 3 and ATF 2 framework and samples, as well as unit tests and development tools.
+* <code>\Samples\Samples.vs2010.sln</code>: includes all of the ATF 3 samples and framework.
+* <code>\Test\Everything.vs2010.sln</code>: includes ATF 3 framework and samples, as well as unit tests, functional tests, and development tools.
