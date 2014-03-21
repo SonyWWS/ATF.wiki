@@ -28,7 +28,7 @@ void Deactivate(object control);
 bool Close(object control, bool mainWindowClosing);
 ```
 
-=== Activate() Method ===
+=== Activate Method ===
 
 The <code>Activate()</code> method notifies the client that its control is activated, that is, gains focus. Activation occurs when the control gets focus, or the control's parent "host" control gets focus.
 
@@ -64,7 +64,7 @@ void IControlHostClient.Activate(Control control)
 
 For a discussion of contexts, see the topics in [[ATF Contexts]].
 
-=== Deactivate() Method ===
+=== Deactivate Method ===
 
 <code>Deactivate()</code>'s purpose is to notify the client that its control is deactivated, that is, loses focus. Deactivation occurs when another control gets focus or the control's "host" control loses focus.
 
@@ -78,7 +78,7 @@ public void Deactivate(Control control)
 }
 ```
 
-=== Close() Method ===
+=== Close Method ===
 
 This method requests permission to close the client's control. It returns true if the control can close, or false to not close. For WPF, the <code>mainWindowClosing</code> parameter is true if the application's main window is closing.
 
