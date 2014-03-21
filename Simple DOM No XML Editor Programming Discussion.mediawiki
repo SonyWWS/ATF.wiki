@@ -249,7 +249,7 @@ resource type="geometryResourceType", name="Geometry"
 
 The file's first line shows that it's a file with event sequences. Each event is listed on one line with its name and any other attributes, followed by its resources and their attributes, one line per resource.
 
-=== EventSequenceDocument Class Read() and Write() Methods ===
+=== EventSequenceDocument Class Read and Write Methods ===
 
 The <code>EventSequenceDocument</code> class contains methods to read and write <code>.SimpleDomTxt</code> files:
 
@@ -292,7 +292,7 @@ private static void WriteEvent(DomNode eventNode, StreamWriter writer)
 
 The <code>EventSequenceDocument.Read()</code> method functions similarly, reading the <code>.SimpleDomTxt</code> file, parsing its data, and creating <code>DomNode</code>s with the right attributes.
 
-=== Editor Class Open() and Save() Methods ===
+=== Editor Class Open and Save Methods ===
 
 The <code>Editor</code> class for both the Simple DOM Editor and Simple DOM No XML Editor samples create and save event sequence documents in practically the same way.
 
