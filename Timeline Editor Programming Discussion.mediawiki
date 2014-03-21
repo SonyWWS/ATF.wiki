@@ -628,7 +628,7 @@ public class TimelineContext :
 
 <code>TimelineContext</code> derives from <code>Sce.Atf.Dom.EditingContext</code>, which is a general purpose editing context used as in several samples. <code>EditingContext</code> implements <code>ISelectionContext</code> and <code>ITransactionContext</code>, so it provides for selection and undo/redo of editing operations. In particular, <code>EditingContext</code> defines a <code>Selection</code> property that is a <code>AdaptableSelection<object></code>; using this object makes it easy to implement <code>ISelectionContext</code>. For more information about this context's capabilities, see [[Context Classes#wiki-Sce.Atf.Dom.EditingContext_Class|Sce.Atf.Dom.EditingContext Class]].
 
-=== OnNodeSet() Method ===
+=== OnNodeSet Method ===
 
 The <code>EditingContext</code> that <code>TimelineContext</code> derives from is a DOM adapter, so <code>TimelineContext</code> has an <code>OnNodeSet()</code> method, called when the <code>DomNode</code> is initialized. Because <code>TimelineContext</code> is defined on the root type, the <code>DomNode</code> is the root of the <code>DomNode</code> tree. This method is called when a timeline is created, as when a timeline document is opened.
 
@@ -814,7 +814,7 @@ About half of <code>TimelineContext</code> consists of utility methods used by <
 
 ==== Drag and Drop Handling ====
 
-As noted previously in [[Timeline Editor Programming Discussion#wiki-OnNodeSet()_Method|OnNodeSet() Method]], handlers for the drag and drop events on the <code>D2dTimelineControl</code> call methods in <code>IInstancingContext</code>. For example, this is the handler for the <code>DragDrop</code> event:
+As noted previously in [[Timeline Editor Programming Discussion#wiki-OnNodeSet_Method|OnNodeSet Method]], handlers for the drag and drop events on the <code>D2dTimelineControl</code> call methods in <code>IInstancingContext</code>. For example, this is the handler for the <code>DragDrop</code> event:
 
 ```csharp
 private void timelineControl_DragDrop(object sender, DragEventArgs e)
