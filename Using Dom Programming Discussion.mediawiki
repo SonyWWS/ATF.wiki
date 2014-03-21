@@ -224,7 +224,7 @@ public class Dwarf : GameObject
 In general, if data type <code>A</code> is based on type <code>B</code>, the DOM adapter defined on <code>A</code> should derive from the DOM adapter defined on the type <code>B</code>.
 
 
-== Using Dom Main() Function ==
+== Using Dom Main Function ==
 
 <code>Main()</code> puts all the pieces together.
 
