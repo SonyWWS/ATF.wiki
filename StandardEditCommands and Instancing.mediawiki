@@ -11,7 +11,7 @@ To use <code>StandardEditCommands</code> in an application, simply include it in
 
 <code>StandardEditCommands</code> is a command client and uses the <code>ICommandClient</code> interface to execute commands in the <code>IInstancingContext</code> interface. For information on <code>ICommandClient</code>, see [[Commands in ATF]] and [[Creating Command Clients]] in particular.
 
-=== ICommandClient.CanDoCommand() Implementation ===
+=== ICommandClient.CanDoCommand Implementation ===
 
 Observing the <code>ICommandClient</code> implementation illustrates the process. First, the "Cut" case from <code>CanDoCommand()</code>:
 
