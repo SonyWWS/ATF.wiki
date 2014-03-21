@@ -81,7 +81,7 @@ This table describes classes that provide services for a context.
 | Used as DOM adapter in [[ATF Circuit Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF State Chart Editor Sample]] 
 |-
 | <code>SelectionContext</code> 
-| Adapts a DOM node to an <code>ISelectionContext</code>, using an <code>AdaptableSelection</code> object. \\ 
+| Adapts a DOM node to an <code>ISelectionContext</code>, using an <code>AdaptableSelection</code> object.  
 | Yes 
 | <code>ISelectionContext</code> 
 | <code>LayeringContext</code>, <code>PrototypingContext</code>, <code>TemplatingContext</code> classes 
@@ -99,7 +99,7 @@ This table describes classes that provide services for a context.
 | <code>TemplatingCommands</code> component. [[ATF Circuit Editor Sample]] 
 |-
 | <code>TransactionContext</code> 
-| Adapts a DOM node to an <code>ITransactionContext</code>. \\ 
+| Adapts a DOM node to an <code>ITransactionContext</code>. 
 | Yes 
 | <code>ITransactionContext</code>, <code>IValidationContext</code> 
 | <code>HistoryContext</code> class 
