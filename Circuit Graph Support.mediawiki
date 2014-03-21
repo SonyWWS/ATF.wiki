@@ -142,7 +142,7 @@ protected override AttributeInfo TextAttribute
 }
 ```
 
-===== OnNodeSet() Method =====
+===== OnNodeSet Method =====
 
 Some of the DOM adapters implement their own <code>OnNodeSet()</code> method, which is called when a DOM adapter reference is obtained for a given <code>DomNode</code>. Here is <code>OnNodeSet()</code> for <code>Circuit</code>:
 
