@@ -34,7 +34,7 @@ This table describes classes that provide services for a context.
 | A general editing context, which is a history context with a selection, providing a basic, self-contained editing context. There may be multiple <code>EditingContext</code>s in a document. Derives from <code>HistoryContext</code>. 
 | Yes 
 | <code>ISelectionContext</code> 
-| Various samples, including [[ATF DOM Tree Editor Sample]], [[ATF Simple DOM Editor Sample]], [[ATF State Chart Editor Sample]], [[ATF Timeline Editor Sample]]. For a further discussion, see [[Context Classes#wiki-Sce.Atf.Dom.EditingContext_Class|Sce.Atf.Dom.EditingContext Class]]. 
+| Various samples, including [[ATF DOM Tree Editor Sample]], [[ATF Simple DOM Editor Sample]], [[ATF State Chart Editor Sample]], [[ATF Timeline Editor Sample]]. For a further discussion, see [[Context Classes#wiki-General_Purpose_EditingContext_Class|General Purpose EditingContext Class]]. 
 |-
 | <code>GlobalHistoryContext</code> 
 | Adapter that implements a single global history on a DOM tree containing multiple local <code>HistoryContext</code>s. The adapter tracks all other <code>HistoryContext</code>s in the subtree rooted at a <code>DomNode</code> and passes their transactions to the global <code>HistoryContext</code>, which must be on the same <code>DomNode</code> as this adapter. 
@@ -116,11 +116,9 @@ This table describes classes that provide services for a context.
 |}
 
 
+== General Purpose EditingContext Class ==
 
-
-== Sce.Atf.Dom.EditingContext Class ==
-
-This <code>EditingContext</code> is a generic editing context for applications and is a history context with a selection, providing a basic self-contained editing context. There may be multiple <code>EditingContext</code>s in an application. As a result of its utility and generality, <code>EditingContext</code> is used in several samples.
+The <code>Sce.Atf.Dom.EditingContext</code> is a generic editing context for applications and is a history context with a selection, providing a basic self-contained editing context. There may be multiple <code>EditingContext</code>s in an application. As a result of its utility and generality, <code>EditingContext</code> is used in several samples.
 
 <code>EditingContext</code> derives from <code>HistoryContext</code>, which derives from <code>TransactionContext</code>.
 
