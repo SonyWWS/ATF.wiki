@@ -26,7 +26,7 @@ The <code>DomNodeAdapter</code> base class includes these features:
 
 * Implementation of the <code>IAdapter</code>, <code>IAdaptable</code>, and <code>IDecorator</code> interfaces to provide adaptation for the DOM node. For more information on these interfaces, see [[General Adaptation Interfaces]] under [[Adaptation in ATF]].
 * <code>DomNode</code> property to access the adapter's underlying DOM node.
-* <code>OnNodeSet()</code> method, which is invoked when the adapter is initialized for the node. The adapter must be initialized before using it. <code>OnNodeSet()</code> is called only once per node for each adapter. Override this method in the DOM adapter class. For a discussion of what this method can do, see [[DOM Adapters#wiki-OnNodeSet()_Method|OnNodeSet() Method]].
+* <code>OnNodeSet()</code> method, which is invoked when the adapter is initialized for the node. The adapter must be initialized before using it. <code>OnNodeSet()</code> is called only once per node for each adapter. Override this method in the DOM adapter class. For a discussion of what this method can do, see [[DOM Adapters#wiki-OnNodeSet_Method|OnNodeSet Method]].
 * Methods to test for the existence of a DOM adapter and for getting a DOM adapter. For information on these methods, see [[DOM Adapters#wiki-Adaptation_methods|Adaptation methods]].
 * Utility methods to manipulate child and parent data of the DOM node, to get and set attributes of the node, and to manage references between DOM nodes. For more information, see [[DOM Adapters#wiki-Other_Important_Methods|Other Important Methods]].
 
@@ -40,7 +40,7 @@ These methods perform adaptation for a <code>DomNode</code>:
 
 These are all extension methods in the <code>Sce.Atf.Adaptation.Adapters</code> class. For information on how these methods are used in the DOM, see [[DOM Adapters#wiki-Initializing_DOM_Adapters|Initializing DOM Adapters]] and [[DOM Adapters#wiki-DOM_Adapters_Adapt|DOM Adapters Adapt]] in this section. For details on what these methods do and how they work, see [[General Adaptation Classes]] in the [[Adaptation in ATF]] section.
 
-=== OnNodeSet() Method ===
+=== OnNodeSet Method ===
 
 When a DOM adapter is initialized, the <code>DomNodeAdapter.OnNodeSet()</code> method is called. For information on how to initialize them, see [[DOM Adapters#wiki-Initializing_DOM_Adapters|Initializing DOM Adapters]].
 
