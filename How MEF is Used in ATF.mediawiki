@@ -152,7 +152,7 @@ AttributedModelServices.AddPart(batch, mainForm);
 
 <code>AttributedModelServices</code> contains methods to assist with part composition. <code>AttributedModelServices.AddPart()</code> creates a composable part from <code>mainForm</code> and adds it to <code>batch</code>.
 
-=== Compose the Components (Parts) ===
+=== Compose the Components ===
 
 This is the main line of this whole sequence:
 
