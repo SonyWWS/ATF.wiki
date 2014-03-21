@@ -154,7 +154,7 @@ AttributedModelServices.AddPart(batch, mainForm);
 
 === Compose the Components ===
 
-This is the main line of this whole sequence:
+Here is the main line of this whole sequence:
 
 ```cs
 container.Compose(batch);
