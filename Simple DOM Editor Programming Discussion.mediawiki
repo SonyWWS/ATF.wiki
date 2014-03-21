@@ -150,12 +150,9 @@ private XmlSchemaTypeCollection m_typeCollection;
 
 The other work to do is to define the method <code>OnSchemaSetLoaded()</code>, which is called after the schema set has been loaded and the <code>DomNodeType</code> objects have been created. This method accomplishes several things, described in the following sections.
 
-
-==== Schema.Initialize() ====
+==== Schema.Initialize ====
 
 The schema loader calls <code>Schema.Initialize()</code> to initialize the <code>Schema</code> class. This method was also created by DomGen when it generated the rest of the metadata classes.
-
-
 
 ==== Define DOM Extensions ====
 
