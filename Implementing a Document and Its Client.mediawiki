@@ -1,8 +1,6 @@
 __TOC__
 
-
 This section reviews how a document and its client are implemented, as demonstrated in the [[ATF Simple DOM Editor Sample]].
-
 
 
 == Implementing IDocument ==
@@ -72,7 +70,7 @@ public static DocumentClientInfo DocumentClientInfo = new DocumentClientInfo(
 
 This indicates the application can open files with extensions of ".xml" and ".esq", and multiple documents can be open at once. Icons are also provided for the UI.
 
-=== CanOpen() Method ===
+=== CanOpen Method ===
 
 The <code>CanOpen()</code> method uses <code>DocumentClientInfo.IsCompatibleUri()</code> to determine if the file's extension is one of the ones set up in the <code>DocumentClientInfo</code>:
 
@@ -83,7 +81,7 @@ public bool CanOpen(Uri uri)
 }
 ```
 
-=== Open() Method ===
+=== Open Method ===
 
 Simple DOM Editor uses the ATF DOM for its application data. The ATF DOM supports saving its data to XML using the <code>DomXmlWriter</code> class and reading it with <code>DomXmlReader</code>, and Simple DOM Editor takes full advantage of this.
 
@@ -149,7 +147,7 @@ public IDocument Open(Uri uri)
 }
 ```
 
-=== Show() Method ===
+=== Show Method ===
 
 <code>Show()</code> uses an <code>EventSequenceContext</code> object, which it also casts from the <code>EventSequenceDocument</code>, <code>document</code>. The method then uses the <code>ControlHostService</code> object to show the document, which is displayed in a <code>ListView</code> in the context:
 
@@ -161,7 +159,7 @@ public void Show(IDocument document)
 }
 ```
 
-=== Save() Method ===
+=== Save Method ===
 
 To complete the symmetry of the <code>Open()</code> method, <code>Save()</code> uses the <code>DomXmlWriter</code> class to write the document to an XML file. The <code>DomXmlWriter.Write()</code> method needs a <code>DomNode</code>, so the document is adapted to one:
 
