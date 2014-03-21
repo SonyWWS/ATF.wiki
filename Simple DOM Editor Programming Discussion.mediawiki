@@ -433,7 +433,7 @@ public class EventContext : EditingContext,
 
 These ancestor classes also implement some useful interfaces, such as <code>IHistoryContext</code> and <code>ITransactionContext</code>, which allow changes in the context, such as deleting resources in an event, to be undone and redone.
 
-==== OnNodeSet() Method ====
+==== OnNodeSet Method ====
 
 As a DOM adapter, <code>EventContext</code>'s <code>OnNodeSet()</code> method subscribes to several events for a <code>DomNode</code>, such as <code>ChildInserted</code>:
 
