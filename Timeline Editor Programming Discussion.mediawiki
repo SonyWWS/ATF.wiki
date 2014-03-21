@@ -778,7 +778,7 @@ The first couple of statements get the data to be inserted and convert it to an 
 * Inserted data consists only of <code>ITimeline</code> objects, as determined by <code>AreTimelineItems()</code>.
 * Either the selected target group (<code>TimelineControl.TargetGroup</code>) is <code>null</code> or it is editable.
 
-==== IInstancingContext.Insert() Method ====
+==== IInstancingContext.Insert Method ====
 
 <code>Insert()</code> is called when a paste command occurs and is considerably more complicated than the other <code>IInstancingContext</code> methods. A timeline has a hierarchy of objects, so the target insertion location must be suitable for the type of inserted objects. Intervals are pasted onto tracks, for example, and tracks are pasted onto groups. There is a great deal of special case processing in <code>Insert()</code>.
 
