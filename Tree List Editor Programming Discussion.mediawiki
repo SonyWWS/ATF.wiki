@@ -142,7 +142,7 @@ This method writes a message to the '''Output''' window in Tree List Editor. Thi
 
 The constructor creates all the buttons needed, adds them to the <code>UserControl</code>, and subscribes to events. The event handlers are all in <code>RawTreeListView</code>. The <code>TreeListView</code> is also created and added to the <code>UserControl</code>. Finally, the constructor invokes <code>RegisterControl()</code> with the Control Host Registry to register <code>UserControl</code>.
 
-=== IInitializable.Initialize() Method ===
+=== IInitializable.Initialize Method ===
 
 <code>RawTreeListView</code> also implements <code>IInitializable.Initialize()</code>, which does nothing. However, implementing <code>IInitializable</code> forces this component to be instantiated, which would not happen otherwise, because nothing imports it. For more details on MEF initialization, see [[Initializing Components]].
 
