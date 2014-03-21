@@ -15,7 +15,7 @@ Both WinForms and WPF use the same <code>ICommandClient</code> interface.
 
 
 
-== CanDoCommand() Method ==
+== CanDoCommand Method ==
 
 The <code>CanDoCommand()</code> method simply indicates whether or not the command can be performed, usually considering the current context. It is called in response to application events. When the method returns false, the command is disabled, which is indicated in the UI by graying out menu items and tool strip controls. The method's <code>commandTag</code> argument is the same tag the command was registered with.
 
@@ -43,7 +43,7 @@ public bool CanDoCommand(object commandTag)
 }
 ```
 
-== UpdateCommand() Method ==
+== UpdateCommand Method ==
 
 <code>UpdateCommand()</code>'s purpose is to update the command's <code>CommandState</code>, which contains two properties: the command name and menu item check mark. Application events trigger calling <code>UpdateCommand()</code>.
 
@@ -85,7 +85,7 @@ public void UpdateCommand(object commandTag, CommandState commandState)
 }
 ```
 
-== DoCommand() Method ==
+== DoCommand Method ==
 
 This method performs the command when the command is triggered by the user selecting the command in the menu or tool strip. Its argument is the command tag with which the command was registered. It may simply call other methods, as in this example from the <code>StandardEditCommands</code> component. This method uses <code>commandTag</code> to determine which command is being done, and switches accordingly:
 
