@@ -20,7 +20,7 @@ DOM adapters are the most powerful feature of the DOM.
 
 == DomNodeAdapter Class ==
 
-The <code>DomNodeAdapter</code> class provides an infrastructure for DOM adapters, as well as many useful methods and properties for adapters. In ATF, many classes derive from <code>DomNodeAdapter</code>, including the general purpose editing context <code>Sce.Atf.Dom.EditingContext</code>. (For more information on this widely used context, see [[Context Classes#wiki-Sce.Atf.Dom.EditingContext_Class|Sce.Atf.Dom.EditingContext Class]].)
+The <code>DomNodeAdapter</code> class provides an infrastructure for DOM adapters, as well as many useful methods and properties for adapters. In ATF, many classes derive from <code>DomNodeAdapter</code>, including the general purpose editing context <code>Sce.Atf.Dom.EditingContext</code>. (For more information on this widely used context, see [[Context Classes#wiki-General_Purpose_EditingContext_Class|General Purpose EditingContext Class]].)
 
 The <code>DomNodeAdapter</code> base class includes these features:
 
