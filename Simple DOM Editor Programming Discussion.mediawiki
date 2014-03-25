@@ -48,7 +48,7 @@ This application creates and edits event sequences. An event has attributes, suc
 
 [[images/SimpleDOMEditorXMLSchema.jpg]]
 
-This tree view shows that an "Event", <code>eventType</code>, contains a "Resource" type and has "name", "time", and duration attributes. The XML for this type shows a different view the same thing:
+This tree view shows that an "Event", <code>eventType</code>, contains a "Resource", <code>resourceType</code>,  and has "name", "time", and "duration" attributes. The XML Schema for this type definition shows a different view of the same thing:
 
 ```xml
 <!--Event, with name, start time, duration and a list of resources-->
@@ -243,7 +243,6 @@ Schema.eventType.Type.SetTag(
 ```
 
 
-
 == Using a Palette ==
 
 Simple DOM Editor uses the ATF <code>PaletteService</code> component, which manages a palette of objects that can be dragged on to other controls. Simple DOM Editor allows dragging palette items onto the two <code>ListView</code> controls: the main <code>ListView</code> for event sequences and the '''Resources''' <code>ListView</code> for resources of the selected event. <code>PaletteService</code>'s constructor creates a <code>System.Windows.Forms.UserControl</code> for the palette, configures it, and registers it with the <code>ControlHostService</code> component, placing the control on the left side of the main window.
@@ -404,21 +403,17 @@ Note that the returned property value is a <code>IList<Event></code>, that is, a
 The DOM adapters in this application provide a simple way to get properties for the event, event sequence, and resource objects, all embodied in <code>DomNode</code> objects.
 
 
-
-
 == Working With Contexts ==
 
 Simple DOM Editor relies heavily on contexts. A context provides services for operations in certain situations, hence the name context. ATF provides quite a few interfaces and classes for different types of contexts, and this sample uses several. For information about contexts in general, see [[ATF Contexts]].
 
 This section illustrates how contexts control and facilitate editing operations in the main and '''Resources''' <code>ListView</code> controls.
 
-
-
 === EventContext Class ===
 
 <code>EventContext</code> handles resources belonging to the selected event and manages the '''Resources''' <code>ListView</code>'s editing. This class adapts the application data to a list and uses contexts to enable data editing as well as undoing and redoing data changes.
 
-<code>EventContext</code> has this derivation ancestry: <code>EditingContext</code>, <code>HistoryContext</code>, <code>TransactionContext</code>, and finally <code>DomNodeAdapter</code>, so all these context classes are DOM adapters. <code>EditingContext</code> is a history context with a selection, providing a basic self-contained editing context. Several samples, such as [[ATF Fsm Editor Sample]] and [[ATF State Chart Editor Sample]] have context classes that extend <code>EditingContext</code>.
+<code>EventContext</code> has this derivation ancestry: <code>EditingContext</code>, <code>HistoryContext</code>, <code>TransactionContext</code>, and finally <code>DomNodeAdapter</code>, so all these context classes are DOM adapters. <code>EditingContext</code> is a history context with a selection, providing a basic self-contained editing context. Several samples, such as [[ATF Fsm Editor Sample]] and [[ATF State Chart Editor Sample]] have context classes that extend <code>EditingContext</code>. For more information about this context, see [[Context Classes#wiki-General_Purpose_EditingContext_Class|General Purpose EditingContext Class]].
 
 As its declaration shows, <code>EventContext</code> also implements several context and other interfaces:
 
@@ -450,7 +445,7 @@ private void DomNode_ChildInserted(object sender, ChildEventArgs e)
 }
 ```
 
-After adapting the <code>DomNode</code> to the <code>Resource</code> DOM adapter, this handler raises the <code>ItemInserted</code> event, which is defined in the <code>IObservableContext</code> interface.
+If this handler can adapt the <code>DomNode</code> to the <code>Resource</code> DOM adapter, it raises the <code>ItemInserted</code> event, which is defined in the <code>IObservableContext</code> interface.
 
 The other event handlers defined deal with <code>Resource</code> objects, too, in a similar way.
 
@@ -857,7 +852,7 @@ Contexts are discussed in [[Simple DOM Editor Programming Discussion#wiki-Workin
 
 <code>Editor</code> also implements <code>IControlHostClient</code> for the <code>ListView</code> that is in the <code>EventSequenceContext</code>. This requires it to handle the control's activation, deactivation, and close events.
 
-The <code>Activate()</code> method retrieves the <code>EventSequenceDocument</code> from the <code>Tag</code> in the <code>ListView</code> it was stored in and sets it as the activate document in the <code>DocumentRegistry</code> component. It gets the <code>EventSequenceContext</code> by adapting the document again and sets it as the active context with the <code>ContextRegistry</code>:
+The <code>Activate()</code> method retrieves the <code>EventSequenceDocument</code> from the <code>Tag</code> in the <code>ListView</code> it was stored in and sets it as the active document in the <code>DocumentRegistry</code> component. It gets the <code>EventSequenceContext</code> by adapting the document again and sets it as the active context with the <code>ContextRegistry</code>:
 
 ```cs
 void IControlHostClient.Activate(Control control)
