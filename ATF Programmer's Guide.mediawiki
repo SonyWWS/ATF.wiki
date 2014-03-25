@@ -1,3 +1,7 @@
+__TOC__
+
+== Introduction ==
+
 The ''ATF Programmer's Guide'' assists programmers in writing ATF applications. Its topics include:
 
 * How to create an ATF application from an ATF sample.
@@ -8,6 +12,8 @@ The ''ATF Programmer's Guide'' assists programmers in writing ATF applications. 
 Start learning how to use ATF at [[ATF Getting Started]].
 
 This ''Guide'' discusses the ATF Document Object Model (DOM) in the [[DOM in a Nutshell]] section. Some of the concepts discussed here, such as adaptation, apply to the DOM, and you should probably read the sections [[Adaptation in ATF]] and [[ATF Contexts]] before the DOM section. For more details on using the ATF DOM, download the ''ATF Programmer's Guide: Document Object Model (DOM)'' from [[ATF Documentation]].
+
+== Overview ==
 
 This guide contains the following sections:
 
@@ -29,6 +35,8 @@ This guide contains the following sections:
 * [[Special Topics]]: Covers topics of special interest to some developers.
 * [[ATF Code Samples Discussions]]: Overview of ATF samples, including their programming.
 * [[ATF Glossary]]: Glossary defining ATF technical terms and utilities.
+
+== Topics ==
 
 '''[[ATF Structure]]'''<br/>[[images/bluefade.png]]
 * [[ATF Frameworks]]
