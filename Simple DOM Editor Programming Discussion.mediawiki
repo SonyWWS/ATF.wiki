@@ -517,7 +517,7 @@ public object Copy()
 }
 ```
 
-<code>CanCopy()</code> simply verifies that there is at least one selected item. <code>Copy()</code> adapts the selection to a collection of <code>DomNode</code>s, copies them as a list of <code>object</code>s, and then constructs a <code>System.Windows.Forms.DataObject</code> from the copy, which can be placed on the Windows clipboard. The <code>StandardEditCommands</code> component actually calls <code>Copy()</code> and puts the copied data onto the clipboard.
+<code>Selection</code> is defined in the <code>EditingContext</code> class and is an <code>AdaptableSelection</code> representing a collection of selected objects; this class handles basic selection mechanics. <code>CanCopy()</code> uses <code>Selection</code> to simply verify that there is at least one selected item. <code>Copy()</code> adapts the selection to a collection of <code>DomNode</code>s, copies them as a list of <code>object</code>s, and then constructs a <code>System.Windows.Forms.DataObject</code> from the copy, which can be placed on the Windows clipboard. The <code>StandardEditCommands</code> component actually calls <code>Copy()</code> and puts the copied data onto the clipboard.
 
 <code>CanInsert()</code> and <code>Insert()</code> do the following:
 
