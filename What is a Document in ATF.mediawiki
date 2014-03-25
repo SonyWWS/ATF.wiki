@@ -1,8 +1,6 @@
 __TOC__
 
-
 A ''document'' is a file containing application data. Nearly all applications process data, so most have documents that can be saved and opened for later modification.
-
 
 
 == IDocument Interface ==
@@ -18,8 +16,7 @@ In ATF, a document object implements the <code>IDocument</code> interface. <code
 * <code>Uri</code> property (<code>IResource</code>): get or set the document's URI as an absolute path.
 * <code>UriChanged</code> event (<code>IResource</code>): <code>Uri</code> changed.
 
-
-
+The <code>DomDocument</code> class provides an implementation of <code>IDocument</code> you can use in your application. <code>DomDocument</code> is also a DOM adapter. Several ATF samples use <code>DomDocument</code>, such as [[ATF Simple DOM Editor Sample]].
 
 
 == IDocumentClient Interface ==
