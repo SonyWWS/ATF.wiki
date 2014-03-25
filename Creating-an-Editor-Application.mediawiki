@@ -1,5 +1,3 @@
-__TOC__
-
 An editor is one of the most common applications. In fact, most of the ATF sample applications are editors for some kind of data, such as the following:
 
 * [[ATF Circuit Editor Sample]] for circuits.
@@ -12,8 +10,8 @@ To create an editor, you put together many of the techniques discussed in this G
 This section shows how an editor is implemented, working particularly with the [[ATF Simple DOM Editor Sample]], whose internals are described in detail in [[Simple DOM Editor Programming Discussion]].
 
 * [[Designing the Application Data Model with the DOM]]: 
-* [[Creating Documents for Application Data and Editor Class]]: 
-* [[Using Contexts for Editing and Selection]]:
+* [[Creating Documents for Application Data]]: 
+* [[Editing and Selecting Data with Contexts]]:
 * [[Creating Data Instances]]: 
 * [[Editing Data Properties]]: 
 * [[Connecting Objects with Adaptation]]: 
