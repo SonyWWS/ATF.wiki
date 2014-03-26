@@ -14,4 +14,4 @@ This section shows how an editor is implemented, working particularly with the [
 * [[Editing and Selecting Data with Contexts]]:
 * [[Creating Data Instances]]: 
 * [[Editing Data Properties]]: 
-* [[Connecting Objects with Adaptation]]: 
+* [[Role Playing with Adaptation]]: 
