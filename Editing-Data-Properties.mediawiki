@@ -1,0 +1,28 @@
+__TOC__
+
+ATF provides several property editors that make it easy to edit data properties. The properties for each data type are the attributes defined in the data model. There are several steps to enabling property editing. After doing these things, property values appear in the property editors and each attribute can be edited with an editor appropriate for its type.
+
+For a description of how to edit properties in ATF, see [[Property Editing in ATF]].
+
+== Define Data Attributes ==
+
+In the data model, in each data type, define attributes for the properties you want to expose. In the [[ATF Simple DOM Editor Sample]], the [[Simple DOM Editor Programming Discussion#wiki-Type_Definition|Type Definition]] topic shows an example of attributes defined for the "event" type: "name", "size", and "compressed".
+
+== Import Property Editor Components ==
+
+ATF's property components allow you to display properties in several ways. For a description, see [[Property Editor Components]]. To use these, simply include them in the MEF <code>TypeCatalog</code>:
+
+```csharp
+var catalog = new TypeCatalog(
+    ...
+    typeof(PropertyEditor),                 // property grid for editing selected objects
+    typeof(GridPropertyEditor),             // grid control for editing selected objects
+    typeof(PropertyEditingCommands),        // commands for PropertyEditor and GridPropertyEditor
+    );
+```
+
+== Create Property Descriptors for Attributes ==
+
+Property descriptors provide information that property editors need to display and edit property values. Such information includes the property name, and optionally, the type of editor to use to edit its value in the property editor. There are several kinds of property descriptors, but the most common is <code>AttributePropertyDescriptor</code> that describes ordinary attribute properties. 
+
+To learn how the [[ATF Simple DOM Editor Sample]] defines descriptors, see [[Simple DOM Editor Programming Discussion#wiki-Create_Property_Descriptors|Create Property Descriptors]]. For details on types of property descriptors and ways of creating them, see [[Property Descriptors]] in the [[Property Editing in ATF]] section.
