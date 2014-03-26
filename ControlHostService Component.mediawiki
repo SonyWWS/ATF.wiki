@@ -48,6 +48,7 @@ To learn more, see [[Registering Controls]].
 
 
 == Topics in this section ==
+'''''[[ATF Application Basics and Services]]'''''
 * [[WinForms Application]]
 * [[WPF Application]]
 * '''[[ControlHostService Component]]'''

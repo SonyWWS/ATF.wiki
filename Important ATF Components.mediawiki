@@ -106,6 +106,7 @@ Samples also implement components applications can use or adapt. Each component 
 
 
 == Topics in this section ==
+'''''[[MEF with ATF]]'''''
 * [[What is MEF]]
 * [[How MEF is Used in ATF]]
 * [[Initializing Components]]

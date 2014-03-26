@@ -6,6 +6,7 @@ Because selected objects are the ones edited with <code>IInstancingContext</code
 
 
 == Topics in this section ==
+'''''[[Instancing In ATF]]'''''
 * '''[[What is Instancing]]'''
 * [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]
 * [[StandardEditCommands and Instancing]]

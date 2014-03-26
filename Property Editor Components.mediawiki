@@ -111,6 +111,7 @@ protected virtual void Configure(
 
 
 == Topics in this section ==
+'''''[[Property Editing in ATF]]'''''
 * [[Using Properties in ATF]]
 * [[Selection Property Editing Context]]
 * [[Property Descriptors]]

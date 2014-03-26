@@ -78,6 +78,7 @@ The last requirement is the most demanding: the application must implement <code
 
 
 == Topics in this section ==
+'''''[[Documents in ATF]]'''''
 * [[What is a Document in ATF]]
 * [[Document Registry and Services]]
 * '''[[Document Handling Components]]'''

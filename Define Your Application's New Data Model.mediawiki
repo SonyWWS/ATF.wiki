@@ -151,6 +151,7 @@ The type and attribute names in <code>Schema.cs</code> determine many of the cha
 
 
 == Topics in this section ==
+'''''[[Creating an Application from an ATF Sample]]'''''
 * [[Choose ATF Sample to Base Application On]]
 * [[Copy ATF Sample and Run It]]
 * [[Start Customizing Your Application Software]]

@@ -34,6 +34,7 @@ public static readonly string OrnamentationImage;
 You generally want to save user edited data some way, usually in a file. <code>SimpleDOMEditor</code> does this by using ATF DOM classes for data persistence. The XML schema data model specified in the type definition file also specifies the XML format of saved data. If you want to use the ATF DOM and XML to save user data, you don't need to change anything. If you want to save data in some other format, you have additional code to write. You can base what you do on the ATF DOM <code>DomXmlReader</code> and <code>DomXmlWriter</code> classes. For information on data persistence with the ATF DOM, see the ''ATF Programmer’s Guide: Document Object Model (DOM)'', which you can download at [[ATF Documentation]].
 
 == Topics in this section ==
+'''''[[Creating an Application from an ATF Sample]]'''''
 * [[Choose ATF Sample to Base Application On]]
 * [[Copy ATF Sample and Run It]]
 * [[Start Customizing Your Application Software]]

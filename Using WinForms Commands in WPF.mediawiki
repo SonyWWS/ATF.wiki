@@ -38,6 +38,7 @@ After this, the WPF application can use the WinForms-based commands component &m
 
 
 == Topics in this section ==
+'''''[[Commands in ATF]]'''''
 * [[Using Commands in ATF]]
 * [[CommandInfo and CommandDef Classes]]
 * [[ATF Command Groups]]

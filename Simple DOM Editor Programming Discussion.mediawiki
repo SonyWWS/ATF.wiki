@@ -1218,6 +1218,7 @@ The handler <code>subSelectionContext_SelectionChanged</code> invalidates and re
 
 
 == Topics in this section ==
+'''''[[ATF Code Samples Discussions]]'''''
 * [[Circuit Editor Programming Discussion]]
 * [[Code Editor Programming Discussion]]
 * [[Diagram Editor Programming Discussion]]

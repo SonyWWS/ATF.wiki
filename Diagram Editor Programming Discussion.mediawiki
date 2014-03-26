@@ -60,6 +60,7 @@ Some of the components in Circuit Editor are not listed in Diagram Editor, such 
 
 
 == Topics in this section ==
+'''''[[ATF Code Samples Discussions]]'''''
 * [[Circuit Editor Programming Discussion]]
 * [[Code Editor Programming Discussion]]
 * '''[[Diagram Editor Programming Discussion]]'''

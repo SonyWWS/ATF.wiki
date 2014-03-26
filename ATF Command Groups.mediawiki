@@ -44,6 +44,7 @@ The command groups include groups for miscellaneous commands in the group, such 
 
 
 == Topics in this section ==
+'''''[[Commands in ATF]]'''''
 * [[Using Commands in ATF]]
 * [[CommandInfo and CommandDef Classes]]
 * '''[[ATF Command Groups]]'''

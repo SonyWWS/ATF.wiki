@@ -109,6 +109,7 @@ bool IControlHostClient.Close(Control control)
 
 
 == Topics in this section ==
+'''''[[Controls in ATF]]'''''
 * [[Using Controls in ATF]]
 * [[ControlInfo and ControlDef Classes]]
 * [[ATF Control Groups]]

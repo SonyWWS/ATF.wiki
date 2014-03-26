@@ -326,6 +326,7 @@ EventSequenceDocument.Write(eventSequenceDocument, stream);
 
 
 == Topics in this section ==
+'''''[[ATF Code Samples Discussions]]'''''
 * [[Circuit Editor Programming Discussion]]
 * [[Code Editor Programming Discussion]]
 * [[Diagram Editor Programming Discussion]]

@@ -179,6 +179,7 @@ The GDI classes are obsolete. You should use the much faster classes in the <cod
 
 
 == Topics in this section ==
+'''''[[Timelines in ATF]]'''''
 * [[What is a Timeline in ATF]]
 * [[Timeline Interfaces]]
 * '''[[WinForms Timeline Renderers, Controls, and Manipulators]]'''

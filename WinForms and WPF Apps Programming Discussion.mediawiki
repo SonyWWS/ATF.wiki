@@ -54,6 +54,7 @@ For a fuller description of creating an ATF application for WPF, see [[WPF Appli
 
 
 == Topics in this section ==
+'''''[[ATF Code Samples Discussions]]'''''
 * [[Circuit Editor Programming Discussion]]
 * [[Code Editor Programming Discussion]]
 * [[Diagram Editor Programming Discussion]]

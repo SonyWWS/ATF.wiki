@@ -443,6 +443,7 @@ In other words, the XML in the Schema nicely parallels the XML in the saved file
 
 
 == Topics in this section ==
+'''''[[ATF Code Samples Discussions]]'''''
 * [[Circuit Editor Programming Discussion]]
 * [[Code Editor Programming Discussion]]
 * [[Diagram Editor Programming Discussion]]

@@ -24,6 +24,7 @@ Fix any deviations from the features. The properly running application looks lik
 
 
 == Topics in this section ==
+'''''[[Creating an Application from an ATF Sample]]'''''
 * [[Choose ATF Sample to Base Application On]]
 * [[Copy ATF Sample and Run It]]
 * [[Start Customizing Your Application Software]]

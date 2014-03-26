@@ -171,6 +171,7 @@ You could create metadata objects manually without a type loader, but it's much 
 
 
 == Topics in this section ==
+'''''[[DOM in a Nutshell]]'''''
 * [[What is the DOM For]]
 * [[It All Starts With Data]]
 * [[DomNodes and DOM Metadata Classes]]

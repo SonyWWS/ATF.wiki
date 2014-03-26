@@ -388,6 +388,7 @@ The following control adapters are considered obsolete and are replaced by the g
 
 
 == Topics in this section ==
+'''''[[Adaptation in ATF]]'''''
 * [[What is Adaptation]]
 * [[General Adaptation Interfaces]]
 * [[General Adaptation Classes]]

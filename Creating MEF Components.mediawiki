@@ -98,6 +98,7 @@ public class SchemaLoader : XmlSchemaTypeLoader
 
 
 == Topics in this section ==
+'''''[[MEF with ATF]]'''''
 * [[What is MEF]]
 * [[How MEF is Used in ATF]]
 * [[Initializing Components]]

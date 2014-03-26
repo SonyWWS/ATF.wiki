@@ -18,6 +18,7 @@ You can add DOM Explorer to an application by adding the <code>DomExplorer</code
 
 
 == Topics in this section ==
+'''''[[Development, Debugging, and Testing]]'''''
 * [[Debugging the DOM with Visual Studio]]
 * [[Visual Studio Debugger Display Attributes and Other Features]]
 * '''[[Using DomExplorer]]'''

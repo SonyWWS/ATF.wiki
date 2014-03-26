@@ -589,6 +589,7 @@ Both <code>Init()</code> and <code>RenderPrimitives.Render()</code> actually use
 
 
 == Topics in this section ==
+'''''[[ATF Code Samples Discussions]]'''''
 * [[Circuit Editor Programming Discussion]]
 * [[Code Editor Programming Discussion]]
 * [[Diagram Editor Programming Discussion]]

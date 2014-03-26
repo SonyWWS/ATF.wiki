@@ -147,6 +147,7 @@ To learn more about script creation, see [[Writing Python Scripts for ATF Applic
 
 
 == Topics in this section ==
+'''''[[Development, Debugging, and Testing]]'''''
 * [[Debugging the DOM with Visual Studio]]
 * [[Visual Studio Debugger Display Attributes and Other Features]]
 * [[Using DomExplorer]]

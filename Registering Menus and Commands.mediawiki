@@ -163,6 +163,7 @@ This registration specifies the command visibility explicitly. This component al
 
 
 == Topics in this section ==
+'''''[[Commands in ATF]]'''''
 * [[Using Commands in ATF]]
 * [[CommandInfo and CommandDef Classes]]
 * [[ATF Command Groups]]

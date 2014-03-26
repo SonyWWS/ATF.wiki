@@ -70,6 +70,7 @@ For more information about contexts, see [[ATF Contexts]].
 
 
 == Topics in this section ==
+'''''[[Commands in ATF]]'''''
 * '''[[Using Commands in ATF]]'''
 * [[CommandInfo and CommandDef Classes]]
 * [[ATF Command Groups]]

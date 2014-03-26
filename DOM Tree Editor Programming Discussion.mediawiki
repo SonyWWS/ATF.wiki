@@ -498,6 +498,7 @@ For more information on parsing annotations, see the ''ATF Programmer's Guide: D
 
 
 == Topics in this section ==
+'''''[[ATF Code Samples Discussions]]'''''
 * [[Circuit Editor Programming Discussion]]
 * [[Code Editor Programming Discussion]]
 * [[Diagram Editor Programming Discussion]]

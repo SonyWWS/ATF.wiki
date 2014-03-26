@@ -96,6 +96,7 @@ There are two other things to note about the <code>IDocumentClient</code> import
 
 
 == Topics in this section ==
+'''''[[MEF with ATF]]'''''
 * [[What is MEF]]
 * [[How MEF is Used in ATF]]
 * [[Initializing Components]]

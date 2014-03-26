@@ -34,6 +34,7 @@ You can use your own image or get a standard image with one of the <code>Resourc
 
 
 == Topics in this section ==
+'''''[[Controls in ATF]]'''''
 * [[Using Controls in ATF]]
 * [[ControlInfo and ControlDef Classes]]
 * '''[[ATF Control Groups]]'''

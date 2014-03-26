@@ -301,6 +301,7 @@ DomNodeType.BaseOfAllTypes.AddAdapterCreator(new AdapterCreator<CustomTypeDescri
 <code>AdaptablePath</code> represents a path in a tree or graph, such as a <code>DomNode</code> tree representing application data. <code>AdaptablePath</code> can adapt the last element of the path to a requested type. For example, DOM property descriptors (like <code>AttributePropertyDescriptor</code>) try to adapt an <code>AdaptablePath</code> object to a <code>DomNode</code>, and this succeeds if the last element of the path can be adapted to a <code>DomNode</code>. <code>AdaptablePath</code> is used in various classes that use paths in trees and lists.
 
 == Topics in this section ==
+'''''[[Adaptation in ATF]]'''''
 * [[What is Adaptation]]
 * [[General Adaptation Interfaces]]
 * '''[[General Adaptation Classes]]'''

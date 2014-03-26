@@ -104,6 +104,7 @@ As will be seen in subsequent sections, the type of the root element is very imp
 
 
 == Topics in this section ==
+'''''[[DOM in a Nutshell]]'''''
 * [[What is the DOM For]]
 * '''[[It All Starts With Data]]'''
 * [[DomNodes and DOM Metadata Classes]]
