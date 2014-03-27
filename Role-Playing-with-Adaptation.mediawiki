@@ -1,0 +1,58 @@
+__TOC__
+
+== Adaptation in General ==
+
+Adaptation is one of the most useful techniques in all of ATF and it abounds there.
+
+In particular, DOM adapters employ adaptation to allow a single <code>DomNode</code> to take on many roles. This is what a DOM adapter does: a <code>DomNode</code> can be adapted to any DOM adapter defined for the <code>DomNode</code>'s type. The DOM adapter class provides the methods and properties useful to handle the object in that role. It is especially useful to define DOM adapters on the type of the root <code>DomNode</code> so it can be adapted to many different objects.
+
+The main adaptation methods provided in the <code>Adapters</code> class are:
+
+* <code>As<T>()</code>: adapt the object to a type, returning null if no adapter found.
+* <code>Cast<T>()</code>: adapt the object to a type, raising an exception if no adapter found.
+* <code>Is<T>()</code>: test if an adapter is available for a type.
+
+For more about adaptation, see [[Adaptation in ATF]]. For information about DOM adapters, see [[DOM Adapters]] in the [[DOM in a Nutshell]] section.
+
+== Using DOM Adapters in an Editor ==
+
+To use a DOM adapter in an editor or any other ATF application, do the following:
+
+* Define DOM adapters for types, usually in the type schema loader. For details on doing this, see [[DOM Adapters#wiki-Defining_DOM_Adapters_for_Types|Defining DOM Adapters for Types]].
+* Design DOM adapter classes for the types, deriving from <code>DomNodeAdapter</code>. These can be very basic, simply containing a few properties, or quite intricate. For a description of various things DOM adapters can do, see:
+** [[DOM Adapters#wiki-DOM_Adapters_Adapt|DOM Adapters Adapt]]
+** [[DOM Adapters#wiki-Wrapping_Attributes_and_Elements_in_Properties|Wrapping Attributes and Elements in Properties]]
+** [[DOM Adapters#wiki-DOM_Adapters_Listen|DOM Adapters Listen]]
+** [[DOM Adapters#wiki-DOM_Adapters_Validate|DOM Adapters Validate]]
+
+== Adaptation in Simple DOM Editor ==
+
+If you look for all the occurrences of the adaptation methods in the [[ATF Simple DOM Editor Sample]], you find that all of them are used with DOM adapters! Consider the <code>IDocumentClient.Show()</code> method in the <code>Editor</code> class:
+
+```csharp
+public void Show(IDocument document)
+{
+    EventSequenceContext context = Adapters.As<EventSequenceContext>(document);
+    m_controlHostService.Show(context.ListView);
+}
+```
+
+The <code>document</code> parameter implements <code>IDocument</code>. In Simple DOM Editor, the <code>IDocument</code> implementer is <code>EventSequenceDocument</code>:
+
+```csharp
+public class EventSequenceDocument : DomDocument, ISearchableContext
+```
+
+As noted in [[Creating Documents for Application Data#wiki-IDocument_Interface_Implementation|IDocument Interface Implementation]], <code>DomDocument</code> implements <code>IDocument</code>. And the <code>EventSequenceDocument</code> class derives from <code>DomDocument</code>, so the <code>IDocument document</code> parameter refers to an <code>EventSequenceDocument</code> instance.
+
+<code>Show()</code> is attempting to adapt this <code>IDocument</code> to the <code>EventSequenceContext</code> DOM adapter. Here is a partial list of DOM adapters defined for types in Simple DOM Editor (see [[Simple DOM Editor Programming Discussion#wiki-Define_DOM_Extensions|Define DOM Extensions]] for the entire list):
+
+```csharp
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequenceDocument>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequenceContext>());
+```
+So both the DOM adapters <code>EventSequenceDocument</code> and <code>EventSequenceContext</code> are defined on the type "eventSequenceType". A <code>DomNode</code> can always be adapted to ''all'' DOM adapters defined for its type. For an explanation of why this is so, see [[Adapting to All Available Interfaces]] in [[Adaptation in ATF]]. In particular, this means that an <code>EventSequenceDocument</code> instance can be adapted to <code>EventSequenceContext</code>, just as <code>Show()</code> does.
+
+Other uses of <code>As<T>()</code>, <code>Cast<T>()</code>, and <code>Is<T>()</code> in Simple DOM Editor employ similar adaptations. These adaptations make it easier to access all the different kind of objects you need to implement an editor.
+
+In summary, DOM adapters make it easier to implement the interfaces you need in an editor.
