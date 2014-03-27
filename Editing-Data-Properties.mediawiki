@@ -1,16 +1,16 @@
 __TOC__
 
-ATF provides several property editors that make it easy to edit data properties. The properties for each data type are the attributes defined in the data model. There are several steps to enabling property editing. After doing these things, property values appear in the property editors and each attribute can be edited with an editor appropriate for its type.
+ATF provides several property editors that make it easy to edit data properties. The properties for each data type are the attributes defined in the data model. There are several steps in enabling property editing. After doing these things, when an item is selected, its property values appear in the property editors and each attribute can be modified with an editor appropriate for its type. The event handling for selection changes automatically populating the property editor is handled by ATF.
 
-For a description of how to edit properties in ATF, see [[Property Editing in ATF]].
+For a full discussion of handling properties in ATF, see [[Property Editing in ATF]].
 
 == Define Data Attributes ==
 
-In the data model, in each data type, define attributes for the properties you want to expose. In the [[ATF Simple DOM Editor Sample]], the [[Simple DOM Editor Programming Discussion#wiki-Type_Definition|Type Definition]] topic shows an example of attributes defined for the "event" type: "name", "size", and "compressed".
+In the data model, define attributes for the properties you want to expose for each data type. In the [[ATF Simple DOM Editor Sample]], the [[Simple DOM Editor Programming Discussion#wiki-Type_Definition|Type Definition]] topic shows an example of attributes defined for the "event" type: "name", "size", and "compressed".
 
 == Import Property Editor Components ==
 
-ATF's property components allow you to display properties in several ways. For a description, see [[Property Editor Components]]. To use these, simply include them in the MEF <code>TypeCatalog</code>:
+ATF's property components allow you to display properties in several ways. For their description, see [[Property Editor Components]]. To import these components, simply include them in the MEF <code>TypeCatalog</code>, as in this code from the Simple DOM Editor's <code>Main</code> function:
 
 ```csharp
 var catalog = new TypeCatalog(
@@ -18,6 +18,7 @@ var catalog = new TypeCatalog(
     typeof(PropertyEditor),                 // property grid for editing selected objects
     typeof(GridPropertyEditor),             // grid control for editing selected objects
     typeof(PropertyEditingCommands),        // commands for PropertyEditor and GridPropertyEditor
+    ...
     );
 ```
 
