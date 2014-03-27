@@ -9,6 +9,8 @@ To create an editor, you put together many of the techniques discussed in this G
 
 This section shows how an editor is implemented, working particularly with the [[ATF Simple DOM Editor Sample]], which edits sequences of items containing animation or geometry resources. Its internals are described in detail in [[Simple DOM Editor Programming Discussion]].
 
+Each topic is a brief overview, linking to the sections that cover the areas in detail in the [[ATF Programmer's Guide]].
+
 * [[Designing the Application Data Model with the DOM]]: Define an application data model that works with the ATF DOM, such as an XML Schema.
 * [[Creating Documents for Application Data]]: Develop classes that work with documents, using the ATF document interfaces.
 * [[Editing and Selecting Data with Contexts]]: Create contexts with services for editing and selecting data.
