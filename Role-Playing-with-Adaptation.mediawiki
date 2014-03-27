@@ -8,11 +8,11 @@ In particular, DOM adapters employ adaptation to allow a single <code>DomNode</c
 
 The main adaptation methods provided in the <code>Adapters</code> class are:
 
-* <code>As<T>()</code>: adapt the object to a type, returning null if no adapter found.
-* <code>Cast<T>()</code>: adapt the object to a type, raising an exception if no adapter found.
-* <code>Is<T>()</code>: test if an adapter is available for a type.
+* <code>As<T>()</code>: adapt the object to the given type, returning <code>null</code> if no adapter found.
+* <code>Cast<T>()</code>: adapt the object to the given type, raising an exception if no adapter found.
+* <code>Is<T>()</code>: test if an adapter is available for the given type.
 
-For more about adaptation, see [[Adaptation in ATF]]. For information about DOM adapters, see [[DOM Adapters]] in the [[DOM in a Nutshell]] section.
+For more about adaptation in general, see [[Adaptation in ATF]]. For information about DOM adapters, see [[DOM Adapters]] in the [[DOM in a Nutshell]] section.
 
 == Using DOM Adapters in an Editor ==
 
@@ -20,10 +20,11 @@ To use a DOM adapter in an editor or any other ATF application, do the following
 
 * Define DOM adapters for types, usually in the type schema loader. For details on doing this, see [[DOM Adapters#wiki-Defining_DOM_Adapters_for_Types|Defining DOM Adapters for Types]].
 * Design DOM adapter classes for the types, deriving from <code>DomNodeAdapter</code>. These can be very basic, simply containing a few properties, or quite intricate. For a description of various things DOM adapters can do, see:
-** [[DOM Adapters#wiki-DOM_Adapters_Adapt|DOM Adapters Adapt]]
-** [[DOM Adapters#wiki-Wrapping_Attributes_and_Elements_in_Properties|Wrapping Attributes and Elements in Properties]]
-** [[DOM Adapters#wiki-DOM_Adapters_Listen|DOM Adapters Listen]]
-** [[DOM Adapters#wiki-DOM_Adapters_Validate|DOM Adapters Validate]]
+
+** [[DOM Adapters#wiki-DOM_Adapters_Adapt|DOM Adapters Adapt]]: general capabilities of DOM adapters.
+** [[DOM Adapters#wiki-Wrapping_Attributes_and_Elements_in_Properties|Wrapping Attributes and Elements in Properties]]: access attributes through C# properties.
+** [[DOM Adapters#wiki-DOM_Adapters_Listen|DOM Adapters Listen]]: DOM adapters can listen for events on <code>DomNode</code>s.
+** [[DOM Adapters#wiki-DOM_Adapters_Validate|DOM Adapters Validate]]: validate the data in a <code>DomNode</code>.
 
 == Adaptation in Simple DOM Editor ==
 
@@ -43,7 +44,7 @@ The <code>document</code> parameter implements <code>IDocument</code>. In Simple
 public class EventSequenceDocument : DomDocument, ISearchableContext
 ```
 
-As noted in [[Creating Documents for Application Data#wiki-IDocument_Interface_Implementation|IDocument Interface Implementation]], <code>DomDocument</code> implements <code>IDocument</code>. And the <code>EventSequenceDocument</code> class derives from <code>DomDocument</code>, so the <code>IDocument document</code> parameter refers to an <code>EventSequenceDocument</code> instance.
+As noted in [[Creating Documents for Application Data#wiki-IDocument_Interface_Implementation|IDocument Interface Implementation]], <code>DomDocument</code> implements <code>IDocument</code>. Because the <code>EventSequenceDocument</code> class derives from <code>DomDocument</code>, the <code>IDocument document</code> parameter refers to an <code>EventSequenceDocument</code> instance.
 
 <code>Show()</code> is attempting to adapt this <code>IDocument</code> to the <code>EventSequenceContext</code> DOM adapter. Here is a partial list of DOM adapters defined for types in Simple DOM Editor (see [[Simple DOM Editor Programming Discussion#wiki-Define_DOM_Extensions|Define DOM Extensions]] for the entire list):
 
