@@ -1,8 +1,10 @@
 __TOC__
 
-ATF provides several property editors that make it easy to edit data properties. The properties for each data type are the attributes defined in the data model. There are several steps in enabling property editing. After doing these things, when an item is selected, its property values appear in the property editors and each attribute can be modified with an editor appropriate for its type. The event handling for selection changes automatically populating the property editor is handled by ATF.
+ATF provides several property editors that make it easy to edit data properties. The properties for each data type are the attributes defined in the data model. The steps for enabling property editing are described below. 
 
-For a full discussion of handling properties in ATF, see [[Property Editing in ATF]].
+When an item is selected, its property values appear in the property editors, and each attribute can be modified with an editor appropriate for its type. ATF handles selection events for you, so that property editors are automatically populated.
+
+For a full discussion of properties in ATF, see [[Property Editing in ATF]].
 
 == Define Data Attributes ==
 
@@ -10,7 +12,7 @@ In the data model, define attributes for the properties you want to expose for e
 
 == Import Property Editor Components ==
 
-ATF's property components allow you to display properties in several ways. For their description, see [[Property Editor Components]]. To import these components, simply include them in the MEF <code>TypeCatalog</code>, as in this code from the Simple DOM Editor's <code>Main</code> function:
+ATF's property components allow you to display properties in several ways. For instance, the <code>PropertyEditor</code> component displays the selected item's properties in a two-column control. For their description, see [[Property Editor Components]]. To import these components, simply include them in the MEF <code>TypeCatalog</code>, as in this code from the Simple DOM Editor's <code>Main</code> function:
 
 ```csharp
 var catalog = new TypeCatalog(
@@ -21,6 +23,8 @@ var catalog = new TypeCatalog(
     ...
     );
 ```
+
+You can use both styles of property editor components, as this samples does.
 
 == Create Property Descriptors for Attributes ==
 
