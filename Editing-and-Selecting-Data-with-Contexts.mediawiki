@@ -6,7 +6,7 @@ A ''context'' is the environment in which something exists or occurs. A context 
 
 An editor can devise context classes that provide services for editors, and they do this primarily by implementing various ATF interfaces. Two of the services provided in these contexts are creating new instances of data objects and selecting items to be edited. Creating new instances is discussed in [[Creating Data Instances]].
 
-Context classes are very frequently DOM adapters, because the ability to adapt application data to a context's interfaces is very useful. For more information on using DOM adapters in an editor, see [[Role Playing with Adaptation]].
+Context classes are very frequently DOM adapters, because the ability to adapt application data to a context's interfaces is very useful. For more details, see [[What is a Context#wiki-DOM_Adapter_Context_Classes|DOM Adapter Context Classes]]. For more information on using DOM adapters in an editor, see [[Role Playing with Adaptation]].
 
 == EditingContext Class ==
 
