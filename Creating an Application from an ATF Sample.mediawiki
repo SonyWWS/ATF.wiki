@@ -1,4 +1,6 @@
-This section shows how to build an application based on an existing ATF sample, step by step. An actual application is developed, based on the [[ATF Simple DOM Editor Sample]].
+This section shows how to build an application based on an existing ATF sample, step by step. An actual application is developed, based on the [[ATF Simple DOM Editor Sample]]. 
+
+To learn about creating an editor application, see [[Creating an Editor Application]]. However, that section relies heavily on other material in this Guide, so it might be advisable to read that section after the other sections listed before it in [[ATF Programmer's Guide]].
 
 * [[Choose ATF Sample to Base Application On]]: Pick a sample that most closely matches your new application's features.
 * [[Copy ATF Sample and Run It]]: Copy the indicated folders and files in ATF to start your application development.
