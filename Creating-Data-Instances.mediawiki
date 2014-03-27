@@ -4,4 +4,13 @@ Another fundamental editing task is to create new instances of data, which is wh
 
 == IInstancingContext Interface in Simple DOM Editor ==
 
-In addition to other interfaces, the <code>EventContext</code> class discussed in [[Editing and Selecting Data with Contexts#wiki-Simple_DOM_Editor_EventContext_Class|Simple DOM Editor EventContext Class]] also implements <code>IInstancingContext</code> to add resources to events. The user drags and drops a resource from the palette to the the '''Resources''' <code>ListView</code> for the selected event. Of course, other editors may create instances in other ways. For details on how Simple DOM Editor uses instancing, see [[Simple DOM Editor Programming Discussion#wiki-IInstancingContext_Interface|IInstancingContext Interface]] in [[Simple DOM Editor Programming Discussion]]. For information on creating instances by drag and drop, see [[Drag and Drop and Instancing]] in the [[Instancing In ATF]] section. 
+In addition to other interfaces, the <code>EventContext</code> class discussed in [[Editing and Selecting Data with Contexts#wiki-Simple_DOM_Editor_EventContext_Class|Simple DOM Editor EventContext Class]] also implements <code>IInstancingContext</code> to add resources to events. The user drags and drops a resource from the palette to the the '''Resources''' <code>ListView</code> for the selected event. Of course, other editors may create instances in other ways. For details on how Simple DOM Editor uses instancing, see [[Simple DOM Editor Programming Discussion#wiki-IInstancingContext_Interface|IInstancingContext Interface]] in [[Simple DOM Editor Programming Discussion]]. For information on creating instances by drag and drop, see [[Drag and Drop and Instancing]] in the [[Instancing In ATF]] section.
+
+== Topics in this section ==
+'''''[[Creating an Editor Application]]'''''
+* [[Designing the Application Data Model with the DOM]]
+* [[Creating Documents for Application Data]]
+* [[Editing and Selecting Data with Contexts]]
+* '''[[Creating Data Instances]]'''
+* [[Editing Data Properties]]
+* [[Role Playing with Adaptation]]
