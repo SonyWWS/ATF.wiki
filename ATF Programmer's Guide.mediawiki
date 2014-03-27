@@ -29,6 +29,7 @@ This guide contains the following sections:
 * [[Instancing In ATF]]: Using the Instancing Framework, which works with object instances that can be edited, that is, copied, inserted, or deleted.
 * [[Documents in ATF]]: Using components to track documents that a user is working on.
 * [[Property Editing in ATF]]: How to edit properties of application data, setting up property descriptors, value editors, editing controls, and converters, and using property editing components.
+* [[Creating an Editor Application]]: Shows how to create an editor application using the facilities ATF offers.
 * [[Graphs in ATF]]: Description of graph support in ATF, such as in circuits and statecharts.
 * [[Timelines in ATF]]: Discussion of timelines, which are graphical representations of time-sequences.
 * [[Development, Debugging, and Testing]]: Discusses techniques for developing, debugging, and testing applications developed using ATF.
@@ -142,6 +143,14 @@ This guide contains the following sections:
 * [[Value Converters]]
 * [[Property Editor Components]]
 * [[Implementing a Property Editor]]
+
+'''[[Creating an Editor Application]]'''<br/>[[images/bluefade.png]]
+* [[Designing the Application Data Model with the DOM]]
+* [[Creating Documents for Application Data]]
+* [[Editing and Selecting Data with Contexts]]
+* [[Creating Data Instances]]
+* [[Editing Data Properties]]
+* [[Role Playing with Adaptation]]
 
 '''[[Graphs in ATF]]'''<br/>[[images/bluefade.png]]
 * [[What is a Graph in ATF]]
