@@ -57,3 +57,12 @@ So both the DOM adapters <code>EventSequenceDocument</code> and <code>EventSeque
 Other uses of <code>As<T>()</code>, <code>Cast<T>()</code>, and <code>Is<T>()</code> in Simple DOM Editor employ similar adaptations. These adaptations make it easier to access all the different kind of objects you need to implement an editor.
 
 In summary, DOM adapters make it easier to implement the interfaces you need in an editor.
+
+== Topics in this section ==
+'''''[[Creating an Editor Application]]'''''
+* [[Designing the Application Data Model with the DOM]]
+* [[Creating Documents for Application Data]]
+* [[Editing and Selecting Data with Contexts]]
+* [[Creating Data Instances]]
+* [[Editing Data Properties]]
+* '''[[Role Playing with Adaptation]]'''
