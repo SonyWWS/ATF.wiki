@@ -8,6 +8,7 @@ The ''ATF Programmer's Guide'' assists programmers in writing ATF applications. 
 * Using and creating Managed Extensibility Framework (MEF) components in ATF to quickly add capabilities to your application.
 * Learning about key ATF concepts, such as adaptation and contexts.
 * Seeing how basic tasks, such as adding commands and controls, are done in ATF.
+* Writing an editor application using ATF.
 
 Start learning how to use ATF at [[ATF Getting Started]].
 
