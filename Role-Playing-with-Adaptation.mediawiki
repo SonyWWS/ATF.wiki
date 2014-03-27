@@ -4,26 +4,26 @@ __TOC__
 
 Adaptation is one of the most useful techniques in all of ATF and it abounds there.
 
-In particular, DOM adapters employ adaptation to allow a single <code>DomNode</code> to take on many roles. This is what a DOM adapter does: a <code>DomNode</code> can be adapted to any DOM adapter defined for the <code>DomNode</code>'s type. The DOM adapter class provides the methods and properties useful to handle the object in that role. It is especially useful to define DOM adapters on the type of the root <code>DomNode</code> so it can be adapted to many different objects.
+In particular, DOM adapters employ adaptation to allow a single <code>DomNode</code> to take on many roles. This is what a DOM adapter does: a <code>DomNode</code> can be adapted to any DOM adapter defined for the <code>DomNode</code>'s type. The DOM adapter class provides the methods and properties useful to handle the object in that role. It is especially useful to define DOM adapters on the type of the root <code>DomNode</code> so it can be adapted to many different types.
 
 The main adaptation methods provided in the <code>Adapters</code> class are:
 
-* <code>As<T>()</code>: adapt the object to the given type, returning <code>null</code> if no adapter found.
-* <code>Cast<T>()</code>: adapt the object to the given type, raising an exception if no adapter found.
-* <code>Is<T>()</code>: test if an adapter is available for the given type.
+* <code>As<T>()</code>: adapt an object to the given type, returning <code>null</code> if no adapter found.
+* <code>Cast<T>()</code>: adapt an object to the given type, raising an exception if no adapter found.
+* <code>Is<T>()</code>: test if an adapter is available for an object for the given type.
 
-For more about adaptation in general, see [[Adaptation in ATF]]. For information about DOM adapters, see [[DOM Adapters]] in the [[DOM in a Nutshell]] section.
+For more information about adaptation in general, see [[Adaptation in ATF]]. For information about DOM adapters, see [[DOM Adapters]] in the [[DOM in a Nutshell]] section.
 
 == Using DOM Adapters in an Editor ==
 
 To use a DOM adapter in an editor or any other ATF application, do the following:
 
 * Define DOM adapters for types, usually in the type schema loader. For details on doing this, see [[DOM Adapters#wiki-Defining_DOM_Adapters_for_Types|Defining DOM Adapters for Types]].
-* Design DOM adapter classes for the types, deriving from <code>DomNodeAdapter</code>. These can be very basic, simply containing a few properties, or quite intricate. For a description of various things DOM adapters can do, see:
+* Design DOM adapter classes for the types, deriving from <code>DomNodeAdapter</code>. These can be very basic, simply containing a few properties, or quite comprehensive. For a description of various things DOM adapters can do, see:
 
 ** [[DOM Adapters#wiki-DOM_Adapters_Adapt|DOM Adapters Adapt]]: general capabilities of DOM adapters.
 ** [[DOM Adapters#wiki-Wrapping_Attributes_and_Elements_in_Properties|Wrapping Attributes and Elements in Properties]]: access attributes through C# properties.
-** [[DOM Adapters#wiki-DOM_Adapters_Listen|DOM Adapters Listen]]: DOM adapters can listen for events on <code>DomNode</code>s.
+** [[DOM Adapters#wiki-DOM_Adapters_Listen|DOM Adapters Listen]]: listen for events on <code>DomNode</code>s.
 ** [[DOM Adapters#wiki-DOM_Adapters_Validate|DOM Adapters Validate]]: validate the data in a <code>DomNode</code>.
 
 == Adaptation in Simple DOM Editor ==
