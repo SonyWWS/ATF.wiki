@@ -6,9 +6,11 @@ A ''context'' is the environment in which something exists or occurs. A context 
 
 An editor can devise context classes that provide services for editors, and they do this primarily by implementing various ATF interfaces. Two of the services provided in these contexts are creating new instances of data objects and selecting items to be edited. Creating new instances is discussed in [[Creating Data Instances]].
 
+Context classes are very frequently DOM adapters, because the ability to adapt application data to a context's interfaces is very useful. For more information on using DOM adapters in an editor, see [[Role Playing with Adaptation]].
+
 == EditingContext Class ==
 
-The class <code>Sce.Atf.Dom.EditingContext</code> is a generic editing context for applications and derives from <code>HistoryContext</code>, which derives from <code>TransactionContext</code>. This allows editing to be done in a transaction, so changes can be rolled back. In addition, <code>EditingContext</code> has a <code>Selection</code> property which is implemented as an <code>AdaptableSelection</code>, a collection representing a selection. It's easy to implement selection handling with <code>AdaptableSelection</code>. Many of the ATF samples base their editing context classes on <code>EditingContext</code>. For more information about this useful class, see [[Context Classes#wiki-General_Purpose_EditingContext_Class|General Purpose EditingContext Class]].
+The class <code>Sce.Atf.Dom.EditingContext</code> is a generic editing context for applications and derives from <code>HistoryContext</code>, which derives from <code>TransactionContext</code>. This allows editing to be done in a transaction, so changes can be rolled back. In addition, <code>EditingContext</code> has a <code>Selection</code> property which is implemented as an <code>AdaptableSelection</code>, a collection representing a selection. It's easy to implement selection handling with <code>AdaptableSelection</code>. Many of the ATF samples base their editing context classes on <code>EditingContext</code>. For more information about this useful class, see [[Context Classes#wiki-General_Purpose_EditingContext_Class|General Purpose EditingContext Class]]. Note that <code>EditingContext</code> is a DOM adapter.
 
 == Simple DOM Editor EventContext Class ==
 
