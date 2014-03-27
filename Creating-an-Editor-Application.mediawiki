@@ -7,11 +7,11 @@ An editor is one of the most common applications. In fact, most of the ATF sampl
 
 To create an editor, you put together many of the techniques discussed in this Guide's topics. ''These techniques do not exist in isolation of each other.'' For example, the DOM and adaptation are intimately related, and contexts work with adaptation and instancing. Although this section describes a sequence of things to do to create an editor, these areas overlap and combine with each other in practice. You may also want to develop in an order that is different from what is listed here.
 
-This section shows how an editor is implemented, working particularly with the [[ATF Simple DOM Editor Sample]], which edits sequences of items containing animation or geometry resources. Its internals are described in detail in [[Simple DOM Editor Programming Discussion]].
+This section shows how an editor is implemented, using as an example the [[ATF Simple DOM Editor Sample]], which edits sequences of items containing animation and geometry resources. Its internals are described in detail in [[Simple DOM Editor Programming Discussion]].
 
-Each topic is a brief overview, linking to the sections that cover the areas in detail in the [[ATF Programmer's Guide]].
+Each topic is a brief overview, linking to sections that cover the areas in detail in the [[ATF Programmer's Guide]].
 
-* [[Designing the Application Data Model with the DOM]]: Define an application data model that works with the ATF DOM, such as an XML Schema.
+* [[Designing the Application Data Model with the DOM]]: Define an application data model that works with the ATF DOM in a data definition language, such as an XML Schema.
 * [[Creating Documents for Application Data]]: Develop classes that work with documents, using the ATF document interfaces.
 * [[Editing and Selecting Data with Contexts]]: Create contexts with services for editing and selecting data.
 * [[Creating Data Instances]]: Create new data instances with the instancing framework.
