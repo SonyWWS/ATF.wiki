@@ -2,7 +2,7 @@ __TOC__
 
 A document is a container for application data, so most editors support creating documents. For a general description of document support, see [[Documents in ATF]].
 
-This topic discusses what ATF documents generally provide.
+This topic discusses ATF document interfaces an editor implements to create documents.
 
 == IDocument Interface Implementation ==
 
@@ -13,18 +13,27 @@ In the [[ATF Simple DOM Editor Sample]], the <code>EventSequenceDocument</code> 
 
 == IDocumentClient Interface Implementation ==
 
-<code>IDocumentClient</code> mainly provides methods for document file handling: opening and closing a document and is implemented by a ''document client''. Each type of document has its own document client. For more information about this interface, see [[What is a Document in ATF#wiki-IDocumentClient_Interface|IDocumentClient Interface]] in [[What is a Document in ATF]].
+<code>IDocumentClient</code> mainly provides methods for document file handling &mdash; opening and closing a document &mdash; and is implemented by a ''document client''. An editor has a document client for each type of document it can edit. For more information about this interface, see [[What is a Document in ATF#wiki-IDocumentClient_Interface|IDocumentClient Interface]] in [[What is a Document in ATF]].
 
 Several samples contain an <code>Editor</code> class that implements <code>IDocumentClient</code>, and these classes are typically MEF components.
 
-For a discussion of using <code>IDocumentClient</code> methods, see [[Implementing a Document and Its Client]]. This discussion uses the [[ATF Simple DOM Editor Sample]] as an example, and this sample's implementation is also discussed in [[Simple DOM Editor Programming Discussion#wiki-Editor_Component_Document_Client|Editor Component Document Client]]. 
+For a discussion of using <code>IDocumentClient</code> methods, see [[Implementing a Document and Its Client]]. This discussion uses the [[ATF Simple DOM Editor Sample]] as an example, and this sample's <code>IDocumentClient</code> implementation is also discussed in [[Simple DOM Editor Programming Discussion#wiki-Editor_Component_Document_Client|Editor Component Document Client]]. 
 
 === Application Data Persistence ===
 
-In handling opening and closing document files, the <code>IDocumentClient</code> interface typically provides a way to persist application data. This is easy to do in ATF when you use the ATF DOM and an XML Schema to define the data model. The <code>DomXmlWriter</code> and <code>DomXmlReader</code> classes provide a simple way to save data to a file and read it back later. For details on using these classes, see [[DOM Persistence]].
+In opening and closing document files, the <code>IDocumentClient</code> implementation typically provides a way to persist application data. This is easy to do in ATF when you use the ATF DOM and an XML Schema to define the data model. The <code>DomXmlWriter</code> and <code>DomXmlReader</code> classes provide a simple way to save data to a file and read it back later. For details on using these classes, see [[DOM Persistence]]. That discussion uses the [[ATF Fsm Editor Sample]], but data persistence is handled nearly the same in all ATF samples. 
 
 == IControlHostClient Interface Implementation ==
 
-Some document handlers also implement <code>IControlHostClient</code> when a control is used to display a document. Such a ''control host client'' specifies the control's behavior, if any, when the control gains or loses focus, or is closed. For information about control clients, see [[Creating Control Clients]]. In particular, using the <code>Close()</code> method checks whether the document is dirty and offers the user the option of saving it, which is generally desired.
+Document handlers also implement <code>IControlHostClient</code> when a control is used to display a document. Such a ''control host client'' specifies the control's behavior, if any, when the control gains or loses focus, or is closed. For information about control clients, see [[Creating Control Clients]]. In particular, using the <code>Close()</code> method checks whether the document is dirty and offers the user the option of saving it, which is generally desired.
 
 The [[ATF Simple DOM Editor Sample]] uses a <code>ListView</code> control to display event sequence documents, so its <code>Editor</code> class implements a control host client. For details, see [[Simple DOM Editor Programming Discussion#wiki-Editor_Component_Control_Host_Client|Editor Component Control Host Client]] in [[Simple DOM Editor Programming Discussion]].
+
+== Topics in this section ==
+'''''[[Creating an Editor Application]]'''''
+* [[Designing the Application Data Model with the DOM]]
+* '''[[Creating Documents for Application Data]]'''
+* [[Editing and Selecting Data with Contexts]]
+* [[Creating Data Instances]]
+* [[Editing Data Properties]]
+* [[Role Playing with Adaptation]]
