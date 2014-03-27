@@ -5,7 +5,7 @@ An editor is one of the most common applications. In fact, most of the ATF sampl
 * [[ATF FSM Editor Sample]] for state machines.
 * [[ATF Timeline Editor Sample]] for timelines.
 
-To create an editor, you put together many of the techniques discussed in this Guide's topics. ''These techniques do not exist in isolation of each other.'' For example, the DOM and adaptation are intimately related, and contexts work with adaptation and instancing. Although this section describes a sequence of things to do to create an editor, these areas overlap and combine with each other in practice. You may not develop areas in the order listed here either.
+To create an editor, you put together many of the techniques discussed in this Guide's topics. ''These techniques do not exist in isolation of each other.'' For example, the DOM and adaptation are intimately related, and contexts work with adaptation and instancing. Although this section describes a sequence of things to do to create an editor, these areas overlap and combine with each other in practice. You may also want to develop in an order that is different from what is listed here.
 
 This section shows how an editor is implemented, working particularly with the [[ATF Simple DOM Editor Sample]], which edits sequences of items containing animation or geometry resources. Its internals are described in detail in [[Simple DOM Editor Programming Discussion]].
 
