@@ -28,3 +28,12 @@ In opening and closing document files, the <code>IDocumentClient</code> implemen
 Document handlers also implement <code>IControlHostClient</code> when a control is used to display a document. Such a ''control host client'' specifies the control's behavior, if any, when the control gains or loses focus, or is closed. For information about control clients, see [[Creating Control Clients]]. In particular, using the <code>Close()</code> method checks whether the document is dirty and offers the user the option of saving it, which is generally desired.
 
 The [[ATF Simple DOM Editor Sample]] uses a <code>ListView</code> control to display event sequence documents, so its <code>Editor</code> class implements a control host client. For details, see [[Simple DOM Editor Programming Discussion#wiki-Editor_Component_Control_Host_Client|Editor Component Control Host Client]] in [[Simple DOM Editor Programming Discussion]].
+
+== Topics in this section ==
+'''''[[Creating an Editor Application]]'''''
+* [[Designing the Application Data Model with the DOM]]
+* '''[[Creating Documents for Application Data]]'''
+* [[Editing and Selecting Data with Contexts]]
+* [[Creating Data Instances]]
+* [[Editing Data Properties]]
+* [[Role Playing with Adaptation]]
