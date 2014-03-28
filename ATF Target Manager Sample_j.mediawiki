@@ -2,7 +2,7 @@
 
 == 説明 ==
 
-TargetManager は、ターゲットを検出、追加、構成、および選択するための TargetEnumerationService の使用方法を示すサンプルです。 ターゲットは、TCP/IP アドレス、PS3 開発ツール (追加予定)、または Vita 開発ツールなどのネットワークエンドポイントです。 TargetEnumerationService は、ターゲットのクエリと列挙を実行するために ITargetConsumer インタフェースをサポートする、MEF プラグインとして実装され、 アプリケーションによって作成されたターゲットプロバイダを消費します。
+TargetManager は、ターゲットを検出、追加、構成、および選択するための TargetEnumerationService の使用方法を示すサンプルです。 ターゲットは、TCP/IP アドレス、PS3&trade; 開発ツール (追加予定)、または PlayStation&reg;Vita 開発ツールなどのネットワークエンドポイントです。 TargetEnumerationService は、ターゲットのクエリと列挙を実行するために ITargetConsumer インタフェースをサポートする、MEF プラグインとして実装され、 アプリケーションによって作成されたターゲットプロバイダを消費します。
 
 このサンプルの内容は、[[Target Manager Programming Discussion]] を参照してください。
 
