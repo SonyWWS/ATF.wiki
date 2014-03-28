@@ -20,8 +20,8 @@
 | [[images/SantaMonicaStudios_CreatureEditor.jpg|width=432px]]  <br/>Creature Editor 
 | Creature Editor <br/><br/> Creature Editor は、Santa Monica Studio が開発したアニメーションのブレンドツールです。 ATF 3 を使って書かれています。
 |-
-| [[images/LBP_PSP_2.png|width=432px]]  <br/>リトルビッグプラネット PSP Level Editor 
-| リトルビッグプラネット PSP Level Editor <br/><br/> リトルビッグプラネット PSP Level Editor は Cambridge Studio によって開発されました。 ATF 2 の Level Editor を使って書かれています。
+| [[images/LBP_PSP_2.png|width=432px]]  <br/>リトルビッグプラネット PSP&reg; Level Editor 
+| リトルビッグプラネット PSP&reg; Level Editor <br/><br/> リトルビッグプラネット PSP&reg; Level Editor は Cambridge Studio によって開発されました。 ATF 2 の Level Editor を使って書かれています。
 |-
 | [[images/Home_Repertoire_2.JPG|width=432px]]  <br/>Repertoire 
 | Repertoire <br/><br/> Repertoire は、Home チームの Ryan Wallace さんが開発したアニメーションロジックエディタです (ステートマシンに類似)。 このツールは ATF 3 を使って書かれています。
