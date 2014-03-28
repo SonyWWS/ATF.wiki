@@ -425,7 +425,7 @@ The following table shows the ATF components that add standard commands and the 
 | Context menu 
 | '''Edit Vita Target in Neighborhood''' 
 | VitaNeighborhood 
-| Edit Vita Target in Neighborhood 
+| Edit PlayStation&reg;Vita Target in Neighborhood 
 |-
 | 
 | 
