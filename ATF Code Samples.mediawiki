@@ -126,9 +126,7 @@ fragments that can be inserted into documents.
 |-
 | [[ATF Target Manager Sample|Target Manager]] 
 | This sample shows how to use the TargetEnumerationService to discover, add, configure and select 
-
-targets, which are network endpoints, such as TCP/IP addresses, PS3 DevKits (to be added) or Vita 
-
+targets, which are network endpoints, such as TCP/IP addresses, PS3&trade; DevKits (to be added) or PlayStation&reg;Vita 
 DevKits. It demonstrates ATF features, such as using the application shell framework and target plugins. 
 |-
 | [[ATF Timeline Editor Sample|Timeline Editor]] 
