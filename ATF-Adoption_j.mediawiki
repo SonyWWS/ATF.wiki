@@ -91,8 +91,8 @@
 |-
 | [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
 | Cambridge Studio 
-| リトルビッグプラネット ポータブル (PSP): Level Editor、Moderation Viewer
-TVスーパースター (PS3): Item Editor、Sequence Editor 
+| リトルビッグプラネット ポータブル (PSP&reg;): Level Editor、Moderation Viewer
+TVスーパースター (PS3&trade;): Item Editor、Sequence Editor 
 Killzone&trade; (PlayStation&reg;Vita): Guerrilla Games 社の CoreText Editor と Sequence Editor 
 プロトタイプチーム: StateMachine ベースのダイアログツリーエディター 
 |-
@@ -157,7 +157,7 @@ Killzone&trade; (PlayStation&reg;Vita): Guerrilla Games 社の CoreText Editor �
 使用者の声
 ----
 
-'''Simon Hobbs''' さん (London Studio の Eight Days PS3 Team)
+'''Simon Hobbs''' さん (London Studio の Eight Days PS3&trade; Team)
 
 * 現在、アニメーションツールはアニメーターが使用していますが、とても満足しているようです (特に、元に戻す/やり直しや、切り取り/コピー/貼り付けが実際に機能する点)。
 * 私たちはすべてをゲームにリンクして、アニメーターたちがゲーム環境で再生されているアニメーションを見ることができるようにしましたが、実際はツールが制御しています。
@@ -169,7 +169,7 @@ Killzone&trade; (PlayStation&reg;Vita): Guerrilla Games 社の CoreText Editor �
 * ATF チームの皆さん、大変ありがとうございます。
 
 
-'''Martijn Plak''' さん (Guerrilla Games 社の KILLZONE&trade; PS3 Team)
+'''Martijn Plak''' さん (Guerrilla Games 社の KILLZONE&trade; PS3&trade; Team)
 
 * DOM データストレージを個別のインタフェース実装の使用と組み合わせると、非常に柔軟なシステムを構築できます。
 * カスタムデータがフレームワークの下位レイヤーに渡された後であっても、オブジェクトから簡単に取得できます。このようなフレームワークで作業したことは、未だかつてありません。
@@ -193,7 +193,7 @@ Killzone&trade; (PlayStation&reg;Vita): Guerrilla Games 社の CoreText Editor �
 * データ形式のプラグインシステムにより、Collada と ATGi は共存でき、各形式間でデータを移行する大きな可能性が期待できます。
 * RenderState により、Collada プラグインが Cg Shader を使用する Collada FX をサポートするようになります。
 * DomEditor アーキテクチャを利用すると、SkinningEngine、AnimationEngine、および PhysicsEngine を容易に作成できます。
-* ATF - THC サポートにより、カメラの姿勢をツールから PS3 に送信し、ATF からカメラを制御することでアセットを表示できます。 これは、ATF とターゲットのレンダリングエンジン間での WYSIWYG オーサリングの可能性につながります。
+* ATF - THC サポートにより、カメラの姿勢をツールから PS3&trade; に送信し、ATF からカメラを制御することでアセットを表示できます。 これは、ATF とターゲットのレンダリングエンジン間での WYSIWYG オーサリングの可能性につながります。
 * DomCurveEditor は、Animation Engine、Playback Command と併用して Collada 内でアニメーションデータを作成するための優れたツールです。
 * DomTextEditor を使って、見やすいコードビジュアルスタイルで Collada xml と Cg Shaders を編集および表示でき、結果を Design Control に表示することができます。
 * Subversion と Perforce の統合はアセット管理に役立っています。
