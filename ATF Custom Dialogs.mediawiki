@@ -178,7 +178,7 @@ For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using 
 | Target Handling 
 | <code>TargetDialog</code> 
 | [[images/TargetDialog.jpg|width=216px]] 
-| Dialog to add or edit a target device, such as a PS3 controller. <br/> Used in the <code>TargetService</code> component. 
+| Dialog to add or edit a target device, such as a PS3&trade; controller. <br/> Used in the <code>TargetService</code> component. 
 |-
 | 
 | <code>TargetEditDialog</code> 
