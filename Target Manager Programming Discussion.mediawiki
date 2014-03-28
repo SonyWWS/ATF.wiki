@@ -1,6 +1,6 @@
 __TOC__
 
-The [[ATF Target Manager Sample]] uses <code>TargetEnumerationService</code> and related components to manage targets. Targets are created by applications and are network endpoints, such as IP addresses, PS3 and PS4 DevKits, and Vita DevKits.
+The [[ATF Target Manager Sample]] uses <code>TargetEnumerationService</code> and related components to manage targets. Targets are created by applications and are network endpoints, such as IP addresses, PS3&trade; and PS4&trade; DevKits, and PlayStation&reg;Vita DevKits.
 
 Target providers, such as <code>TcpIpTargetProvider</code>, discover and report targets of their specific type and these targets' parameters. Once found, you can edit and, in some cases, add and remove, targets, of that type with the provider. <code>TargetEnumerationService</code> enumerates all available target providers, combining the targets' information into a list view for displaying and editing.
 
@@ -13,9 +13,7 @@ Several applications based on ATF create their own Target Managers similar to th
 
 Target Manager simply imports target related components to build the application. These components reside in the <code>Sce.Atf.Applications.NetworkTargetServices</code> namespace, which also contains an interface and classes that serve building targets.
 
-Targets are classified by the type of the communication protocol used to communicate with the target. There are two protocols: TCP for x86, PS3, and PS4 targets, and Deci4p for Vita DevKits, and these describe the two types.
-
-
+Targets are classified by the type of the communication protocol used to communicate with the target. There are two protocols: TCP for x86, PS3&trade;, and PS4&trade; targets, and Deci4p for PlayStation&reg;Vita DevKits, and these describe the two types.
 
 The classes and interfaces used can be divided into consumers and providers. Consumers use information from the providers, which compile a list of targets of each type. <code>ITargetConsumer</code> handles updating the target list user interface and provides a target list for the consumer. <code>ITargetProvider</code> enumerates targets for the particular provider and adds and removes targets.
 
@@ -135,7 +133,7 @@ The properties <code>SelectedTargets</code> and <code>AllTargets</code> get know
 
 == Target Provider Classes ==
 
-Target providers manage targets that are using a given type of communications protocol. Deci4p is a proprietary protocol handling the Vita DevKit. Everything else, x86, PS3, and PS4, is handled by TCP.
+Target providers manage targets that are using a given type of communications protocol. Deci4p is a proprietary protocol handling the PlayStation&reg;Vita DevKit. Everything else, x86, PS3&trade;, and PS4&trade;, is handled by TCP.
 
 This section discusses the target provider components and their auxiliary classes.
 
@@ -164,8 +162,8 @@ This section discusses the target provider components and their auxiliary classe
 <code>TcpIpTargetInfo</code> also has derived classes:
 
 * <code>X86TargetInfo</code>: X86 target information.
-* <code>Ps3TargetInfo</code>: PS3 target information.
-* <code>Ps4TargetInfo</code>: PS4 target information.
+* <code>Ps3TargetInfo</code>: PS3&trade; target information.
+* <code>Ps4TargetInfo</code>: PS4&trade; target information.
 
 These class's constructors set some default values, as for <code>Ps3TargetInfo</code>:
 
@@ -236,8 +234,8 @@ protected IEnumerable<ITargetConsumer> TargetConsumers { get; set; }
 Finally, <code>TcpIpTargetProvider</code> has its own derived classes to match up with <code>TcpIpTargetInfo</code>'s derived classes:
 
 * <code>X86TargetProvider</code>: X86 target provider.
-* <code>Ps3TargetProvider</code>: PS3 target provider.
-* <code>Ps4TargetProvider</code>: PS4 target provider.
+* <code>Ps3TargetProvider</code>: PS3&trade; target provider.
+* <code>Ps4TargetProvider</code>: PS4&trade; target provider.
 
 These provider classes are simple. For example, <code>Ps3TargetProvider</code> has two gettable <code>string</code> properties and a <code>CreateNew()</code> method that constructs and returns a <code>Ps3TargetInfo</code>:
 
@@ -268,9 +266,9 @@ public class Ps3TargetProvider : TcpIpTargetProvider
 
 === Deci4pTargetProvider Component ===
 
-Target Manager also imports the <code>Deci4pTargetProvider</code> component, one of the two providers implementing <code>ITargetProvider</code>. This supports only the Vita platform.
+Target Manager also imports the <code>Deci4pTargetProvider</code> component, one of the two providers implementing <code>ITargetProvider</code>. This supports only the PlayStation&reg;Vita platform.
 
-Unlike TCP targets, you can't create targets &mdash; Vita targets can only be discovered. Its <code>IInitializable.Initialize()</code> method starts a background task in another thread to attempt to find these targets with its <code>FindTargets()</code> method, adding them to a list as they are found. <code>FindTargets()</code> only works if you have installed the PS Vita SDK on your local computer.
+Unlike TCP targets, you can't create targets &mdash; PlayStation&reg;Vita targets can only be discovered. Its <code>IInitializable.Initialize()</code> method starts a background task in another thread to attempt to find these targets with its <code>FindTargets()</code> method, adding them to a list as they are found. <code>FindTargets()</code> only works if you have installed the PlayStation&reg;Vita SDK on your local computer.
 
 This limitation makes <code>ITargetProvider</code>'s implementation rudimentary. <code>Name</code> always gets "Vita Target". <code>CanCreateNew</code> gets <code>false</code>. <code>CreateNew()</code> throws an exception. Both <code>AddTarget()</code> and <code>Remove()</code> do nothing but return <code>false</code>. <code>GetTargets()</code> does return the list of targets found.
 
@@ -362,9 +360,9 @@ void IInitializable.Initialize()
 }
 ```
 
-Deci4p target providers are treated differently than TCP target providers. First, the method checks that a Vita SDK is installed with the <code>Deci4pTargetProvider.SdkInstalled</code> property. If present, it adds a command to edit Vita targets.
+Deci4p target providers are treated differently than TCP target providers. First, the method checks that a PlayStation&reg;Vita SDK is installed with the <code>Deci4pTargetProvider.SdkInstalled</code> property. If present, it adds a command to edit PlayStation&reg;Vita targets.
 
-Next, <code>Initialize()</code> iterates through <code>TargetProviders</code> to create commands to add and remove targets for each provider. It first checks the <code>CanCreateNew</code> for the provider to make sure that new targets can be created; they can't for Vita, because <code>Deci4pTargetProvider</code>'s property is this:
+Next, <code>Initialize()</code> iterates through <code>TargetProviders</code> to create commands to add and remove targets for each provider. It first checks the <code>CanCreateNew</code> for the provider to make sure that new targets can be created; they can't for PlayStation&reg;Vita, because <code>Deci4pTargetProvider</code>'s property is this:
 
 ```csharp
 public bool CanCreateNew { get { return false; } }
@@ -412,7 +410,7 @@ void ICommandClient.DoCommand(object commandTag)
 {
     if (CommandTag.VitaNeighborhood.Equals(commandTag))
     {
-        // Invoke "Edit Vita Target in Neighborhood" command merely launches the PSP2 Neighborhood app that comes with  Vita SDK installer,
+        // Invoke "Edit Vita Target in Neighborhood" command merely launches the PSP2 Neighborhood app that comes with Vita SDK installer,
         // as if you double click "Neighborhood for PlayStation(R)Vita" on your desktop icon.
         // This is intended just for a convenience helper to allow users directly bring up the PSP2 app without a detour to desktop first,
         // as PSP2 Neighborhood app can reboot, power off, and do much more for the Vita kit.
@@ -442,7 +440,7 @@ void ICommandClient.DoCommand(object commandTag)
 }
 ```
 
-The <code>commandTag</code> parameter is matched against existing commands in the command lists, and if a match is found, the corresponding command is executed. The Add command logic does additional processing to find the right target provider for the command and uses the target provider's <code>AddTarget()</code> method to add the target. The Remove processing tries to remove each selected target with each target provider's <code>Remove()</code> method, relying on it to do the right thing. <code>Deci4pTargetProvider.Remove()</code> does nothing &mdash; Vita targets can't be added or removed, only discovered &mdash; so that's not a problem. And <code>TcpIpTargetProvider.Remove()</code> checks that the target is one of the TCP targets, so that works also.
+The <code>commandTag</code> parameter is matched against existing commands in the command lists, and if a match is found, the corresponding command is executed. The Add command logic does additional processing to find the right target provider for the command and uses the target provider's <code>AddTarget()</code> method to add the target. The Remove processing tries to remove each selected target with each target provider's <code>Remove()</code> method, relying on it to do the right thing. <code>Deci4pTargetProvider.Remove()</code> does nothing &mdash; PlayStation&reg;Vita targets can't be added or removed, only discovered &mdash; so that's not a problem. And <code>TcpIpTargetProvider.Remove()</code> checks that the target is one of the TCP targets, so that works also.
 
 
 
