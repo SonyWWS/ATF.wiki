@@ -2,7 +2,7 @@
 
 == Description ==
 
-TargetManager is a sample that shows how to use the TargetEnumerationService to discover, add, configure and select targets. Targets are network endpoints, such as TCP/IP addresses, PS3 DevKits (to be added) or Vita DevKits. TargetEnumerationService is implemented as a MEF plugin that supports the ITargetConsumer interface for querying and enumerating  targets. It consumes target providers created by the application.
+TargetManager is a sample that shows how to use the TargetEnumerationService to discover, add, configure and select targets. Targets are network endpoints, such as TCP/IP addresses, PS3&trade; DevKits (to be added) or Playstation&reg; Vita DevKits. TargetEnumerationService is implemented as a MEF plugin that supports the ITargetConsumer interface for querying and enumerating  targets. It consumes target providers created by the application.
 
 To learn about TargetManager's implementation, see [[Target Manager Programming Discussion]].
 
