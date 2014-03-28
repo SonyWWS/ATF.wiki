@@ -93,7 +93,7 @@
 | Cambridge Studio 
 | リトルビッグプラネット ポータブル (PSP): Level Editor、Moderation Viewer
 TVスーパースター (PS3): Item Editor、Sequence Editor 
-Killzone (Vita): Guerrilla Games 社の CoreText Editor と Sequence Editor 
+Killzone&trade; (PlayStation&reg;Vita): Guerrilla Games 社の CoreText Editor と Sequence Editor 
 プロトタイプチーム: StateMachine ベースのダイアログツリーエディター 
 |-
 | [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
@@ -169,7 +169,7 @@ Killzone (Vita): Guerrilla Games 社の CoreText Editor と Sequence Editor
 * ATF チームの皆さん、大変ありがとうございます。
 
 
-'''Martijn Plak''' さん (Guerrilla Games 社の KILLZONE PS3 Team)
+'''Martijn Plak''' さん (Guerrilla Games 社の KILLZONE&trade; PS3 Team)
 
 * DOM データストレージを個別のインタフェース実装の使用と組み合わせると、非常に柔軟なシステムを構築できます。
 * カスタムデータがフレームワークの下位レイヤーに渡された後であっても、オブジェクトから簡単に取得できます。このようなフレームワークで作業したことは、未だかつてありません。
