@@ -89,7 +89,7 @@ These teams, and possibly others not listed, are currently using or have used AT
 |-
 | [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
 | Cambridge Studio 
-| LittleBigPlanet (PSP): Level Editor, Moderation Viewer <br/>TV Superstars (PS3): Item Editor, Sequence Editor <br/>Killzone NGP: Guerrilla's CoreText and Sequence Editors <br/>Prototype team: StateMachine-based dialog tree editor
+| LittleBigPlanet (PSP&reg;): Level Editor, Moderation Viewer <br/>TV Superstars (PS3&trade;): Item Editor, Sequence Editor <br/>Killzone&trade; NGP: Guerrilla's CoreText and Sequence Editors <br/>Prototype team: StateMachine-based dialog tree editor
 |-
 | [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
 | Home 
@@ -150,7 +150,7 @@ These teams, and possibly others not listed, are currently using or have used AT
 
 == Testimonials ==
 
-Simon Hobbs (Eight Days PS3 Team for London Studios) wrote:
+Simon Hobbs (Eight Days PS3&trade; Team for London Studios) wrote:
 
 * "The animation tool is now in the hands of the animators and they seem very happy with it (especially with the fact that undo/redo and cut/copy/paste actually work.)"
 * "We've got it all linked up to our game so they can see the animations playing in the game environment, but controlled by the tool."
@@ -162,7 +162,7 @@ Simon Hobbs (Eight Days PS3 Team for London Studios) wrote:
 * "Many thanks to entire ATF team"
 
 
-Martijn Plak (Killzone PS3 Team for Guerrilla Games) wrote:
+Martijn Plak (Killzone&trade; PS3&trade; Team for Guerrilla Games) wrote:
 
 * The DOM data storage combined with the use of separate interface implementations creates a very flexible system.
 * I've never before worked with a framework where it is so easy to pick up your custom data from an object, even after it has been passed through the lower layers of the framework.
@@ -172,7 +172,7 @@ Martijn Plak (Killzone PS3 Team for Guerrilla Games) wrote:
 * A timeline component is now being added, that is simply great.
 
 
-Martin Froehlich (LittleBigPlanet PSP for Cambridge Studio) wrote:
+Martin Froehlich (LittleBigPlanet PSP&reg; for Cambridge Studio) wrote:
 
 * I started working with the ATF three months ago and really enjoy working with this powerful and versatile framework.
 * The level editor tutorial is a great starting point. Adding new entities and attributes that can be saved and loaded is very easy. I was able to do that on my first day. It doesn't require any actual programming. You only have to add your types, attributes and annotations to the XML schema and the ATF does the rest. The types already in the level editor tutorial serve as quite a good reference for editing the XML schema.
@@ -186,7 +186,7 @@ Herbert Law (Collada Asset Manager and Collada Animator for SCEA USR&D) wrote:
 * The plugin system for data format allows Collada and ATGi to coexist and provide a great potential for data migration between formats.
 * RenderState allow Collada plugin to support Collada FX using Cg Shader.
 * The DomEditor architecture lets me create SkinningEngine, AnimationEngine and PhysicsEngine easily.
-* With ATF - THC support, I can sent camera orientation from the tool to PS3 and view my assets by controlling my camera from ATF. This leads to potential WYSIWYG authoring between ATF and my target rendering engine.
+* With ATF - THC support, I can sent camera orientation from the tool to PS3&trade; and view my assets by controlling my camera from ATF. This leads to potential WYSIWYG authoring between ATF and my target rendering engine.
 * DomCurveEditor makes a good tool to author animation data in Collada along with Animation Engine and Playback Commands.
 * With DomTextEditor, I can edit and view my Collada xml and Cg Shaders with a beautiful code visual style and view my result in Design Control.
 * Subversion and Perforce integration is great for asset management.
