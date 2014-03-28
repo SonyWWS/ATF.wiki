@@ -25,7 +25,7 @@ The tag parameters identify the command itself, as well as the menu and group th
 String parameters give the menu item name and a more detailed tool tip description. In the menu item name:
 
 * A forward slash indicates the command is in a submenu of the menu. For example, "Size/Make Heights Equal" creates a "Size" menu with a submenu item "Make Heights Equal".
-* The "&" character in the name indicates that the next character is underlined and used as the menu item's accelerator key for this menu item (used with the '''Alt''' key), as in standard Windows menu conventions. For example, "&About" underlines the "A" in "About" and enables '''Alt+A''' to be used to choose the "About" menu item.
+* The "&" character in the name indicates that the next character is underlined and used as the menu item's accelerator key for this menu item (used with the '''Alt''' key), as in standard Windows&reg; menu conventions. For example, "&About" underlines the "A" in "About" and enables '''Alt+A''' to be used to choose the "About" menu item.
 
 You can also specify a collection of keyboard shortcuts. Shortcuts are specified with the <code>Keys</code> enum, specifying both qualifier keys and the key, as in "Keys.Control \| Keys.S".
 

@@ -2,9 +2,9 @@
 
 === Requirements ===
 
-* Windows 7 or Windows 8, for the circuit, FSM, statechart, and timeline editors, because they use Direct2D. Windows XP is supported for all other sample apps.
+* Windows&reg; 7 or Windows&reg; 8, for the circuit, FSM, statechart, and timeline editors, because they use Direct2D. Windows&reg; XP is supported for all other sample apps.
 * Microsoft Visual Studio 2010
-* OpenGL 2.0 (for 3D applications)
+* OpenGL&reg; 2.0 (for 3D applications)
 
 === Dependencies ===
 

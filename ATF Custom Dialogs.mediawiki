@@ -54,7 +54,7 @@ For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using 
 | 
 | <code>FilteredFileDialogBase</code> 
 | [[images/FilteredFileDialogBase.jpg|width=216px]] 
-| Base class for filtered file dialogs, including <br/><code>OpenFilteredFileDialog</code>. Its properties are equivalent to those <br/>with the same names in <code>System.Windows.Forms.FileDialog</code>. <br/>Unlike <code>System.Windows.Forms.FileDialog</code> or <br/><code>Sce.Atf.CustomFileDialog</code>, this is a Windows Forms <br/>implementation that does not use Win32 methods. It has a <br/><code>CustomFileFilter</code> callback, which can be used to exclude <br/>files in the dialog's <code>ListView</code> of files. \\ 
+| Base class for filtered file dialogs, including <br/><code>OpenFilteredFileDialog</code>. Its properties are equivalent to those <br/>with the same names in <code>System.Windows.Forms.FileDialog</code>. <br/>Unlike <code>System.Windows.Forms.FileDialog</code> or <br/><code>Sce.Atf.CustomFileDialog</code>, this is a Windows&reg; Forms <br/>implementation that does not use Win32 methods. It has a <br/><code>CustomFileFilter</code> callback, which can be used to exclude <br/>files in the dialog's <code>ListView</code> of files. \\ 
 |-
 | 
 | <code>FindFileDialog</code> 

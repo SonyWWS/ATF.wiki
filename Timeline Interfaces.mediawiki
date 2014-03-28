@@ -1,6 +1,6 @@
 __TOC__
 
-There are timeline interfaces for timelines themselves and for various kinds of objects in a timeline. These interfaces are UI-platform-agnostic (such as Windows Forms or WPF) and reside in the <code>Sce.Atf.Controls.Timelines</code> namespace and <code>Atf.Gui</code> assembly.
+There are timeline interfaces for timelines themselves and for various kinds of objects in a timeline. These interfaces are UI-platform-agnostic (such as Windows&reg; Forms or WPF) and reside in the <code>Sce.Atf.Controls.Timelines</code> namespace and <code>Atf.Gui</code> assembly.
 
 == Timeline General Interfaces ==
 

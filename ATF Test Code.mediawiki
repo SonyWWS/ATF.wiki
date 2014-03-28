@@ -83,7 +83,7 @@ public virtual void TearDown()
 
 == C Sharp Unit Tests ==
 
-The unit test files are gathered in the <code>UnitTests</code> Visual Studio project. Its <code>Program.cs</code> file contains the <code>Main()</code> function that runs all the tests, displaying results in a Windows Command Prompt. This project uses <code>NUnit</code> as the framework for running the tests.
+The unit test files are gathered in the <code>UnitTests</code> Visual Studio project. Its <code>Program.cs</code> file contains the <code>Main()</code> function that runs all the tests, displaying results in a Windows&reg; Command Prompt. This project uses <code>NUnit</code> as the framework for running the tests.
 
 Test files in the <code>UnitTests</code> folder use <code>NUnit</code> attributes to mark the tests to run. For example, here is the <code>TestEmptyArray</code> class in <code>TestEmptyArray.cs</code>:
 

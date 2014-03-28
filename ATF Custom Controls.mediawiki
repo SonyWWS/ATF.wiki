@@ -37,7 +37,7 @@ ATF offers a variety of controls to augment standard .NET controls. You can use 
 |-
 | 
 | <code>CanvasControl3D</code> 
-| 3D OpenGL canvas control. 
+| 3D OpenGL&reg; canvas control. 
 |-
 | 
 | <code>Cartesian2dCanvas</code> 
@@ -51,9 +51,9 @@ ATF offers a variety of controls to augment standard .NET controls. You can use 
 | <code>DesignControl</code> 
 | Extends <code>CanvasControl3D</code> to provide <code>Scene</code> graph rendering and picking. Used in the [[ATF Model Viewer Sample]]. 
 |-
-| OpenGL 
+| OpenGL&reg;
 | <code>Panel3D</code> 
-| Control for using OpenGL to do painting. 
+| Control for using OpenGL&reg; to do painting. 
 |-
 | 
 | <code>TranslatorControl</code> 
@@ -97,7 +97,7 @@ ATF offers a variety of controls to augment standard .NET controls. You can use 
 |-
 | 
 | <code>InteropControl</code> 
-| Support interoperability for events between Windows and ATF. 
+| Support interoperability for events between Windows&reg; and ATF. 
 |-
 | 
 | <code>OutputService</code> 

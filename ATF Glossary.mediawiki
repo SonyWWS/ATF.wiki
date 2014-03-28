@@ -568,17 +568,17 @@ Class associated with a property to edit its value, typically associated with on
 
 == W ==
 
-===== Windows Forms (WinForms) =====
+===== Windows&reg; Forms (WinForms) =====
 
-The graphical application programming interface using the Windows API and GDI, included as part of the Microsoft .NET Framework. You can create Windows Forms applications with ATF. See ''Windows Presentation Foundation (WPF)''.
+The graphical application programming interface using the Windows&reg; API and GDI, included as part of the Microsoft .NET Framework. You can create Windows&reg; Forms applications with ATF. See ''Windows&reg; Presentation Foundation (WPF)''.
 
 ===== WinForms =====
 
-See ''Windows Forms''.
+See ''Windows&reg; Forms''.
 
-===== Windows Presentation Foundation (WPF) =====
+===== Windows&reg; Presentation Foundation (WPF) =====
 
-The graphical subsystem for rendering user interfaces in Microsoft Windows-based applications using DirectX instead of GDI and the Windows API. You can create WPF applications using ATF. See ''Windows Forms (WinForms)''.
+The graphical subsystem for rendering user interfaces in Microsoft Windows&reg;-based applications using DirectX instead of GDI and the Windows&reg; API. You can create WPF applications using ATF. See ''Windows&reg; Forms (WinForms)''.
 
 ===== wire =====
 

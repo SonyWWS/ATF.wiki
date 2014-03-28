@@ -1,4 +1,4 @@
-<a href="ATF Circuit Editor Sample"><img src="images/view_in_en.gif"/></a>
+﻿<a href="ATF Circuit Editor Sample"><img src="images/view_in_en.gif"/></a>
 
 == 説明 ==
 
@@ -21,7 +21,7 @@ CircuitEditor は、入力ピンと出力ピンを持つモジュールとモジ
 * D2dGraphAdapter、D2dGraphNodeEditAdapter、および D2dGraphEdgeEditAdapter を使用して、回路モジュールと接続を表示し編集可能にする。
 * HoverAdapter を使用して、回路モジュールアイテム上にマウスポインタを移動したときに情報を表示する。
 * D2dAnnotationAdapter を使用して、キャンバス上に注釈を表示しそのテキストを編集する。
-* 別の ATF 回路図エディターのサンプルにコピー/貼り付けをするための、グローバル (Windows) クリップボードの使用法を示す。
+* 別の ATF 回路図エディターのサンプルにコピー/貼り付けをするための、グローバル (Windows&reg;) クリップボードの使用法を示す。
 * PropertyEditor コンポーネントおよび GridPropertyEditor コンポーネントを使用して、リストおよびグリッドプロパティコントロールのプロパティを編集可能にする。
 * 回路グループおよび回路テンプレート。詳細は、[こちら|WWSSDKATF:Circuit Group Feature]を参照してください。
 

@@ -1,4 +1,4 @@
-The Authoring Tools Framework (ATF) 3.6 Release has many improvements and bug fixes, reflecting six months of work and client contributions. There are some minor compile-time breaking changes that are unlikely to affect anyone. Please see below for details.
+﻿The Authoring Tools Framework (ATF) 3.6 Release has many improvements and bug fixes, reflecting six months of work and client contributions. There are some minor compile-time breaking changes that are unlikely to affect anyone. Please see below for details.
 
 === Top New Features ===
 * Circuit Group work with Santa Monica Studios and Guerrilla Games:
@@ -12,9 +12,9 @@ The Authoring Tools Framework (ATF) 3.6 Release has many improvements and bug fi
 ** DOM Recorder improvements
 * Many memory leaks related to documents have been fixed and Controls are disposed of sooner. This helps with automated testing and opening hundreds of documents.
 
-=== Compatibility with Windows 8 ===
+=== Compatibility with Windows&reg; 8 ===
 
-All of our sample apps appear to run correctly on Windows 8. The only real issue that we are aware of is that the Direct2D performance has more variation when compared to Windows 7, and is generally worse. (See our [http://tracker.ship.scea.com/jira/browse/WWSATF-1295 tracker item] for details.) We expect the performance to improve over time as newer drivers are released.<br/>
+All of our sample apps appear to run correctly on Windows&reg; 8. The only real issue that we are aware of is that the Direct2D performance has more variation when compared to Windows&reg; 7, and is generally worse. (See our [http://tracker.ship.scea.com/jira/browse/WWSATF-1295 tracker item] for details.) We expect the performance to improve over time as newer drivers are released.<br/>
 
 === Breaking Changes ===
 Visual Studio 2008 support has been dropped for the following reasons:
@@ -23,7 +23,7 @@ Visual Studio 2008 support has been dropped for the following reasons:
 * We would like to use C# 4 language features more freely, such as optional and named parameters, covariance, and contravariance.
 
 Sce.Atf.CustomFileDialog: the UserControl property has been marked obsolete and no longer has any effect. Also, in the unlikely event that your code implemented ShowDialogInternal(), this method can be removed. We made these changes for the following reasons:
-* The UserControl property didn't work on Windows 8.
+* The UserControl property didn't work on Windows&reg; 8.
 * The file open/save dialog boxes were not always modal as they should be. (See [http://tracker.ship.scea.com/jira/browse/WWSATF-1360 WWSATF-1360]).
 * ShowDialogInternal() no longer has a purpose now that the .Net Framework versions of the file-open and file-close dialog boxes are used.
 
@@ -88,7 +88,7 @@ Just over 300 changelists have been submitted in the last six months. The follow
 ** [[http://tracker.ship.scea.com/jira/browse/WWSSTATEMACHINE-595|http://tracker.ship.scea.com/jira/browse/WWSSTATEMACHINE-595]]
 
 ==== Annotations ====
-* Numerous annotation enhancements to improve usability and make text editing in annotations behave like a standard Windows text control. DirectWrite is now used internally. The following tracker issues were addressed:
+* Numerous annotation enhancements to improve usability and make text editing in annotations behave like a standard Windows&reg; text control. DirectWrite is now used internally. The following tracker issues were addressed:
 ** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1338|http://tracker.ship.scea.com/jira/browse/WWSATF-1338]]
 ** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1342|http://tracker.ship.scea.com/jira/browse/WWSATF-1342]]
 ** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1356|http://tracker.ship.scea.com/jira/browse/WWSATF-1356]] (problems 1, 2, 3, 4, 5, 8, 9, 10)

@@ -1,4 +1,4 @@
-<a href="ATF Code Samples"><img src="images/view_in_en.gif"/></a>
+﻿<a href="ATF Code Samples"><img src="images/view_in_en.gif"/></a>
 
 次のサンプルアプリケーションは、ATF の ATF\Samples ディレクトリに同梱されています。サンプルアプリケーションは、特定の要素や機能を持つアプリケーションを作成するための ATF コンポーネントの使用方法を示します。これらを試用するには、Visual Studio ソリューションのいずれかで \Samples を開きビルドします。サンプルアプリケーションの .exe ファイルは、各サンプルアプリケーションの bin フォルダにあります。
 
@@ -25,7 +25,7 @@ File Explorer のファイル階層表示の簡単な機能から、複数のサ
 | このサンプルは、単純なユーザインタフェース定義ファイルを基に動作するエディターです。UI データは階層構造で、DomTreeEditor では TreeControl に表示されます。ツリー内の UI 要素を選択して編集できます。選択した要素のプロパティも編集できます。
 |-
 | [[ATF File Explorer Sample_j|File Explorer サンプル]] 
-| このサンプルは、ハードドライブの内容を表示する Windows Explorer に似た単純なアプリケーションを作成する方法を示します。次の ATF の機能を示します。
+| このサンプルは、ハードドライブの内容を表示する Windows&reg; Explorer に似た単純なアプリケーションを作成する方法を示します。次の ATF の機能を示します。
 * MEF を使用した、アプリケーションのまとめとファイル表示の展開
 * アプリケーションシェルフレームワークの使用
 * TreeControl などのコントロールの使用
@@ -37,7 +37,7 @@ File Explorer のファイル階層表示の簡単な機能から、複数のサ
 | このサンプルは、有限ステートマシン (FSM、Finite State Machine) のエディターです。ステートを [Palette] からキャンバスにドラッグし、ステート間を遷移で接続します。* [Property Editor] のリストや [Grid Property Editor] で、ステートおよび遷移を編集します。任意のステートおよび遷移からプロトタイプを作成できます。
 |-
 | [[ATF Model Viewer Sample_j|Model Viewer]] 
-| ATF の ATGI ファイルと Collada ファイルローダーの使用法および、OpenGL によるレンダリングの使用法を示します。
+| ATF の ATGI ファイルと Collada ファイルローダーの使用法および、OpenGL&reg; によるレンダリングの使用法を示します。
 |-
 | [[ATF DOM Property Editor Sample_j|DOM Property Editor]] 
 | このサンプルアプリケーションは、広範な種類のプロパティ編集コントロールおよびプロパティ記述子を備えたプロパティ編集の使用例を示します。プロパティの値は、DOM (ドキュメントオブジェクトモデル) に格納されます。

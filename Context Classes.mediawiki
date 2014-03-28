@@ -19,7 +19,7 @@ This table describes classes that provide services for a context.
 ! Used in 
 |-
 | <code>BitmapContext</code> 
-| Rendering context for OpenGL for creating bitmaps. 
+| Rendering context for OpenGL&reg; for creating bitmaps. 
 | No 
 | 
 | <code>ThumbnailGenerator</code> class 

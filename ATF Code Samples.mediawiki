@@ -50,7 +50,7 @@ hierarchical and DomTreeEditor displays is in a TreeControl. You can select and 
 tree, and you can edit the properties on the selected elements. 
 |-
 | [[ATF File Explorer Sample|File Explorer]] 
-| This sample shows how to build a simple Windows Explorer-like application to view the contents of your 
+| This sample shows how to build a simple Windows&reg; Explorer-like application to view the contents of your 
 
 hard drive. It demonstrates ATF features including the use of MEF to put applications together and 
 
@@ -70,7 +70,7 @@ connect the states with transitions. A list or grid property editor allows you t
 transitions. You can create prototypes from selected states and transitions. 
 |-
 | [[ATF Model Viewer Sample|Model Viewer]] 
-| This model viewer shows how to use the ATF's ATGI and Collada file loaders and OpenGL rendering. 
+| This model viewer shows how to use the ATF's ATGI and Collada file loaders and OpenGL&reg; rendering. 
 |-
 | [[ATF DOM Property Editor Sample|DOM Property Editor]] 
 | This sample app demonstrates property editing, with a large variety of property editing controls and 

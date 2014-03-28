@@ -1,6 +1,6 @@
 __TOC__
 
-These classes are responsible for drawing timelines in a control and providing extra capabilities. These classes use Direct2D to draw and work with timelines. These are for Windows Forms, and reside in the <code>Sce.Atf.Controls.Timelines.Direct2D</code> namespace and <code>Atf.Gui.WinForms</code> assembly.
+These classes are responsible for drawing timelines in a control and providing extra capabilities. These classes use Direct2D to draw and work with timelines. These are for Windows&reg; Forms, and reside in the <code>Sce.Atf.Controls.Timelines.Direct2D</code> namespace and <code>Atf.Gui.WinForms</code> assembly.
 
 There are both Direct2D and GDI versions of all the classes. You should use the much faster Direct2D versions, because the GDI versions are obsolete.
 

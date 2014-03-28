@@ -81,7 +81,7 @@
 |  
 | [[images/GreenCheckmarkIcon.jpg]] 
 |-
-| WPF (Windows Presentation Foundation) 
+| WPF (Windows&reg; Presentation Foundation) 
 | 
 | 
 | 
@@ -241,7 +241,7 @@
 | 
 | 
 |-
-| 3D, OpenGL 
+| 3D, OpenGL&reg;
 | 
 |  
 |  

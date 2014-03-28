@@ -47,7 +47,7 @@ The following table shows the ATF components that add standard commands and the 
 | 
 | '''Open Containing Folder''' 
 | <nowiki>*</nowiki>OpenContainingFolder 
-| Open the folder containing the tab's document in Windows Explorer 
+| Open the folder containing the tab's document in Windows&reg; Explorer 
 |-
 | HelpAboutCommand 
 | Display a dialog box with a description of the application 

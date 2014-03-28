@@ -12,7 +12,7 @@ Although Model Viewer does not edit data, it makes use of the ATGI and Collada d
 
 Model viewer treats the loaded data as a document. Its <code>ModelDocument</code> implements <code>IDocument</code> and its document client class <code>ModelViewer</code> implements <code>IDocumentClient</code>.
 
-<code>RenderView</code> registers a <code>DesignControl</code> to display a 3D scene from the active document. The <code>RenderCommands</code> component works with <code>RenderView</code> to change the rendering mode. <code>RenderView</code> builds a scene graph from the model's <code>DomNode</code> tree. A <code>DesignControl</code> traverses the scene graph to render the model: each <code>IRenderObject</code> object in the scene graph is traversed to create a <code>TraverseNode</code> instance and add it to the traverse list. This results in the <code>Traverse()</code> method in the DOM adapters <code>RenderTransform</code> and <code>RenderPrimitive</code> being called for each <code>IRenderObject</code>. <code>RenderTransform</code> transforms model objects properly, and <code>RenderPrimitives</code> does the lowest level rendering using OpenGL. OpenGL is not discussed here, because it is distinct from ATF and well-documented elsewhere.
+<code>RenderView</code> registers a <code>DesignControl</code> to display a 3D scene from the active document. The <code>RenderCommands</code> component works with <code>RenderView</code> to change the rendering mode. <code>RenderView</code> builds a scene graph from the model's <code>DomNode</code> tree. A <code>DesignControl</code> traverses the scene graph to render the model: each <code>IRenderObject</code> object in the scene graph is traversed to create a <code>TraverseNode</code> instance and add it to the traverse list. This results in the <code>Traverse()</code> method in the DOM adapters <code>RenderTransform</code> and <code>RenderPrimitive</code> being called for each <code>IRenderObject</code>. <code>RenderTransform</code> transforms model objects properly, and <code>RenderPrimitives</code> does the lowest level rendering using OpenGL&reg;. OpenGL&reg; is not discussed here, because it is distinct from ATF and well-documented elsewhere.
 
 
 
@@ -573,7 +573,7 @@ action.PopMatrix();
 
 === RenderPrimitives DOM Adapter ===
 
-This adapter actually does the work of rendering the model, using OpenGL. This class also derives from <code>RenderObject</code> and implements <code>IRenderThumbnail</code>, but not <code>ISetsLocalTransform</code> because it does not change the transformation matrix:
+This adapter actually does the work of rendering the model, using OpenGL&reg;. This class also derives from <code>RenderObject</code> and implements <code>IRenderThumbnail</code>, but not <code>ISetsLocalTransform</code> because it does not change the transformation matrix:
 
 ```cs
 public class RenderPrimitives : RenderObject, IRenderPick, IRenderThumbnail
@@ -585,7 +585,7 @@ The <code>Init()</code> method initializes the render object, which happens once
 
 The <code>RenderPrimitives.Render()</code> method is called to render the object.
 
-Both <code>Init()</code> and <code>RenderPrimitives.Render()</code> actually use OpenGL to perform the rendering. OpenGL's operation is beyond the scope of this discussion.
+Both <code>Init()</code> and <code>RenderPrimitives.Render()</code> actually use OpenGL&reg; to perform the rendering. OpenGL&reg;'s operation is beyond the scope of this discussion.
 
 
 == Topics in this section ==

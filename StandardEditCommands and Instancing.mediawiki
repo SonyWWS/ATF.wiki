@@ -84,7 +84,7 @@ public void Copy()
 }
 ```
 
-<code>StandardEditCommands.Copy()</code> gets the <code>IInstancingContext</code> instance as before, and after verifying it's non-<code>null</code>, invokes <code>IInstancingContext.CanCopy()</code> and <code>IInstancingContext.Copy()</code>. It casts the returned data as a <code>System.Windows.Forms.IDataObject</code> object, which allows copying the data to the Windows clipboard. <code>StandardEditCommands.Copy()</code> also raises the <code>StandardEditCommands.Copying</code> and <code>StandardEditCommandsCopied</code> events at the appropriate times.
+<code>StandardEditCommands.Copy()</code> gets the <code>IInstancingContext</code> instance as before, and after verifying it's non-<code>null</code>, invokes <code>IInstancingContext.CanCopy()</code> and <code>IInstancingContext.Copy()</code>. It casts the returned data as a <code>System.Windows.Forms.IDataObject</code> object, which allows copying the data to the Windows&reg; clipboard. <code>StandardEditCommands.Copy()</code> also raises the <code>StandardEditCommands.Copying</code> and <code>StandardEditCommandsCopied</code> events at the appropriate times.
 
 ==== Delete Operation ====
 

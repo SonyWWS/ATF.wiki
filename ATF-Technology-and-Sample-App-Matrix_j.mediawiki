@@ -1,4 +1,4 @@
-<a href="ATF Technology and Sample App Matrix"><img src="images/view_in_en.gif"/></a>
+﻿<a href="ATF Technology and Sample App Matrix"><img src="images/view_in_en.gif"/></a>
 
 {|
 ! style="text-align:left;"| テクノロジー / サンプル 
@@ -81,7 +81,7 @@
 | 
 | [[images/GreenCheckmarkIcon.jpg]]
 |-
-| WPF (Windows Presentation Foundation) 
+| WPF (Windows&reg; Presentation Foundation) 
 | 
 | 
 | 
@@ -241,7 +241,7 @@
 | 
 |
 |-
-| 3D、OpenGL 
+| 3D、OpenGL&reg;
 | 
 | 
 | 

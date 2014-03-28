@@ -84,7 +84,7 @@ This method requests permission to close the client's control. It returns true i
 
 If true is returned, <code>ControlHostService</code> calls <code>UnregisterControl()</code>. The application has to call <code>RegisterControl()</code> again if it wants to re-register this control.
 
-This method is ''not'' called when the user toggles control visibility by using Windows menu commands.
+This method is ''not'' called when the user toggles control visibility by using Windows&reg; menu commands.
 
 This sample, from the editor common code of [[ATF Win Forms App Sample]] and [[ATF Wpf App Sample]], allows the control to close if its document can be closed:
 

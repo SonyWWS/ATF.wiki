@@ -292,7 +292,7 @@ For further discussion, see [[Creating Control Clients]].
 
 === PrintableDocument Class ===
 
-<code>PrintableDocument</code> confers the ability to print the canvas with its implementation of <code>IPrintableDocument</code>. The <code>IPrintableDocument.GetPrintDocument()</code> gets a <code>PrintDocument</code> that can be printed and works with the standard Windows print dialogs.
+<code>PrintableDocument</code> confers the ability to print the canvas with its implementation of <code>IPrintableDocument</code>. The <code>IPrintableDocument.GetPrintDocument()</code> gets a <code>PrintDocument</code> that can be printed and works with the standard Windows&reg; print dialogs.
 
 This <code>PrintDocument</code> object is actually a <code>FsmPrintDocument</code> deriving from <code>CanvasPrintDocument</code>, the abstract base class for printing a canvas. <code>FsmPrintDocument</code> overrides methods to get "page" bounds for the various <code>PrintRange</code> values, as well as the <code>Render()</code> method to actually render the canvas to a printed page:
 

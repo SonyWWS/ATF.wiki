@@ -1,4 +1,4 @@
-<a href="Roadmap"><img src="images/view_in_en.gif"/></a>
+﻿<a href="Roadmap"><img src="images/view_in_en.gif"/></a>
 
 == ロードマップ ==
 
@@ -24,8 +24,8 @@
 ** 回路グループの編集が改善され、グループが展開されていれば、配置済みグループの中へも外へも要素をドラッグできるようになりました。
 ** 回路テンプレートにより、ドキュメント内で回路を参照、再利用、アップデートできるようになりました。
 ** すべての中核的な実装がサンプルコードからフレームワークへ移動したので、クライアントによるコードのコピーアンドペーストが不要になりました。
-* Guerrilla Games 社の協力による、Open Sound Control (OSC) のサポート。 OSC によって、ゲームデザイナーが、カスタム GUI やカスタムマクロを iPad 上で作成し、iPad を使用して PC 上のオブジェクトのプロパティを編集できるようになりました。 Guerrilla Games 社のシニアサウンドデザイナー、Anton Woldhek さんが製作した 6 分間の[https://www.youtube.com/watch?v=aU-9vzFELxc 動画]をご覧ください。
-* ATGI、Collada、および OBJ 形式のモデルを表示する新しいサンプルアプリケーション、ModelViewer が追加されました。 これは Level Editor サンプルアプリケーションに代わるもので、OpenGL が使用されています。 ATF 3 Level Editor および従来の Level Editor の両プロジェクトは解消し、WWS SDK 内の新しい LevelEditor プロジェクトへと発展しました。
+* Guerrilla Games 社の協力による、Open Sound Control (OSC) のサポート。 OSC によって、ゲームデザイナーが、カスタム GUI やカスタムマクロを iPad&reg; 上で作成し、iPad&reg; を使用して PC 上のオブジェクトのプロパティを編集できるようになりました。 Guerrilla Games 社のシニアサウンドデザイナー、Anton Woldhek さんが製作した 6 分間の[https://www.youtube.com/watch?v=aU-9vzFELxc 動画]をご覧ください。
+* ATGI、Collada、および OBJ 形式のモデルを表示する新しいサンプルアプリケーション、ModelViewer が追加されました。 これは Level Editor サンプルアプリケーションに代わるもので、OpenGL&reg; が使用されています。 ATF 3 Level Editor および従来の Level Editor の両プロジェクトは解消し、WWS SDK 内の新しい LevelEditor プロジェクトへと発展しました。
 
 '''ATF 3.4''' を 2012 年 7 月 30 日にリリース
 * Circuit Editor グループは、Santa Monica Studio との提携プロジェクトとして、数ヶ月を要する仕事を引き受けました。
@@ -51,11 +51,11 @@
 
 '''ATF 3.2''' を 2011 年 8 月上旬にリリース
 * パフォーマンス向上のために、調整可能なダイアグラムコントロールとタイムラインコントロールの Direct2D 実装
-* Windows Presentation Foundation ベースのアプリケーションのサポートを改善
+* Windows&reg; Presentation Foundation ベースのアプリケーションのサポートを改善
 ** 共通の ATF インタフェースとクラスでは、WinForms 型が不要になります。
 ** WinForms と WPF フレームワークコードは独立した個別のアセンブリに分けられます。
 * 新しいサンプルアプリケーション
-** Level Editor のすべてのコードを必要とせずに、OpenGL を使って ATGI モデルを表示するための 3D モデルビューワ
+** Level Editor のすべてのコードを必要とせずに、OpenGL&reg; を使って ATGI モデルを表示するための 3D モデルビューワ
 ** DOM を使用せずにドキュメントが編集可能であることを示す 非 DOM エディター
 * コードをよりクリーンにするために C# 3.0 の使用を増加
 ** 文字列リテラルのみではなく、Lambdas も、BoundPropertyDescriptor にプロパティを指定できます。
@@ -73,10 +73,10 @@
 
 '''ATF 3.1''' を 2010 年 12 月にリリース
 * 3D グラフィックのサポート
-** OpenGL グラフィックのサポート
+** OpenGL&reg; グラフィックのサポート
 ** ATGI、Collada、OBJ モデルの読み込みのサポート
 ** 互換性に影響する変更を最小限に抑えて移植した Level Editor サンプルアプリケーション
-* WPF (Windows Presentation Foundation) のサポートと新しいサンプルアプリケーション
+* WPF (Windows&reg; Presentation Foundation) のサポートと新しいサンプルアプリケーション
 * 曲線エディターの改変
 * 汎用の検索/置換。 SimpleDomEditor を参照してださい。
 * IronPython を使用したアプリケーションスクリプト。 FSM Editor サンプルアプリケーションを参照してください。

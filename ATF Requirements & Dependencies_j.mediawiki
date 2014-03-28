@@ -1,9 +1,9 @@
-<a href="ATF Requirements & Dependencies"><img src="images/view_in_en.gif"/></a>
+﻿<a href="ATF Requirements & Dependencies"><img src="images/view_in_en.gif"/></a>
 
 === システム要件 ===
-* Direct2D を使用する回路、FSM、ステートチャート、およびタイムラインの各エディターは Windows 7 または Windows 8。その他のサンプルアプリケーションは Windows XP 対応。
+* Direct2D を使用する回路、FSM、ステートチャート、およびタイムラインの各エディターは Windows&reg; 7 または Windows&reg; 8。その他のサンプルアプリケーションは Windows&reg; XP 対応。
 * Microsoft Visual Studio 2010
-* OpenGL 2.0 (3D アプリケーション用)
+* OpenGL&reg; 2.0 (3D アプリケーション用)
 
 === 依存コンポーネント ===
 Visual Studio 2010 には Microsoft .NET 4.0 Framework が必要です。

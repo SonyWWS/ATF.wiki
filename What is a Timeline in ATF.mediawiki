@@ -23,8 +23,8 @@ The figure shows expanded and collapsed groups, a (collapsed) reference, keys, i
 
 Timeline support resides in two namespaces in two assemblies:
 
-* <code>Sce.Atf.Controls.Timelines</code>: Timeline classes and interfaces that are UI-platform-agnostic (''i.e.'', don't depend on Windows Forms or WPF). In the <code>Atf.Gui</code> assembly.
-* <code>Sce.Atf.Controls.Timelines.Direct2D</code>: Classes for working with timeline elements, including a renderer, control, and manipulators, that are dependent on the Windows Forms UI platform and use Direct2D to render timeline objects. (There are no WPF counterparts). In the <code>Atf.Gui.WinForms</code> assembly.
+* <code>Sce.Atf.Controls.Timelines</code>: Timeline classes and interfaces that are UI-platform-agnostic (''i.e.'', don't depend on Windows&reg; Forms or WPF). In the <code>Atf.Gui</code> assembly.
+* <code>Sce.Atf.Controls.Timelines.Direct2D</code>: Classes for working with timeline elements, including a renderer, control, and manipulators, that are dependent on the Windows&reg; Forms UI platform and use Direct2D to render timeline objects. (There are no WPF counterparts). In the <code>Atf.Gui.WinForms</code> assembly.
 
 
 

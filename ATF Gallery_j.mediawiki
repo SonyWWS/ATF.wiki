@@ -1,4 +1,4 @@
-<a href="ATF Gallery"><img src="images/view_in_en.gif"/></a>
+﻿<a href="ATF Gallery"><img src="images/view_in_en.gif"/></a>
 
 == ATF ギャラリー ==
 
@@ -27,10 +27,10 @@
 | Repertoire <br/><br/> Repertoire は、Home チームの Ryan Wallace さんが開発したアニメーションロジックエディタです (ステートマシンに類似)。 このツールは ATF 3 を使って書かれています。
 |-
 | [[images/ATG_Sulpha.png|width=432px]]  <br/>Sulpha 
-| Sulpha <br/><br/> Sulpha Tool は、Advanced Technology Group (ATG) の Daniel Radford さんが開発したもので、サウンドデザイナーはこれを使用してサウンドエフェクトを視覚化および編集できます。 このツールは ATF 3 を使って書かれ、Windows Presentation Foundation (WPF) に対応するように修正されています。
+| Sulpha <br/><br/> Sulpha Tool は、Advanced Technology Group (ATG) の Daniel Radford さんが開発したもので、サウンドデザイナーはこれを使用してサウンドエフェクトを視覚化および編集できます。 このツールは ATF 3 を使って書かれ、Windows&reg; Presentation Foundation (WPF) に対応するように修正されています。
 |-
 | [[images/TNT_GAW.png|width=432px]]  <br/>Game Audio Workstation 
-| Game Audio Workstation <br/><br/> Game Audio Workstation (GAW) は、SCREAM デスクトップアプリケーションに代わるものですが、SCREAM ランタイムとの互換性は維持するように設計されています。 ATF 3 と Windows Presentation Foundation (WPF) を使用しています。 TNT Audio Group によって開発されました。
+| Game Audio Workstation <br/><br/> Game Audio Workstation (GAW) は、SCREAM デスクトップアプリケーションに代わるものですが、SCREAM ランタイムとの互換性は維持するように設計されています。 ATF 3 と Windows&reg; Presentation Foundation (WPF) を使用しています。 TNT Audio Group によって開発されました。
 |-
 | [[images/MetricsViewer.png|width=432px]]  <br/>Metrics Viewer 
 | Metrics Viewer <br/><br/> Metrics Viewer は、TNT Game Tech Group が開発したもので、これを使用してターゲットプラットフォーム上で実行している大量なメトリックデータのストリームをリアルタイムで表示し、解析できます。 ATF 3 を使って作成されました。

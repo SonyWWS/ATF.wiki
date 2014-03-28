@@ -3,7 +3,7 @@ ATF is divided into the following assemblies:
 * <code>Atf.Atgi</code>: support for ATGI asset description files.
 * <code>Atf.Collada</code>: support for Collada asset description files.
 * <code>Atf.Core</code>: core application services, including components.
-* <code>Atf.Gui.OpenGL</code>: OpenGL support.
+* <code>Atf.Gui.OpenGL</code>: OpenGL&reg; support.
 * <code>Atf.Gui</code>: additional GUI support. 
 * <code>Atf.Gui.WinForms</code>: primary WinForms application support.
 * <code>Atf.Gui.Wpf</code>: WPF application support.

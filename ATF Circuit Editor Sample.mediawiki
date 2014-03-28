@@ -21,7 +21,7 @@ For details of programming this sample, see [[Circuit Editor Programming Discuss
 * Use of D2dGraphAdapter, D2dGraphNodeEditAdapter, and D2dGraphEdgeEditAdapter to display and allow editing of circuit modules and connections.
 * Use of HoverAdapter to display information when the mouse hovers over circuit module items.
 * Use of D2dAnnotationAdapter to display annotations and edit their text on the canvas.
-* How to use the global (Windows) clipboard, so that users can copy/paste into other ATF circuit diagram editor samples.
+* How to use the global (Windows&reg;) clipboard, so that users can copy/paste into other ATF circuit diagram editor samples.
 * Use of PropertyEditor and GridPropertyEditor components to edit properties in list and grid property controls.
 * Circuit Groups and Circuit Templates, which are described [[Circuit Group Feature|here]].
 

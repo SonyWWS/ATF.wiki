@@ -1,4 +1,4 @@
-日本語の翻訳は、英語に続く後半をご覧ください。
+﻿日本語の翻訳は、英語に続く後半をご覧ください。
 
 The Authoring Tools Framework (ATF) 3.7 Release has many improvements and bug fixes, reflecting six months of work and client contributions. There are some minor compile-time breaking changes that are unlikely to affect anyone. Please see below for details.
 
@@ -10,8 +10,8 @@ Most user interface text is now available in Japanese, especially in the Circuit
 
 Added a new sample app, “DOM Property Editor”, that demonstrates the use of all the various property editing controls. This replaces the old Property Editing sample app.
 
-=== Compatibility with Windows 8 and 8.1 ===
-All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The only real issue that we are aware of is that the Direct2D performance has more variation when compared to Windows 7, and is generally worse, with Windows 8.1 performing better than 8 overall. (See our tracker item for details.) We expect the performance to improve over time as newer drivers are released.
+=== Compatibility with Windows&reg; 8 and 8.1 ===
+All of our sample apps appear to run correctly on Windows&reg; 8 and Windows&reg; 8.1. The only real issue that we are aware of is that the Direct2D performance has more variation when compared to Windows&reg; 7, and is generally worse, with Windows&reg; 8.1 performing better than 8 overall. (See our tracker item for details.) We expect the performance to improve over time as newer drivers are released.
 
 === Breaking Changes ===
 
@@ -92,7 +92,7 @@ Property Editing:
 * Bug fixes in EmbeddedCollectionEditor:
 ** Undo/redo and up/down did not work correctly for child objects
 ** When adding a new item after deleting an item, the new item did not show up.
-** Fixed http://tracker.ship.scea.com/jira/browse/WWSATF-1457: DomPropertyEditor sample app doesn't run on Windows 8. This was due to a reentrancy problem.
+** Fixed http://tracker.ship.scea.com/jira/browse/WWSATF-1457: DomPropertyEditor sample app doesn't run on Windows&reg; 8. This was due to a reentrancy problem.
 * Adjusted value changes for mouse speed in BoundedFloatEditor and BoundedIntEditor.
 
 Other Changes:
@@ -171,8 +171,8 @@ Circuit Editor をはじめとする、大部分のユーザーインターフ�
 
 新しいサンプルアプリケーション「DOM Property Editor」を追加。さまざまなプロパティ編集コントロールすべての使用方法を参照できます。 これは、従来の Property Editing サンプルアプリケーションに代わるものです。
 
-=== Windows 8 および Windows 8.1 との互換性 ===
-すべてのサンプルアプリケーションは、Windows 8 および Windows 8.1 上で正常に動作しています。 唯一の問題として、Direct2D のパフォーマンスが Windows 7 上に比べて大抵遅く、ばらつきがあります。Windows 8 に比べると Windows 8.1 上の方が、全体的に良いパフォーマンスが出ています。 (詳細はトラッカーの項目を参照してください。) 新しいドライバーがリリースされるにつれ、段階的なパフォーマンスの向上が期待されます。
+=== Windows&reg; 8 および Windows&reg; 8.1 との互換性 ===
+すべてのサンプルアプリケーションは、Windows&reg; 8 および Windows&reg; 8.1 上で正常に動作しています。 唯一の問題として、Direct2D のパフォーマンスが Windows&reg; 7 上に比べて大抵遅く、ばらつきがあります。Windows&reg; 8 に比べると Windows&reg; 8.1 上の方が、全体的に良いパフォーマンスが出ています。 (詳細はトラッカーの項目を参照してください。) 新しいドライバーがリリースされるにつれ、段階的なパフォーマンスの向上が期待されます。
 
 === 互換性に影響する変更点 ===
 
@@ -253,7 +253,7 @@ Sce.Atf.Dom.TemplateReference は簡単すぎて実用には不十分であり�
 * EmbeddedCollectionEditor の以下のバグを修正しました。
 ** 子オブジェクトに対し、\[戻す/やり直し] および \[上へ/下へ] が正しく動作しませんでした。
 ** あるアイテムを削除後に新しいアイテムを追加すると、新しいアイテムが表示されませんでした。
-** http://tracker.ship.scea.com/jira/browse/WWSATF-1457: DomPropertyEditor のサンプルアプリケーションが Windows 8 上で実行できないバグを修正しました。リエントラント性の問題が原因でした。
+** http://tracker.ship.scea.com/jira/browse/WWSATF-1457: DomPropertyEditor のサンプルアプリケーションが Windows&reg; 8 上で実行できないバグを修正しました。リエントラント性の問題が原因でした。
 * BoundedFloatEditor および BoundedIntEditor での、マウススピードの値の変化を調整しました。
 
 その他の変更点:

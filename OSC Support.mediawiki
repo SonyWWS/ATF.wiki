@@ -2,7 +2,7 @@ __TOC__
 
 ''Open Sound Control'', ''OSC'', is an open, transport-independent, message-based protocol developed for communication among computers, sound synthesizers, and other multimedia devices, according to its specification. OSC allows for name/value pairs to be sent back and forth between different applications and/or devices. The underlying network protocol uses UDP packets.
 
-Using a third party application called Lemur, available on the iPad and PC, game designers can construct their own user-interfaces and macros, which then allows the iPad to run commands or edit objects in an ATF application that incorporates ATF's OSC support.
+Using a third party application called Lemur, available on the iPad&reg; and PC, game designers can construct their own user-interfaces and macros, which then allows the iPad&reg; to run commands or edit objects in an ATF application that incorporates ATF's OSC support.
 
 The unit of transmission in OSC is the OSC Packet. Any application that sends OSC Packets is an ''OSC client''; any application that receives OSC Packets is an ''OSC server''. Some applications can be both, sending and receiving OSC packets. An ATF application can serve as either an OSC client or server, but generally operates as a server. That is, you can control the ATF application by sending it OSC messages, which include the capability of executing ATF commands. For details, see [[OSC Support#wiki-OscCommandReceiver_Component|OscCommandReceiver Component]].
 
@@ -18,7 +18,7 @@ For a general introduction to OSC on Wikipedia, see [http://en.wikipedia.org/wik
 
 == OSC Usage Example ==
 
-Guerrilla Games is using the Lemur iPad application, developed by the Liine company, to communicate with their CoreText Editor. It has integrated its CoreText Editor with ATF's OSC support.
+Guerrilla Games is using the Lemur iPad&reg; application, developed by the Liine company, to communicate with their CoreText Editor. It has integrated its CoreText Editor with ATF's OSC support.
 
 CoreText Editor can do two-way communication with Liine Lemur:
 
@@ -40,7 +40,7 @@ ATF's OSC support includes these items:
 
 * <code>IOscService</code>: Interface for using the OSC protocol to communicate with OSC-compatible devices. This interface allows for sending and receiving name-value pairs, asynchronously. For a discussion, see [[OSC Support#wiki-IOscService_Interface|IOscService Interface]].
 * <code>OscService</code>: Component that allows OSC devices to get and set properties on C# objects. This is the main component supporting OSC.
-* <code>LemurOscService</code>: Component that provides OSC support compatible with the Lemur iPad application.  If you want to communicate with the Liine Lemur iPad application, consider using <code>LemurOscService</code> (which derives from <code>OscService</code>) instead of <code>OscService</code>. For more information on using Lemur, see the [http://liine.net/en/products/lemur/ Lemur site]. For more details on this component, see [[OSC Support#wiki-LemurOscService_Component|LemurOscService Component]].
+* <code>LemurOscService</code>: Component that provides OSC support compatible with the Lemur iPad&reg; application.  If you want to communicate with the Liine Lemur iPad&reg; application, consider using <code>LemurOscService</code> (which derives from <code>OscService</code>) instead of <code>OscService</code>. For more information on using Lemur, see the [http://liine.net/en/products/lemur/ Lemur site]. For more details on this component, see [[OSC Support#wiki-LemurOscService_Component|LemurOscService Component]].
 * <code>OscCommandReceiver</code>: Component that listens for OSC messages and can trigger the execution of commands in the application.
 * <code>OscCommands</code>: Component that provides menu commands that may be useful for users of <code>OscService</code>.
 * <code>OscDialog</code>: Dialog to display information about OSC operation in the application.
@@ -82,7 +82,7 @@ This event argument class derives from <code>HandledEventArgs</code> and provide
 
 When the <code>IInitializable.Initialize()</code> method runs for this component, it starts a UDP server. UDP is the main protocol used with OSC.
 
-If you want to communicate with the Liine Lemur iPad application, you should probably use <code>LemurOscService</code> instead of <code>OscService</code>; for details, see [[OSC Support#wiki-LemurOscService_Component|LemurOscService Component]]. Consider also using the <code>OscCommands</code> component to process commands; for more information, see [[OSC Support#wiki-OscCommands_Component|OscCommands Component]]. The <code>OscCommandReceiver</code> component can trigger the execution of commands, so it may also be useful in your application; for details, see [[OSC Support#wiki-OscCommandReceiver_Component|OscCommandReceiver Component]].
+If you want to communicate with the Liine Lemur iPad&reg; application, you should probably use <code>LemurOscService</code> instead of <code>OscService</code>; for details, see [[OSC Support#wiki-LemurOscService_Component|LemurOscService Component]]. Consider also using the <code>OscCommands</code> component to process commands; for more information, see [[OSC Support#wiki-OscCommands_Component|OscCommands Component]]. The <code>OscCommandReceiver</code> component can trigger the execution of commands, so it may also be useful in your application; for details, see [[OSC Support#wiki-OscCommandReceiver_Component|OscCommandReceiver Component]].
 
 <code>OscService</code> uses the Bespoke Open Sound Control Library for a UDP server and to send and receive OSC messages. For information, see its description at [http://www.bespokesoftware.org/wordpress/?page_id=69 Open Sound Control]. Also see [http://bespokeosc.codeplex.com/ Bespoke Open Sound Control Library].
 
@@ -94,7 +94,7 @@ When <code>OscService</code> receives a message from a device, the device is add
 
 Property value changes resulting from messages are done in a transaction context, so the changes can be undone or redone.
 
-For example, an OSC device, such as an iPad running Lemur, could have a slider control that sends an OSC message whenever the slider position changes. The address of this OSC message could be associated with the property <code>FaderVolume1</code> in the <code>SoundMixer</code> class that controls sound use in a game application. Moving the slider on the iPad changes the <code>FaderVolume1</code> volume level in <code>SoundMixer</code>.
+For example, an OSC device, such as an iPad&reg; running Lemur, could have a slider control that sends an OSC message whenever the slider position changes. The address of this OSC message could be associated with the property <code>FaderVolume1</code> in the <code>SoundMixer</code> class that controls sound use in a game application. Moving the slider on the iPad&reg; changes the <code>FaderVolume1</code> volume level in <code>SoundMixer</code>.
 
 By using the <code>OscCommandReceiver</code> component, you can also send an OSC message to an ATF OSC-enabled application that executes an ATF command, rather than setting a C# property. For more information, see [[OSC Support#wiki-OscCommandReceiver_Component|OscCommandReceiver Component]].
 
@@ -200,7 +200,7 @@ protected override object ObservableToCommon(object observable)
 
 == LemurOscService Component ==
 
-<code>LemurOscService</code> provides OSC support that is compatible with the Lemur iPad application, from the Liine company. For more information on Lemur, see the [http://liine.net/en/products/lemur/ Lemur site].
+<code>LemurOscService</code> provides OSC support that is compatible with the Lemur iPad&reg; application, from the Liine company. For more information on Lemur, see the [http://liine.net/en/products/lemur/ Lemur site].
 
 <code>LemurOscService</code> derives from <code>OscService</code> and overrides several of its methods to perform special processing:
 
@@ -299,7 +299,7 @@ This dialog allows you to perform any necessary configuration of the OSC-enabled
 
 == Using Lemur to Control an ATF Application ==
 
-The Lemur application allows constructing your own user-interface and macros, and then you can use an iPad to run commands or edit objects in an OSC-enabled ATF application.
+The Lemur application allows constructing your own user-interface and macros, and then you can use an iPad&reg; to run commands or edit objects in an OSC-enabled ATF application.
 
 In addition to the configuration mentioned in [[OSC Support#wiki-OscDialog_Class|OscDialog Class]], you need to do the following to use Lemur with an OSC-enabled ATF application.
 

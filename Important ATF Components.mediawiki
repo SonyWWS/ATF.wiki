@@ -67,7 +67,7 @@ For information on creating and working with commands, see [[Commands in ATF]].
 * <code>WindowLayoutService</code>: save application window layouts.
 * <code>WindowLayoutServiceCommands</code>: commands for handling application window layouts in the '''Window > Layouts''' submenu: '''Save Layout As''', '''Manage Layouts''', and '''Default'''.
 * <code>PaletteService</code>: manage the global palette of objects that can be dragged onto other controls.
-* <code>TabbedControlSelector</code>: enable the user to switch control focus using the '''Ctrl+Tab''' keyboard command, similar to Visual Studio, Windows, or any tabbed Internet browser application.
+* <code>TabbedControlSelector</code>: enable the user to switch control focus using the '''Ctrl+Tab''' keyboard command, similar to Visual Studio, Windows&reg;, or any tabbed Internet browser application.
 * <code>DefaultTabCommands</code>: provide the default commands related to document tab Controls, such as those that appear in the context menu when right-clicking on a tab.
 
 === Output, Scripts, and Logging ===

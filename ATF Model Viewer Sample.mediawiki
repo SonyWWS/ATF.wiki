@@ -2,7 +2,7 @@
 
 == Description ==
 
-ModelViewer shows how to use ATF classes to load ATGI and Collada models and to render them using OpenGL.
+ModelViewer shows how to use ATF classes to load ATGI and Collada models and to render them using OpenGL&reg;.
 
 For details on how this sample is programmed, see [[Model Viewer Programming Discussion]].
 
@@ -15,7 +15,7 @@ For details on how this sample is programmed, see [[Model Viewer Programming Dis
 * Using a document and a client to handle documents of a certain type.
 * Using adaptation and DOM adapters to handle DOM nodes in a variety of ways.
 * Using a <code>DesignControl</code> canvas to display a graphic model.
-* Render ATGI and Collada documents using OpenGL.
+* Render ATGI and Collada documents using OpenGL&reg;.
 
 == Run ModelViewer ==
 
@@ -96,6 +96,6 @@ Modules perform these functions:
 * ModelViewer.cs: Specifies the <code>ModelViewer</code> component, which is the document client for a <code>ModelDocument</code>.
 * RenderView.cs: <code>RenderView</code> component that registers a <code>DesignControl</code> control to display a 3D scene from a model document.
 * RenderCommands.cs: <code>RenderCommands</code> component provides user commands related to the <code>RenderView</code> component to change rendering mode.
-* RenderPrimitives.cs: <code>RenderPrimitives</code> class DOM adapter that does the work of rendering the model, using OpenGL.
+* RenderPrimitives.cs: <code>RenderPrimitives</code> class DOM adapter that does the work of rendering the model, using OpenGL&reg;.
 * RenderTransform.cs: <code>RenderTransform</code> class DOM adapter that applies the appropriate transform for rendering objects so they appear in the proper place in the model.
 

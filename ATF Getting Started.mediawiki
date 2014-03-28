@@ -1,7 +1,7 @@
 <a href="ATF Getting Started_j"><img src="images/view_in_jp.gif"/></a>
 
 == Introduction ==
-The Authoring Tools Framework (ATF) is a collection of C#/.NET components for building game development tools on Windows. ATF has been used as the basis for sound modeling and audio bank tools, level editors, character animation blending tools, scripting language debuggers and timeline/sequence tools. See our [[ATF Adoption|list of adopters]] and [[ATF Gallery|screenshot gallery]]. For more information about ATF:
+The Authoring Tools Framework (ATF) is a collection of C#/.NET components for building game development tools on Windows&reg;. ATF has been used as the basis for sound modeling and audio bank tools, level editors, character animation blending tools, scripting language debuggers and timeline/sequence tools. See our [[ATF Adoption|list of adopters]] and [[ATF Gallery|screenshot gallery]]. For more information about ATF:
 * Wiki-based documentation: [[ATF Programmer's Guide]].
 * PDF documentation files: [[ATF Documentation]].
 * A description of our sample projects: [[ATF Code Samples]].

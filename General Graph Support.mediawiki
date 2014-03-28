@@ -3,8 +3,8 @@ __TOC__
 
 This section covers classes that offer general graph support. It's split in two parts by these assemblies:
 
-* <code>Atf.Gui</code>: Graph element classes and interfaces that are UI-platform-agnostic (such as Windows Forms or WPF).
-* <code>Atf.Gui.WinForms</code>: Classes for working with graph elements, including adapters, renderers, documents, and validators that are dependent on Windows Forms.
+* <code>Atf.Gui</code>: Graph element classes and interfaces that are UI-platform-agnostic (such as Windows&reg; Forms or WPF).
+* <code>Atf.Gui.WinForms</code>: Classes for working with graph elements, including adapters, renderers, documents, and validators that are dependent on Windows&reg; Forms.
 
 Most of ATF's graph support classes are for specific graph types. For more information, see [[Circuit Graph Support]] and [[Statechart Graph Support]].
 
@@ -50,7 +50,7 @@ The <code>Print()</code> method uses a <code>Draw()</code> method to draw a grap
 
 == Atf.Gui.WinForms Assembly Graph Support ==
 
-The <code>Atf.Gui.WinForms</code> assembly contains control adapters, utilities, and Direct2D handling classes that, one way or another, reference types in the Windows Forms API. For example, all control adapters operate on an adapted control that derives from the <code>System.Windows.Forms.Control</code> class.
+The <code>Atf.Gui.WinForms</code> assembly contains control adapters, utilities, and Direct2D handling classes that, one way or another, reference types in the Windows&reg; Forms API. For example, all control adapters operate on an adapted control that derives from the <code>System.Windows.Forms.Control</code> class.
 
 === Adapter and Utility Classes ===
 
@@ -60,7 +60,7 @@ Control adapters add capabilities to adaptable controls. For a discussion of how
 
 ===== KeyboardGraphNavigator Class =====
 
-<code>KeyboardGraphNavigator</code> is a <code>ControlAdapter</code> derived class that adapts a control for navigating a graph using the arrow keys. It subscribes the control to key press events. When a key is pressed, it finds the nearest node to the starting node in the desired direction using its <code>FindNearestElement()</code> method, and selects that node. It uses the standard Windows convention of using the '''Control''' key to toggle the selection of the given item, the '''Shift''' key to add the item to the selection, and otherwise to set the selection to the item.
+<code>KeyboardGraphNavigator</code> is a <code>ControlAdapter</code> derived class that adapts a control for navigating a graph using the arrow keys. It subscribes the control to key press events. When a key is pressed, it finds the nearest node to the starting node in the desired direction using its <code>FindNearestElement()</code> method, and selects that node. It uses the standard Windows&reg; convention of using the '''Control''' key to toggle the selection of the given item, the '''Shift''' key to add the item to the selection, and otherwise to set the selection to the item.
 
 If the graph has inputs and outputs on specific sides of the nodes, as for a circuit, consider using the <code>KeyboardIOGraphNavigator</code> class instead.
 

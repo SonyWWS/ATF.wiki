@@ -1,4 +1,4 @@
-<a href="ATF Videos"><img src="images/view_in_en.gif"/></a>
+﻿<a href="ATF Videos"><img src="images/view_in_en.gif"/></a>
 
 === ATF の概要 ===
 
@@ -6,8 +6,8 @@
 
 [https://www.youtube.com/watch?v=aU-9vzFELxc [[images/ATF_Overview-StartButton.png]]]
 
-=== Guerrilla Games 社による、OSC 搭載 iPad を使ったデモ ===
+=== Guerrilla Games 社による、OSC 搭載 iPad&reg; を使ったデモ ===
 
-この動画では、Guerrilla Games 社のサウンドデザイナー さんが、ATF ベースの CoreText エディターへの実装である、OSC (Open Sound Control) 搭載 iPad の活用方法を紹介します。
+この動画では、Guerrilla Games 社のサウンドデザイナー さんが、ATF ベースの CoreText エディターへの実装である、OSC (Open Sound Control) 搭載 iPad&reg; の活用方法を紹介します。
 
 [https://www.youtube.com/watch?v=s123eCd0RUY [[images/Guerrilla-StartButton.png]]]

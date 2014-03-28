@@ -1,7 +1,7 @@
-<a href="ATF Model Viewer Sample"><img src="images/view_in_en.gif"/></a>
+﻿<a href="ATF Model Viewer Sample"><img src="images/view_in_en.gif"/></a>
 
 == 説明 ==
 
-ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用して読み込み、OpenGL を使用してレンダリングする方法を示します。
+ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用して読み込み、OpenGL&reg; を使用してレンダリングする方法を示します。
 
 このサンプルの内容は、[[Model Viewer Programming Discussion]] を参照してください。

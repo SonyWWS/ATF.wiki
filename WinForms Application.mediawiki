@@ -1,4 +1,4 @@
-__TOC__
+﻿__TOC__
 
 
 WinForms applications in ATF can have a <code>Main()</code> function with a standard, simple structure, especially for applications with a GUI. Most of the [[ATF Code Samples]] have a structure similar to that described in this section.
@@ -32,9 +32,9 @@ static void Main()
 
 === Application Methods ===
 
-The <code>Application</code> class methods called here are used by many applications to provide general Windows capabilities.
+The <code>Application</code> class methods called here are used by many applications to provide general Windows&reg; capabilities.
 
-The comment on <code>DoEvents()</code> notes that this call must occur early to avoid problems with Controls for certain Windows versions.
+The comment on <code>DoEvents()</code> notes that this call must occur early to avoid problems with Controls for certain Windows&reg; versions.
 
 === Localization Support ===
 
@@ -57,7 +57,7 @@ This MEF handling is from the [[ATF Target Manager Sample]]. It includes part of
 ```cs
 var catalog = new TypeCatalog(
     typeof(SettingsService),            // persistent settings and user preferences dialog
-    typeof(FileDialogService),          // proivdes standard Windows file dialogs, to let the user open and close files. Used by SkinService.
+    typeof(FileDialogService),          // proivdes standard Windows&reg; file dialogs, to let the user open and close files. Used by SkinService.
     typeof(SkinService),                // allows for customization of an application's appearance by using inheritable properties that can be applied at run-time
     typeof(StatusService),              // status bar at bottom of main Form
     typeof(CommandService),             // handles commands in menus and toolbars
