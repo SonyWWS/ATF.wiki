@@ -14,7 +14,7 @@ UsingDirect2D は Direct2D および Direct2D をサポートする ATF クラ�
 # ATF\Samples\UsingDirect2D\bin\Release にある UsingDirect2D.exe をダブルクリックします。
 # 一連のグラフィック描画の最初の描画を示すダイアログが表示されます。
 
-[[images/UsingDirect2D.png]]
+[[/images/UsingDirect2D.png]]
 
 == UsingDirect2D の使用法 ==
 
