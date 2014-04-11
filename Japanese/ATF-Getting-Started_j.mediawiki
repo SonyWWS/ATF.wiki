@@ -44,6 +44,6 @@ ATF ソースは、Visual Studio のソリューションファイルとプロ�
 * \Samples\Samples.sln -- ATF 3 のサンプルとフレームワークをすべて含む。
 * \Test\Everything.sln -- ATF 3 と ATF 2 のフレームワークとサンプル、およびユニットテストと開発ツールを含む。
 
-== ATF コミュニティへの参加 ==
+== ATF コミュニティへの参加 == 
 
 質問、機能要望、問題報告は、[https://github.com/SonyWWS/ATF/issues GitHub 課題トラッカー]でどうぞ。SCE の内部ポータル「SHIP」へのアクセスが可能な場合は、[http://forums.ship.scea.com/jive/forum.jspa?forumID=844 SHIP の ATF フォーラム]も利用できます。
