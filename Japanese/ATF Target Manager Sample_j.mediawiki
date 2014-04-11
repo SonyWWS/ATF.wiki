@@ -18,7 +18,7 @@ TargetManager は、ターゲットを検出、追加、構成、および選択
 # ATF\Samples\TargetManager\bin\Release にある TargetManager.exe をダブルクリックします。
 # ダイアログが表示され、すべてのターゲットがリスト表示されます。
 
-[[images/TargetManager.png]]
+[[/images/TargetManager.png]]
 
 == メニューオプション ==
 
