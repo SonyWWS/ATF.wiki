@@ -2,7 +2,7 @@
 
 == 導入状況 ==
 
-次のチームが ATF を現在使用中であるか、使用した経験があります。このほかにも ATF を使用中の、または使用したことがあるチームが存在する可能性があります。[[images/RedStarIcon.jpg]] は ATF 3 を、[[images/GreenStarIcon.jpg]] は ATF 2 を示しています。また、[[ATF Gallery_j|スクリーンショットのギャラリー]]も参照してください。
+次のチームが ATF を現在使用中であるか、使用した経験があります。このほかにも ATF を使用中の、または使用したことがあるチームが存在する可能性があります。[[/images/RedStarIcon.jpg]] は ATF 3 を、[[/images/GreenStarIcon.jpg]] は ATF 2 を示しています。また、[[ATF Gallery_j|スクリーンショットのギャラリー]]も参照してください。
 
 {|
 ! style="text-align:left;"| ATF
@@ -13,47 +13,47 @@
 | '''SCEA''' 
 |
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | Naughty Dog 社 
 | Scream Tool (ATF 3)、Surfer シェーダーエディター (ATF 2)、Charter レベルエディター (ATF 1)
 |-
-| [[images/RedStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]] 
 | Santa Monica Studio 
 | アニメーションのブレンドツール Creature Editor と、Metrics Viewer
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | HumaNature Studios 社 
 | ダイアログツリーおよびゲームプレイトリガー作成用の変換ツール、SLED、StateMachine Editor、LAMS (ローカライゼーションツール) 
 |-
-| [[images/GreenStarIcon.jpg]] 
+| [[/images/GreenStarIcon.jpg]] 
 | Bend Studio 
 | WPE - レベルエディター、スクリプトデバッガー、リソースマネージャー、StateMachine、SLED
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | Zindagi Games 社 
 | StateMachine、SLED、LiveEdit 
 |-
-| [[images/RedStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]] 
 | Zipper Interactive 社 
 | レベルエディター、OpenGl を SlimDX に取り換え 
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | TNT Audio 
 | Game Audio Workstation、Scream Tool 7、Modo 
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | TNT Game Technology Group 
 | Native Level Editor、IMAT (Interactive Music Authoring Tool)、Metrics、SLED (Lua IDE およびデバッガー)、StateMachine、LiveEdit
 |-
-| [[images/RedStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]] 
 | Sanzaru Games 社 
 | SLED 
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | SOE San Diego 
 | StateMachine、SLED 
 |-
-| [[images/RedStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]] 
 | SD Prod Dev Studio 1 (MLB) 
 | SLED 
 |-
@@ -81,54 +81,54 @@
 | '''SCEE''' 
 | 
 |-
-| [[images/RedStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]] 
 | Guerrilla Games 社 
 | CoreText Editor、Sequence Editor、SLED 
 |-
-| [[images/GreenStarIcon.jpg]] 
+| [[/images/GreenStarIcon.jpg]] 
 | Quantic Dream 社 
 | StateMachine 
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | Cambridge Studio 
 | リトルビッグプラネット ポータブル (PSP&reg;): Level Editor、Moderation Viewer
 TVスーパースター (PS3&trade;): Item Editor、Sequence Editor 
 Killzone&trade; (PlayStation&reg;Vita): Guerrilla Games 社の CoreText Editor と Sequence Editor 
 プロトタイプチーム: StateMachine ベースのダイアログツリーエディター 
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | Home 
 | Home Scene Editor、Repertoire アニメーションロジックエディター、SLED、Object (メタデータ) Editor Metadata 
 |-
-| [[images/RedStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]] 
 | SingStar (London Studio) 
 | 「Fred Astaire」Dance Timeline Editor 
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | Studio Liverpool 
 | Native Level Editor、StateMachine、SLED 
 |-
-| [[images/RedStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]] 
 | Relentless 
 | SLED 
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | Supermassive Games 社 
 | レベルエディター、StateMachine 
 |-
-| [[images/GreenStarIcon.jpg]] 
+| [[/images/GreenStarIcon.jpg]] 
 | EyeToy (London Studio)
 | Elliot Editor - レベルエディター、StateMachine 
 |-
-| [[images/GreenStarIcon.jpg]] 
+| [[/images/GreenStarIcon.jpg]] 
 | Phyre Engine 
 | レベルエディターのプロパティ編集コントロール 
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | Evolution Studios 社 
 | Native Level Editor、ATF 2 タイムラインエディティング 
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | ATG 
 | Sulpha、Game Audio Workstation、Nexus 
 |-
@@ -144,11 +144,11 @@ Killzone&trade; (PlayStation&reg;Vita): Guerrilla Games 社の CoreText Editor �
 | '''SCEI/SCEJ''' 
 | 
 |-
-| [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
+| [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | JAPAN スタジオ 
 | StateMachine、SLED、LiveEdit 
 |-
-| [[images/GreenStarIcon.jpg]] 
+| [[/images/GreenStarIcon.jpg]] 
 | ポリフォニー・デジタル社 
 | SLED 
 |}
