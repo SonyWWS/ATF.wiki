@@ -1,6 +1,6 @@
 <a href="ATF Documentation"><img src="images/view_in_en.gif"/></a>
 
-[[images/NoteIcon.bmp]] '''変更点''' 
+[[images/NoteIcon.bmp]] '''変更点''':
 ドキュメントが ATF 3.7 用にアップデートされました。
 
 ----
@@ -49,4 +49,4 @@
 
 PDF ドキュメントにはすべて検索インデックスが作成されており、まとめて検索できるようになっています。検索結果のリストには検索されたドキュメントすべてと検索文字列の各インスタンスが含まれ、該当のページを直接表示できるようになっています。検出されたテキストはハイライト表示されます。
 
-検索インデックスを使用するには、<a href="files/ATFDocs.zip">検索インデックスをダウンロード</a> し、PDF ドキュメントと同じディレクトリ内に解凍してください。検索をするには、Reader または Acrobat で \[編集] > \[高度な検索] を選択します。詳細は、[[Advanced Searching PDF Documents]] を参照してください。
+検索インデックスを使用するには、<a href="files/ATFDocs.zip">検索インデックスをダウンロード</a> し、PDF ドキュメントと同じディレクトリ内に解凍してください。検索をするには、Reader または Acrobat で [編集] > [高度な検索] を選択します。詳細は、[[Advanced Searching PDF Documents]] を参照してください。
