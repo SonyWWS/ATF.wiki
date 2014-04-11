@@ -1,6 +1,6 @@
 <a href="ATF Documentation"><img src="images/view_in_en.gif"/></a>
 
-[[images/NoteIcon.bmp]] '''変更点''':
+[[/images/NoteIcon.bmp]] '''変更点''':
 ドキュメントが ATF 3.7 用にアップデートされました。
 
 ----
