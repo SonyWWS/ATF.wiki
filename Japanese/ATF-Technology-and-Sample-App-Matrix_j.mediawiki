@@ -1,4 +1,4 @@
-﻿<a href="ATF Technology and Sample App Matrix"><img src="/images/view_in_en.gif"/></a>
+﻿<a href="ATF Technology and Sample App Matrix"><img src="images/view_in_en.gif"/></a>
 
 {|
 ! style="text-align:left;"| テクノロジー / サンプル 
