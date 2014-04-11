@@ -4,4 +4,4 @@ This sample app demonstrates property editing, with a large variety of property 
 
 For information on this sample's internals, see [[DOM Property Editor Programming Discussion]].
 
-[[images/DOM Property Editor.png]]
+[[images/DOMPropertyEditor.png]]
