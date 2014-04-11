@@ -19,7 +19,7 @@ CodeEditor は、Actipro Software 社の SyntaxEditor を使用して編集コ�
 # ATF\Samples\CodeEditor\bin\Release にある CodeEditor.exe をダブルクリックします。
 # 空のテキストウィンドウが開いたイアログが表示されます。
 
-[[images/CodeEditor.png]]
+[[/images/CodeEditor.png]]
 
 == メニューオプション ==
 
