@@ -25,7 +25,7 @@ SimpleDomEditor は ドキュメントオブジェクトモデル (DOM) の使�
 # 前回の SimpleDomEditor の実行を、イベントシーケンスファイルが何も開かれていない状態で終了した場合は、[名前を付けて保存] ウィンドウが表示されます。この場合は、イベントシーケンスファイルの保存場所と新しい名前を指定して、[保存] をクリックします。ツールバーボタンまたは [File] メニューアイテムを使ってファイルを作成したり開いたりすることもできます。
 # [SimpleDomEditor] ウィンドウが表示されます。
 
-[[images/SimpleDomEditor.png]]
+[[/images/SimpleDomEditor.png]]
 
 SimpleDomEditor には以下のウィンドウがあります。
 * [Palette] の [Events and Resources]: [Event] (イベント)、[Animation] (アニメーション)、または [Geometry] (ジオメトリ) を選択します。

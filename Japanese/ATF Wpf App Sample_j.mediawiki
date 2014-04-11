@@ -19,7 +19,7 @@ WpfApp サンプルのコードの多くは WinFormsApp サンプルと共通で
 # ATF\Samples\WpfApp\bin\Release にある WpfApp.exe をダブルクリックします。
 # アプリケーションデータのリストボックスを含むダイアログが表示されます。
 
-[[images/WpfApp.png]]
+[[/images/WpfApp.png]]
 
 == メニューおよびツールバーオプション ==
 

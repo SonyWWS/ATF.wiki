@@ -9,7 +9,7 @@ Authoring Tools Framework (ATF) は、Windows&reg; マシン上でゲーム開�
 * [[ATF Code Samples_j|サンプルプロジェクトの説明]]
 * [[ATF Technology and Sample App Matrix_j|主要なテクノロジーと、その例を示すサンプルアプリケーションの一覧表]]
 
-[[images/LBP_PSP_2.png]]
+[[/images/LBP_PSP_2.png]]
 ここに示すリトルビッグプラネット Level Editor は Cambridge Studio によって ATF を使用して開発されました。同様のアプリケーションの例は、[[ATF Gallery_j|ATF ギャラリー]]を参照してください。
 
 == ATF のダウンロード ==

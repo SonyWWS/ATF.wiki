@@ -4,4 +4,4 @@
 
 このサンプルの内容は、[[DOM Property Editor Programming Discussion]] を参照してください。
 
-[[images/DOM Property Editor.png]]
+[[/images/DOM Property Editor.png]]

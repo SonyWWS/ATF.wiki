@@ -25,7 +25,7 @@ SimpleDomNoXmlEditor は SimpleDOMEditor サンプルにとてもよく似てい
 # ATF\Samples\SimpleDomNoXmlEditor\bin\Release にある SimpleDomNoXmlEditor.exe をダブルクリックします。
 # [SimpleDomNoXmlEditor] ウィンドウが表示されます。
 
-[[images/SimpleDomNoXmlEditor.png]]
+[[/images/SimpleDomNoXmlEditor.png]]
 
 SimpleDomNoXmlEditor には次のペインがあります。
 * [Palette]: [Event] (イベント)、[Animation] (アニメーション)、または [Geometry] (ジオメトリ) を選択します。

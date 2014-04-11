@@ -40,7 +40,7 @@ CircuitEditor は、入力ピンと出力ピンを持つモジュールとモジ
 # [CircuitEditor] ウィンドウが表示されます。
 # Circuit Editor プロジェクトファイルのサンプルファイル data\Example.circuit を開きます。
 
-[[images/CircuitEditor.png]]
+[[/images/CircuitEditor.png]]
 
 CircuitEditor には以下のペインがあります。
 * [Palette]: Circuit パーツパレット: [Comment]、[Button]、[Light]、[Speaker]、[And]、[Or]、および [Sound]。
