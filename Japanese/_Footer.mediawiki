@@ -1,21 +1,21 @@
-== Authoring Tools Framework ==
-=== About ===
+== Authoring Tools Framework (ATF)オーサリングツールフレームワーク ==
+=== 説明 ===
 
-* [[Home_j|ATF Home]]
-* [[ATF Features & Benefits_j|Features & Benefits]]
-* [[ATF Adoption_j|Adoption]]
-* [[Roadmap_j]]
+* [[Home_j|ATF ホーム]]
+* [[ATF Features & Benefits_j|機能と利点]]
+* [[ATF Adoption_j|導入状況]]
+* [[Roadmap_j|ロードマップ]]
 
-=== Reference ===
+=== リファレンス ===
 
-* [[ATF Getting Started_j|Getting Started]]
-* [[ATF Requirements & Dependencies_j|Requirements & Dependencies]]
-* [[ATF Documentation_j|Documentation]]
-* [[ATF Programmer's Guide]]
-* [[ATF Code Samples_j|Code Samples]]
-* [[ATF Technology and Sample App Matrix_j|Technology and Samples Matrix]]
-* [[ATF Gallery_j|Gallery]]
-* [[Videos_j|Videos]]
+* [[ATF Getting Started_j|ご使用の前に]]
+* [[ATF Requirements & Dependencies_j|システム要件および依存コンポーネント]]
+* [[ATF Documentation_j|ドキュメント]]
+* [[ATF Programmer's Guide|ATF プログラマーズガイド (英語)]]
+* [[ATF Code Samples_j|コードサンプル]]
+* [[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]
+* [[ATF Gallery_j|ギャラリー]]
+* [[Videos_j|動画]]
 
 ----
 &copy; Copyright 2014, Sony Computer Entertainment America LLC
