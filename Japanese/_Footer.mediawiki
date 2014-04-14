@@ -1,21 +1,21 @@
-== Authoring Tools Framework (ATF)ƒI[ƒTƒŠƒ“ƒOƒc[ƒ‹ƒtƒŒ[ƒ€ƒ[ƒN ==
-=== à–¾ ===
+== Authoring Tools Framework (ATF) ã‚ªãƒ¼ã‚µãƒªãƒ³ã‚°ãƒ„ãƒ¼ãƒ«ãƒ•ãƒ¬ãƒ¼ãƒ ãƒ¯ãƒ¼ã‚¯ ==
+=== èª¬æ˜ ===
 
-* [[Home_j|ATF ƒz[ƒ€]]
-* [[ATF Features & Benefits_j|‹@”\‚Æ—˜“_]]
-* [[ATF Adoption_j|“±“üó‹µ]]
-* [[Roadmap_j|ƒ[ƒhƒ}ƒbƒv]]
+* [[Home_j|ATF ãƒ›ãƒ¼ãƒ ]]
+* [[ATF Features & Benefits_j|æ©Ÿèƒ½ã¨åˆ©ç‚¹]]
+* [[ATF Adoption_j|å°å…¥çŠ¶æ³]]
+* [[Roadmap_j|ãƒ­ãƒ¼ãƒ‰ãƒãƒƒãƒ—]]
 
-=== ƒŠƒtƒ@ƒŒƒ“ƒX ===
+=== ãƒªãƒ•ã‚¡ãƒ¬ãƒ³ã‚¹ ===
 
-* [[ATF Getting Started_j|‚²g—p‚Ì‘O‚É]]
-* [[ATF Requirements & Dependencies_j|ƒVƒXƒeƒ€—vŒ‚¨‚æ‚ÑˆË‘¶ƒRƒ“ƒ|[ƒlƒ“ƒg]]
-* [[ATF Documentation_j|ƒhƒLƒ…ƒƒ“ƒg]]
-* [[ATF Programmer's Guide|ATF ƒvƒƒOƒ‰ƒ}[ƒYƒKƒCƒh (‰pŒê)]]
-* [[ATF Code Samples_j|ƒR[ƒhƒTƒ“ƒvƒ‹]]
-* [[ATF Technology and Sample App Matrix_j|ƒeƒNƒmƒƒW[‚ÆƒTƒ“ƒvƒ‹‚Ìˆê——•\]]
-* [[ATF Gallery_j|ƒMƒƒƒ‰ƒŠ[]]
-* [[Videos_j|“®‰æ]]
+* [[ATF Getting Started_j|ã”ä½¿ç”¨ã®å‰ã«]]
+* [[ATF Requirements & Dependencies_j|ã‚·ã‚¹ãƒ†ãƒ è¦ä»¶ãŠã‚ˆã³ä¾å­˜ã‚³ãƒ³ãƒãƒ¼ãƒãƒ³ãƒˆ]]
+* [[ATF Documentation_j|ãƒ‰ã‚­ãƒ¥ãƒ¡ãƒ³ãƒˆ]]
+* [[ATF Programmer's Guide|ATF ãƒ—ãƒ­ã‚°ãƒ©ãƒãƒ¼ã‚ºã‚¬ã‚¤ãƒ‰ (è‹±èª)]]
+* [[ATF Code Samples_j|ã‚³ãƒ¼ãƒ‰ã‚µãƒ³ãƒ—ãƒ«]]
+* [[ATF Technology and Sample App Matrix_j|ãƒ†ã‚¯ãƒãƒ­ã‚¸ãƒ¼ã¨ã‚µãƒ³ãƒ—ãƒ«ã®ä¸€è¦§è¡¨]]
+* [[ATF Gallery_j|ã‚®ãƒ£ãƒ©ãƒªãƒ¼]]
+* [[Videos_j|å‹•ç”»]]
 
 ----
 &copy; Copyright 2014, Sony Computer Entertainment America LLC
