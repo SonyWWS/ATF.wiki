@@ -1,7 +1,101 @@
-﻿<a href="ATF Model Viewer Sample"><img src="images/view_in_en.gif"/></a>
+<a href="ATF Model Viewer Sample"><img src="images/view_in_en.gif"/></a>
 
 == 説明 ==
 
 ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用して読み込み、OpenGL&reg; を使用してレンダリングする方法を示します。
 
-このサンプルの内容は、[[Model Viewer Programming Discussion]] を参照してください。
+サンプルのプログラム方法に関する詳細は、[[Model Viewer Programming Discussion]] をご覧ください。
+
+== ModelViewer が示す ATF の機能 ==
+
+* アプリケーションをまとめる MEF (Managed Extensibility Framework) の使用。
+* <code>CommandService</code>、<code>SettingsService</code>、および <code>ControlHostService</code> を含むアプリケーションシェルフレームワークの使用。
+* <code>FileDialogService</code>、<code>RecentDocumentCommands</code>、および <code>StandardFileExitCommand</code> などのファイルを処理するコンポーネンツの使用。
+* リソースリゾルバーを使用した、モデルファイルの読み込み。
+* ドキュメントおよびクライアントを使用した、特定の種類のドキュメントの処理。
+* DOM ノードのさまざまな方法で処理する、適応機能および DOM アダプターの使用。
+* <code>DesignControl</code> キャンバスを使用した、グラフィックモデルの表示。
+* OpenGL&reg; を使用した ATGI ドキュメントおよび Collada ドキュメントのレンダリング。
+
+== ModelViewer の実行 ==
+
+サンプルを実行するには、<code>ATF\Samples\ModelViewer\bin\Release</code> にある <code>ModelViewer.exe</code> をダブルクリックします。
+
+空のキャンバスが開いたイアログが表示されます。 そのキャンバスにモデルファイルを開くことができます。
+
+[[images/ModelViewer.png]]
+
+=== メニューオプション ===
+
+* ファイル
+** 3D Modelを開く...: 3D モデルファイルを開きます。
+** 最近使用したファイル: 最近使用したファイルを開くサブメニュー。
+** 終了: ModelViewer の終了
+* 編集
+** キーボードショートカット: *キーボードショートカットをカスタマイズ* ウィンドウを使用して、キーボードショートカットを設定します。
+** 設定を読み込み/保存:  *Load and Save Settings* ウィンドウを使用して、現在の ModelViewer の設定を保存するか、またはファイルからアプリケーション設定を読み込みます。
+** 基本設定:  コマンドアイコンのサイズなど、アプリケーションの詳細を設定します。
+* 表示
+** Fit: モデルオブジェクトがウィンドウ内に表示されるようにします。 キーボードショートカットは  F キー。
+** Smooth: 完全にレンダリングされたモデルを表示します。
+** Wireframe: モデルのワイヤーフレームを表示します。
+** Outlined: ワイヤーフレームで完全にレンダリングされたモデルを表示します。
+** Textured: モデルのテクスチャの表示を切り替えます。 キーボードショートカットは  T キー。
+** Lighting: モデルの影の表示を切り替えます。 キーボードショートカットは  L キー。
+** BackFace: モデルの後面のレンダリングを切り替えます。 キーボードショートカットは  B キー。
+** CycleRenderModes: Smooth、Wireframe、Outlined の各モードを繰り返します。 キーボードショートカット: スペースキー。
+* ウィンドウ:
+** 左右に並べて表示: ウィンドウを左右に並べて表示します。
+** 上下に並べて表示: ウィンドウを上下に並べて表示します。
+** 重ねて表示: ウィンドウを左右に重ねて表示します。
+** ウィンドウの下のチェックボックス付きのメニューアイテムのリスト: クリックするとチェックマークが付き、そのウィンドウルが表示されます。
+** UI レイアウトをロック: UI をロックし、ウィンドウが移動できなくなります。
+* ヘルプ:
+** バージョン情報: ModelViewer の情報ダイアログを表示します。
+
+=== ツールバー ===
+
+ツールボタンは、メニューからも利用できる機能を起動します。
+
+* UI レイアウトをロック
+* Smooth shading: メニュー '''表示 > Smooth''' に相当します。
+* Wireframe rendering: メニュー '''表示 > Wireframe''' に相当します。
+* Smooth shading with wireframe outlining: メニュー '''表示 > Outlined''' に相当します。
+* Textured rendering: メニュー '''表示 > Textured''' に相当します。
+* Lighting: メニュー '''表示 > Lighting''' に相当します。
+* Render backFaces: メニュー '''表示 > BackFace''' に相当します。 このモードはワイヤーフレームモードの場合にのみ、使用可能です。
+
+== ModelViewer の使用法 ==
+
+ATGI (拡張子 <code>.atgi</code>) もしくは Collada (<code>.dae</code>) のモデルファイルを開くと、3D View ウィンドウタブ内でファイルが表示されます。 一度に表示されるモデルは 1 つです。
+
+ツールボタンもしくはメニューアイテムをクリックするか、キーボードを使用してレンダリングの方法を変更します。
+
+以下から 1 つのレンダリングのみを選択できます。
+
+* Smooth: 完全にレンダリングされたモデルを表示します。
+* Wireframe: モデルのワイヤーフレームを表示します。
+* Outlined: ワイヤーフレームで完全にレンダリングされたモデルを表示します。
+
+スペースキーを押すと、上記のモードを順に繰り返します。
+
+以下のレンダリングモードの切り替えが可能です。
+
+* Textured: キーボードショートカットは  T キー。
+* Lighting: キーボードショートカットは  L キー。
+* BackFace: キーボードショートカットは  B キー。
+
+マウスのホイールを回すと、オブジェクトをズームします。 メニューの '''表示 > Fit''' を選択するか　F キーを押すと、ズームが元に戻りウィンドウにモデルが表示されます。
+
+== ModelViewer のモジュール ==
+
+モジュールには次のような機能があります。
+
+* Program.cs: <code>Main()</code> 関数を含みます。 ATF コンポーネントおよび内部コンポーネントが使用した MEF <code>TypeCatalog</code> リストを作成します。
+* ModelDocument.cs: モデルファイルのドキュメント用の <code>ModelDocument</code> クラスを定義します。
+* ModelViewer.cs: <code>ModelDocument</code> のドキュメントクライアントである <code>ModelViewer</code> コンポーネントを指定します。 
+* RenderView.cs: モデルドキュメントから 3D シーンを表示するための <code>DesignControl</code> コントロールを登録する <code>RenderView</code> コンポーネント。 
+* RenderCommands.cs: <code>RenderCommands</code> コンポーネントは、レンダリングモードを変更する <code>RenderView</code> コンポーネント関連のユーザーコマンドを提供します。
+* RenderPrimitives.cs: OpenGL&reg; を使用してモデルをレンダリングする <code>RenderPrimitives</code> クラス DOM アダプター。
+* RenderTransform.cs: オブジェクトがモデル内の適切な位置に表示されるよう、レンダリングに適切な調整を適応する <code>RenderTransform</code> クラス DOM アダプター。
+
