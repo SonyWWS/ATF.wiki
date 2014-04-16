@@ -13,7 +13,7 @@ ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用�
 * <code>FileDialogService</code>、<code>RecentDocumentCommands</code>、および <code>StandardFileExitCommand</code> などのファイルを処理するコンポーネンツの使用。
 * リソースリゾルバーを使用した、モデルファイルの読み込み。
 * ドキュメントおよびクライアントを使用した、特定の種類のドキュメントの処理。
-* DOM ノードのさまざまな方法で処理する、適応機能および DOM アダプターの使用。
+* 適応機能および DOM アダプターを使用した、DOM ノードのさまざまな方法による処理。
 * <code>DesignControl</code> キャンバスを使用した、グラフィックモデルの表示。
 * OpenGL&reg; を使用した ATGI ドキュメントおよび Collada ドキュメントのレンダリング。
 
