@@ -1,14 +1,14 @@
 __TOC__
 
-''Open Sound Control'', ''OSC'', is an open, transport-independent, message-based protocol developed for communication among computers, sound synthesizers, and other multimedia devices, according to its specification. OSC allows for name/value pairs to be sent back and forth between different applications and/or devices. The underlying network protocol uses UDP packets.
+''Open Sound Control'', ''OSC'', is an open, transport-independent, message-based protocol developed for communication among computers, sound synthesizers, and other multimedia devices, according to its specification. OSC allows for name/value pairs to be sent back and forth between different applications and/or devices. In ATF, the underlying network protocol is UDP.
 
-Using a third party application called Lemur, available on the iPad&reg; and PC, game designers can construct their own user-interfaces and macros, which then allows the iPad&reg; to run commands or edit objects in an ATF application that incorporates ATF's OSC support.
+For iOS devices, we recommend using the Lemur application from Liine. For Android devices, we recommend TouchOSC from Hexler.net. In either case, game designers can construct their own user-interfaces (and even macros in Lemur), which then allows the tablet computer to run commands or edit objects in an ATF application that incorporates ATF's OSC support.
 
 The unit of transmission in OSC is the OSC Packet. Any application that sends OSC Packets is an ''OSC client''; any application that receives OSC Packets is an ''OSC server''. Some applications can be both, sending and receiving OSC packets. An ATF application can serve as either an OSC client or server, but generally operates as a server. That is, you can control the ATF application by sending it OSC messages, which include the capability of executing ATF commands. For details, see [[OSC Support#wiki-OscCommandReceiver_Component|OscCommandReceiver Component]].
 
 A message to an OSC server contains an address, a description of its arguments, and the arguments. Addresses look like URLs. The address for an OSC server is a string of slash "/" separated strings, such as "/resonators/3/frequency". The address's last part specifies a ''Method'', which causes the OSC server to do something. You can think of OSC as a mechanism for making Remote Procedure Calls to applications and devices.
 
-In the future, the name Open Sound Control may change to ''Open Systems Control'' to reflect the fact that the standard is device-agnostic. Although the OSC standard addresses shortcomings of MIDI and can replace it, there is nothing in OSC limiting it to musical devices. For this reason, ATF support class names simply use the prefix "OSC". This document also refers to OSC, rather than spelling out its full name.
+Although the OSC standard addresses shortcomings of MIDI and can replace it, there is nothing in OSC limiting it to musical devices. In the future, the name Open Sound Control may change to ''Open Systems Control'' to reflect the fact that the standard is general purpose. For this reason, ATF class names simply use the prefix "OSC". This document also refers to OSC, rather than spelling out its full name.
 
 Not all of the features of OSC 1.0 are supported in ATF. The '\' and '?' wildcard characters are not supported robustly in the OSC address; '\' only works at the end of an address, and '?' is not supported at all. Also, ATF does not support the extended features of OSC 1.1, such as using "//" as a wildcard for paths in the OSC Address.
 
