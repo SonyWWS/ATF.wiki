@@ -49,7 +49,7 @@ ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用�
 ** [上下に並べて表示]: ウィンドウを上下に並べて表示します。
 ** [重ねて表示]: ウィンドウを左右に重ねて表示します。
 ** [ウィンドウ] の下のチェックボックス付きのメニューアイテムのリスト: クリックするとチェックマークが付き、そのウィンドウが表示されます。
-** [UI レイアウトをロック]: UI をロックし、ウィンドウが移動できなくなります。
+** [UI　レイアウトをロック]: UI をロックし、ウィンドウが移動できなくなります。
 * [ヘルプ]:
 ** [バージョン情報]: ModelViewer の情報ダイアログを表示します。
 
@@ -57,8 +57,8 @@ ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用�
 
 ツールボタンは、メニューからも利用できる機能を起動します。
 
-* [UI レイアウトをロック]
-* [Smooth shading]: メニュー [表示] > [Smooth] に相当します。
+* [UI　レイアウトをロック]
+* [Smooth　shading]: メニュー [表示] > [Smooth] に相当します。
 * [Wireframe rendering]: メニュー [表示] > [Wireframe] に相当します。
 * [Smooth shading with wireframe outlining]: メニュー [表示] > [Outlined] に相当します。
 * [Textured rendering]: メニュー [表示] > [Textured] に相当します。
