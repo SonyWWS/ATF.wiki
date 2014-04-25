@@ -11,7 +11,7 @@
 | [[/images/NaughtyDog_charter-gompa-gate01.jpg|width=432px]] <br/>Charter レベルエディタ
 | Naughty Dog 社の Charter レベルエディタでは、ATF 1 が使用されています。
 |-
-| [[/images/NaughtyDog_surfer.png|width=432px]]  <br/>Surfer シェーダーエディター 
+| [[/images/NaughtyDog_Surfer.png|width=432px]]  <br/>Surfer シェーダーエディター 
 | Naughty Dog 社のシェーダーエディターでは ATF 2 が使用されています。
 |-
 | [[/images/Guerrilla_CoreTextEditor.PNG|width=432px]]  <br/>CoreText Editor 
