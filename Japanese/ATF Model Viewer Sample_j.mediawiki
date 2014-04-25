@@ -23,7 +23,7 @@ ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用�
 
 空のキャンバスが開いたイアログが表示されます。 そのキャンバスにモデルファイルを開くことができます。
 
-[[/images/ModelViewer.png]]
+[[/images/ModelViewer_j.png]]
 
 === メニューオプション ===
 
