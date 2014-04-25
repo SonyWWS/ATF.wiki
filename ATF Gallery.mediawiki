@@ -9,10 +9,10 @@ Also, see our [[ATF Adoption|list of adopters]].
 | [[images/NaughtyDog_charter-gompa-gate01.jpg|width=432px]] <br/>Charter level editor  
 | Naughty Dog's Charter level editor uses ATF 1. 
 |-
-| [[images/NaughtyDog_surfer.png|width=432px]] <br/>Surfer shader editor
+| [[images/NaughtyDog_Surfer.png|width=432px]] <br/>Surfer shader editor
 | Naughty Dog's shader editor uses ATF 2. 
 |-
-| [[images/Guerrilla_CoreTextEditor.png|width=432px]] <br/>CoreText Editor
+| [[images/Guerrilla_CoreTextEditor.PNG|width=432px]] <br/>CoreText Editor
 | CoreText Editor, developed by Guerrilla, is a cinematic sequence editor. It uses ATF 3. 
 |-
 | [[images/SantaMonicaStudios_CreatureEditor.jpg|width=432px]] <br/>Creature Editor
@@ -21,7 +21,7 @@ Also, see our [[ATF Adoption|list of adopters]].
 | [[images/LBP_PSP_2.png|width=432px]] <br/>LittleBigPlanet PSP&reg; Level Editor
 | LittleBigPlanet PSP&reg; Level Editor, developed by Cambridge Studio. Was written using ATF 2's Level Editor. 
 |-
-| [[images/Home_Repertoire_2.jpg|width=432px]] <br/>Repertoire
+| [[images/Home_Repertoire_2.JPG|width=432px]] <br/>Repertoire
 | Repertoire is an animation logic editor (somewhat like a state machine), developed by Ryan Wallace of the Home team. This tool was written using ATF 3. 
 |-
 | [[images/ATG_Sulpha.png|width=432px]] <br/>Sulpha
