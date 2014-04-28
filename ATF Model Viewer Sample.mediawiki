@@ -60,7 +60,7 @@ The tool buttons invoke functions also available from menu items:
 * Lock UI Windows
 * Smooth shading: Same as '''View > Smooth'''.
 * Wireframe rendering: Same as '''View > Wireframe'''.
-* Smooth shading with wireframe outlining: Same as '''View > Outlined'''.
+* Smooth shading with wireframe outline: Same as '''View > Outlined'''.
 * Textured rendering: Same as '''View > Textured'''.
 * Lighting: Same as '''View > Lighting'''.
 * Render backfaces: Same as '''View > Backface'''. This mode is only apparent in Wireframe mode.
