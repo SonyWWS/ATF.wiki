@@ -1,5 +1,16 @@
 ﻿<a href="Roadmap_j"><img src="images/view_in_jp.gif"/></a>
 
+'''ATF 3.8''' is scheduled to be released on Friday, July 25, 2014. These features and improvements are being made available on an ongoing basis to the master branch, but we reserve the right to significantly change the new code until we create the release tag.
+* Allow for creating GUIs with windows-like elements and windows docking, all in Direct2D.
+* Upgrade our Direct2D support by upgrading to SharpDX 2.5.
+* Skinning editor, for creating skins using a GUI tool rather than by hand-editing XML files.
+* Skinning improvements, to allow for more parts of ATF's GUI components to be skinnable, like the title bar.
+* Windows Presentation Foundation update, to bring our WPF support to be more on par with our WinForms support.
+* Review all comments on public and protected members.
+* History Lister feature, to allow the user to visualize the undo/redo stack and to quickly perform large numbers of undo/redo operations.
+* Fix culture-specific print formatting, especially of our math classes.
+* Allow custom images to be attached to the cursor during drag-drop.
+
 '''ATF 3.7''' was released on January 30, 2014. ([[Authoring Tools Framework 3.7 RELEASED|Release notes]].)
 * Many usability and stability enhancements to Circuit Editor, particularly with circuit groups.
 * Most user interface text is now available in Japanese, especially in the Circuit Editor.
