@@ -33,7 +33,7 @@ A dialog appears with an empty canvas. You can open a model file to view it in t
 ** Exit: Exit ModelViewer.
 * Edit
 ** Keyboard Shortcuts: Use the *Customize Keyboard Shortcuts* window to set up keyboard shortcuts.
-** Load or Save Settings: Use the *Load and Save Settings* window to save current ModelViewer application settings or load application settings from a file.
+** Load or Save Settings: Use the *Load or Save Settings* window to save current ModelViewer application settings or load application settings from a file.
 ** Preferences: Set application preferences, such as command icon size.
 * View
 ** Fit: Fit the model object in the window. Keyboard shortcut: F key.
@@ -57,7 +57,7 @@ A dialog appears with an empty canvas. You can open a model file to view it in t
 
 The tool buttons invoke functions also available from menu items:
 
-* Lock UI Windows
+* Lock UI Layout
 * Smooth shading: Same as '''View > Smooth'''.
 * Wireframe rendering: Same as '''View > Wireframe'''.
 * Smooth shading with wireframe outline: Same as '''View > Outlined'''.
