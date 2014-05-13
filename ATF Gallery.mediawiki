@@ -1,6 +1,6 @@
 <a href="ATF Gallery_j"><img src="images/view_in_jp.gif"/></a>
 
-Also, see our [[ATF Adoption|list of adopters]].
+To see the full size image, right click on an image and choose "Open image in new tab" (in Chrome) or "View image" (in Firefox). Also, see our [[ATF Adoption|list of adopters]].
 
 {|
 ! style="text-align:left;"| Image 
