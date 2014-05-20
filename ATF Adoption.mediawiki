@@ -52,8 +52,8 @@ These teams, and possibly others not listed, are currently using or have used AT
 | StateMachine, SLED 
 |-
 | [[images/RedStarIcon.jpg]] 
-| SD Prod Dev Studio 1 (MLB) 
-| SLED 
+| San Diego Studio (MLB) 
+| SLED, Metrics 
 |-
 | 
 | Slant Six Games 
