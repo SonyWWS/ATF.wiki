@@ -1,4 +1,4 @@
-<a href="ATF Documentation"><img src="/images/view_in_en.gif"/></a>
+<a href="ATF Documentation"><img src="images/view_in_en.gif"/></a>
 
 [[/images/NoteIcon.bmp]] '''最新情報''': 
 ATF API リファレンスは CHM ファイルで、クラスおよびインターフェースを含む、ATF API を解説しています。
