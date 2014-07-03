@@ -156,6 +156,10 @@ These teams, and possibly others not listed, are currently using or have used AT
 | 
 |-
 | [[images/RedStarIcon.jpg]]
+| Infinity Ward
+|
+|-
+| [[images/RedStarIcon.jpg]]
 | Riot Games
 | Game-item editor
 |-
