@@ -1,7 +1,7 @@
 The Authoring Tools Framework (ATF) 3.8 Release has many improvements and bug fixes, reflecting six months of work and client contributions. There are several major feature additions and some breaking changes. Please see below for details.
 
 === Top New Features ===
-* Released as [[https://github.com/SonyWWS/ATF|open source on GitHub]] on March 10, 2014, under the Apache 2.0 license.
+* Released as [[https://github.com/SonyWWS/ATF open source on GitHub]] on March 10, 2014, under the Apache 2.0 license.
 * Integrated a huge amount of Windows Presentation Foundation (WPF) support from a client.
 * Added a Skin Editor that allows you to edit the current skin and create new skin files. Try it out in the Timeline Editor sample app, by using the View -> Edit Skin command.
 * Added a History Lister feature to visually display and manipulate the undo/redo stack. Try it out in the Circuit Editor sample app, by using the Window -> History command.
@@ -52,7 +52,7 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * PerforceService.RequestProcessed mistakenly had a setter and it has been removed. It has always been impossible for the caller to know if all Perforce requests have been processed since that knowledge has always been internal to PerforceService. 
 * The following breaking changes have been made to Sce.Atf.Controls.PropertyEditing.LongEnumEditor: 
 ** By default, the user can no longer enter arbitrary text into the combo box. This behavior is probably what is most expected. To allow for arbitrary user input, set TextEditEnabled to true. 
-** Initialize(string[[]) is now an explicit interface implementation, as it always should have been. Please use DefineEnum(string[]]) instead. 
+** <nowiki>Initialize(string[[])</nowiki> is now an explicit interface implementation, as it always should have been. Please use DefineEnum(string[]]) instead. 
 ** DropDownHeight has been removed. Please use MaxDropDownItems instead to specify the maximum height of the list of dropped down items. 
 ** DefineEnum(string[[] names, int[]] values) has been removed because the ‘values’ parameter was always ignored. 
 ** The public static event EnumSelectionChanging has been removed because the client that requested it never used it and because the listener would only know the selected item, but not the LongEnumEditor object that was being edited, so we think this event is not generally useful enough. 
