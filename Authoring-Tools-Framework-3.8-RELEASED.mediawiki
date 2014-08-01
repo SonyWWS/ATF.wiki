@@ -1,7 +1,7 @@
 The Authoring Tools Framework (ATF) 3.8 Release has many improvements and bug fixes, reflecting six months of work and client contributions. There are several major feature additions and some breaking changes. Please see below for details.
 
 === Top New Features ===
-* Released as [[https://github.com/SonyWWS/ATF open source on GitHub]] on March 10, 2014, under the Apache 2.0 license.
+* Released as [https://github.com/SonyWWS/ATF open source on GitHub] on March 10, 2014, under the Apache 2.0 license.
 * Integrated a huge amount of Windows Presentation Foundation (WPF) support from a client.
 * Added a Skin Editor that allows you to edit the current skin and create new skin files. Try it out in the Timeline Editor sample app, by using the View -> Edit Skin command.
 * Added a History Lister feature to visually display and manipulate the undo/redo stack. Try it out in the Circuit Editor sample app, by using the Window -> History command.
