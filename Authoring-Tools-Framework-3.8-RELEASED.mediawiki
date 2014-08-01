@@ -227,7 +227,7 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * DefaultTabCommands: added a customization point so that clients can specify which docked Controls should have these commands ("Copy Full Path" and "Open Containing Folder") available on the tabs.
 * In EnumerableUtil's IndexOf extension, use default equality comparer instead of throwing ArgumentNullException.
 * Marked DevilImageLoader as obsolete and removed its usage from ImageLoaderRegistry because of memory corruption problems. We have other image loaders that handle all of the common image file formats. Made DdsCompressor use DdsImageLoader instead of DevilImageLoader.
-* https://github.com/SonyWWS/ATF/issues/9
+* [https://github.com/SonyWWS/ATF/issues/9]
 * Collada schema file: removed the !DOCTYPE element because it was causing a seemingly harmless (but annoying) XML exception in XmlSchemaTypeLoader.Load(string) related to "DTD processing" in the .NET XmlSchemaSet. I couldn't find a better fix. This was one of the more minor issues reported in https://github.com/SonyWWS/ATF/issues/9 .
 * Updated the CodeEditor sample to make it use the UnhandledExceptionService component.
 * Sce.Atf.Adaptation.Adapter: fixed a problem with GetDecorators() where the same object could be returned twice, if the Adaptee could be adapted to the same object as the Adapter. Added a unit test to demonstrate the problem and prove that the fix works. Corrected some comments relating to IDecoratable. Thanks to Dan Radford for reporting the problem and providing the fix. http://tracker.ship.scea.com/jira/browse/WWSATF-1483
