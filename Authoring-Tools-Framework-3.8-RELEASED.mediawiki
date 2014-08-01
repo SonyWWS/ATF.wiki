@@ -1,0 +1,516 @@
+The Authoring Tools Framework (ATF) 3.8 Release has many improvements and bug fixes, reflecting six months of work and client contributions. There are several major feature additions and some breaking changes. Please see below for details.
+
+=== Top New Features ===
+* Released as [[https://github.com/SonyWWS/ATF|open source on GitHub]] on March 10, 2014, under the Apache 2.0 license.
+* Integrated a huge amount of Windows Presentation Foundation (WPF) support from a client.
+* Added a Skin Editor that allows you to edit the current skin and create new skin files. Try it out in the Timeline Editor sample app, by using the View -> Edit Skin command.
+* Added a History Lister feature to visually display and manipulate the undo/redo stack. Try it out in the Circuit Editor sample app, by using the Window -> History command.
+* The Circuit Editor now supports circuit template references to external files. See the context menu commands on the Template Lister.
+* Improvements to property editing and the DomPropertyEditor sample app.
+ 
+=== Compatibility with Windows 8 and 8.1 ===
+All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The only real issue that we are aware of is that the Direct2D performance has more variation when compared to Windows 7, and is generally worse, with Windows 8.1 performing better than 8 overall. We expect the performance to improve over time as newer drivers are released. Additionally, with ATF 3.8, we’ve started seeing an intermittent failure of the automated functional tests where an automation service exception occurs and causes the test run to hang. This only applies to Windows 8/8.1, and all sample apps can be run manually with no issues.
+
+=== Breaking Changes ===
+* The following methods, properties, and types have been marked as obsolete in past releases of ATF and have been removed since ATF 3.7 was released internally to Sony Computer Entertainment, but before being released on GitHub. So this list of removed obsolete items does not affect any client on GitHub. (This list excludes items in the internal Legacy directory.)
+** Sce.Atf.Selection &ndash; Removed Toggle(IEnumerable<T> items). Use ToggleRange instead.
+** Sce.Atf.VectorMath.Matrix3F &ndash; Removed the property M, as it was useless and simply returned 'this'.
+** Sce.Atf.VectorMath.Matrix4F
+*** Removed GetTranslation(). Please use the Translation property instead.
+*** Removed the property M, as it was useless and simply returned 'this'.
+** Sce.Atf.Applications.CommandInfo &ndash; Removed the property Shortcut. Use the property Shortcuts instead.
+** Sce.Atf.Applications.ScriptingService &ndash; Removed SetObject() and RemoveObject(). Use SetVariable() and RemoveVariable() instead.
+** Sce.Atf.Controls.Adaptable.Graphs.Annotation &ndash; Removed Synchronize(). This method was empty and did nothing.
+** Sce.Atf.Controls.Adaptable.Graphs.Element &ndash; Removed Synchronize(). This method was empty and did nothing.
+** Sce.Atf.Controls.Adaptable.Graphs.GroupPin &ndash; Removed Synchronize(). This method was empty and did nothing.
+** Sce.Atf.Applications.AutoDocumentService &ndash; Removed the constructor that took a Form. Use IMainWindow instead.
+** Sce.Atf.Applications.MainFormTitleService &ndash; Removed this class. Use MainWindowTitleService, which works against IMainWindow.
+** Sce.Atf.Applications.ShoutOutputService &ndash; Moved this sample code to the ModelViewer sample app.
+** Sce.Atf.Applications.PaletteService &ndash; Removed the constructor that takes a Form. Use IMainWindow instead.
+** Sce.Atf.Applications.SettingsService &ndash; Removed the constructor that takes a Form. Use IMainWindow instead.
+** Sce.Atf.Applications.StandardFileExitCommand &ndash; Removed the constructor that takes a Form. Use IMainWindow instead.
+** Sce.Atf.Applications.UnhandledExceptionService &ndash; Removed the constructor that takes a Form. Use IMainWindow instead.
+** Sce.Atf.Applications.SourceControlCommands &ndash; Removed the property CheckoutOnEdit. Use CheckoutOnEditBehavior instead.
+** Sce.Atf.ChartUtil &ndash; Removed one of the DrawHorizontalScale() overloaded methods and one of the DrawVerticalScale() overloaded methods. Use a different overload and pass in 0.0f for the 'minimumGraphStep'.
+** Sce.Atf.Controls.Adaptable.Graphs.D2dSubCircuitRenderer &ndash; Removed FloatingPinNodeHeight and FloatingPinNodeWidth. Use CircuitGroupPinInfo.FloatingPinBoxHeight and CircuitGroupPinInfo.FloatingPinBoxWidth instead.
+** Sce.Atf.CustomFileDialog
+*** Removed InitialDirectory. This property had no effect. Please see ForcedInitialDirectory to make the dialog box open at a particular directory.
+*** Removed UserControl. This property was no longer supported.
+** Sce.Atf.Controls.FloatInputControl &ndash; Removed TickFrequency. This property had no effect.
+** Sce.Atf.Controls.IntInputControl &ndash; Removed TickFrequency. This property had no effect.
+** Sce.Atf.Controls.Timelines.Direct2D.D2dTimelineControl &ndash; Removed GetBoundingRect() that has the 'events' parameter. This parameter has always been ignored; please use the GetBoundingRect() version with no parameters.
+** Sce.Atf.Perforce.PerforceService &ndash; Removed the ShowErrors property. This property had no effect. Please see Sce.Atf.Outputs, OutputService, and ErrorDialogService for displaying errors and warnings.
+ 
+* Most math classes, like Vec3F, have had their ToString() methods improved to work with European languages and to have more consistent behavior. The main problem was that in languages that use a ‘,’ as a decimal point, then a ‘;’ should be used to separate numbers in a list. Previously, a ‘,’ was hard-coded to separate numbers in a list regardless of the current culture setting. Addresses https://github.com/SonyWWS/ATF/issues/5 .
+** Added StringUtil.GetNumberListSeparator(IFormatProvider).
+** FloatArrayConverter: now uses the appropriate number separator (e.g., ',' or ';') depending on the current culture.
+*** Past behavior: ToString() is not valid for European cultures for either persistence or GUI. In English, it’s valid for persistence and GUI. ToString(null, null) is same as ToString(). ToString(“G”, englishCulture) is valid for GUIs in English. Parentheses are added. Float is converted to double prior to printing. ToString(“G”, euroCulture) is not valid for GUIs anywhere.  Parentheses are added. Float is converted to double prior to printing. ToString(“R”, CultureInfo.InvariantCulture) is valid for persistence everywhere.  Parentheses are added. Float is converted to double prior to printing. 
+*** Current behavior: ToString() is valid for GUI in all cultures. In English, it’s valid for persistence and GUI.  ToString(null, null) is the same as ToString(). ToString(“G”, englishCulture) is valid for GUIs in English. ToString(“G”, euroCulture) is valid for GUIs in Europe. ToString(“R”, CultureInfo.InvariantCulture) is valid for persistence everywhere.
+ 
+* Sce.Atf.Controls.Adaptable.Graphs.D2dGraphRenderer had a misspelled property. MaxiumEdgeThickness has been renamed to MaximumEdgeThickness.
+* Removed Sce.Atf.Dom.Template's abstract Model property, and made the Target property abstract. Clients with derived classes can rename their 'Model' property to 'Target' to fix the compile error. The reason for this breaking change is because the Target and Model properties were the same thing, and so made the class unnecessarily complicated.
+* PerforceService.RequestProcessed mistakenly had a setter and it has been removed. It has always been impossible for the caller to know if all Perforce requests have been processed since that knowledge has always been internal to PerforceService. 
+* The following breaking changes have been made to Sce.Atf.Controls.PropertyEditing.LongEnumEditor: 
+** By default, the user can no longer enter arbitrary text into the combo box. This behavior is probably what is most expected. To allow for arbitrary user input, set TextEditEnabled to true. 
+** Initialize(string[[]) is now an explicit interface implementation, as it always should have been. Please use DefineEnum(string[]]) instead. 
+** DropDownHeight has been removed. Please use MaxDropDownItems instead to specify the maximum height of the list of dropped down items. 
+** DefineEnum(string[[] names, int[]] values) has been removed because the ‘values’ parameter was always ignored. 
+** The public static event EnumSelectionChanging has been removed because the client that requested it never used it and because the listener would only know the selected item, but not the LongEnumEditor object that was being edited, so we think this event is not generally useful enough. 
+* IFileDialogService calls now return a Sce.Atf.Applications.FileDialogResult instead of System.Windows.Forms.DialogResult, to remove the dependency on WinForms.
+
+ 
+=== Detailed List of Changes by Category ===
+ 
+'''Open Source/Documentation'''
+* Moved all ATF wiki documentation from SHIP to GitHub.
+* Added Apache v2.0 license in License.txt and updated the copyright notices in the source code and test scripts.
+* Removed code marked obsolete. See Breaking Changes for details.
+* Changed the license and confidentiality text on our PDF documentation (and the source Word docs) to match our open source license. Updated the copyright text.
+* Added GitHub's required README.md. *.md stands for Markdown wiki format, but it's still just a text file. It is based on our ReadMe.txt file but reflects the differences in the public repository structure.
+* Put in an easy way to disable ATF usage logging for the public GitHub repository. We can use the PUBLIC pre-processing directive for these kinds of differences now.
+* Removed ATF''Programmer_Guide''_exported_from_wiki.pdf because 1) it's available publicly on GitHub, 2) it has formatting errors, 3) and it's really large. Gary approved.
+* Removed links to SHIP from documentation.
+* Removed the old Samples/LevelEditor directory and the ReadMe.txt file that it contained, that told people where to find LevelEditor. This just causes confusion to potential new clients.
+* Updated the 'Supported Tools' section of ATF-GettingStarted.doc to say that .NET Framework 4 and C# 4 are required and VS2013 is supported.
+* Improved comments and added missing comments for publicly visible types and members.
+* Added ATF_API-Reference.chm file created by Sandcastle. Also added a project to build the chm for the ATF API.
+ 
+'''Changes Imported from GitHub'''
+* Removed redundant null check in Pair.cs. (lioncash)
+* Fixed ToString() formatting for BezierCurve and Seg2F. (lioncash)
+* Fixed an exception message within a DomNodePropertyMatch constructor. (lioncash)
+
+'''Circuits'''
+* Fixed a bug with the Bounds property of circuit elements which caused the StandardLayoutCommands to not be able to align on the right or bottom sides correctly. (http://tracker.ship.scea.com/jira/browse/WWSATF-1462)
+* Fixed a crash when adding wires in CreateTestCircuitProgrammatically() by ensuring group's pins are visible after the addition (by default they were hidden).
+* Make CircuitValidator no longer require the adapted DomNode also support ReferenceValidator (CTE does not need ReferenceValidator because its wires are set up very differently and specially handled.)
+* Added comments to the Circuit Editor's Editor class.
+* Circuit templates: Fixed the bug that the original template UUID was not recovered if you demoted a template reference instance to a copy instance, then promoted to a reference instance again, which would fail to pop up the replacing or adding template dialog .
+* Initial implementation of supporting circuit template folders that can reside in other documents:
+** Added CategoryUniqueIdValidator to support local-unique ids, necessary since the template tree hierarchy now has mixed internal and external (imported from other document) nodes, where the node IDs in external documents may collide with the IDs of internal nodes
+** DomNode: added SetTag()/GetTag() to tag nodes at runtime; need to investigate the dynamic (mutable) DOM attribute approach for the same purpose
+** All reference instances to templates are resolved by document-agnostic GUIDs, and currently GUID-based resolving is done only in the circuit-customized reader and writer
+* If a template folder is External it now displays a special icon to indicate the external nature.
+* Template library external folder: some UI nuance handling for template lister to disallow moving around any item inside an external template folder; disallow cross-document moving ; disallow prompting items to an external folder directly, instead they are added to root folder if the selected folder is an external folder.
+* Hovering over the external template folder shows the template file path.
+* Added support to load/display/save files that have missing external templates; these missing templates are displayed with special style.
+* Added resource package_error.png,  to be used for a circuit element rendering that references a missing external template.
+* Added a “Rescan Template Documents” context-menu command in the Templates Lister to reload all referenced template documents in the Template Lister.
+* Fixed a problem with output group pin initial index value setting in UpdateGroupPins. It was mistakenly using m_inputs.Count, it now correctly uses m_outputs.Count.
+* Circuit element: Added InputPin(index) and OutputPin(index) helper methods.
+* Circuit templates are now only editable in the document that owns the template.
+* Fixed a problem where it wasn't possible to connect a referenced group pin to any other pins from the UI.
+* Fixed a typo: GroupingCommands.DefaultPinOderStyle property was renamed to DefaultPinOrderStyle.
+* ViewingContext.ConstrainBounds() fixed a crash when there are no layout constraints. (Creature Editor graph view does not have the usual grid adaptor.)
+* CircuitEditingContext added 3 virtual protected methods: OnObjectInserted(), OnObjectRemoved(), OnObjectChanged(), so derived class can raise ItemInserted, ItemRemoved, ItemChanged events respectively. 
+* CircuitEditor: fixed a crash when creating a connection from an internal template sub-node to an external node (http://tracker.ship.scea.com/jira/browse/WWSATF-1496)
+* FSM Editor and StateChart editors: fixed a problem where a temporary wire was not visible, to indicate making a connection between elements. http://tracker.ship.scea.com/jira/browse/WWSATF-1499
+* Circuit external templates: prune old templates at the end of "Rescan Template Documents" processing (WWSATF-1495)
+* Circuit Editor: added back now obsolete "typeRef" attribute (now replaced by "guidRef") for template type reference in schema file so we can read older circuit documents that have templates; added conversion code so the older version of circuit document will be saved in the new format(http://tracker.ship.scea.com/jira/browse/WWSATF-1494)
+* Fixed Circuit Editor’s alignment commands to work correctly with groups and elements. Fixed the three implementations of ILayoutContext that were ignoring the BoundsSpecified flags. (http://tracker.ship.scea.com/jira/browse/WWSATF-1462)
+* Circuit groups: fixed a bug where the circuit group would get a little bit taller each time it was resized to be wider. (http://tracker.ship.scea.com/jira/browse/WWSATF-1504)
+* Fixed a problem with node placement offset, by moving code that computes the y-range of floating pins from D2dSubgraphAdapter.GetBounds(items)to ViewingContext.GetBounds(). The former method is for selected items so it is not appropriate to always including  y-range of all floating pins ; the latter is for all items, so it is appropriate to include when the the view is associated with a group editor (http://tracker.ship.scea.com/jira/browse/WWSATF-1493)
+* Circuit groups: fixed a bug where the circuit group would get a little bit taller each time it was resized to be wider. (http://tracker.ship.scea.com/jira/browse/WWSATF-1504)
+* Circuit editor: fixed the cursor icon that displays when trying to create wires between elements in a group, in the expanded view. (http://tracker.ship.scea.com/jira/browse/WWSATF-1498)
+* Fixed dangling wires crash caused by deleting nodes of an externally referenced template(http://tracker.ship.scea.com/jira/browse/WWSATF-1513)
+* GroupInstance and ModuleInstance: Added Input|OutputPin(index) overrides to handle missing types. 
+ 
+'''Direct2D'''
+* Added D2DFactory.MeasureText to measure the width of a string drawn in a specified font.
+* Cleaned up and added functionality to D2dGraphics.
+* Adding support to render to a WIC renderTarget.
+* Adding support for D2dGeometry and D2dGeometrySink.
+* Add hit-testing methods for D2dGeometry.
+* D2DFactory: Allow for the creation of a TextLayout using a transformation matrix.
+* Added the D2dGeometry Bounds property.
+* Fixed memory leak in D2dTextLayout and D2dTextFormat.
+* In D2dTextFormat, use the correct FontHeight calculation.
+* Improve handling of label and tip management to deal with long marker labels.
+* D2dCircuitRenderer: 
+** Added properties for customizing element drawing: RoundedBorder, TitleBackgroundFilled, PinDrawStyle.
+** Added protected virtual methods for custom element drawing: GetElementTitle and GetElementDisplayName. 
+** Fixed a crash when the brush associated with an element type is not a D2dLinearGradientBrush.
+** Added the optional document registry parameter in its constructor, used to clear the element type cache when a document is removed.
+** GetElementSizeInfo: Added optional title parameter to include customized title text size for element size computation
+** ElementTypeInfo: Added Title field so if cached title is different the cached data will be invalidated to trigger the element size recalculation. Caching the title value is necessary because Creature Editor may have different titles for the same type of elements
+** Modified the height calculation for expanded group rendering.
+* Updated MousePick in DraggingContext getter of D2dGraphEdgeEditAdapter because derived classes may need to access the mouse hit record.
+* D2dGraphEdgeEditAdapter: Added OverRouteCursor, FromPlaceCursor, ToPlaceCursor, and InadmissibleCursor for customizing edge editing cursors
+* D2dGraphAdapter: Fixed a problem with the GetBounds() method that was causing the reported width and height to be scaled incorrectly. http://tracker.ship.scea.com/jira/browse/WWSATF-1462
+ 
+'''Property Editing'''
+* Added a new custom button called OverlayButton.
+* PropertyGridView shows the reset button for the currently selected property.
+* PropertyGrid now has a Reset All button.
+* Refactored and added more functionality to PropertyEditingCommands. The context menu now has the following items:
+** Copy Property
+** Paste Property
+** Reset Property
+** Copy All
+** Paste All
+** Reset All
+** ViewInTextEditor
+* Fixed a one pixel off drawing error PropertyGridView.
+* Removed OnPaint and OnBackColorChanged methods in PropertyEditingControl
+* PropertyEditingControl: fixed a problem reported by a client (but that I couldn't reproduce) where if you clicked the drop-down button on a property (to show the custom editor) twice, then the second time the editor wouldn't show. The fix is safe, because in my tests m_dropDownForm.Visible was already false and the fix is to set it to false. http://tracker.ship.scea.com/jira/browse/WWSATF-1486
+* PropertyGridView now handles arrow and tab keys.
+* Enter key moves focus to the next input box for the following UITypeEditors:
+** NumericTupleEditor
+** NumericMatrixEditor
+** ArrayEditor
+* EmbeddedCollectionEditor: 
+** Fixed a bug where if an item were added and then removed within the same transaction, the two events would not cancel each other.
+** If the ObservableContext did not raise an ItemInserted or ItemRemoved event in response to the user pressing the '+' or '-' buttons, then previously, the items could not be inserted or removed; but now, the list of items will always be updated.
+* LongEnumEditor: Completely rewritten. Can now display images. The reset button will restore the property to its original value. The following breaking changes have been made:
+** By default, the user can no longer enter arbitrary text into the combo box. This behavior is probably what is most expected. To allow for arbitrary user input, set TextEditEnabled to true.
+** Initialize(string[[]) is now an explicit interface implementation, as it always should have been. Please use DefineEnum(string[]]) instead.
+** DropDownHeight has been removed. Please use MaxDropDownItems instead to specify the maximum height of the list of dropped down items.
+** This overload has been removed: public void DefineEnum(string[[] names, int[]] values) because the ‘values’ parameter was always ignored.
+** The public static event EnumSelectionChanging has been removed because the client that requested it never used it and because the listener would only know the selected item, but not the LongEnumEditor object that was being edited, so we think this event is not generally useful enough.
+* NumericTextBox: On mouse click, selects the content of the input box in the property editor.
+* DomPropertyEditor sample: Added a new "Level" property to the Orc and demonstrate displaying the enum value as an int or a string.
+ 
+'''Skinning'''
+* Bug fix: Toolbar button highlight and toggle status was broken when applying non-default skin.
+* Fixed a few issues with CustomColorTable and specify more overrides in sample skin.
+* Updated Dark.skn  for more uniform skinning.
+* Support skinning on all UITypeEditors.
+* Disabled SetFont in PropertyView  as it caused SkinService to throw an exception due to cloning a disposed font.
+* Added FormNcRenderer to render the non-client area (title bar, form border, caption buttons, form icon, and title text).
+* Added skinning support for the title bar, and added title bar skin to Dark.skn and Light.skn.
+* Created SkinEditor and added support for the editor UI, saving and loading skins, property descriptors for skin style objects.
+* Fixed a crash when the skin file setting is not set (http://tracker.ship.scea.com/jira/browse/WWSATF-1482)
+* Added ActiveSkinFile property to SkinningService. If this property is not null, launching the Skin Editor will auto-load this skin for editing.
+* Removed the empty Classic.skn skin file.
+* Fixed skinning issues with ColorPicker: initial colors were not set properly, and some radio button text was cropped.
+* Changed the Brush used for drawing Text property of the TreeControl from  SystemBrushes.WindowText to  ItemRenderer.TextBrush so skins can be applied to it.
+* SkinService: Disabled the Load and Revert commands when the skin editor is running, so that the skin editor is always editing the active skin and to avoid a more complicated user interface. Did a little bit of refactoring. The static internal 'Instance' property wasn't needed any more, so it was removed.
+ 
+'''Source Control'''
+* PerforceService.GetInfo() - if 'fstat' p4 command fails, do not attempt to print an error message if none have been provided. (Fix for http://tracker.ship.scea.com/jira/browse/WWSSTATEMACHINE-742: Exception after reverting a file)
+* Updated the Perforce .NET libraries to address the Heartbleed bug. http://www.perforce.com/blog/140422/heartbleed-vulnerability-update-patched-perforce-clients-now-available
+* PerforceService: addressed multi-thread access issues and did a lot of clean-up. http://tracker.ship.scea.com/jira/browse/WWSATF-1468. Specifically:
+** ConnectionManager: put in guards on the P4API.NET objects since they can only be accessed by one thread at a time.
+'''* FileInfo: got rid of this "register request" idea because it added a lot of overhead in terms of code (requiring the PerforceRequestQueue class). The benefit that this feature provided was to always return "status unknown" if there was a pending Perforce server request for this file. I *think''' it's OK to simply use the last known status in this situation.
+** PerforceRequest: removed unused properties on this internal class.
+** PerforceRequestQueue: removed this internal class entirely. It didn't seem to add necessary functionality.
+** Rewrote the background thread to use an event triggering system rather than a 2-second polling system. The logic became simpler and I think the UI will be more responsive this way and the performance might be a bit better, too.
+** Put in locks on the shared objects that are accessed by both the GUI thread and the worker thread.
+** When there are multiple Perforce requests pending on the worker thread, they are now batched up, and then the Perforce server is queried for all of the related files at once. Previously, each pending request generated a separate query to the Perforce server. Querying the status of hundreds or thousands of files should be much more efficient now.
+* PerforceService ConnectionManager now handles exceptions in ValidateConnection().
+* Added Atf.Subversion project, which implements ISourceControlService using Subversion.
+* Removed the old P4.Net \ThirdParty libraries. These have been replaced by P4API.Net since ATF 3.7.
+
+'''WPF Enhancements'''
+* Documented below, in Appendix A: ATF 3.8 Release Notes WPF Supplement.
+
+'''Other'''
+* ConsoleTextBox (used in the IronPython window, for example) can now process text containing multiple commands. (Fix for http://tracker.ship.scea.com/jira/browse/WWSATF-1466)
+* Added an ATF logo and icon that we got from a graphic artist. The logo is now used in the Help -> About screen. The icon is used to represent the sample applications in the title bar and in the Windows taskbar.
+* Added EnumerableUtil.ForEachWhileTrue to enumerate over a collection while a specified condition is true.
+* Cartesian2dCanvas.cs: placed common code for drawing ticks into a private method.
+* MathUtil: Fixed NullReferenceException in Clamp<T> method when value parameter is null.
+* Added HistoryLister, a visual list of the undo/redo stack. The user can click on the list to undo or redo a large number of commands. The maximum number of commands visible is a user-editable property. The default is 150, and the minimum is 10. Added this to several sample applications.
+* ATF ThreadSafeProgressDialog - Handle the rare case of the parent dialog being disposed before the thread's Run() method finishes, by adding a check for m_parent.Owner == null in the "finally" block of the Run() method.
+* Provided a Shell type drag drop interface to a drag drop action. Calling the right methods on a form makes it show the icons from the shell (so the images when you drag a file over explorer for example), but also allows you to attach your own image to a drag drop action when initiating a drag drop. (From Tom Van Dijck, and used by Metrics.)
+* DefaultTabCommands: fixed a problem where sub-document windows (like circuit group windows) could cause a crash, because the control's description was an illegal path name (e.g., "Untitled:Group").
+* Most math classes, like Vec3F, have had their ToString() methods improved to work with European languages and to have more consistent behavior. The main problem was that in languages that use a ‘,’ as a decimal point, then a ‘;’ should be used to separate numbers in a list. Previously, a ‘,’ was hard-coded to separate numbers in a list regardless of the current culture setting. Addresses https://github.com/SonyWWS/ATF/issues/5 . See Breaking Changes for more information about the behavior.
+* Updated to SharpDX 2.5.0 Stable release.
+* Reworded the recent HistoryLister's user preference text.
+* Added ColorUtil.Lerp(), EnumerableUtil.IndexOf(), and a new AttributeUtils class to Atf.Core.
+* Minor breaking change: Sce.Atf.Controls.Adaptable.Graphs.D2dGraphRenderer had a misspelled property. MaxiumEdgeThickness has been renamed to MaximumEdgeThickness.
+* CustomColorTable: fixed four typos that were causing the wrong settable properties to be used in the non-settable properties.
+* Removed Sce.Atf.Dom.Template's abstract Model property, and made the Target property abstract. Clients with derived classes can rename their 'Model' property to 'Target' to fix the compile error. The reason for this breaking change is because the Target and Model properties were the same thing, and so made the class unnecessarily complicated.
+* Made some LINQ-related performance optimizations.
+* Due to a recent change in PropertyEditingControl, the DrawingEditableValue getter is obsolete. It was always returning false. It is now marked as obsolete.
+* Added KeyPressEventArgs and PreviewKeyDownEventArgs for Atf.Gui.Input.
+* DefaultTabCommands: added a customization point so that clients can specify which docked Controls should have these commands ("Copy Full Path" and "Open Containing Folder") available on the tabs.
+* In EnumerableUtil's IndexOf extension, use default equality comparer instead of throwing ArgumentNullException.
+* Marked DevilImageLoader as obsolete and removed its usage from ImageLoaderRegistry because of memory corruption problems. We have other image loaders that handle all of the common image file formats. Made DdsCompressor use DdsImageLoader instead of DevilImageLoader.
+* https://github.com/SonyWWS/ATF/issues/9
+* Collada schema file: removed the !DOCTYPE element because it was causing a seemingly harmless (but annoying) XML exception in XmlSchemaTypeLoader.Load(string) related to "DTD processing" in the .NET XmlSchemaSet. I couldn't find a better fix. This was one of the more minor issues reported in https://github.com/SonyWWS/ATF/issues/9 .
+* Updated the CodeEditor sample to make it use the UnhandledExceptionService component.
+* Sce.Atf.Adaptation.Adapter: fixed a problem with GetDecorators() where the same object could be returned twice, if the Adaptee could be adapted to the same object as the Adapter. Added a unit test to demonstrate the problem and prove that the fix works. Corrected some comments relating to IDecoratable. Thanks to Dan Radford for reporting the problem and providing the fix. http://tracker.ship.scea.com/jira/browse/WWSATF-1483
+* DomNode: Made the Copy() method also copy the ChildInfo. Previously, the ChildInfo (which describes how the parent DomNode considers this current DomNode) would be null until the parent is set. This is OK for all nodes except the root DomNode, which requires a ChildInfo in order to be persisted. So now, root DomNodes can be persisted even if they are copies. Thanks to Paul Skibitzke for discovering this bug and suggesting a solution.
+* ListViewAdapter: Fixed an exception "An item with the same key has already been added" if the same DomNode insertion was observed multiple times. This case was rare but possible.
+* ColorPicker: made the error messages localizable.
+* Added AutoScaleMode to ColorPicker so it scales with Font size.
+* Updated namespace Sce.Atf.DragDrop to Sce.Atf to prevent conflicts with System.Windows namespace.
+* Added TransactionReporter, a DomNodeAdapter that reports the final "cleaned-up" DOM changes that happen during a transaction, without duplicate attribute changes, for example.
+* Added Sce.Atf.AssemblyBannerAttribute to allow specification of a banner image for an assembly.
+* Added Atf.Gui.CustomizeAttribute (and derived Sce.Atf.Controls.PropertyEditing.PropertyView.CustomizeAttribute from it).
+* Cloned Scea.Editors.Commands classes to Atf.Gui.Commands. Cloned classes are not related to their Scea counterparts.
+* Added bool property DocumentClientInfo.AllowStandardFileCommands, providing the option to prevent any registered IDocumentClient from having standard file commands automatically added for its document type.
+* Added RecentDocumentCommands.MaxPathLength.get, to enable paths displayed in the root file menu to be truncated.
+* Fixed bug in WeifenLuo.WinFormsUI.Docking library, where dock panels with no icon specified, and were setting 'ShowIcon' to false, were displaying a Windows placeholder icon, when any dock panel was auto-hidden.
+* Fixed exception in AutoHideStripBase when GetTabStripRectangle is called for a pane whose dock state is Unknown.
+* Added DefaultExtension property to DocumentClientInfo. If the editor supports multiple extensions, setting the default extension will stop ATF from prompting the user to choose the extension, when creating a new file.
+* DomNode: added a Copy(DomNode) method as a convenience.
+* DomNode: made a subtle change that allows callers of GetLocalAttribute() to know whether an attribute is at its default value or was set to a value that happens to equal its default value. This change allows client code, such as in Santa Monica Studio's Creature Editor, from ATF 3.5 and earlier to use GetLocalAttribute() as they expected. See also http://tracker.ship.scea.com/jira/browse/WWSATF-1357
+* Moved GetPhysicalMemoryMB() from AtfUsageLogger.cs to Kernel32.cs and changed its access level from private to public.
+* WinFormsUtil: added UpdateBounds(), which will update a Rectangle given BoundsSpecified flags.
+* Statechart Editor: fixed a long-standing problem with the location of child states that are pasted into their parent states. (http://tracker.ship.scea.com/jira/browse/WWSATF-1503)
+* Initialize main form title with product name for sample apps (CircuitEditor, FsmEditor & StatechartEditor) to avoid blank title bar when no document is opened at app launch. (http://tracker.ship.scea.com/jira/browse/WWSATF-1508)
+* UsingDirect2D sample app: Minor change to the info on the title bar, to make the text more readable. (Added a couple spaces and some periods.)
+* Improved exception handling in legacy FileExplorer sample.
+
+
+ 
+=== Appendix A: ATF 3.8 Release Notes WPF Supplement ===
+This section describes the changes made as part of the integration of ATG's WPF implementation into ATF 3.8. It is broken down by assembly. The changes to assemblies other than Atf.Gui.Wpf are non-breaking. (Breaking changes to those assemblies are described in the main ATF 3.8 release notes.) For Atf.Gui.Wpf, many of the modifications and deletions may be breaking changes for existing WPF applications, so please review them carefully. If this release has broken your code, please get in touch with Julianne Harrington (julianne_harrington@playstation.sony.com) and she can help get you running again.
+
+'''Atf.Core'''
+Added the following new classes:
+* ArgParser: This replaces the one in Scea.Utilities, which has been marked Obsolete.
+* IObservableCollection: Interface shorthand for observable collections. Combines IList, INotifyPropertyChanged, and INotifyCollectionChanged without adding any additional methods.
+* PropertyChangedEventArgsCollection: Special collection for PropertyChangedEventArgs: ensures no matching args sets are added
+* Adaptation\BindingAdapterObject: CustomTypeDescriptor object that adapts an IAdaptable object and provides a customized set of property descriptors for binding
+* Dom\ObservableDomNodeAdapter: DomNodeAdapter that provides property change notifications
+* Dom\ObservableDomNodeListAdapter: DomNodeListAdapter that provides property change notifications
+* Dom\ObservableDomPropertyAttribute: Attribute used on properties of DomNodeAdapters derived from ObservableDomNodeAdapter. When placed on a property, the ObservableDomNodeAdapter will raise NotifyPropertyChanged events for this property when the corresponding attribute changes.
+
+'''Atf.Gui'''
+Added the following new classes:
+* AssemblyBannerAttribute: Attribute to allow specification of a banner image for an assembly
+* EnumUtil: Static utility methods for working with enums
+* ObservableUtil: Utilities to use strongly typed property changed notifications for INotifyPropertyChanged
+* Applications\DirectoryWatcherService: Service to watch for changes to directories
+* Applications\ICommandService: Interface for service that presents commands in menu and toolbar controls. Now works with WPF and WinForms apps.
+* Applications\IDirectoryWatcherService: Interface for a service that watches for changes to files within a directory
+* Applications\IHelpContext: Interface for data objects that provide context sensitive help via schema annotations
+* Applications\ILastHitAware: Interface to keep track of the last item hit
+* Applications\IMessageBoxService: Interface for displaying a message box without depending on the (WinForms/WPF) implementation details.
+* Applications\Listers\FilteredTreeView: Wrapper for an ITreeView which provides filtering
+* Applications\Listers\IndependentFilteredTreeView: Filtered tree view with an independent ISelectionContext from the wrapped TreeView
+* Applications\MenuInfo: Container for menu information including Tag, Text and Description.
+* Applications\SettingsServiceBase: Service that manages user editable settings (preferences) and app settings persistence
+* Applications\VersionControl\SourceControlCommandsBase: Component that implements source control commands
+* Collections\AdaptableObservableCollection: Wraps an IObservableCollection of one type to implement IObservableCollection of another type
+* Collections\AdaptingCollection: Base class for collections that can sort or filter their contents, including FilteringCollection and OrderingCollection.
+* Collections\CollectionChangedListener: Listens for specific property changes for all items within a collection
+* Collections\LinkedListExtensions: Extension methods for LinkedList to find next and previous elements with a given value
+* Collections\ObservableCollectionAdapter: Base class for AdaptableObservableCollection
+* Collections\PriorityQueue: Queue of items sorted by priority
+* Collections\ReferenceCollectionAdapter: Collection to adapt an observable collection of references to an observable collection of their reference targets
+* Collections\SortedObservableCollection: Utility class for a sorted observable collection
+* Dom\BindingAdapter: DomNodeAdapter which adds support for data binding to adapters obtained through the IAdaptable interface.
+* Dom\DomNodeHelpAdapter: Adapts a DomNode to IHelpContext using schema annotation help keys
+* Dom\DomNodeTypeExtensions: Extension methods for working with DomNodeType
+* Dom\ListContext: Context for editing lists. Adds IInstancingContext, ILastHitAware, IObservableContext, and INotifyPropertyChanged to EditingContext
+* Dom\ObservableCustomTypeDescriptorNodeAdapter: Node adapter to get PropertyDescriptors from NodeType and other metadata
+* Models\AdapterViewModel: View model class that can adapt an adaptee and provide a bindable As property
+* Models\CheckedTreeNode: View model for a tree node with a tri-state check box
+Added StandardCommandGroup.WindowLayoutItems.
+Added CommandInfo.ImageKey to allow specifying the icon as an object rather than a string, for use by WPF applications. Added overloads of ICommandService.RegisterCommand that take an imageKey object instead of an imageName string.
+Added DocumentClientInfo.NewIconKey and OpenIconKey to allow specifying the icon as an object rather than a string, for use by WPF applications.
+
+'''Atf.Gui.WinForms'''
+Moved the following to the Atf.Gui assembly, but kept the same namespace:
+* Applications\FileWatcherService
+* Applications\IFileDialogService
+* Applications\StandardFileCommands
+Moved HelpAboutCommand to the Atf.Gui assembly. Made the ShowHelpAbout method abstract, and provided a default implementation in Sce.Atf.WinForms.Applications.HelpAboutCommand, in the Atf.Gui.WinForms assembly. This makes the HelpAboutCommand base class platform agnostic.
+
+'''Atf.Gui.Wpf'''
+Added:
+* ColorUtil: Utility functions for working with colors
+* DataContextSpy: Class used to enable ElementName and DataContext bindings on non-logical tree XAML items
+* DebugUtils: Handy classes for debugging xaml bindings during execution
+* FindFileResolver: Resolver that attempts to repair broken file system URIs with user assistance
+* IMenu: Interface for CommandService menu items.
+* IToolBar: Interface for CommandService toolbar items.
+* ResourceUtil: Provides support for using WinForms-based resources like icons and cursors in a WPF app.
+* Applications\AppearanceService: Component that manages skinning
+* Applications\AutoDocumentService: Service that auto-loads a document at application startup
+* Applications\CommandInfos: Extension methods for using Sce.Atf.Applications.CommandInfo with WPF applications
+* Applications\FileDialogService: WPF implementation of Sce.Atf.Applications.IFileDialogService
+* Applications\FIleSystemDataProvider: A DataSourceProvider which exposes a collection of ObservableFileInfo objects, representing the files in a particular directory. Changes made to the files in that directory are reflected at runtime. 
+* Applications\IProtocol: Interface for providing information about a protocol and interacting with targets connected via that protocol
+* Applications\ITarget: Interface for getting target information such as name, protocol, and connection status
+* Applications\ITargetDiscovery: Interface for discovery of targets by protocol
+* Applications\ITargetService: Interface for target management
+* Applications\ITransportLayer: Interface for transport layer communication
+* Applications\Listers\ITemplatingContext: Interface for a prototyping context, which can present a tree view of its contents and create IDataObjects from them
+* Applications\MessageBoxService: Shows a Sce.Atf.Wpf.WpfMessageBox, converting Sce.Atf.Applications.* types for buttons, images, and return types to the System.Windows.* types required by Sce.Atf.Wpf.WpfMessageBox.
+* Applications\SettingsService: WPF implementation of ISettingsService to handle persistence of preferences and settings.
+* Applications\StandardEditCommands: Created from Atf.Gui.WinForms.StandardEditCommands, but without using WinForms DataObject.
+* Applications\SwitchToService: Service to handle control+tabbing between content
+* Applications\SynchronizeInvoke: Wrapper class that implements ISynchronizeInvoke for WPF applications
+* Applications\TargetService: Implementation of ITargetService for target management
+* Applications\TcpIpProtocol: Implementation of IProtocol for TCP\IP target management
+* Applications\TcpIpTarget: Implementation of ITarget for a TCP\IP target
+* Applications\TcpIpTransport\*: Handles the actual communication to a TCP\IP target
+* Applications\VersionControl\CheckInDialog: UI for checking files in to source control
+* Applications\VersionControl\ReconcileDialog: UI for reconciling offline work
+* Applications\WebServices\FeedbackForm: Form for submitting bug reports
+* Applications\WebService\ProjectMappingAttribute: This attribute can be placed on an assembly (usually in the AssemblyInfo file) to indicate the identifier that is used for mapping to a SourceForge project for version checking and bug submission. (If this attribute is not present, the AssemblyTitle attribute is used instead.)
+* Applications\WebServices\UserFeedbackService: Service that provides a UI for displaying and submitting a feedback\bug report form
+* Applications\WebServices\VersionCheck: Utility to check to see if there is an update on SourceForge
+* Applications\WebService\VersionUpdateService: Service that updates the application to the latest version on SHIP
+* Behaviors\ActivateContextBehavior: Behavior to catch mouse down events and set ATF context registry active context to the current data context of the element
+* Behaviors\ButtonPopupBehavior: Displays the associated context menu on a button click.
+* Behaviors\ContextSensitiveToolbar: Toolbar behavior to display context sensitive information based on the current selection
+* Behaviors\DataPiping: Dependency property management for DataPipes
+* Behaviors\DialogButtonWorkaround: Attached property replacement for the standard Button.IsDefault to work around a bug in WPF detailed here: http:\\www.thomasclaudiushuber.com\blog\2008\05\02\lostfocus-textbox-vs-buttons-isdefault-property\
+* Behaviors\EventToCommand: Invokes a command when a UI event trigger is activated.
+* Behaviors\InstancingDropTargetBehavior: Drag and drop target that creates a new instance of the object on drop
+* Behaviors\ItemsControlInsertionAdornerBehavior: Abstract base class for drawing insertion adorners on items controls, such as an insertion line for list controls or highlighting the drop target item on tree controls.
+* Behaviors\ItemsControlSelectFirstBehavior: Automatically selects the first item in a list-based control (such as a ComboBox) when its ItemsSource changes.
+* Behaviors\LastHitAwareBehavior: Behavior that keeps track of the last item that was clicked on or dragged over.
+* Behaviors\ListBoxScrollToEndBehavior: Behavior to autoscroll newly added list items into view
+* Behaviors\PasswordBoxBehavior: Behavior to handle the PasswordChanged event on a PasswordBox.
+* Behaviors\RoutedTemplateSelector: A DataTemplateSelector which raises the bubbling TemplateRequested routed event on the templated element when a DataTemplate must be chosen.
+* Behaviors\SelectorSelectionBehavior: Behavior to set the command that is executed when a selection changes.
+* Behaviors\TextBoxNumericBehavior: Define behaviors for numeric entry in a TextBox, including minimum and maximum value and whether to allow integer or decimal numbers.
+* Behaviors\TextBoxSelectAllBehavior: Behavior to select all text in a textbox when it receives focus
+* Behaviors\ThemeStyleBehavior: Attached Property which allows a style which uses BasedOn="" to be re-based when the application theme is dynamically changed.  Normally if the BasedOn property of a style is set, once the app is loaded, changing the target style will have no effect: the derived style will remain based to the original style.
+* Collections\PriorityQuadTree: Collection of QuadNodes sorted by priority
+* Controls\Adaptable\IViewAwareContext: Interface for contexts which are aware of the view bound to them
+* Controls\BalancedWrapPanel: Positions child elements sequentially from left to right or top to bottom. When elements extend beyond the panel edge, elements are positioned in the next row or column.
+* Controls\ClippingBorder: A border that clips its contents (from Microsoft)
+* Controls\ConfirmationDialog: Displays a message with Yes\No\Cancel buttons.
+* Controls\DirectoryPicker: A directory selection control for use in property editing.
+* Controls\DomRecorderView: A user control that displays the DOM events recorded by Sce.Atf.Wpf.Dom.DomRecorder.
+* Controls\EditTextBox: Text box that updates the data binding when the user hits return.
+* Controls\FilePicker: A file selection control for use in property editing.
+* Controls\FindFileDialog: Used with FindFileDialogViewModel and FindFileResolver to attempt to find missing files with user assistance.
+* Controls\FindTargetsDialog: Scans for and displays a list of available targets.
+* Controls\Icon: Icon class with options for image source, selected\deselected images, and shadows.
+* Controls\WindowLayoutManageDialog: Dialog to manage window layouts
+* Controls\PropertyEditing\StandardValuesConverter: A type converter which provides a set of standard values when queried.  This can be used on a PropertyDescriptor to force property editors to see a set of standard values. e.g. a string based property can be made to act like an Enum property.
+* Controls\PropertyEditing\ValueEditors\FilePathValueEditor: Custom property editor for editing file paths
+* Controls\PropertyEditing\ValueEditors\FolderPathValueEditor: Data bound property editor that uses a template to edit a folder path
+* Controls\PropertyEditing\ValueEditors\IStringValueFilter: Interface for filtering a string value
+* Controls\PropertyEditing\ValueEditors\RangeSliderValueEditor: Slider property editor with a range of allowable values
+* Controls\PropertyEditing\ValueEditors\StandardValuesEditor: Property editor for an enumerable list of values
+* Controls\RangeBaseEx: Represents an element that has a value in a specific range. Adds extended information such as a default value, whether the value is logarithmic, and whether the value is currently being edited.
+* Controls\RangeSlider: A slider control that allows selection of a range.
+* Controls\RangeSliderBase: Base class for the RangeSlider that allows the range functionality to be turned on or off.
+* Controls\SettingDialog: Dialog for viewing and editing user preferences.
+* Controls\SettingsLoadSaveDialog: Dialog for importing and exporting user settings
+* Controls\SizeBasedTemplateSelector: Selects a template from a list based on the display size
+* Controls\SnappingBitmap: Bitmap that snaps to its parent
+* Controls\SplitButton: A button which has drop down content
+* Controls\StylableListView: A workaround for the issues with styling a standard WPF ListView described here: http:\\social.msdn.microsoft.com\Forums\en\wpf\thread\9cff5483-9608-4f33-98f3-a186de4fa306
+* Controls\SwitchToDialog: Dialog used by SwitchToService to display available controls and allow Ctrl+Tabbing among them
+* Controls\TargetDialog: Dialog for management of ITargets
+* Controls\TcpIpTargetEditDialog: Dialog for editing details of a TCP\IP target
+* Controls\TileView: Class representing a tiled layout view
+* Controls\ToolBarItemTemplateSelector: Helper class to select a template for ToolBarItems
+* Controls\TreeViewWithSelection: Tree view that adds the capabilities of ISelectionContext
+* Controls\ValueChangedEventManager: A more robust event manager for PropertyDescriptor value changed events
+* Controls\VirtualizingWrapPanel: Arranges and virtualizes content on a panel with wrapping
+* Controls\WindowLayoutNewDialog: Dialog for editing the name of a new window layout
+* Docking\ContentSettings: Contains properties related to dock settings for a given control
+* Docking\DockContent: Class representing content to be docked in the docking framework
+* Docking\DockedWindow: This class represents a window while it is docked into the hierarchy. It provides the title bar, close and collapse icons, and can be resized within the hierarchy.
+* Docking\DockIcon: Class for the docking indicators that are displayed when the user is dragging a control to be docked
+* Docking\DocklingsWindow: Transparent window that displays the DockIcons
+* Docking\DockPanel: Root class that provides docking\undocking\collapsing windows and other things
+* Docking\FloatingWindow: Window that contains undocked content
+* Docking\GridLayout: Layout that lays its children horizontally or vertically separated with separators. Each child is a DockedWindow, or another GridLayout.
+* Docking\IDockable:  Interface used by every class that can accept and preview dock\drops
+* Docking\IDockContent: IDockable content interface, every content that can be docked must implement this.
+* Docking\IDockLayout: Interface implemented by every docking control host
+* Docking\ResizablePopup: Resizable Popup that can be resized to one side depending on which side it is docked to
+* Docking\SideBarButton: Button that works with the SidePopup
+* Docking\SidePopup: Collapsible panel on the side of the docking window
+* Docking\TabLayout: Docking container that represents its children as tabs
+* Docking\Win32Calls: Utility class that wraps some Win32 interop
+* DOM\DataContextAdapter: Utility class used to adapt FrameworkElement DataContext using ATF IAdaptable pattern
+* DOM\DomRecorder:  DOM recorder that records DOM events on the active context and displays them in a list.
+* DOM\HelpAnnotations: Class for working with objects that provide context sensitive help via schema annotations
+* Extensions\DispatcherExtensions: Provides a set of commonly used Dispatcher extension methods such as InvokeIfRequired
+* Extensions\MiscExtensions: A set of miscellaneous extensions mostly related to showing dialogs.
+* Extensions\TreeViewExtensions: Extensions for working with TreeViews, such as GetAllTreeViewItems
+* Extensions\VIsualTreeExtensions: Extensions for working with a VisualTree
+* Interop\KeysInterop: Static utility methods for converting among WinForms, WPF, and ATF key types
+* Markup\CommandServiceExtension: XAML markup extension for working with CommandService
+* Markup\EnumValuesExtension: XAML markup extension for working with enum values
+* Markup\GenericExtension: XAML markup extension for working with generic types
+* Markup\ResourceKeyBinding: XAML markup extension to provide data binding for a resource key
+* Markup\TypeConverterExtension: XAML markup extension that converts between type names and Types for source and target types
+* Models\AdaptableViewModelCollection: This class wraps an IObservableCollection of one type to implement IObservableCollection of another type. This class differs from AdaptableObservableCollection in that it always creates a complete new set of adapters for the underlying collection using the IAdapterCreator passed in to the constructor. This feature is useful for WPF MVVM situations where a collection must be adapted to a new collection of unique view models rather than shared view models.
+* Models\ConfirmationDialogViewModel:  Interaction logic for ConfirmationDialog. Adds a "No" button to the CommonDialog's standard Yes\Ok and Cancel buttons.
+* Models\FindFileDialogViewModel: Interaction logic for the FindFileDialog that resolves missing files.
+* Models\FindTargetsViewModel: Interaction logic for the Find Targets dialog
+* Models\SettingsDialogViewModel: Interaction logic for the Settings dialog that displays and edits user preferences
+* Models\SettingsLoadSaveViewModel: Interaction logic for the dialog that imports and exports user settings
+* Models\ShowDialogEventArgs: Event args to allow decoupling of view models from dialogs. Rather than directly launching a dialog, a view model can provide an event subscribed to by the view using these event args.
+* Models\TargetViewModel: Interaction logic for a Target
+* Models\TargetDialogViewModel: Interaction logic for the target management dialog
+* Models\TcpIpTargetEditDialogViewModel: Interaction logic for the dialog for editing details of a TCP\IP target
+* Models\WindowLayoutNewViewModel: Interaction logic for new window layout naming dialog
+* Models\ManageWindowLayoutsDialogViewModel: Interaction logic for the dialog that manages window layouts
+* Resources\DockIcons.xaml: Icons used by the docking framework
+* Resources\dialog_error, dialog_information, dialog_question, dialog_warning: Icons for use with message boxes
+* Skins\ReferencedAssemblySkin: Information about a skin including a URI so it can be referenced from another assembly
+* Skins\Skin: Abstract base class to assist with loading skin resources
+* Themes: Added new styles for ClippingBorder, CommonDialog, DockPanel, DockedWindow, FilePicker, DirectoryPicker, FloatingWindow, RangeSlider, SideBarButton, SidePopup, SplitButton, TabLayout, and TileView.
+* Value Converters\AdaptingValueConverter: Converter for converting back and forth between two IAdaptable types
+* Value Converters\SimpleAdaptingValueConverter: Converter to convert one-way to an IAdaptable type
+* Value Converters\AdaptingCollectionValueConverter: Converter to convert an IObservableCollection of one type to an IObservableCollection of another type using Iadaptable
+* Value Converters\BoolVisibilityConverter: Value converter that sets an item's visibility based on its boolean value
+* Value Converters\DomDataTemplateSelector: DataTemplateSelector for DomNodes which checks the type metadata for a data template tag
+* Value Converters\InterfaceTemplateSelector: DataTemplateSelector that selects a template based on an interface instead of a concrete type.
+* Value Converters\NullVisibilityConverter: Value converter that sets the item's visibility to Collapsed if the item is null
+* Value Converters\TypeConverter: Converter to convert a type to another type
+
+Deleted:
+* CollectionUtil (replaced by VisualTreeExtensions)
+* DispatcherUtil (replaced by DispatcherExtensions)
+* TreeViewUtil (replaced by VisualTreeExtensions)
+* VisualTreeUtil (replaced by VisualTreeExtensions)
+* Interop\CommandServiceAdapter (not needed, unified ICommandService across platforms)
+* Models\MenuItem (replaced by CommandItem)
+* Models\MenuItemBase (not needed, CommandItem replaces MenuItem)
+* Models\MenuUtil (replaced by MainMenuViewModel)
+* Models\ToolBarTrayBinder (removed due to incompatible IMenu type)
+
+Moved to Atf.Gui:
+* ObservableUtil
+* Applications\ICommandService
+* Applications\IHelpContext
+* Applications\MenuInfo
+* Models\AdapterViewModel
+
+Modified:
+* Applications\CommandService: Now implements the common Sce.Atf.Applications.ICommandService.
+* Applications\ControlHostService: Now takes a Sce.Atf.Applications.IMainWindow instead of Sce.Atf.Wpf.Interop.MainWindowAdapter.
+* Applications\EditLabelCommand: CanDoCommand and DoCommand now expect Sce.Atf.Wpf.Applications.EditLabelCommand.Commands instead of ICommandItem.
+* Applications\HelpCommands: CanDoCommand and DoCommand now expect Sce.Atf.Wpf.Applications.HelpCommands.Commands instead of ICommandItem. ContextMenuHelpTag is also still acceptable.
+* Applications\ICommandItem: Removed InputGestures and MenuPath, added Shortcuts and Index.
+* Applications\IThumbnailResolver: Now takes a ThumbnailParameters instead of a Uri.
+* Applications\ThumbnailService: ResolveThumbnail and ResolveThumbnailBlocking now take a ThumbnailParameters instead of a Uri.
+* Behaviors\ AtfTreeViewBehavior: relocated property bindings, from xaml style definitions to code, to prevent binding from being attempted before data context has been hooked up.
+* Behaviors\GridViewColumnHeaderBehavior: Fixed typo SetIsDClickable to SetIsClickable.
+* Behaviors\ItemsControlDropTargetBehavior: OnDragOver, if the dragged item can't be inserted, clear out the drag icon effect(so that the 'not permitted' icon is shown)
+* Controls\FormattingTextBox: Value property is now type string instead of object.
+* Controls\MainWindow.xaml: No longer implements IPartImportsSatisfiedNotification.
+* Controls\PropertyEditing\IPropertyFactory: CreateProperty now takes an ITransactionContext instead of a FrameworkElement.
+* Controls\PropertyEditing\PropertyGrid: added properties for customizing a PropertyGrid's ListBoxItemsPanel template, and its ListBoxItemContainer style.
+* Controls\PropertyEditing\PropertyNode
+** Removed the ctor with many parameters. Set these via the properties instead.
+** Removed the Owner property.
+* Controls\PropertyEditing\TransactionPropertyNode: Removed the ctor with many parameters.
+* Controls\PropertyEditing\ValueEditors\ValueEditor: Added a DependencyObject parameter to GetTemplate and GetStyle. This also affects MultiLineTextEditor and SliderEditor.
+* Models\DialogViewModelBase: Changed CanOk to CanExecuteOk.
+* Models\MainMenuViewModel
+** Removed ctor that takes ICommandService.
+** The Menus property is now of type IEnumerable<IMenuModel> instead of ObservableCollection<IMenu>.
+* Models\ToolBarViewModel
+** Removed ctor that takes ICommandService.
+** The ToolBars property is now of type IToolBar[] instead of ObservableCollection<IMenu>.
+* Models\TreeViewModel
+** Converted m_itemToNodeMap from a Dictionary to a Multimap, as it is in Atf.Gui.WinForms.TreeViewAdapter. TreeViewModel.GetNode() retains its signature, however it calls new method IEnumerable<Node> GetNodes(object), and returns first or default.
+** Tree nodes given 'hover text' property, for specifying the string displayed when mouse is hovered over the node in the tree presentation.
+** Made Node.ItemInfo public, and added OnNodeInfoUpdated(Node), called after every call to IItemInfo.GetInfo().  Allows client code to further modify Node.ItemInfo, before the node itself handles the changes.
+* Sce.Atf.Wpf.WpfImageResourceAttribute has been marked obsolete. Please use Sce.Atf.ImageResourceAttribute instead.
+* Sce.Atf.Wpf.WpfResourceUtil has been marked obsolete. Please use Sce.Atf.Wpf.ResourceUtil instead.
+* Enabled ItemInfo.FontStyle to affect the default WPF TreeViewItem label font.
+* Added unit tests for TreeViewModel, and fixed errors revealed by the tests.
+
+'''Samples'''
+Updated WinGui samples: 
+* Improved separation of WinForms from WPF. 
+* Enhanced WpfApp to use some of the new WPF functionality. Added some sample data and a viewing pane that tracks the active document’s current selection.
