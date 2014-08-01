@@ -1,6 +1,6 @@
 ﻿<a href="Roadmap_j"><img src="images/view_in_jp.gif"/></a>
 
-'''ATF 3.8''' is scheduled to be released on Friday, July 25, 2014. These features and improvements are being made available on an ongoing basis to the master branch, but we reserve the right to significantly change the new code until we create the release tag.
+'''ATF 3.8''' is scheduled to be released on Thursday, July 31, 2014. These features and improvements are being made available on an ongoing basis to the master branch, but we reserve the right to significantly change the new code until we create the release tag.
 * Allow for creating GUIs with windows-like elements and windows docking, all in Direct2D.
 * Upgrade our Direct2D support by upgrading to SharpDX 2.5.
 * Skinning editor, for creating skins using a GUI tool rather than by hand-editing XML files.
