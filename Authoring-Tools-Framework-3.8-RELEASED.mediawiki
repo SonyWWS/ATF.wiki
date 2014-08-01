@@ -52,9 +52,9 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * PerforceService.RequestProcessed mistakenly had a setter and it has been removed. It has always been impossible for the caller to know if all Perforce requests have been processed since that knowledge has always been internal to PerforceService. 
 * The following breaking changes have been made to Sce.Atf.Controls.PropertyEditing.LongEnumEditor: 
 ** By default, the user can no longer enter arbitrary text into the combo box. This behavior is probably what is most expected. To allow for arbitrary user input, set TextEditEnabled to true. 
-** <nowiki>Initialize(string[[])</nowiki> is now an explicit interface implementation, as it always should have been. Please use DefineEnum(string[]]) instead. 
+** Initialize(string[]) is now an explicit interface implementation, as it always should have been. Please use DefineEnum(string[]) instead. 
 ** DropDownHeight has been removed. Please use MaxDropDownItems instead to specify the maximum height of the list of dropped down items. 
-** DefineEnum(string[[] names, int[]] values) has been removed because the ‘values’ parameter was always ignored. 
+** DefineEnum(string[] names, int[] values) has been removed because the ‘values’ parameter was always ignored. 
 ** The public static event EnumSelectionChanging has been removed because the client that requested it never used it and because the listener would only know the selected item, but not the LongEnumEditor object that was being edited, so we think this event is not generally useful enough. 
 * IFileDialogService calls now return a Sce.Atf.Applications.FileDialogResult instead of System.Windows.Forms.DialogResult, to remove the dependency on WinForms.
 
@@ -163,9 +163,9 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 ** If the ObservableContext did not raise an ItemInserted or ItemRemoved event in response to the user pressing the '+' or '-' buttons, then previously, the items could not be inserted or removed; but now, the list of items will always be updated.
 * LongEnumEditor: Completely rewritten. Can now display images. The reset button will restore the property to its original value. The following breaking changes have been made:
 ** By default, the user can no longer enter arbitrary text into the combo box. This behavior is probably what is most expected. To allow for arbitrary user input, set TextEditEnabled to true.
-** Initialize(string[[]) is now an explicit interface implementation, as it always should have been. Please use DefineEnum(string[]]) instead.
+** Initialize(string[]) is now an explicit interface implementation, as it always should have been. Please use DefineEnum(string[]) instead.
 ** DropDownHeight has been removed. Please use MaxDropDownItems instead to specify the maximum height of the list of dropped down items.
-** This overload has been removed: public void DefineEnum(string[[] names, int[]] values) because the ‘values’ parameter was always ignored.
+** This overload has been removed: public void DefineEnum(string[] names, int[] values) because the ‘values’ parameter was always ignored.
 ** The public static event EnumSelectionChanging has been removed because the client that requested it never used it and because the listener would only know the selected item, but not the LongEnumEditor object that was being edited, so we think this event is not generally useful enough.
 * NumericTextBox: On mouse click, selects the content of the input box in the property editor.
 * DomPropertyEditor sample: Added a new "Level" property to the Orc and demonstrate displaying the enum value as an int or a string.
@@ -191,7 +191,7 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * Updated the Perforce .NET libraries to address the Heartbleed bug. http://www.perforce.com/blog/140422/heartbleed-vulnerability-update-patched-perforce-clients-now-available
 * PerforceService: addressed multi-thread access issues and did a lot of clean-up. http://tracker.ship.scea.com/jira/browse/WWSATF-1468. Specifically:
 ** ConnectionManager: put in guards on the P4API.NET objects since they can only be accessed by one thread at a time.
-'''* FileInfo: got rid of this "register request" idea because it added a lot of overhead in terms of code (requiring the PerforceRequestQueue class). The benefit that this feature provided was to always return "status unknown" if there was a pending Perforce server request for this file. I *think''' it's OK to simply use the last known status in this situation.
+** FileInfo: got rid of this "register request" idea because it added a lot of overhead in terms of code (requiring the PerforceRequestQueue class). The benefit that this feature provided was to always return "status unknown" if there was a pending Perforce server request for this file. I '''think''' it's OK to simply use the last known status in this situation.
 ** PerforceRequest: removed unused properties on this internal class.
 ** PerforceRequestQueue: removed this internal class entirely. It didn't seem to add necessary functionality.
 ** Rewrote the background thread to use an event triggering system rather than a 2-second polling system. The logic became simpler and I think the UI will be more responsive this way and the performance might be a bit better, too.
@@ -511,6 +511,7 @@ Modified:
 * Added unit tests for TreeViewModel, and fixed errors revealed by the tests.
 
 '''Samples'''
+
 Updated WinGui samples: 
 * Improved separation of WinForms from WPF. 
 * Enhanced WpfApp to use some of the new WPF functionality. Added some sample data and a viewing pane that tracks the active document’s current selection.
