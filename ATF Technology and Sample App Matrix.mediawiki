@@ -257,6 +257,22 @@
 |  
 | 
 |-
+| Skin Editing
+| 
+|  
+|  
+|  
+|  
+|  
+| [[images/GreenCheckmarkIcon.jpg]] 
+|
+|  
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+|  
+|  
+| 
+|-
 | Search & Replace 
 | 
 |  

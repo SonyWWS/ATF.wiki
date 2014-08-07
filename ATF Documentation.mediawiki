@@ -1,7 +1,7 @@
 <a href="ATF Documentation_j"><img src="images/view_in_jp.gif"/></a>
 
 [[images/NoteIcon.bmp]] '''New''': 
-Documents are updated for ATF 3.7.
+The ATF API Reference is a CHM file that describes the ATF API, including its classes and interfaces.
 
 ----
 == Wiki-based ==
@@ -16,6 +16,11 @@ These downloadable documents cover more focused topics. They are also available 
 ! Updated in Release 
 ! Version Date 
 ! Description 
+|-
+| <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a> 
+| 3.7 
+| 27May14
+| ATF API Reference
 |-
 | <a href="../tree/master/Docs/Atf-GettingStarted.pdf">Getting Started with ATF</a> 
 | 3.7 
