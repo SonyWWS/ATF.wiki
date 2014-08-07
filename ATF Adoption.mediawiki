@@ -163,10 +163,6 @@ These teams, and possibly others not listed, are currently using or have used AT
 | Riot Games
 | Game-item editor
 |-
-| [[images/RedStarIcon.jpg]]
-| Blizzard Entertainment
-| 
-|-
 |}
 
 == Testimonials ==
