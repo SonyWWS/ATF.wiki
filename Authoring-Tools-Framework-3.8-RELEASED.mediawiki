@@ -68,7 +68,7 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * Changed the license and confidentiality text on our PDF documentation (and the source Word docs) to match our open source license. Updated the copyright text.
 * Added GitHub's required README.md. *.md stands for Markdown wiki format, but it's still just a text file. It is based on our ReadMe.txt file but reflects the differences in the public repository structure.
 * Put in an easy way to disable ATF usage logging for the public GitHub repository. We can use the PUBLIC pre-processing directive for these kinds of differences now.
-* Removed ATF''Programmer_Guide''_exported_from_wiki.pdf because 1) it's available publicly on GitHub, 2) it has formatting errors, 3) and it's really large. Gary approved.
+* Removed ATF''Programmer_Guide''_exported_from_wiki.pdf because 1) it's available publicly on GitHub, 2) it has formatting errors, 3) and it's really large.
 * Removed links to SHIP from documentation.
 * Removed the old Samples/LevelEditor directory and the ReadMe.txt file that it contained, that told people where to find LevelEditor. This just causes confusion to potential new clients.
 * Updated the 'Supported Tools' section of ATF-GettingStarted.doc to say that .NET Framework 4 and C# 4 are required and VS2013 is supported.
