@@ -337,9 +337,9 @@ Added:
 * Applications\SwitchToService: Service to handle control+tabbing between content
 * Applications\SynchronizeInvoke: Wrapper class that implements ISynchronizeInvoke for WPF applications
 * Applications\TargetService: Implementation of ITargetService for target management
-* Applications\TcpIpProtocol: Implementation of IProtocol for TCP\IP target management
-* Applications\TcpIpTarget: Implementation of ITarget for a TCP\IP target
-* Applications\TcpIpTransport\*: Handles the actual communication to a TCP\IP target
+* Applications\TcpIpProtocol: Implementation of IProtocol for TCP/IP target management
+* Applications\TcpIpTarget: Implementation of ITarget for a TCP/IP target
+* Applications\TcpIpTransport\*: Handles the actual communication to a TCP/IP target
 * Applications\VersionControl\CheckInDialog: UI for checking files in to source control
 * Applications\VersionControl\ReconcileDialog: UI for reconciling offline work
 * Applications\WebServices\FeedbackForm: Form for submitting bug reports
@@ -394,7 +394,7 @@ Added:
 * Controls\StylableListView: A workaround for the issues with styling a standard WPF ListView described here: http:\\social.msdn.microsoft.com\Forums\en\wpf\thread\9cff5483-9608-4f33-98f3-a186de4fa306
 * Controls\SwitchToDialog: Dialog used by SwitchToService to display available controls and allow Ctrl+Tabbing among them
 * Controls\TargetDialog: Dialog for management of ITargets
-* Controls\TcpIpTargetEditDialog: Dialog for editing details of a TCP\IP target
+* Controls\TcpIpTargetEditDialog: Dialog for editing details of a TCP/IP target
 * Controls\TileView: Class representing a tiled layout view
 * Controls\ToolBarItemTemplateSelector: Helper class to select a template for ToolBarItems
 * Controls\TreeViewWithSelection: Tree view that adds the capabilities of ISelectionContext
@@ -439,7 +439,7 @@ Added:
 * Models\ShowDialogEventArgs: Event args to allow decoupling of view models from dialogs. Rather than directly launching a dialog, a view model can provide an event subscribed to by the view using these event args.
 * Models\TargetViewModel: Interaction logic for a Target
 * Models\TargetDialogViewModel: Interaction logic for the target management dialog
-* Models\TcpIpTargetEditDialogViewModel: Interaction logic for the dialog for editing details of a TCP\IP target
+* Models\TcpIpTargetEditDialogViewModel: Interaction logic for the dialog for editing details of a TCP/IP target
 * Models\WindowLayoutNewViewModel: Interaction logic for new window layout naming dialog
 * Models\ManageWindowLayoutsDialogViewModel: Interaction logic for the dialog that manages window layouts
 * Resources\DockIcons.xaml: Icons used by the docking framework
