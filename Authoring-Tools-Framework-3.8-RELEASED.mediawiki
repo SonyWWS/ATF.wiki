@@ -81,7 +81,7 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * Fixed an exception message within a DomNodePropertyMatch constructor. (lioncash)
 
 '''Circuits'''
-* Fixed a bug with the Bounds property of circuit elements which caused the StandardLayoutCommands to not be able to align on the right or bottom sides correctly. (http://tracker.ship.scea.com/jira/browse/WWSATF-1462)
+* Fixed a bug with the Bounds property of circuit elements which caused the StandardLayoutCommands to not be able to align on the right or bottom sides correctly.
 * Fixed a crash when adding wires in CreateTestCircuitProgrammatically() by ensuring group's pins are visible after the addition (by default they were hidden).
 * Make CircuitValidator no longer require the adapted DomNode also support ReferenceValidator (CTE does not need ReferenceValidator because its wires are set up very differently and specially handled.)
 * Added comments to the Circuit Editor's Editor class.
@@ -103,16 +103,16 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * Fixed a typo: GroupingCommands.DefaultPinOderStyle property was renamed to DefaultPinOrderStyle.
 * ViewingContext.ConstrainBounds() fixed a crash when there are no layout constraints. (Creature Editor graph view does not have the usual grid adaptor.)
 * CircuitEditingContext added 3 virtual protected methods: OnObjectInserted(), OnObjectRemoved(), OnObjectChanged(), so derived class can raise ItemInserted, ItemRemoved, ItemChanged events respectively. 
-* CircuitEditor: fixed a crash when creating a connection from an internal template sub-node to an external node (http://tracker.ship.scea.com/jira/browse/WWSATF-1496)
-* FSM Editor and StateChart editors: fixed a problem where a temporary wire was not visible, to indicate making a connection between elements. http://tracker.ship.scea.com/jira/browse/WWSATF-1499
-* Circuit external templates: prune old templates at the end of "Rescan Template Documents" processing (WWSATF-1495)
-* Circuit Editor: added back now obsolete "typeRef" attribute (now replaced by "guidRef") for template type reference in schema file so we can read older circuit documents that have templates; added conversion code so the older version of circuit document will be saved in the new format(http://tracker.ship.scea.com/jira/browse/WWSATF-1494)
-* Fixed Circuit Editor’s alignment commands to work correctly with groups and elements. Fixed the three implementations of ILayoutContext that were ignoring the BoundsSpecified flags. (http://tracker.ship.scea.com/jira/browse/WWSATF-1462)
-* Circuit groups: fixed a bug where the circuit group would get a little bit taller each time it was resized to be wider. (http://tracker.ship.scea.com/jira/browse/WWSATF-1504)
-* Fixed a problem with node placement offset, by moving code that computes the y-range of floating pins from D2dSubgraphAdapter.GetBounds(items)to ViewingContext.GetBounds(). The former method is for selected items so it is not appropriate to always including  y-range of all floating pins ; the latter is for all items, so it is appropriate to include when the the view is associated with a group editor (http://tracker.ship.scea.com/jira/browse/WWSATF-1493)
-* Circuit groups: fixed a bug where the circuit group would get a little bit taller each time it was resized to be wider. (http://tracker.ship.scea.com/jira/browse/WWSATF-1504)
-* Circuit editor: fixed the cursor icon that displays when trying to create wires between elements in a group, in the expanded view. (http://tracker.ship.scea.com/jira/browse/WWSATF-1498)
-* Fixed dangling wires crash caused by deleting nodes of an externally referenced template(http://tracker.ship.scea.com/jira/browse/WWSATF-1513)
+* CircuitEditor: fixed a crash when creating a connection from an internal template sub-node to an external node.
+* FSM Editor and StateChart editors: fixed a problem where a temporary wire was not visible, to indicate making a connection between elements.
+* Circuit external templates: prune old templates at the end of "Rescan Template Documents" processing.
+* Circuit Editor: added back now obsolete "typeRef" attribute (now replaced by "guidRef") for template type reference in schema file so we can read older circuit documents that have templates; added conversion code so the older version of circuit document will be saved in the new format.
+* Fixed Circuit Editor’s alignment commands to work correctly with groups and elements. Fixed the three implementations of ILayoutContext that were ignoring the BoundsSpecified flags.
+* Circuit groups: fixed a bug where the circuit group would get a little bit taller each time it was resized to be wider.
+* Fixed a problem with node placement offset, by moving code that computes the y-range of floating pins from D2dSubgraphAdapter.GetBounds(items)to ViewingContext.GetBounds(). The former method is for selected items so it is not appropriate to always including  y-range of all floating pins ; the latter is for all items, so it is appropriate to include when the the view is associated with a group editor.
+* Circuit groups: fixed a bug where the circuit group would get a little bit taller each time it was resized to be wider.
+* Circuit editor: fixed the cursor icon that displays when trying to create wires between elements in a group, in the expanded view.
+* Fixed dangling wires crash caused by deleting nodes of an externally referenced template.
 * GroupInstance and ModuleInstance: Added Input|OutputPin(index) overrides to handle missing types. 
  
 '''Direct2D'''
@@ -136,7 +136,7 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 ** Modified the height calculation for expanded group rendering.
 * Updated MousePick in DraggingContext getter of D2dGraphEdgeEditAdapter because derived classes may need to access the mouse hit record.
 * D2dGraphEdgeEditAdapter: Added OverRouteCursor, FromPlaceCursor, ToPlaceCursor, and InadmissibleCursor for customizing edge editing cursors
-* D2dGraphAdapter: Fixed a problem with the GetBounds() method that was causing the reported width and height to be scaled incorrectly. http://tracker.ship.scea.com/jira/browse/WWSATF-1462
+* D2dGraphAdapter: Fixed a problem with the GetBounds() method that was causing the reported width and height to be scaled incorrectly.
  
 '''Property Editing'''
 * Added a new custom button called OverlayButton.
@@ -152,7 +152,7 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 ** ViewInTextEditor
 * Fixed a one pixel off drawing error PropertyGridView.
 * Removed OnPaint and OnBackColorChanged methods in PropertyEditingControl
-* PropertyEditingControl: fixed a problem reported by a client (but that I couldn't reproduce) where if you clicked the drop-down button on a property (to show the custom editor) twice, then the second time the editor wouldn't show. The fix is safe, because in my tests m_dropDownForm.Visible was already false and the fix is to set it to false. http://tracker.ship.scea.com/jira/browse/WWSATF-1486
+* PropertyEditingControl: fixed a problem reported by a client (but that I couldn't reproduce) where if you clicked the drop-down button on a property (to show the custom editor) twice, then the second time the editor wouldn't show. The fix is safe, because in my tests m_dropDownForm.Visible was already false and the fix is to set it to false.
 * PropertyGridView now handles arrow and tab keys.
 * Enter key moves focus to the next input box for the following UITypeEditors:
 ** NumericTupleEditor
@@ -179,7 +179,7 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * Added FormNcRenderer to render the non-client area (title bar, form border, caption buttons, form icon, and title text).
 * Added skinning support for the title bar, and added title bar skin to Dark.skn and Light.skn.
 * Created SkinEditor and added support for the editor UI, saving and loading skins, property descriptors for skin style objects.
-* Fixed a crash when the skin file setting is not set (http://tracker.ship.scea.com/jira/browse/WWSATF-1482)
+* Fixed a crash when the skin file setting is not set.
 * Added ActiveSkinFile property to SkinningService. If this property is not null, launching the Skin Editor will auto-load this skin for editing.
 * Removed the empty Classic.skn skin file.
 * Fixed skinning issues with ColorPicker: initial colors were not set properly, and some radio button text was cropped.
@@ -187,9 +187,9 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * SkinService: Disabled the Load and Revert commands when the skin editor is running, so that the skin editor is always editing the active skin and to avoid a more complicated user interface. Did a little bit of refactoring. The static internal 'Instance' property wasn't needed any more, so it was removed.
  
 '''Source Control'''
-* PerforceService.GetInfo() - if 'fstat' p4 command fails, do not attempt to print an error message if none have been provided. (Fix for http://tracker.ship.scea.com/jira/browse/WWSSTATEMACHINE-742: Exception after reverting a file)
+* PerforceService.GetInfo() - if 'fstat' p4 command fails, do not attempt to print an error message if none have been provided.
 * Updated the Perforce .NET libraries to address the Heartbleed bug. http://www.perforce.com/blog/140422/heartbleed-vulnerability-update-patched-perforce-clients-now-available
-* PerforceService: addressed multi-thread access issues and did a lot of clean-up. http://tracker.ship.scea.com/jira/browse/WWSATF-1468. Specifically:
+* PerforceService: addressed multi-thread access issues and did a lot of clean-up. Specifically:
 ** ConnectionManager: put in guards on the P4API.NET objects since they can only be accessed by one thread at a time.
 ** FileInfo: got rid of this "register request" idea because it added a lot of overhead in terms of code (requiring the PerforceRequestQueue class). The benefit that this feature provided was to always return "status unknown" if there was a pending Perforce server request for this file. I '''think''' it's OK to simply use the last known status in this situation.
 ** PerforceRequest: removed unused properties on this internal class.
@@ -205,7 +205,7 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * Documented below, in Appendix A: ATF 3.8 Release Notes WPF Supplement.
 
 '''Other'''
-* ConsoleTextBox (used in the IronPython window, for example) can now process text containing multiple commands. (Fix for http://tracker.ship.scea.com/jira/browse/WWSATF-1466)
+* ConsoleTextBox (used in the IronPython window, for example) can now process text containing multiple commands.
 * Added an ATF logo and icon that we got from a graphic artist. The logo is now used in the Help -> About screen. The icon is used to represent the sample applications in the title bar and in the Windows taskbar.
 * Added EnumerableUtil.ForEachWhileTrue to enumerate over a collection while a specified condition is true.
 * Cartesian2dCanvas.cs: placed common code for drawing ticks into a private method.
@@ -230,8 +230,8 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * [https://github.com/SonyWWS/ATF/issues/9]
 * Collada schema file: removed the !DOCTYPE element because it was causing a seemingly harmless (but annoying) XML exception in XmlSchemaTypeLoader.Load(string) related to "DTD processing" in the .NET XmlSchemaSet. I couldn't find a better fix. This was one of the more minor issues reported in https://github.com/SonyWWS/ATF/issues/9 .
 * Updated the CodeEditor sample to make it use the UnhandledExceptionService component.
-* Sce.Atf.Adaptation.Adapter: fixed a problem with GetDecorators() where the same object could be returned twice, if the Adaptee could be adapted to the same object as the Adapter. Added a unit test to demonstrate the problem and prove that the fix works. Corrected some comments relating to IDecoratable. Thanks to Dan Radford for reporting the problem and providing the fix. http://tracker.ship.scea.com/jira/browse/WWSATF-1483
-* DomNode: Made the Copy() method also copy the ChildInfo. Previously, the ChildInfo (which describes how the parent DomNode considers this current DomNode) would be null until the parent is set. This is OK for all nodes except the root DomNode, which requires a ChildInfo in order to be persisted. So now, root DomNodes can be persisted even if they are copies. Thanks to Paul Skibitzke for discovering this bug and suggesting a solution.
+* Sce.Atf.Adaptation.Adapter: fixed a problem with GetDecorators() where the same object could be returned twice, if the Adaptee could be adapted to the same object as the Adapter. Added a unit test to demonstrate the problem and prove that the fix works. Corrected some comments relating to IDecoratable. Thanks to &#068;&#097;&#110;&#032;&#082;&#097;&#100;&#102;&#111;&#114;&#100; for reporting the problem and providing the fix.
+* DomNode: Made the Copy() method also copy the ChildInfo. Previously, the ChildInfo (which describes how the parent DomNode considers this current DomNode) would be null until the parent is set. This is OK for all nodes except the root DomNode, which requires a ChildInfo in order to be persisted. So now, root DomNodes can be persisted even if they are copies. Thanks to &#080;&#097;&#117;&#108;&#032;&#083;&#107;&#105;&#098;&#105;&#116;&#122;&#107;&#101; for discovering this bug and suggesting a solution.
 * ListViewAdapter: Fixed an exception "An item with the same key has already been added" if the same DomNode insertion was observed multiple times. This case was rare but possible.
 * ColorPicker: made the error messages localizable.
 * Added AutoScaleMode to ColorPicker so it scales with Font size.
@@ -246,11 +246,11 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * Fixed exception in AutoHideStripBase when GetTabStripRectangle is called for a pane whose dock state is Unknown.
 * Added DefaultExtension property to DocumentClientInfo. If the editor supports multiple extensions, setting the default extension will stop ATF from prompting the user to choose the extension, when creating a new file.
 * DomNode: added a Copy(DomNode) method as a convenience.
-* DomNode: made a subtle change that allows callers of GetLocalAttribute() to know whether an attribute is at its default value or was set to a value that happens to equal its default value. This change allows client code, such as in Santa Monica Studio's Creature Editor, from ATF 3.5 and earlier to use GetLocalAttribute() as they expected. See also http://tracker.ship.scea.com/jira/browse/WWSATF-1357
+* DomNode: made a subtle change that allows callers of GetLocalAttribute() to know whether an attribute is at its default value or was set to a value that happens to equal its default value. This change allows client code, such as in Santa Monica Studio's Creature Editor, from ATF 3.5 and earlier to use GetLocalAttribute() as they expected.
 * Moved GetPhysicalMemoryMB() from AtfUsageLogger.cs to Kernel32.cs and changed its access level from private to public.
 * WinFormsUtil: added UpdateBounds(), which will update a Rectangle given BoundsSpecified flags.
-* Statechart Editor: fixed a long-standing problem with the location of child states that are pasted into their parent states. (http://tracker.ship.scea.com/jira/browse/WWSATF-1503)
-* Initialize main form title with product name for sample apps (CircuitEditor, FsmEditor & StatechartEditor) to avoid blank title bar when no document is opened at app launch. (http://tracker.ship.scea.com/jira/browse/WWSATF-1508)
+* Statechart Editor: fixed a long-standing problem with the location of child states that are pasted into their parent states.
+* Initialize main form title with product name for sample apps (CircuitEditor, FsmEditor & StatechartEditor) to avoid blank title bar when no document is opened at app launch.
 * UsingDirect2D sample app: Minor change to the info on the title bar, to make the text more readable. (Added a couple spaces and some periods.)
 * Improved exception handling in legacy FileExplorer sample.
 
