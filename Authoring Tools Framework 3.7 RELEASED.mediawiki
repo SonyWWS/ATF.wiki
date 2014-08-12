@@ -26,17 +26,17 @@ Source Control/Perforce Service:
 * All PerforceService source control operation methods (CheckOut, CheckIn, Revert, etc) are now asynchronous, processed in a BackgroundWorker.
 * CodeEditor sample app added OutputService to log Perforce service messages
 * Code editor now reloads document when it is notified that the document's source control status has changed to 'checked in'.  Allows editor view to update contents after reverting a checked out and modified file.
-* PerforceService - When SettingsService is in the middle of loading and assigning settings, cache off assignments to 'Enabled', 'DefaultConnection', and 'ConnectionHistory' properties.  Apply these cached values, in the correct order, after SettingsService has completed loading. ([http://tracker.ship.scea.com/jira/browse/WWSATF-1393])
+* PerforceService - When SettingsService is in the middle of loading and assigning settings, cache off assignments to 'Enabled', 'DefaultConnection', and 'ConnectionHistory' properties.  Apply these cached values, in the correct order, after SettingsService has completed loading.
 * PerforceService: fixed a crash that could happen when reverting a file.
 * Extend 'Loading' event, recently added to ISettingsService, to legacy ISettingsService.
 Have legacy PerforceService hook into Loading (and Reloaded) events.
 * If the source control status of a file is requested, and that file has been deleted from the source control server, its status is now specified as ‘NotControlled’ instead of ‘Deleted’. ‘Deleted’ now means that the user has deleted the file locally but has not yet committed the change.
-* Source control status icons on files are now updated correctly if the source control service is disabled. ([http://tracker.ship.scea.com/jira/browse/WWSSTATEMACHINE-588])
+* Source control status icons on files are now updated correctly if the source control service is disabled. 
 * Replaced Connection.get with operation-specific methods on m_connection.
 * Created DestroyConnection, to guarantee m_connectionInitialized is set to false when m_connection.Disconnect() is called.
 * Submit a dummy command result when P4Command.Run() throws an exception.
 * UpdateFileInfoCache() - for refresh items that didn't return a record from P4, only send OnStatusChanged if that item previously was under P4.
-* Refresh Project Editor source control status when a new file is added. ([http://tracker.ship.scea.com/jira/browse/WWSSTATEMACHINE-585])
+* Refresh Project Editor source control status when a new file is added.
  
  
 Localization:
@@ -66,24 +66,23 @@ Circuits/Circuit Groups:
 * Added support for drawing wires in polyline (in addition to Bezier).
 * Added D2dCircuitRenderer.MaxCollapsedGroupPinNameLength to allow client code to specify the maximum displayed length for pin names on a collapsed circuit group. If a pin name is longer than this when the group is collapsed, then the displayed pin name will be truncated and shown with an ellipsis. The default is 25 characters and the minimum is 5 characters.
 * Added support to allow wires to be connected directly between an external element and  an internal element of a circuit group .
-* Fixed http://tracker.ship.scea.com/jira/browse/WWSATF-1433: Cannot create connection between items within different groups.
+* Fixed cannot create connection between items within different groups.
 * Set the visibility of newly created group pins to ShowExpandedGroupPins for unconnected pins
 * CircuitEditingContext added SupportsNestedGroup property to make easier to toggle on/off the feature
 * Make group resizing undoable in Circuit Editor
 * Fixed crash on dragging a node out of a group when the node has connections to other nodes in the group.
 * Made resizing groups by dragging their edges work correctly.
-* Fixed a crash when toggling "Hide unconnected pins" on a template instance using rapid mouse clicks ([http://tracker.ship.scea.com/jira/browse/WWSATF-1450])
-* Circuit group added explicit implementation of ICircuitElementType.Name to differentiate the group node type name from group node name. Removed ProxyElementType class which was backported from Creature Editor for customizing group type names but caused other problems ([http://tracker.ship.scea.com/jira/browse/WWSATF-1453]). Explicit implementation solves the same problem in a simpler way.
-* D2dCircuitRenderer initializes MaxCollapsedGroupPinNameLength to 25. The value was left to default 0 previously, caused text trimming even for short group pin names ([http://tracker.ship.scea.com/jira/browse/WWSATF-1454])
-* The Element’s AllInputPins and AllOutputPins properties are now virtual, and are overridden by the Group. The Group now considers hidden pins in these overrides, in order to fix a crash. ([http://tracker.ship.scea.com/jira/browse/WWSATF-1452])
-* Circuit grouping: update hit path for draggingContext before querying its EditableGraph because the latter is depending on former ([http://tracker.ship.scea.com/jira/browse/WWSATF-1455])
-* Legacy Circuit Editor: removed the two circuit group commands (Group and Ungroup), because they never were fully implemented. ([http://tracker.ship.scea.com/jira/browse/WWSATF-1456])
-* Fixed a bug with the Bounds property of circuit elements which caused the StandardLayoutCommands to not be able to align on the right or bottom sides correctly. ([http://tracker.ship.scea.com/jira/browse/WWSATF-1462])
+* Fixed a crash when toggling "Hide unconnected pins" on a template instance using rapid mouse clicks.
+* Circuit group added explicit implementation of ICircuitElementType.Name to differentiate the group node type name from group node name. Removed ProxyElementType class which was backported from Creature Editor for customizing group type names but caused other problems. Explicit implementation solves the same problem in a simpler way.
+* D2dCircuitRenderer initializes MaxCollapsedGroupPinNameLength to 25. The value was left to default 0 previously, caused text trimming even for short group pin names.
+* The Element’s AllInputPins and AllOutputPins properties are now virtual, and are overridden by the Group. The Group now considers hidden pins in these overrides, in order to fix a crash.
+* Circuit grouping: update hit path for draggingContext before querying its EditableGraph because the latter is depending on former.
+* Legacy Circuit Editor: removed the two circuit group commands (Group and Ungroup), because they never were fully implemented.
+* Fixed a bug with the Bounds property of circuit elements which caused the StandardLayoutCommands to not be able to align on the right or bottom sides correctly.
  
 Property Editing:
-* GridView (used by the spreadsheet-style property editor): fixed a bug with the automatic scrolling when the user unselects a row while many other rows are still selected and some of them are off screen. It's not clear what selected row, if any, should be scrolled to when this happens, so I simply disabled automatic scrolling in this situation. http://tracker.ship.scea.com/jira/browse/WWSATF-1423
-* PropertyView now observes IsBrowsable (specified in the BrowsableAttribute) value of a descriptor, suggested by Jack O'Neill
-([http://tracker.ship.scea.com/jira/browse/WWSATF-1425])
+* GridView (used by the spreadsheet-style property editor): fixed a bug with the automatic scrolling when the user unselects a row while many other rows are still selected and some of them are off screen. It's not clear what selected row, if any, should be scrolled to when this happens, so I simply disabled automatic scrolling in this situation.
+* PropertyView now observes IsBrowsable (specified in the BrowsableAttribute) value of a descriptor, suggested by &#074;&#097;&#099;&#107;&#032;&#079;'&#078;&#101;&#105;&#108;&#108;.
 * Replaced TrackBar used in IntInputControl and FloatInputControl with compact spinner. The compact spinner occupies less space and is easier to use. The freed space is given to the InputBox.
 * PropertyEditor: 
 ** Handled OnBackColorChanged for NumericMatrixControl and NumericTupleControl.
@@ -92,18 +91,18 @@ Property Editing:
 * Bug fixes in EmbeddedCollectionEditor:
 ** Undo/redo and up/down did not work correctly for child objects
 ** When adding a new item after deleting an item, the new item did not show up.
-** Fixed http://tracker.ship.scea.com/jira/browse/WWSATF-1457: DomPropertyEditor sample app doesn't run on Windows&reg; 8. This was due to a reentrancy problem.
+** Fixed DomPropertyEditor sample app doesn't run on Windows&reg; 8. This was due to a reentrancy problem.
 * Adjusted value changes for mouse speed in BoundedFloatEditor and BoundedIntEditor.
 
 Other Changes:
 * Added/moved license info for third party components to ThirdParty directory.
-* ModelViewer sample app: fixed a problem where model files could not be re-opened in the same session. ([http://tracker.ship.scea.com/jira/browse/WWSATF-1422])
+* ModelViewer sample app: fixed a problem where model files could not be re-opened in the same session. 
 * ISettingsService and SettingsService: added the Loading event, so that client code can know when a group of settings is about to be loaded and set. This is a minor breaking change. We think it is very unlikely that clients have implemented ISettingsService, but if they have, this new event simply needs to be raised before any settings files are loaded.
 * TreeList:
 ** TreeListViewAdapter: fixed a couple of crashes with the IObservableContext's Reloaded event handler, when the TreeListViewAdapter is in virtual mode.
 ** TreeListEditor sample app: Added the Reload button to the Virtual List editor. Fixed the recursive-check-boxes button enum to be a 1-bit flag instead of accidentally reusing the flags from two other buttons.
 ** Add additional DrawBackground() method that passes in the Node.
-** TreeControl now supports tool tips. These tool tips can be seen in the Circuit Editor, FSM Editor, Statechart Editor, and Timeline Editor sample apps, in the item palette. http://tracker.ship.scea.com/jira/browse/WWSATF-1048
+** TreeControl now supports tool tips. These tool tips can be seen in the Circuit Editor, FSM Editor, Statechart Editor, and Timeline Editor sample apps, in the item palette.
 * DoTransaction() extension method skips doing the transaction and the End call if the transaction is canceled in the call to Begin.
 * DomXmlWriter
 ** Added ShouldWriteAttribute() method so clients can selectively write or skip some attribute values, regardless of whether they are set to the default value
@@ -137,7 +136,7 @@ Other Changes:
 * Integrated improvements to the scripting command console, ConsoleTextBox:
 ** Auto-complete suggestions
 ** Improved multi-line support
-** http://tracker.ship.scea.com/jira/browse/WWSMETRICS-452 ArgumentOutOfRangeException when moving past prompt
+** ArgumentOutOfRangeException when moving past prompt
 ** Selected text not being correct when selecting next/previous word.
 ** Cursor getting stuck when selecting.
 ** Suggestion ListBox showing in wrong place.
@@ -149,10 +148,10 @@ Other Changes:
 ** 'atfSourceControl', if not null, will be a SourceControlService object.
 ** 'atfLayout', if not null, will be a IWindowLayoutService object.
 * Incorporated a change from Guerrilla. RecentDocumentCommands, when a debugger is attached, will no longer remove documents from the list that fail to open.
-* http://tracker.ship.scea.com/jira/browse/WWSMETRICS-454 IronPython does not support Ctrl+Shift navigation: Added (Ctrl|Ctrl+Shift)+End and (Ctrl|Ctrl+Shift)+Home to jump to beginning/end of lines/command.
-* http://tracker.ship.scea.com/jira/browse/WWSMETRICS-456 IronPython 'Cut' shortcut can remove submitted commands: Regex for splitting text into word blocks now groups non-word characters and includes trailing whitespace with word blocks.
+* IronPython does not support Ctrl+Shift navigation: Added (Ctrl|Ctrl+Shift)+End and (Ctrl|Ctrl+Shift)+Home to jump to beginning/end of lines/command.
+* IronPython 'Cut' shortcut can remove submitted commands: Regex for splitting text into word blocks now groups non-word characters and includes trailing whitespace with word blocks.
 * Disabled cut/copy/paste in CurveEditor. These operations are not well-defined for curves.
-* Fixed http://tracker.ship.scea.com/jira/browse/WWSATF-1289 Incorrect sorting in System Info dialog. Use Tag field for comparing Version and DateTime columns.
+* Fixed: Incorrect sorting in System Info dialog. Use Tag field for comparing Version and DateTime columns.
 * DomNode.Copy() now has passed-in map parameter to ease client code of custom clone logic after the clone.
 * Updated/cleaned-up/clarified the Wws.UI license.txt file
 * Removed the Property Editing sample app, as it has been replaced by the DOM Property Editor sample app.
@@ -187,17 +186,17 @@ Sce.Atf.Dom.TemplateReference は簡単すぎて実用には不十分であり�
 * すべての PerforceService によるソース管理のメソッド (CheckOut, CheckIn, Revert など) が非同期になり、BackgroundWorker によって処理されるようになりました。
 * CodeEditor のサンプルアプリケーションに、Perforce のサービスメッセージのログを記録する OutputService を追加しました。 
 * 文書のソース管理ステータスがチェックイン済みに変更された通知があると、コードエディターが文書を再読み込みするようになりました。  これにより、チェックアウトおよび変更されたファイルを元に戻してから、編集画面で内容を更新できるようになりました。
-* PerforceService - SettingsService が設定の読み込みと割り当てを行っている間に、割り当てを Enabled、DefaultConnection、ConnectionHistory のプロパティにキャッシュします。  SettingsService が読み込みを完了した後に、キャッシュされた値を正しい順序で適用します。 ([http://tracker.ship.scea.com/jira/browse/WWSATF-1393])
+* PerforceService - SettingsService が設定の読み込みと割り当てを行っている間に、割り当てを Enabled、DefaultConnection、ConnectionHistory のプロパティにキャッシュします。  SettingsService が読み込みを完了した後に、キャッシュされた値を正しい順序で適用します。 
 * PerforceService: ファイルを元に戻す時に起こる可能性のある、クラッシュを修正しました。
 * ISettingsService に最近追加された Loading イベントを、従来の ISettingsService 用に拡張しました。
 従来の PerforceService に Loading および Reloaded イベントを使用できるようになりました。
 * ソース管理サーバーから削除されたファイルの、ソースコントロールステータスが要求された場合、ステータスは従来の Deleted ではなく NotControlled に指定されます。 今リリースから Deleted は、ユーザーがローカルでファイルを削除した変更を、まだコミットしていない状態を意味します。
-* ファイルのソース管理ステータスアイコンが、ソース管理サービスが無効になっている場合にも正しく更新されるようになりました。 ([http://tracker.ship.scea.com/jira/browse/WWSSTATEMACHINE-588])
+* ファイルのソース管理ステータスアイコンが、ソース管理サービスが無効になっている場合にも正しく更新されるようになりました。 
 * 従来の Connection.get が、m_connection の操作に特化したメソッドに変わりました。
 * m_connection.Disconnect() が呼び出された場合に、m_connectionInitialized が false に設定されることを保証する DestroyConnection を作成しました。
 * P4Command.Run() が例外を発生した場合に、ダミーのコマンドの結果を送信します。
 * UpdateFileInfoCache() - Perforce から記録が返されなかったアイテムを更新し、そのアイテムが以前に Perforce にあった場合には OnStatusChanged のみを送ります。
-* 新しいファイルが追加されると、Project Editor のソース管理ステータスを更新します。 ([http://tracker.ship.scea.com/jira/browse/WWSSTATEMACHINE-585])
+* 新しいファイルが追加されると、Project Editor のソース管理ステータスを更新します。
  
  
 ローカライゼーション:
@@ -227,24 +226,23 @@ Sce.Atf.Dom.TemplateReference は簡単すぎて実用には不十分であり�
 * ベジェ曲線に加え、ポリラインのワイヤー描画のサポートを追加しました。 
 * D2dCircuitRenderer.MaxCollapsedGroupPinNameLength が追加され、折りたたんだ回路グループに表示するピン名の最大長を、クライアントコードが指定できるようになりました。 グループが折りたたまれている場合にピン名が指定より長いと、表示上のピン名は短くなり、省略記号とともに表示されます。 デフォルトは 25 文字で、最短は 5 文字です。
 * 回路グループの内部要素と外部要素の間を、ワイヤーで直接接続できるサポートを追加しました。
-* http://tracker.ship.scea.com/jira/browse/WWSATF-1433: 異なるグループ間のアイテムの接続を作成できない問題を修正しました。
+* 異なるグループ間のアイテムの接続を作成できない問題を修正しました。
 * 新規に作成されたグループピンの表示を、接続されていないピンのための ShowExpandedGroupPins に設定しました。
 * CircuitEditingContext に SupportsNestedGroup プロパティを追加し、機能のオンオフの切り替えを簡単にしました。
 * Circuit Editor でのグループのリサイズを不可にしました。
 * グループ内のほかのノードに接続を持つノードを、グループ外にドラッグするとクラッシュする問題を修正しました。
 * グループの端のドラッグによるリサイズが、正常に機能するようになりました。
-* テンプレートインスタンスで \[接続されていないピンを隠す\] を、早いマウスクリックで切り替えた場合に起きるクラッシュを修正しました。([http://tracker.ship.scea.com/jira/browse/WWSATF-1450])
-* グループノード型の名前とグループノードの名前を区別するために、回路グループに ICircuitElementType.Name の明示的な実装を追加しました。 グループ型の名前をカスタマイズするために Creature Editor からバックポートされ、ほかの問題が起きる原因となっていた ProxyElementType クラスは削除されました。(http://tracker.ship.scea.com/jira/browse/WWSATF-1453) 明示的な実装により、問題が簡単な方法で解決されます。
-* D2dCircuitRenderer が MaxCollapsedGroupPinNameLength を 25 に初期化します。以前はこの値はデフォルトの 0 のままであったため、グループピンが短い名前の場合でもテキストが切られていました。(http://tracker.ship.scea.com/jira/browse/WWSATF-1454)
-* Element の AllInputPins プロパティおよび AllOutputPins プロパティは仮想プロパティになり、Group にオーバーライドされます。 クラッシュを修正するために、Group はオーバーライド時に非表示のピンも考慮するようになりました。 ([http://tracker.ship.scea.com/jira/browse/WWSATF-1452])
-* 回路のグループ化: EditableGraph をクエリする前に、draggingContext のヒットパスを更新します。これは EditableGraph が draggingContext に依存するためです。(http://tracker.ship.scea.com/jira/browse/WWSATF-1455)
-* 従来の Circuit Editor: Group と Ungroup の 2 つの回路グループコマンドは、完全実装されなかったため削除しました。 ([http://tracker.ship.scea.com/jira/browse/WWSATF-1456])
-* StandardLayoutCommands が右側もしくは下部で正常に並べられない問題の原因となった、回路要素の Bounds プロパティのバグを修正しました。 ([http://tracker.ship.scea.com/jira/browse/WWSATF-1462])
+* テンプレートインスタンスで \[接続されていないピンを隠す\] を、早いマウスクリックで切り替えた場合に起きるクラッシュを修正しました。
+* グループノード型の名前とグループノードの名前を区別するために、回路グループに ICircuitElementType.Name の明示的な実装を追加しました。 グループ型の名前をカスタマイズするために Creature Editor からバックポートされ、ほかの問題が起きる原因となっていた ProxyElementType クラスは削除されました。 明示的な実装により、問題が簡単な方法で解決されます。
+* D2dCircuitRenderer が MaxCollapsedGroupPinNameLength を 25 に初期化します。以前はこの値はデフォルトの 0 のままであったため、グループピンが短い名前の場合でもテキストが切られていました。
+* Element の AllInputPins プロパティおよび AllOutputPins プロパティは仮想プロパティになり、Group にオーバーライドされます。 クラッシュを修正するために、Group はオーバーライド時に非表示のピンも考慮するようになりました。 
+* 回路のグループ化: EditableGraph をクエリする前に、draggingContext のヒットパスを更新します。これは EditableGraph が draggingContext に依存するためです。
+* 従来の Circuit Editor: Group と Ungroup の 2 つの回路グループコマンドは、完全実装されなかったため削除しました。 
+* StandardLayoutCommands が右側もしくは下部で正常に並べられない問題の原因となった、回路要素の Bounds プロパティのバグを修正しました。 
  
 プロパティ編集:
-* GridView (スプレッドシート形式のプロパティエディターが使用): 多数の行が選択されており、かつ、いくつかの行が画面に表示されていない状態で、ユーザーが任意の 1 行を選択解除した場合に起きる、自動スクロールのバグを修正しました。 行が選択されていたとしても、どの選択された行にスクロールすると問題が再現するのか不明確だったので、この状態での自動スクロールを無効にしました。 http://tracker.ship.scea.com/jira/browse/WWSATF-1423
+* GridView (スプレッドシート形式のプロパティエディターが使用): 多数の行が選択されており、かつ、いくつかの行が画面に表示されていない状態で、ユーザーが任意の 1 行を選択解除した場合に起きる、自動スクロールのバグを修正しました。 行が選択されていたとしても、どの選択された行にスクロールすると問題が再現するのか不明確だったので、この状態での自動スクロールを無効にしました。 
 * PropertyView が BrowsableAttribute で指定される、IsBrowsable の記述子の値を監視するようになりました。
-([http://tracker.ship.scea.com/jira/browse/WWSATF-1425])
 * IntInputControl および FloatInputControl で使用されていた TrackBar は、コンパクトスピナーに変わりました。 コンパクトスピナーは占めるスペースも少なく、使い方も簡単です。 空いた分のスペースは InputBox に使われます。
 * PropertyEditor: 
 ** NumericMatrixControl および NumericTupleControlHandled 用に OnBackColorChanged を処理しました。
@@ -253,19 +251,18 @@ Sce.Atf.Dom.TemplateReference は簡単すぎて実用には不十分であり�
 * EmbeddedCollectionEditor の以下のバグを修正しました。
 ** 子オブジェクトに対し、\[戻す/やり直し] および \[上へ/下へ] が正しく動作しませんでした。
 ** あるアイテムを削除後に新しいアイテムを追加すると、新しいアイテムが表示されませんでした。
-** http://tracker.ship.scea.com/jira/browse/WWSATF-1457: DomPropertyEditor のサンプルアプリケーションが Windows&reg; 8 上で実行できないバグを修正しました。リエントラント性の問題が原因でした。
+** DomPropertyEditor のサンプルアプリケーションが Windows&reg; 8 上で実行できないバグを修正しました。リエントラント性の問題が原因でした。
 * BoundedFloatEditor および BoundedIntEditor での、マウススピードの値の変化を調整しました。
 
 その他の変更点:
 * サードパーティのコンポーネンツのライセンス情報を、ThirdParty ディレクトリに追加、移動しました。
 * ModelViewer サンプルアプリケーション: 同じセッション内でモデルファイルを、再度開けなくなる問題を修正しました。
-http://tracker.ship.scea.com/jira/browse/WWSATF-1422
 * ISettingsService および SettingsService: Loading イベントを追加しました。各種設定が読み込まれ設定される直前であることが、クライアントコードに分かるようになりました。 これは、互換性に影響する細かい変更点です。 クライアントが ISettingsService を実装している可能性は低いですが、実装している場合には設定ファイルを読み込む前に Loading イベントを発生させる必要があります。
 * TreeList:
 ** TreeListViewAdapter: TreeListViewAdapter が仮想モードの場合に起こる、IObservableContext の Reloaded イベントハンドラのクラッシュを 2 件修正しました。 
 ** TreeListEditor サンプルアプリケーション: Virtual List エディターに Reload ボタンを追加しました。 recursive-check-boxes ボタンの enum を 1 ビットのフラグに修正しました。これにより、ほかの 2 つのボタンからのフラグを、誤って再利用することがなくなります。
 ** Node で渡される DrawBackground() メソッドを追加しました。
-** TreeControl がツールチップをサポートするようになりました。 ツールチップは、Circuit Editor、FSM Editor、Statechart Editor、Timeline Editor のサンプルアプリケーションのアイテムパレットにあります。http://tracker.ship.scea.com/jira/browse/WWSATF-1048
+** TreeControl がツールチップをサポートするようになりました。 ツールチップは、Circuit Editor、FSM Editor、Statechart Editor、Timeline Editor のサンプルアプリケーションのアイテムパレットにあります。
 * DoTransaction() 拡張メソッドは、Begin の呼び出しの中でトランザクションが中止された場合、トランザクションと End 呼び出しをスキップします。
 * DomXmlWriter
 ** ShouldWriteAttribute() メソッドを追加しました。これにより、属性値がデフォルト値に設定されているかどうかに関わらず、クライアントが属性値を書き込むかスキップするかを選択できます。
@@ -299,7 +296,7 @@ http://tracker.ship.scea.com/jira/browse/WWSATF-1422
 * スクリプト用のコマンドコンソール ConsoleTextBox の改良を統合しました:
 ** オートコンプリートによる提案
 ** 複数行サポートの改良
-** http://tracker.ship.scea.com/jira/browse/WWSMETRICS-452 プロンプトを通過した場合の ArgumentOutOfRangeException
+** プロンプトを通過した場合の ArgumentOutOfRangeException
 ** 次の単語もしくは前の単語を選択した場合に、選択されるテキストが不正
 ** 選択時にカーソルが動かなくなる
 ** 提案の ListBox が不正な位置に表示される 
@@ -311,10 +308,10 @@ http://tracker.ship.scea.com/jira/browse/WWSATF-1422
 ** atfSourceControl は、null でない場合に SourceControlService オブジェクトになります。
 ** atfLayout は、null でない場合に IWindowLayoutService オブジェクトになります。
 * Guerrilla からの変更を組み込みました。 RecentDocumentCommands はデバッガーが添付されている場合に、開くのに失敗した文書を一覧から削除しなくなりました。
-* http://tracker.ship.scea.com/jira/browse/WWSMETRICS-454 IronPython が Ctrl+Shift によるナビゲーションをサポートしていない: (Ctrl|Ctrl+Shift)+End および (Ctrl|Ctrl+Shift)+Home により、行やコマンドの最初もしくは最後に移動する機能を追加しました。
-* http://tracker.ship.scea.com/jira/browse/WWSMETRICS-456 IronPython の切り取りショートカットが、送信されたコマンドを削除する場合がある: Regex がテキストを単語のブロックに分割していたのに代わり、単語以外の文字をグループ化して、単語ブロックの最後に空白文字を含めるようになりました。
+* IronPython が Ctrl+Shift によるナビゲーションをサポートしていない: (Ctrl|Ctrl+Shift)+End および (Ctrl|Ctrl+Shift)+Home により、行やコマンドの最初もしくは最後に移動する機能を追加しました。
+* IronPython の切り取りショートカットが、送信されたコマンドを削除する場合がある: Regex がテキストを単語のブロックに分割していたのに代わり、単語以外の文字をグループ化して、単語ブロックの最後に空白文字を含めるようになりました。
 * CurveEditor の切り取り/コピー/貼り付けを無効にしました。 これらの操作は、曲線に対して明確に定義されていませんでした。
-* http://tracker.ship.scea.com/jira/browse/WWSATF-1289 システム情報ダイアログのソートが不正。 Version 行と DateTime 行の比較に Tag フィールドを使用します。
+* システム情報ダイアログのソートが不正。 Version 行と DateTime 行の比較に Tag フィールドを使用します。
 * DomNode.Copy() が渡されたマップのパラメーターを持つようになりました。これにより、クローン後のカスタムクローンロジックのクライアントコードが簡単になります。
 * Wws.UI の license.txt ファイルを、更新、整理し、より明確にしました。
 * Property Editing のサンプルアプリケーションは、DOM Property Editor サンプルアプリケーションに置き換わったため削除されました。
