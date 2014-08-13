@@ -82,7 +82,7 @@ Circuits/Circuit Groups:
  
 Property Editing:
 * GridView (used by the spreadsheet-style property editor): fixed a bug with the automatic scrolling when the user unselects a row while many other rows are still selected and some of them are off screen. It's not clear what selected row, if any, should be scrolled to when this happens, so I simply disabled automatic scrolling in this situation.
-* PropertyView now observes IsBrowsable (specified in the BrowsableAttribute) value of a descriptor, suggested by &#074;&#097;&#099;&#107;&#032;&#079;'&#078;&#101;&#105;&#108;&#108;.
+* PropertyView now observes IsBrowsable (specified in the BrowsableAttribute) value of a descriptor.
 * Replaced TrackBar used in IntInputControl and FloatInputControl with compact spinner. The compact spinner occupies less space and is easier to use. The freed space is given to the InputBox.
 * PropertyEditor: 
 ** Handled OnBackColorChanged for NumericMatrixControl and NumericTupleControl.
