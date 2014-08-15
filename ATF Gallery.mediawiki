@@ -54,8 +54,8 @@ To see the full size image, right click on an image and choose "Open image in ne
 | [[images/Home_SceneEditor_1.png|width=432px]] <br/>Home Scene Editor
 | The Home Scene Editor is a level editor based on the ATF Level Editor. 
 |-
-| [[images/ATF3LevelEditor.png|width=432px]] <br/>ATF 3 Level Editor
-| The ATF 3 Level Editor is a relatively full-featured sample application developed by the ATF team. It is a successor to the ATF 2 Level Editor. The ATF 2 Level Editor has been used as the basis for customized tools at many studios, such as Sony Bend and Naughty Dog. 
+| [[images/ATF3LevelEditor.png|width=432px]] <br/>LevelEditor
+| LevelEditor is a powerful tool for constructing and editing game levels. The rendering is done in a separate process, using native C++ and DirectX 11. The GUI shell is based on ATF and is in C#. Versions of this tool were used by many studios, such as Naughty Dog (for ''The Last of Us'' and the ''Uncharted'' series) and Bend Studio (for ''Uncharted: Golden Abyss'').
 |-
 | [[images/ColladaAnimation_1.png|width=432px]] <br/>Collada Animation Editor
 | U.S. R&D's Collada Animation viewer and editor tool, using ATF 2. 
