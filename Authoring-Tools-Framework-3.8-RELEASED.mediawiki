@@ -521,7 +521,7 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 * 2014 年 3 月 10 日に、[https://github.com/SonyWWS/ATF open source on GitHub] としてリリース。Apache 2.0 ライセンスに準拠します。
 * Windows Presentation Foundation (WPF) の対応をクライアントから大幅に統合。
 * Skin Editor を追加。これにより現在のスキンを編集し、新規のスキンファイルを作成できます。 Timeline Editor のサンプルアプリケーションを使い、[View] [Edit Skin] コマンドからお試しください。
-* History Lister 機能を追加。元に戻す/やり直しのスタックの、視覚的な表示と操作が可能になりました。 Circuit Editor のサンプルアプリケーションを使い、[Window] [History] コマンドからお試しください。
+* History Lister 機能を追加。元に戻す/やり直しのスタックの、視覚的な表示と操作が可能になりました。 Circuit Editor のサンプルアプリケーションを使い、[Window] -> [History] コマンドからお試しください。
 * Circuit Editor が、外部ファイルへの回路テンプレートの参照に対応。 Template Lister のコンテキストメニューコマンドでご確認ください。
 * プロパティ編集および DomPropertyEditor サンプルアプリケーションを改良。
  
