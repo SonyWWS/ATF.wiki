@@ -520,23 +520,23 @@ Updated WinGui samples:
 Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業とクライアントからの協力により、多くの改良およびバグ修正が含まれています。 数件の主要な機能追加および互換性に影響のある変更点が含まれます。 詳細は、以下を参照してください。
 
 === 主要な新機能 ===
-* 2014 年 3 月 10 日に、[https://github.com/SonyWWS/ATF open source on GitHub] としてリリース。Apache 2.0 ライセンスに準拠します。
+* 2014 年 3 月 10 日に、[https://github.com/SonyWWS/ATF GitHub] でオープンソースとしてとしてリリース。Apache 2.0 ライセンスに準拠します。
 * Windows Presentation Foundation (WPF) の対応をクライアントから大幅に統合。
-* Skin Editor を追加。これにより現在のスキンを編集し、新規のスキンファイルを作成できます。 Timeline Editor サンプルアプリケーションを使い、[表示] > [Edit&nbsp;Skin] コマンドからお試しください。
-* History Lister 機能を追加。元に戻す/やり直しのスタックの、視覚的な表示と操作が可能になりました。 Circuit Editor のサンプルアプリケーションを使い、[ウィンドウ] -> [History] コマンドからお試しください。 
-* Circuit Editor が、外部ファイルへの回路テンプレートの参照に対応。 Template Lister のコンテキストメニューコマンドでご確認ください。
+* Skin Editor を追加。これにより現在のスキンを編集し、新規のスキンファイルを作成できます。Timeline Editor サンプルアプリケーションを使い、[View] > [Edit&nbsp;Skin] コマンドからお試しください。
+* History Lister 機能を追加。元に戻す/やり直しのスタックの、視覚的な表示と操作が可能になりました。Circuit Editor サンプルアプリケーションを使い、[Window] > [History] コマンドからお試しください。
+* Circuit Editor が、外部ファイルの回路テンプレートの参照に対応。Template Lister のコンテキストメニューコマンドでご確認ください。
 * プロパティ編集および DomPropertyEditor サンプルアプリケーションを改良。
  
 === Windows 8 および Windows 8.1 との互換性 ===
 すべてのサンプルアプリケーションは、Windows 8 および Windows 8.1 上で正常に動作しています。 唯一の問題点として、Direct2D のパフォーマンスが Windows 7 上に比べて大抵の場合遅く、ばらつきがあります。Windows 8 に比べると Windows 8.1 上の方が、全体的によいパフォーマンスが出ています。 新しいドライバーがリリースされるにつれ、段階的なパフォーマンスの向上が期待されます。 また ATF 3.8 では、自動化された機能テストに断続的なエラーが起きるようになりました。自動化サービスの例外が発生し、テストの実行がハングします。 この問題は Windows 8 および 8.1 でのみ発生します。サンプルアプリケーションはすべて、手動で問題なく実行できます。
 
 === 互換性に影響する変更点 ===
-* 以下のメソッド、プロパティおよび型は、以前の ATF リリースで既に廃止され、ソニー・コンピュータエンタテインメント社内向けにリリースされた ATF 3.7 以降では削除されています。 以下に示す削除済みの廃止項目は、GitHub 上のユーザーには影響はありません。 なお、この一覧には、内部 Legacy ディレクトリの項目は含みません。
+* 以下のメソッド、プロパティおよび型は、以前の ATF リリースで既に廃止され、ソニー・コンピュータエンタテインメント社内向けにリリースされた ATF 3.7 以降では、GitHub でのリリース以前に削除されています。 以下に示す削除済みの廃止項目は、GitHub 上のユーザーには影響はありません。 なお、この一覧には、内部 Legacy ディレクトリの項目は含まれません。
 ** Sce.Atf.Selection &ndash; Toggle(IEnumerable<T> の項目) を削除。 代わりに ToggleRange を使用してください。
 ** Sce.Atf.VectorMath.Matrix3F &ndash; 用途がなく現在のオブジェクト「this」を返すのみだったプロパティ M を削除。
 ** Sce.Atf.VectorMath.Matrix4F
 *** GetTranslation() を削除。 代わりに Translation プロパティを使用してください。
-** Sce.Atf.VectorMath.Matrix3F &ndash; 用途がなく現在のオブジェクトである「this」を返すのみだったプロパティ M を削除。
+*** Sce.Atf.VectorMath.Matrix3F &ndash; 用途がなく現在のオブジェクトである「this」を返すのみだったプロパティ M を削除。
 ** Sce.Atf.Applications.CommandInfo &ndash; Shortcut プロパティを削除。 代わりに Shortcuts プロパティを使用してください。
 ** Sce.Atf.Applications.ScriptingService &ndash; SetObject() および RemoveObject() を削除。 代わりに SetVariable() および RemoveVariable() を使用してください。
 ** Sce.Atf.Controls.Adaptable.Graphs.Annotation &ndash; Synchronize() を削除。 このメソッドは空で用途がありませんでした。
@@ -560,42 +560,42 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 ** Sce.Atf.Controls.Timelines.Direct2D.D2dTimelineControl &ndash; events パラメーターを持つ GetBoundingRect() を削除。 このパラメーターは常に無視されていました。パラメーターのない GetBoundingRect() を使用してください。
 ** Sce.Atf.Perforce.PerforceService &ndash; ShowErrors プロパティを削除。 このプロパティは無効でした。 エラーや警告の表示は、Sce.Atf.Outputs、OutputService および ErrorDialogService をご覧ください。
  
-Vex3F などのほとんどの math クラスにおいて、ヨーロッパ言語の使用を可能にし、振る舞いの一貫性を高めるために ToString() メソッドが改善されています。 小数点としてコンマ(,)を使用する言語での主要な問題点として、リストの数字を分ける場合にセミコロン(;)が使われることがありました。 以前のバージョンでは、現在の文化圏の設定に関わらず、数字を分けるにはコンマ(,)がハードコードされていました。 解決された問題の詳細: https://github.com/SonyWWS/ATF/issues/5
+Vex3F などのほとんどの math クラスにおいて、ヨーロッパ言語の使用を可能にし、振る舞いの一貫性を高めるために ToString() メソッドが改善されています。 小数点としてコンマ (,) を使用する言語では、リストの数字はセミコロン (;) で区切らなければならないところを、以前のバージョンでは、現在の文化圏の設定に関わらず、数字の区切りにコンマ (,) がハードコードされているという問題がありました。 解決された問題の詳細: https://github.com/SonyWWS/ATF/issues/5
 ** StringUtil.GetNumberListSeparator(IFormatProvider) を追加。
-** FloatArrayConverter: 現在の文化圏の設定に基づいて、コンマ (,) もしくはセミコロン (;) などの適切な数字の区切り文字を使用するように変更。
-*** 以前の振る舞い: ToString() はヨーロッパ文化圏での永続化や GUI には無効でした。 英語圏では永続化や GUI で有効です。 ToString(null, null) は ToString() は同じです。 ToString(“G”, englishCulture) は英語の GUI で有効です。 かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 ToString(“G”, euroCulture) はどの文化圏の GUI でも無効です。  かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 ToString(“R”, CultureInfo.InvariantCulture) はどの文化圏の永続化でも有効です。  かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 
-*** 現在の振る舞い: ToString() はすべての文化圏の GUI で有効です。 英語圏では永続化や GUI で有効です。  ToString(null, null) は ToString() は同じです。 ToString(“G”, englishCulture) は英語の GUI で有効です。 ToString(“G”, euroCulture) はヨーロッパ言語の GUI で有効です。 ToString(“R”, CultureInfo.InvariantCulture) はどの文化圏の永続化でも有効です。
+** FloatArrayConverter: 現在の文化圏の設定に基づいて、コンマ (,) もしくはセミコロン (;) の適切な数字の区切り文字を使用するように変更。
+*** 以前の振る舞い: ToString() はヨーロッパ文化圏での永続化や GUI には無効でした。 英語圏では永続化や GUI で有効です。 ToString(null, null) は ToString() と同じです。 ToString(“G”, englishCulture) は英語の GUI で有効です。 かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 ToString(“G”, euroCulture) はどの文化圏の GUI でも無効です。  かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 ToString(“R”, CultureInfo.InvariantCulture) はどの文化圏の永続化でも有効です。  かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 
+*** 現在の振る舞い: ToString() はすべての文化圏の GUI で有効です。 英語圏では永続化や GUI で有効です。  ToString(null, null) は ToString() と同じです。 ToString(“G”, englishCulture) は英語の GUI で有効です。 ToString(“G”, euroCulture) はヨーロッパ言語の GUI で有効です。 ToString(“R”, CultureInfo.InvariantCulture) はどの文化圏の永続化でも有効です。
  
 * Sce.Atf.Controls.Adaptable.Graphs.D2dGraphRenderer のプロパティにスペルミスがありました。 MaxiumEdgeThickness というプロパティ名を MaximumEdgeThickness に変更しました。
 * Sce.Atf.Dom.Template の 抽象 Model プロパティを削除し、Target プロパティを抽象プロパティに変更。 派生クラスを使用するクライアントは、Model プロパティを Target プロパティに変更することにより、コンパイルエラーが解消します。 Target プロパティと Model プロパティは同じものであり、クラスが不必要に複雑になったため、この互換性に影響のある変更を行いました。
-* PerforceService.RequestProcessed に誤って含まれていたセッターを削除。 呼び出し元から Perforce リクエストが処理されたかどうかは、PerforceService 内部の情報であるため、確認が不可能でした。 
+* PerforceService.RequestProcessed に誤って含まれていたセッターを削除。 呼び出し元から Perforce リクエストがすべて処理されたかどうかは、PerforceService 内部の情報であるため、確認が不可能でした。 
 * Sce.Atf.Controls.PropertyEditing.LongEnumEditor に以下の互換性に影響のある変更が追加されました: 
 ** デフォルトでは、ユーザーによるコンボボックスへの任意のテキスト入力が不可能になりました。 これは最も期待されていた振る舞いです。 任意のユーザー入力を許可するには、TextEditEnabled を true に設定します。 
 ** Initialize(string[]) が明示的なインターフェイスの実装になりました。 代わりに DefineEnum(string[]) を使用してください。 
 ** DropDownHeight を削除。 ドロップダウンアイテムのリストの高さの最大値を指定するには、代わりに MaxDropDownItems を使用してください。 
 ** DefineEnum(string[] names, int[] values) を削除。values パラメーターが常に無視されていたためです。 
-** パブリック静的イベント EnumSelectionChanging を削除。リスナーは編集中の LongEnumEditor オブジェクトではなく、選択したアイテムしか知ることができないため、作成を依頼したクライアントが使用しませんでした。そのため、このイベントは一般的に有用ではないと判断しました。 
-* IFileDialogService コールが System.Windows.Forms.DialogResult ではなく Sce.Atf.Applications.FileDialogResult を返すように変更。WinForms への依存性を解消します。
+** パブリック静的イベント EnumSelectionChanging を削除。リスナーは編集中の LongEnumEditor オブジェクトではなく、選択したアイテムしか知ることができないため、リクエストしたクライアントはこのイベントを使用しませんでした。そのため、このイベントは一般的に有用ではないと判断しました。 
+* IFileDialogService 呼び出しが System.Windows.Forms.DialogResult ではなく Sce.Atf.Applications.FileDialogResult を返すように変更。WinForms への依存性を解消します。
 
  
 === カテゴリ別の詳細変更リスト ===
  
 '''オープンソース/ドキュメント'''
-* すべての ATF wiki ドキュメントを SHIP から GitHub に移動。
-* License.txt に Apache v2.0 ライセンスを追加し、ソースコードとテストスクリプトの著作権情報を更新。
+* すべての ATF ウィキドキュメントを SHIP から GitHub に移動。
+* License.txt に Apache v2.0 ライセンスを追加し、ソースコードとテストスクリプトの著作権情報をアップデート。
 * 廃止マークがつけられたコードを削除。 詳細は、「互換性に影響する変更点」を参照してください。
-* PDF ドキュメントおよび元となる Word ドキュメントのライセンスおよび機密保持の文面を、オープンソースライセンスに合わせて変更。 著作権情報の文面を更新。
-* GitHub で必須とされる README.md を追加。*.md はマークダウン wiki フォーマットを意味し、内容はテキストファイルです。 ReadMe.txt に基づくものですが、パブリックリポジトリの構造との違いを反映しています。
-* パブリック GitHub リポジトリ用に、ATF の使用状況ロギングを簡単に無効にする方法を追加。 このような違いに対して、PUBLIC 前処理ディレクティブを使用できるようになりました。
+* PDF ドキュメントおよび元となる Word ドキュメントのライセンスおよび機密保持の文面を、オープンソースライセンスに合わせて変更。 著作権情報の文面をアップデート。
+* GitHub で必須とされる README.md を追加。*.md はマークダウンウィキ形式を意味しますが、実質はテキストファイルです。内容はReadMe.txt に基づくものですが、パブリックリポジトリの構造の違いを反映しています。
+* パブリック GitHub リポジトリで、ATF の使用状況ロギングを簡単に無効にする方法を追加。 このような違いに対して、PUBLIC 前処理ディレクティブを使用できるようになりました。
 * ATF''Programmer_Guide''_exported_from_wiki.pdf を削除。GitHub で公開されていること、フォーマットエラーがあること、サイズが大きいことが理由です。
 * ドキュメントから SHIP へのリンクを削除。
-* 古い Samples/LevelEditor ディレクトリおよび、ディレクトリ内にあった LevelEditor の場所を示す ReadMe.txt を削除。 新規クライアントへの混乱を回避します。
-* 『ATF-GettingStarted.doc』の「Supported Tools」の項を更新。.NET Framework 4 および C# 4 が必須であり VS2013 に対応している旨を記述しました。
+* 古い Samples/LevelEditor ディレクトリおよび、LevelEditor の場所を示す、ディレクトリ内の ReadMe.txt を削除。 新規クライアントに混乱を引き起こさないための配慮です。
+* 『ATF-GettingStarted.doc』の「Supported Tools」の項をアップデート。.NET Framework 4 および C# 4 が必須であり VS2013 に対応している旨を記述しました。
 * コメントを改良し、公開された型やメンバーに不足していたコメントを追加。
-* Sandcastle が作成した ATF_API-Reference.chm ファイルを追加。 また、ATF API の chm ファイルを作成するプロジェクトを追加。
+* Sandcastle で作成した ATF_API-Reference.chm ファイルを追加。 また、ATF API の chm ファイルを作成するプロジェクトを追加。
  
 '''GitHub から取り入れた変更'''
-* Pair.cs から冗長なヌルチェックを削除。(lioncash)
+* Pair.cs の冗長なヌルチェックを削除。(lioncash)
 * BezierCurve および Seg2F の ToString() フォーマットを修正。 (lioncash)
 * DomNodePropertyMatch コンストラクター内の例外メッセージを修正。 (lioncash)
 
@@ -660,7 +660,7 @@ Vex3F などのほとんどの math クラスにおいて、ヨーロッパ言�
 '''プロパティ編集'''
 * 新規のカスタムボタン OverlayButton を追加。
 * PropertyGridView が現在選択中のプロパティのリセットボタンを表示。
-* PropertyGrid に [Reset all properties] ボタンを追加。
+* PropertyGrid に [すべてのプロパティをリセット] ボタンを追加。
 * PropertyEditingCommands をリファクタリングし、より多くの機能を追加。 次のコンテキストメニューを追加しました:
 ** プロパティ値をコピー
 ** プロパティを貼り付け
@@ -725,7 +725,7 @@ Vex3F などのほとんどの math クラスにおいて、ヨーロッパ言�
 
 '''その他'''
 * IronPython のウィンドウなどで使用する ConsoleTextBox が、複数のコマンドを含むテキストを処理できるようになりました。
-* グラフィックアーティストによる ATF ロゴとアイコンを追加。 ロゴは \[ヘルプ] -> \[バージョン情報] 画面に使用されています。 アイコンはタイトルバーおよび Windows タスクバーで、サンプルアプリケーションを示すために使用されます。
+* グラフィックアーティストによる ATF ロゴとアイコンを追加。 ロゴは \[Help] -> \[About] 画面に使用されています。 アイコンはタイトルバーおよび Windows タスクバーで、サンプルアプリケーションを示すために使用されます。
 * EnumerableUtil.ForEachWhileTrue を追加。特定の条件が true である間に、コレクションを列挙します。
 * Cartesian2dCanvas.cs: プライベートメソッドにメモリを描画する共通のコードを配置。
 * MathUtil: 値パラメーターが null の場合の、Clamp<T> メソッドの NullReferenceException を修正。
@@ -733,7 +733,7 @@ Vex3F などのほとんどの math クラスにおいて、ヨーロッパ言�
 * ATF ThreadSafeProgressDialog - Run() メソッドの最終ブロックに m_parent.Owner == null のチェックを追加し、まれに起こる Run() メソッドが終了する前に親ダイアログが処分された場合に対処します。
 * ドラッグアンドドロップの操作に、シェルスタイルのドラッグアンドドロップインターフェースを提供。 フォームで正しいメソッドを呼び出すと、シェルからアイコンが表示されます。たとえば、ファイルをエクスプローラーにドラッグすると画像が表示されます。ただし、ドラッグアンドドロップの開始時に、ドラッグアンドドロップ操作に独自の画像を添付することも可能です。 (Metrics で使用。)
 * DefaultTabCommands: コントロールの記述が「Untitled:Group」などの不正なパス名であるために、回路グループなどのサブドキュメントのウィンドウでクラッシュが起きることのある問題を修正。
-Vex3F などのほとんどの math クラスにおいて、ヨーロッパ言語の使用を可能にし、振る舞いの一貫性を高めるために ToString() メソッドが改善されています。 小数点としてコンマ(,)を使用する言語での主要な問題点として、リストの数字を分ける場合にセミコロン(;)が使われることがありました。 以前のバージョンでは、現在の文化圏の設定に関わらず、数字を分けるにはコンマ(,)がハードコードされていました。 解決された問題の詳細: https://github.com/SonyWWS/ATF/issues/5 この振る舞いに関しては、「互換性に影響のある変更」を参照してください。
+Vex3F などのほとんどの math クラスにおいて、ヨーロッパ言語の使用を可能にし、振る舞いの一貫性を高めるために ToString() メソッドが改善されています。 小数点としてコンマ (,) を使用する言語での主要な問題点として、リストの数字を分ける場合にセミコロン (;) が使われることがありました。 以前のバージョンでは、現在の文化圏の設定に関わらず、数字を分けるにはコンマ (,) がハードコードされていました。 解決された問題の詳細: https://github.com/SonyWWS/ATF/issues/5 この振る舞いに関しては、「互換性に影響のある変更」を参照してください。
 * 安定した SharpDX 2.5.0 のリリースに更新。
 * HistoryLister のユーザー設定のテキストを変更。
 * Atf.Core に ColorUtil.Lerp()、EnumerableUtil.IndexOf() および新規の AttributeUtils クラスを追加。
