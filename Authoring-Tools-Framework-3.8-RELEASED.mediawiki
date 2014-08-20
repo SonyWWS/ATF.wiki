@@ -1,3 +1,5 @@
+日本語の翻訳は、英語に続く後半をご覧ください。
+
 The Authoring Tools Framework (ATF) 3.8 Release has many improvements and bug fixes, reflecting six months of work and client contributions. There are several major feature additions and some breaking changes. Please see below for details.
 
 === Top New Features ===
