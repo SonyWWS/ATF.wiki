@@ -668,7 +668,7 @@ Vex3F などのほとんどの math クラスにおいて、ヨーロッパ言�
 ** すべてをコピー
 ** すべてを貼り付け
 ** すべてのプロパティをリセット
-** ViewInTextEditor
+** テキストエディターに表示
 * PropertyGridView で描画が 1 ピクセルずれるエラーを修正。
 * PropertyEditingControl の OnPaint メソッドおよび OnBackColorChanged メソッドを削除。
 * PropertyEditingControl: クライアントから報告された再現できない問題を修正。カスタムエディターを表示するためにプロパティのドロップダウンボタンを 2 度クリックすると、2 度目にはエディターが表示されない問題がありました。 この修正は、既に false である m_dropDownForm.Visible を false に設定するものであり、安全です。
