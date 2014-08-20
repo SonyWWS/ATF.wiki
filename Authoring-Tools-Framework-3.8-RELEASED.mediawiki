@@ -581,21 +581,21 @@ Vex3F などのほとんどの math クラスにおいて、ヨーロッパ言�
 === カテゴリ別の詳細変更リスト ===
  
 '''オープンソース/ドキュメント'''
-* すべての ATF wiki ドキュメントを SHIP から GitHub に移動。
-* License.txt に Apache v2.0 ライセンスを追加し、ソースコードとテストスクリプトの著作権情報を更新。
+* すべての ATF ウィキドキュメントを SHIP から GitHub に移動。
+* License.txt に Apache v2.0 ライセンスを追加し、ソースコードとテストスクリプトの著作権情報をアップデート。
 * 廃止マークがつけられたコードを削除。 詳細は、「互換性に影響する変更点」を参照してください。
-* PDF ドキュメントおよび元となる Word ドキュメントのライセンスおよび機密保持の文面を、オープンソースライセンスに合わせて変更。 著作権情報の文面を更新。
-* GitHub で必須とされる README.md を追加。*.md はマークダウン wiki フォーマットを意味し、内容はテキストファイルです。 ReadMe.txt に基づくものですが、パブリックリポジトリの構造との違いを反映しています。
-* パブリック GitHub リポジトリ用に、ATF の使用状況ロギングを簡単に無効にする方法を追加。 このような違いに対して、PUBLIC 前処理ディレクティブを使用できるようになりました。
+* PDF ドキュメントおよび元となる Word ドキュメントのライセンスおよび機密保持の文面を、オープンソースライセンスに合わせて変更。 著作権情報の文面をアップデート。
+* GitHub で必須とされる README.md を追加。*.md はマークダウンウィキ形式を意味しますが、実質はテキストファイルです。内容はReadMe.txt に基づくものですが、パブリックリポジトリの構造の違いを反映しています。
+* パブリック GitHub リポジトリで、ATF の使用状況ロギングを簡単に無効にする方法を追加。 このような違いに対して、PUBLIC 前処理ディレクティブを使用できるようになりました。
 * ATF''Programmer_Guide''_exported_from_wiki.pdf を削除。GitHub で公開されていること、フォーマットエラーがあること、サイズが大きいことが理由です。
 * ドキュメントから SHIP へのリンクを削除。
-* 古い Samples/LevelEditor ディレクトリおよび、ディレクトリ内にあった LevelEditor の場所を示す ReadMe.txt を削除。 新規クライアントへの混乱を回避します。
-* 『ATF-GettingStarted.doc』の「Supported Tools」の項を更新。.NET Framework 4 および C# 4 が必須であり VS2013 に対応している旨を記述しました。
+* 古い Samples/LevelEditor ディレクトリおよび、LevelEditor の場所を示す、ディレクトリ内の ReadMe.txt を削除。 新規クライアントに混乱を引き起こさないための配慮です。
+* 『ATF-GettingStarted.doc』の「Supported Tools」の項をアップデート。.NET Framework 4 および C# 4 が必須であり VS2013 に対応している旨を記述しました。
 * コメントを改良し、公開された型やメンバーに不足していたコメントを追加。
-* Sandcastle が作成した ATF_API-Reference.chm ファイルを追加。 また、ATF API の chm ファイルを作成するプロジェクトを追加。
+* Sandcastle で作成した ATF_API-Reference.chm ファイルを追加。 また、ATF API の chm ファイルを作成するプロジェクトを追加。
  
 '''GitHub から取り入れた変更'''
-* Pair.cs から冗長なヌルチェックを削除。(lioncash)
+* Pair.cs の冗長なヌルチェックを削除。(lioncash)
 * BezierCurve および Seg2F の ToString() フォーマットを修正。 (lioncash)
 * DomNodePropertyMatch コンストラクター内の例外メッセージを修正。 (lioncash)
 
