@@ -20,4 +20,4 @@ This list is not comprehensive.
 
 == Basic Application Support ==
 
-<code>AtfApp</code> is the ATF WPF application class that you should derive WPF applications from. For details on using <code>AtfApp</code>, see the [[Wpf App]] sample and [[WPF Application]].
+<code>AtfApp</code> is the ATF WPF application class that you should derive WPF applications from. For details on using <code>AtfApp</code>, see the [[ATF Wpf App Sample]] sample and [[WPF Application]].
