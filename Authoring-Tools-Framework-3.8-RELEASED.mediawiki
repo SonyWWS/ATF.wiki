@@ -600,7 +600,7 @@ Vex3F などのほとんどの math クラスにおいて、ヨーロッパ言�
 * DomNodePropertyMatch コンストラクター内の例外メッセージを修正。 (lioncash)
 
 '''回路'''
-* StandardLayoutCommands が右側もしくは下部で正常に並べられない問題の原因となった、回路要素の Bounds プロパティのバグを修正。
+* StandardLayoutCommands で右端もしくは下端を正常に揃えられない問題の原因となった、回路要素の Bounds プロパティのバグを修正。
 * CreateTestCircuitProgrammatically() にワイヤーを追加した際に起こるクラッシュを修正。ワイヤー追加後に、デフォルトでは非表示だったグループのピンを表示することにより修正しました。
 * CircuitValidator は適合した DomNode が不要となり、ReferenceValidator に対応します。(CTE のワイヤーの設定は大幅に異なり、特別な処理が行われるため ReferenceValidator が不要です。)
 * Circuit Editor の Editor クラスにコメントを追加。
