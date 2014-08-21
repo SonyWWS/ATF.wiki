@@ -1,0 +1,19 @@
+ATF provides support for common WPF features. Some of these are essentially WPF "flavors" of capabilities in WinForms, such as docking. Other features are WPF only, such as behaviors.
+
+Note that many ATF features can be used as is in WPF applications. For example, all of the DOM except for UI items like <code>DomRecorder</code>, can be used in a WPF application.
+
+== Namespaces ==
+
+Here are the main WPF namespaces:
+
+* <code>Sce.Atf.Wpf</code>: general WPF features, such as resources and utilities.
+* <code>Sce.Atf.Wpf.Applications</code>: application support, including services such as <code>CommandService</code> and <code>ControlHostService</code>.
+* <code>Sce.Atf.Wpf.Behaviors</code>: behaviors, typically with various controls.
+* <code>Sce.Atf.Wpf.Controls</code>, <code>Sce.Atf.Wpf.Controls.Adaptable</code>: various controls, many of which correspond to WinForms controls such as <code>TreeListView</code>.
+* <code>Sce.Atf.Wpf.Controls.PropertyEditing</code>: property editors.
+* <code>Sce.Atf.Wpf.Interop</code>: facilities to allow WinForms-based applications to run in a WPF-based application.
+* <code>Sce.Atf.Wpf.Markup</code>: markup extensions.
+* <code>Sce.Atf.Wpf.Models</code>: view models.
+* <code>Sce.Atf.Wpf.ValueConverters</code>: value converters that implement <code>IValueConverter</code>.
+
+This list is not comprehensive.
