@@ -7,7 +7,7 @@ A value editing control is embedded in a complex property editing control, such 
 
 Some value editing controls contain a button ([[images/EllipsisButton.jpg|width=20px]] or [[images/ValueEditingControlTab.jpg|width=20px]]) to display a dialog or drop down to get information. For example, clicking the button in the value editing control for <code>FolderUriEditor</code> displays a folder selection dialog. Similarly, the <code>ColorEditor</code>'s value editing control drops down color swatches on tabs.
 
-In addition, some value editing controls contain a button ([[images/DefaultButtonIcon.jpg|width=20px]] next to the value description to set the value to its default value. This button displays only when the value is selected. Some of the value editing controls in the table show this button.
+In addition, some value editing controls contain a button ([[images/DefaultButtonIcon.jpg|width=20px]]) next to the value description to set the value to its default value. This button displays only when the value is selected. Some of the value editing controls in the table show this button.
 
 The value editing control is specified by the value editor &mdash; not the property descriptor. As noted in [[Value Editors]], a value editor can specify the value editing control in two ways:
 
