@@ -5,9 +5,9 @@ A value editor is typically associated with a value editing control that provide
 
 A value editing control is embedded in a complex property editing control, such as the <code>GridControl</code> or <code>PropertyGrid</code> controls that the <code>GridPropertyEditor</code> and <code>PropertyEditor</code> components are built on. These property editor controls ultimately rely on the <code>PropertyView</code> class, which is the abstract base class for complex property editing controls, providing formats, fonts, data binding, persistent settings, and category/property information. For more information on property editor containers, see [[Property Editor Components]].
 
-
-
 Some value editing controls contain a button ([[images/EllipsisButton.jpg|width=20px]] or [[images/ValueEditingControlTab.jpg|width=20px]]) to display a dialog or drop down to get information. For example, clicking the button in the value editing control for <code>FolderUriEditor</code> displays a folder selection dialog. Similarly, the <code>ColorEditor</code>'s value editing control drops down color swatches on tabs.
+
+In addition, some value editing controls contain a button ([[images/DefaultButtonIcon.jpg|width=20px]] next to the value description to set the value to its default value. This button displays only when the value is selected. Some of the value editing controls in the table show this button.
 
 The value editing control is specified by the value editor &mdash; not the property descriptor. As noted in [[Value Editors]], a value editor can specify the value editing control in two ways:
 
@@ -51,13 +51,13 @@ The tables show the value editors and their associated controls in various categ
 | Uses control in <br/><code>System.</code> <br/><code>Drawing.</code> <br/><code>Design.</code> <br/><code>ColorEditor.</code> <br/><code>EditValue()</code> 
 | [[images/ColorEditor.jpg|width=216px]] 
 | <code>UITypeEditor</code> 
-| Derives from <code>System.Drawing.Design.ColorEditor</code>. <br/>Edit color values. Clicking the button ([[images/valueEditingControlTab.jpg]]) drops down color <br/>swatches on tabs to select another color. Used in <br/>[[ATF Timeline Editor Sample]]. 
+| Derives from <code>System.Drawing.Design.ColorEditor</code>. <br/>Edit color values. Clicking the button ([[images/ValueEditingControlTab.jpg]]) drops down color <br/>swatches on tabs to select another color. Used in <br/>[[ATF Timeline Editor Sample]]. 
 |-
 | <code>ColorPicker</code>- <br/><code>Editor</code> 
 | <code>ColorPicker</code> 
 | [[images/ColorPicker1.jpg|width=216px]]<br/>[[images/ColorPickerAdobe.jpg|width=216px]] 
 | <code>UITypeEditor</code> 
-| Edit colors, derived from <br/><code>System.Drawing.Design.ColorEditor</code>. <code>ColorPicker</code> <br/>is similar to <code>ColorEditor</code>'s value editor, displaying a color <br/>button and color components including alpha, shown in the top <br/>figure. Clicking the button ( [[images/ellipsisButton.jpg]]) in the control displays an Adobe <br/>color picker clone dialog, shown in the bottom figure. In addition, <br/>the <code>Sce.Atf.Controls.PropertyEditing.</code> <br/><code>ColorPickerEditor</code> derived from this value editor allows <br/>using color stored as an ARGB <code>int</code>. Used in<br/> [[ATF DOM Tree Editor Sample]]. 
+| Edit colors, derived from <br/><code>System.Drawing.Design.ColorEditor</code>. <code>ColorPicker</code> <br/>is similar to <code>ColorEditor</code>'s value editor, displaying a color <br/>button and color components including alpha, shown in the top <br/>figure. Clicking the button ( [[images/EllipsisButton.jpg]]) in the control displays an Adobe <br/>color picker clone dialog, shown in the bottom figure. In addition, <br/>the <code>Sce.Atf.Controls.PropertyEditing.</code> <br/><code>ColorPickerEditor</code> derived from this value editor allows <br/>using color stored as an ARGB <code>int</code>. Used in<br/> [[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>DateTime</code>- <br/><code>Editor</code> 
 | Uses control in <code>System.</code> <br/><code>ComponentModel.</code> <br/><code>Design.</code> <br/><code>DateTimeEditor.</code> <br/><code>EditValue()</code> 
