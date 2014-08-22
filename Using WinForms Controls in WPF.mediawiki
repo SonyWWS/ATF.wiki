@@ -17,7 +17,6 @@ public class StandardInteropParts
         { 
             return new TypeCatalog(
 				typeof(MainWindowAdapter),
-				typeof(CommandServiceAdapter),
 				typeof(ContextMenuService),
 				typeof(DialogService),
 				typeof(ControlHostServiceAdapter)
