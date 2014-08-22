@@ -18,9 +18,9 @@ These downloadable documents cover more focused topics. They are also available 
 ! Description 
 |-
 | <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a> 
-| 3.7 
-| 27May14
-| ATF API Reference
+| 3.8
+| 15Aug14
+| ATF API Reference (CHM)
 |-
 | <a href="../tree/master/Docs/Atf-GettingStarted.pdf">Getting Started with ATF</a> 
 | 3.7 

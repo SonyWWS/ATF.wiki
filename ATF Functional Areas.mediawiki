@@ -14,7 +14,7 @@ To find what you need in various functional areas, see the namespaces and framew
 | Adaptable controls 
 | <code>Sce.Atf.Controls.Adaptable</code> <code>Sce.Atf.Controls.Adaptable.Graphs</code> 
 | Adaptation Framework 
-| [[Adaptation in ATF]] [[Controls in ATF]] 
+| [[Adaptation in ATF]], [[Controls in ATF]] 
 |-
 | Commands 
 | <code>Sce.Atf.Applications</code> 
@@ -24,7 +24,7 @@ To find what you need in various functional areas, see the namespaces and framew
 | Components 
 | <code>Sce.Atf.Applications</code> 
 | Application Shell Framework, for core application services 
-| [[ATF Application Basics and Services]] [[MEF with ATF]] 
+| [[ATF Application Basics and Services]], [[MEF with ATF]] 
 |-
 | Controls 
 | <code>Sce.Atf.Controls</code> 
@@ -39,7 +39,7 @@ To find what you need in various functional areas, see the namespaces and framew
 | DOM 
 | <code>Sce.Atf.Dom</code> 
 | Document Object Model (DOM) Framework 
-| ''ATF Programmer's Guide: Document Object Model (DOM)'', downloadable from [[ATF Documentation]] 
+| [[DOM in a Nutshell]], ''ATF Programmer's Guide: Document Object Model (DOM)'', downloadable from [[ATF Documentation]] 
 |-
 | Property editing 
 | <code>Sce.Atf.Controls.PropertyEditing</code> 

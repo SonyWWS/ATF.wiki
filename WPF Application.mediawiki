@@ -124,6 +124,11 @@ protected override void OnExit(ExitEventArgs e)
 {
     base.OnExit(e);
 
+    foreach (var disposable in m_disposables)
+    {
+        disposable.Value.Dispose();
+    }
+
     if (Container != null)
     {
         Container.Dispose();

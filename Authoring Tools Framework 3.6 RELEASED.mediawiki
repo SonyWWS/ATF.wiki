@@ -14,7 +14,7 @@
 
 === Compatibility with Windows&reg; 8 ===
 
-All of our sample apps appear to run correctly on Windows&reg; 8. The only real issue that we are aware of is that the Direct2D performance has more variation when compared to Windows&reg; 7, and is generally worse. (See our [http://tracker.ship.scea.com/jira/browse/WWSATF-1295 tracker item] for details.) We expect the performance to improve over time as newer drivers are released.<br/>
+All of our sample apps appear to run correctly on Windows&reg; 8. The only real issue that we are aware of is that the Direct2D performance has more variation when compared to Windows&reg; 7, and is generally worse. We expect the performance to improve over time as newer drivers are released.<br/>
 
 === Breaking Changes ===
 Visual Studio 2008 support has been dropped for the following reasons:
@@ -24,7 +24,7 @@ Visual Studio 2008 support has been dropped for the following reasons:
 
 Sce.Atf.CustomFileDialog: the UserControl property has been marked obsolete and no longer has any effect. Also, in the unlikely event that your code implemented ShowDialogInternal(), this method can be removed. We made these changes for the following reasons:
 * The UserControl property didn't work on Windows&reg; 8.
-* The file open/save dialog boxes were not always modal as they should be. (See [http://tracker.ship.scea.com/jira/browse/WWSATF-1360 WWSATF-1360]).
+* The file open/save dialog boxes were not always modal as they should be.
 * ShowDialogInternal() no longer has a purpose now that the .Net Framework versions of the file-open and file-close dialog boxes are used.
 
 IItemDragAdapter has a new method, EndingDrag(). In the unlikely event that a client has implemented this interface directly, rather than deriving from ATF's implementations, then simply put in the new method and have it do nothing. In the very unlikely event that client code is calling IItemDragAdapter objects, then call BeginDrag() first, then EndingDrag(). Finally, a transaction can be started and EndDrag() can be called.<br/>
@@ -39,34 +39,15 @@ Just over 300 changelists have been submitted in the last six months. The follow
 ==== CircuitEditor/Circuit Groups/Templates ====
 * Reactivated the group pin visibility toggling feature that was turned off for ATF3.5 release.
 
-* Fixed numerous drawing, property editing, and pin management issues with groups, templates,  and hidden pins, including:
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1314|http://tracker.ship.scea.com/jira/browse/WWSATF-1314]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1318|http://tracker.ship.scea.com/jira/browse/WWSATF-1318]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1319|http://tracker.ship.scea.com/jira/browse/WWSATF-1319]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1323|http://tracker.ship.scea.com/jira/browse/WWSATF-1323]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1380|http://tracker.ship.scea.com/jira/browse/WWSATF-1380]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1382|http://tracker.ship.scea.com/jira/browse/WWSATF-1382]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1390|http://tracker.ship.scea.com/jira/browse/WWSATF-1390]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1405|http://tracker.ship.scea.com/jira/browse/WWSATF-1405]]
+* Fixed numerous drawing, property editing, and pin management issues with groups, templates,  and hidden pins.
 
-* Fixed issues with nested groups and nested templates, including:
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1383|http://tracker.ship.scea.com/jira/browse/WWSATF-1383]]
+* Fixed issues with nested groups and nested templates.
 
 * Added support for negative coordinates in sub-circuit elements in a group. Note that scrollbars don't work correctly with negative coordinates.
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1177|http://tracker.ship.scea.com/jira/browse/WWSATF-1177]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1391|http://tracker.ship.scea.com/jira/browse/WWSATF-1391]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1407|http://tracker.ship.scea.com/jira/browse/WWSATF-1407]]
 
 * Expanding a group no longer causes the document to be marked dirty.
 
 * Lots of code changes, including making many members virtual or expanding their accessibility level from private to protected or public.
-
-* Other tracker issues addressed:
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1381|http://tracker.ship.scea.com/jira/browse/WWSATF-1381]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1387|http://tracker.ship.scea.com/jira/browse/WWSATF-1387]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1403|http://tracker.ship.scea.com/jira/browse/WWSATF-1403]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1409|http://tracker.ship.scea.com/jira/browse/WWSATF-1409]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1415|http://tracker.ship.scea.com/jira/browse/WWSATF-1415]]
 
 ==== Source Control/PerforceService ====
 * Improved error handling in source control to gracefully handle failed requests.
@@ -77,45 +58,16 @@ Just over 300 changelists have been submitted in the last six months. The follow
 
 * Added a cache, to avoid rapid calls to the Perforce server when callers ask for the source-control status of files. A new public property, CacheExpireTimeInSeconds, controls how long the P4 status info will be used before it expires. The default is 60 seconds. RefreshStatus() overloads clear the cached data so they force a call to Perforce without waiting for the timeout to elapse.
 
-* The following tracker issues were addressed:
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1361|http://tracker.ship.scea.com/jira/browse/WWSATF-1361]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1392|http://tracker.ship.scea.com/jira/browse/WWSATF-1392]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1393|http://tracker.ship.scea.com/jira/browse/WWSATF-1393]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1394|http://tracker.ship.scea.com/jira/browse/WWSATF-1394]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1395|http://tracker.ship.scea.com/jira/browse/WWSATF-1395]]
-** [[http://tracker.ship.scea.com/jira/browse/CORETEXTEDITOR-420|http://tracker.ship.scea.com/jira/browse/CORETEXTEDITOR-420]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSSTATEMACHINE-593|http://tracker.ship.scea.com/jira/browse/WWSSTATEMACHINE-593]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSSTATEMACHINE-595|http://tracker.ship.scea.com/jira/browse/WWSSTATEMACHINE-595]]
-
 ==== Annotations ====
-* Numerous annotation enhancements to improve usability and make text editing in annotations behave like a standard Windows&reg; text control. DirectWrite is now used internally. The following tracker issues were addressed:
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1338|http://tracker.ship.scea.com/jira/browse/WWSATF-1338]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1342|http://tracker.ship.scea.com/jira/browse/WWSATF-1342]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1356|http://tracker.ship.scea.com/jira/browse/WWSATF-1356]] (problems 1, 2, 3, 4, 5, 8, 9, 10)
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1364|http://tracker.ship.scea.com/jira/browse/WWSATF-1364]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1365|http://tracker.ship.scea.com/jira/browse/WWSATF-1365]]
-** [[http://tracker.ship.scea.com/jira/browse/CORETEXTEDITOR-302|http://tracker.ship.scea.com/jira/browse/CORETEXTEDITOR-302]]
-** [[http://tracker.ship.scea.com/jira/browse/CORETEXTEDITOR-436|http://tracker.ship.scea.com/jira/browse/CORETEXTEDITOR-436]]
+* Numerous annotation enhancements to improve usability and make text editing in annotations behave like a standard Windows&reg; text control. DirectWrite is now used internally.
 
 ==== Other changes ====
-* TimelineEditor: Fixed an issue with saving a document containing a reference when that document was not the currently active document. Improved performance and robustness. Addressed the following tracker issues:
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1191|http://tracker.ship.scea.com/jira/browse/WWSATF-1191]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1250|http://tracker.ship.scea.com/jira/browse/WWSATF-1250]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1371|http://tracker.ship.scea.com/jira/browse/WWSATF-1371]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1412|http://tracker.ship.scea.com/jira/browse/WWSATF-1412]]
+* TimelineEditor: Fixed an issue with saving a document containing a reference when that document was not the currently active document. Improved performance and robustness.
 
 * Direct2D utilities: Upgraded to SharpDX 2.4.2. Improved error and resource handling.
-* Document and XMLhandling: Recent Files menu now appears even if it is empty. Documents can now be pinned to the Recent Files list. Improved handling for having multiple files open with the same filename but different paths. Added support for the 'substitutionGroup' attribute to allow XML files to be simpler. Addressed the following tracker issues:
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1326|http://tracker.ship.scea.com/jira/browse/WWSATF-1326]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1355|http://tracker.ship.scea.com/jira/browse/WWSATF-1355]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1357|http://tracker.ship.scea.com/jira/browse/WWSATF-1357]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1362|http://tracker.ship.scea.com/jira/browse/WWSATF-1362]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1406|http://tracker.ship.scea.com/jira/browse/WWSATF-1406]]
-** [[http://tracker.ship.scea.com/jira/browse/CORETEXTEDITOR-255|http://tracker.ship.scea.com/jira/browse/CORETEXTEDITOR-255]]
+* Document and XMLhandling: Recent Files menu now appears even if it is empty. Documents can now be pinned to the Recent Files list. Improved handling for having multiple files open with the same filename but different paths. Added support for the 'substitutionGroup' attribute to allow XML files to be simpler. 
 
-* Property Editing: Added DomNode.IsAttributeEqualToDefault() so the DomNode no longer raises an attribute changed event if the attribute is the default and then is explicitly set to the default value. Added support for using schema annotation to set Min and Max properties for BoundedIntEditor. Made property editing control behave more like Visual Studio's property editor. Addressed these tracker items:
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1357|http://tracker.ship.scea.com/jira/browse/WWSATF-1357]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1358|http://tracker.ship.scea.com/jira/browse/WWSATF-1358]]
+* Property Editing: Added DomNode.IsAttributeEqualToDefault() so the DomNode no longer raises an attribute changed event if the attribute is the default and then is explicitly set to the default value. Added support for using schema annotation to set Min and Max properties for BoundedIntEditor. Made property editing control behave more like Visual Studio's property editor. 
 
 * Diagnostics: Added a deep analysis mode to DomRecorder. Improved order of events handled by HistoryContext so undo/redo work correctly. Added custom DomNode information that can be viewed in the Visual Studio debugger.
 * Memory leak fixes:
@@ -125,13 +77,7 @@ Just over 300 changelists have been submitted in the last six months. The follow
 ** GridView and PropertyGridView: fixed a memory leak of delegate objects and fixed a potentially bad performance problem, since event handlers were repeatedly being added to same event, and were not getting removed.
 ** D2dTimelineControl: fixed Dispose() so that it can be called multiple times.
 * TreeListView: Added support for skinning. Fixed a crash where old selection indices were being used even if all the nodes had been removed.
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1420|http://tracker.ship.scea.com/jira/browse/WWSATF-1420]]
 * Other changes: Added a way to programmatically adjust the amount of space given to the left, top, right, and bottom docking panels, as a fraction of the overall window size. Added support for autocomputing curve limits in Curve Editor.
-* Other tracker items addressed:
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1331|http://tracker.ship.scea.com/jira/browse/WWSATF-1331]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1340|http://tracker.ship.scea.com/jira/browse/WWSATF-1340]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1370|http://tracker.ship.scea.com/jira/browse/WWSATF-1370]]
-** [[http://tracker.ship.scea.com/jira/browse/WWSATF-1398|http://tracker.ship.scea.com/jira/browse/WWSATF-1398]]
 
 ==== Documentation ====
 * Added new ''Getting Started with ATF'' document.

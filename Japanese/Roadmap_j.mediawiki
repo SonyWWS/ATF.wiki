@@ -1,6 +1,12 @@
 ﻿<a href="Roadmap"><img src="images/view_in_en.gif"/></a>
 
 == ロードマップ ==
+'''ATF 3.8''' を 2014 年 7 月 31 日にリリース  ([[Authoring Tools Framework 3.8 RELEASED|リリースノート]])
+* Windows Presentation Foundation (WPF) の対応をクライアントから大幅に統合。
+* Skin Editor を追加。これにより現在のスキンを編集し、新規のスキンファイルを作成できます。 Timeline Editor サンプルアプリケーションを使い、[View] > [Edit&nbsp;Skin] コマンドからお試しください。 
+* History Lister 機能を追加。元に戻す/やり直しのスタックの、視覚的な表示と操作が可能になりました。 Circuit Editor サンプルアプリケーションを使い、[Window] > [History] コマンドからお試しください。 
+* Circuit Editor が、外部ファイルの回路テンプレートの参照に対応。 Template Lister のコンテキストメニューコマンドでご確認ください。
+* プロパティ編集および DomPropertyEditor サンプルアプリケーションを改良。
 
 '''ATF 3.7''' を 2014 年 1 月 30 日にリリース ([[Authoring Tools Framework 3.7 RELEASED|リリースノート]])
 * Circuit Editor の、特にサーキットグループにおけるユーザビリティおよび安定性に関して多くの改良。
