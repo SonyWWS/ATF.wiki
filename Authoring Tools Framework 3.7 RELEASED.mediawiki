@@ -11,7 +11,7 @@ Most user interface text is now available in Japanese, especially in the Circuit
 Added a new sample app, “DOM Property Editor”, that demonstrates the use of all the various property editing controls. This replaces the old Property Editing sample app.
 
 === Compatibility with Windows&reg; 8 and 8.1 ===
-All of our sample apps appear to run correctly on Windows&reg; 8 and Windows&reg; 8.1. The only real issue that we are aware of is that the Direct2D performance has more variation when compared to Windows&reg; 7, and is generally worse, with Windows&reg; 8.1 performing better than 8 overall. (See our tracker item for details.) We expect the performance to improve over time as newer drivers are released.
+All of our sample apps appear to run correctly on Windows&reg; 8 and Windows&reg; 8.1. The only real issue that we are aware of is that the Direct2D performance has more variation when compared to Windows&reg; 7, and is generally worse, with Windows&reg; 8.1 performing better than 8 overall. We expect the performance to improve over time as newer drivers are released.
 
 === Breaking Changes ===
 
@@ -23,13 +23,12 @@ Sce.Atf.Dom.TemplateReference has been removed because it was too simple and was
 
 Source Control/Perforce Service:
 * PerforceService now makes use of the Perforce company's new C# bindings API P4API.NET version 2013.2, to replace the  out-of-date and no longer supported open source project P4.Net. The switch allows the service to work with latest Perforce features (e.g. streams).
-* All PerforceService source control operation methods (CheckOut, CheckIn, Revert, etc) are now asynchronous, processed in a BackgroundWorker.
-* CodeEditor sample app added OutputService to log Perforce service messages
+* All PerforceService source control operation methods (CheckOut, CheckIn, Revert, etc.) are now asynchronous, processed in a BackgroundWorker.
+* CodeEditor sample app added OutputService to log Perforce service messages.
 * Code editor now reloads document when it is notified that the document's source control status has changed to 'checked in'.  Allows editor view to update contents after reverting a checked out and modified file.
 * PerforceService - When SettingsService is in the middle of loading and assigning settings, cache off assignments to 'Enabled', 'DefaultConnection', and 'ConnectionHistory' properties.  Apply these cached values, in the correct order, after SettingsService has completed loading.
 * PerforceService: fixed a crash that could happen when reverting a file.
-* Extend 'Loading' event, recently added to ISettingsService, to legacy ISettingsService.
-Have legacy PerforceService hook into Loading (and Reloaded) events.
+* Extend 'Loading' event, recently added to ISettingsService, to legacy ISettingsService. Have legacy PerforceService hook into Loading (and Reloaded) events.
 * If the source control status of a file is requested, and that file has been deleted from the source control server, its status is now specified as ‘NotControlled’ instead of ‘Deleted’. ‘Deleted’ now means that the user has deleted the file locally but has not yet committed the change.
 * Source control status icons on files are now updated correctly if the source control service is disabled. 
 * Replaced Connection.get with operation-specific methods on m_connection.
@@ -41,7 +40,7 @@ Have legacy PerforceService hook into Loading (and Reloaded) events.
  
 Localization:
 * Fixed and improved the LocalizableStringExtractor development tool (added a way to edit the list of assemblies, added logging of the progress).
-* The Localize() extension method can only be used on string literals, so I fixed a bunch of places where it was being called on local variables or parameters. 
+* The Localize() extension method can only be used on string literals, so fixed a bunch of places where it was being called on local variables or parameters. 
 * Projects now use an embedded Localization.xml file, rather than having a uniquely named file per project, just to be more consistent.
 * Multiple translations for the same original string are now supported, as long as each context string is unique.
 * Made more user-readable strings to be localized. 
@@ -54,7 +53,7 @@ Circuits/Circuit Groups:
 * Changed GroupPinEditor.AdjustLayout() from internal to public so it is accessible for some functional tests.
 * CircuitEditingContext fixed multiple enumeration bugs in the Move() method.
 * CircuitControlRegistry:
-** CircuitNodeControls getter to retrieve all DomNode/circuit-control pairs (use-scenario: selection changes in animation tree view will adjust selections in the graph view if applicable; note each view has its own selection context)
+** CircuitNodeControls getter to retrieve all DomNode/circuit-control pairs (use-scenario: selection changes in animation tree view will adjust selections in the graph view if applicable; note each view has its own selection context).
 ** GetCircuitControlInfo() is a new method that takes a DomNode and returns information about the circuit control associated with that DomNode.
 ** Renamed private docNode_AttributeChanged() to  protected virtual OnDocumentNodeAttributeChanged(). 
 * Fixed a bug in promoting selected items to template library caught by TestTemplates test script.
@@ -67,9 +66,9 @@ Circuits/Circuit Groups:
 * Added D2dCircuitRenderer.MaxCollapsedGroupPinNameLength to allow client code to specify the maximum displayed length for pin names on a collapsed circuit group. If a pin name is longer than this when the group is collapsed, then the displayed pin name will be truncated and shown with an ellipsis. The default is 25 characters and the minimum is 5 characters.
 * Added support to allow wires to be connected directly between an external element and  an internal element of a circuit group .
 * Fixed cannot create connection between items within different groups.
-* Set the visibility of newly created group pins to ShowExpandedGroupPins for unconnected pins
-* CircuitEditingContext added SupportsNestedGroup property to make easier to toggle on/off the feature
-* Make group resizing undoable in Circuit Editor
+* Set the visibility of newly created group pins to ShowExpandedGroupPins for unconnected pins.
+* CircuitEditingContext added SupportsNestedGroup property to make easier to toggle on/off the feature.
+* Make group resizing undoable in Circuit Editor.
 * Fixed crash on dragging a node out of a group when the node has connections to other nodes in the group.
 * Made resizing groups by dragging their edges work correctly.
 * Fixed a crash when toggling "Hide unconnected pins" on a template instance using rapid mouse clicks.
@@ -81,7 +80,7 @@ Circuits/Circuit Groups:
 * Fixed a bug with the Bounds property of circuit elements which caused the StandardLayoutCommands to not be able to align on the right or bottom sides correctly.
  
 Property Editing:
-* GridView (used by the spreadsheet-style property editor): fixed a bug with the automatic scrolling when the user unselects a row while many other rows are still selected and some of them are off screen. It's not clear what selected row, if any, should be scrolled to when this happens, so I simply disabled automatic scrolling in this situation.
+* GridView (used by the spreadsheet-style property editor): fixed a bug with the automatic scrolling when the user unselects a row while many other rows are still selected and some of them are off screen. It's not clear what selected row, if any, should be scrolled to when this happens, so simply disabled automatic scrolling in this situation.
 * PropertyView now observes IsBrowsable (specified in the BrowsableAttribute) value of a descriptor.
 * Replaced TrackBar used in IntInputControl and FloatInputControl with compact spinner. The compact spinner occupies less space and is easier to use. The freed space is given to the InputBox.
 * PropertyEditor: 
@@ -89,7 +88,7 @@ Property Editing:
 ** Draw label for NumericTupleControl.
 * Added new sample: DomPropertyEditor
 * Bug fixes in EmbeddedCollectionEditor:
-** Undo/redo and up/down did not work correctly for child objects
+** Undo/redo and up/down did not work correctly for child objects.
 ** When adding a new item after deleting an item, the new item did not show up.
 ** Fixed DomPropertyEditor sample app doesn't run on Windows&reg; 8. This was due to a reentrancy problem.
 * Adjusted value changes for mouse speed in BoundedFloatEditor and BoundedIntEditor.
@@ -97,15 +96,15 @@ Property Editing:
 Other Changes:
 * Added/moved license info for third party components to ThirdParty directory.
 * ModelViewer sample app: fixed a problem where model files could not be re-opened in the same session. 
-* ISettingsService and SettingsService: added the Loading event, so that client code can know when a group of settings is about to be loaded and set. This is a minor breaking change. We think it is very unlikely that clients have implemented ISettingsService, but if they have, this new event simply needs to be raised before any settings files are loaded.
+* ISettingsService and SettingsService: added the Loading event, so that client code can know when a group of settings is about to be loaded and set. This is a minor breaking change. It is very unlikely that clients have implemented ISettingsService, but if they have, this new event simply needs to be raised before any settings files are loaded.
 * TreeList:
 ** TreeListViewAdapter: fixed a couple of crashes with the IObservableContext's Reloaded event handler, when the TreeListViewAdapter is in virtual mode.
 ** TreeListEditor sample app: Added the Reload button to the Virtual List editor. Fixed the recursive-check-boxes button enum to be a 1-bit flag instead of accidentally reusing the flags from two other buttons.
 ** Add additional DrawBackground() method that passes in the Node.
 ** TreeControl now supports tool tips. These tool tips can be seen in the Circuit Editor, FSM Editor, Statechart Editor, and Timeline Editor sample apps, in the item palette.
 * DoTransaction() extension method skips doing the transaction and the End call if the transaction is canceled in the call to Begin.
-* DomXmlWriter
-** Added ShouldWriteAttribute() method so clients can selectively write or skip some attribute values, regardless of whether they are set to the default value
+* DomXmlWriter:
+** Added ShouldWriteAttribute() method so clients can selectively write or skip some attribute values, regardless of whether they are set to the default value.
 ** Made WriteChildElementsRecursive() virtual so client code can override.
 * ErrorDialogService now shows the type of error (error, warning, info) in the dialog title.
 * Context-sensitive online help is now available by associating a URL per registered Control  or Command, or by using the new WebHelp class. WebHelpCommands is a new class (and MEF component) that will provide a menu command for opening a URL that gives top-level help for the app. Many GUI components of ATF now provide context sensitive help such that when the user presses F1 with that GUI component or menu/toolbar command having focus, an appropriate URL will be opened.
@@ -117,26 +116,26 @@ Other Changes:
 ** Exposed DockAreas to restrict where Panes can be docked.
 ** Removed restriction preventing Panel's portions height from being set from SetPanelPortion method.
 * TimelineCommands.cs: Commands for removing items were not appearing in the Edit menu; changed null menuTag parameter to StandardMenu.Edit in RegisterCommand(). These commands were not undoable, so added transactions to ICommandClient.DoCommand() for them. Program.cs: Added AutoDocumentService component so last document open would reopen when starting sample.
-* Curve Editor
+* Curve Editor:
 ** The CurveEditor now updates when undoing setting tangent type.
 ** Unified tangents are now treated as a rigid body.
-** added new static property to Curve: EnforceCurveLimits
-* Added FixedRemoteTestingPort property to FunctionalTestBase to accommodate CTE test custom behavior
+** Added new static property to Curve: EnforceCurveLimits.
+* Added FixedRemoteTestingPort property to FunctionalTestBase to accommodate CTE test custom behavior.
 * Added TagConsoleOutput property to FunctionalTestBase to turn on/off the tags that distinguishes the console output from test script vs. from the application.
 * Added method to convert docking panel portions to use absolute dimensions instead of relative. Old saved layouts are converted when DockPanelState is set.
-* Changed expanders in a few controls to have a more modern look (tree, propertyEditor, etc).
+* Changed expanders in a few controls to have a more modern look (tree, propertyEditor, etc.).
 * Added the following:
 ** D2dGraphics: 
-* public D2dBitmap CreateBitmap(int width, int height)
+*** public D2dBitmap CreateBitmap(int width, int height)
 ** D2dBitmap: 
-* public System.Drawing.Bitmap GdiBitmap
-* public void Update()
+*** public System.Drawing.Bitmap GdiBitmap
+*** public void Update()
 ** D2dFactory:
-* public static D2dBitmap CreateBitmap(int width, int height)
+*** public static D2dBitmap CreateBitmap(int width, int height)
 * Integrated improvements to the scripting command console, ConsoleTextBox:
-** Auto-complete suggestions
+** Auto-complete suggestions.
 ** Improved multi-line support
-** ArgumentOutOfRangeException when moving past prompt
+** ArgumentOutOfRangeException when moving past prompt.
 ** Selected text not being correct when selecting next/previous word.
 ** Cursor getting stuck when selecting.
 ** Suggestion ListBox showing in wrong place.
@@ -153,12 +152,12 @@ Other Changes:
 * Disabled cut/copy/paste in CurveEditor. These operations are not well-defined for curves.
 * Fixed: Incorrect sorting in System Info dialog. Use Tag field for comparing Version and DateTime columns.
 * DomNode.Copy() now has passed-in map parameter to ease client code of custom clone logic after the clone.
-* Updated/cleaned-up/clarified the Wws.UI license.txt file
+* Updated/cleaned-up/clarified the Wws.UI license.txt file.
 * Removed the Property Editing sample app, as it has been replaced by the DOM Property Editor sample app.
 
 Documentation:
 * Sweeping changes have been made to the ATF Programmer’s Guide at [[ATF Programmer's Guide]]. Tons of new content has been added, and the existing content has been extensively reorganized, rewritten, and clarified.
-* Added the export of our Programmer Guide wiki pages that Gary Staas created. This is useful for clients without SHIP accounts.
+* Added the export of our Programmer Guide wiki pages. This is useful for clients without SHIP accounts.
 
 以下日本語訳*Authoring Tools Framework (ATF) 3.7 リリースには、6 ヶ月間の作業とクライアントからの協力により、多くの改良およびバグ修正が含まれています。 コンパイル時に関しては、互換性が失われる細かい変更点がありますが、影響の出る可能性の低い変更です。 詳細は、以下を参照してください。
 
