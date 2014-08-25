@@ -99,7 +99,7 @@ The tables show the value editors and their associated controls in various categ
 | <code>LongEnum</code>- <br/><code>Control</code>- <br/><code>Wrapper</code> <br/>(private class) 
 | [[images/LongEnumEditor.jpg|width=216px]] 
 | <code>IPropertyEditor</code> 
-| Edit long enum-like attributes and values with an autocomplete <br/><code>ComboBox</code>. The enum list can be updated programmatically. <br/>Used in [[ATF DOM Tree Editor Sample]]. 
+| Edit long enum-like attributes and values with an autocomplete <br/><code>ComboBox</code>. The editor can also display images. The enum list can be updated programmatically. <br/>Used in [[ATF DOM Tree Editor Sample]]. 
 |-
 | <code>NumericEditor</code> 
 | <code>NumericTextBox</code> <br/>(private class) 
