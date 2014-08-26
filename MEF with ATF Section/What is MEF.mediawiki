@@ -15,4 +15,4 @@ You do need to know the basics of MEF to understand how ATF employs it. To learn
 * For the MEF API Reference, see the [http://msdn.microsoft.com/en-us/library/system.componentmodel.composition System.ComponentModel.Composition namespace] on MSDN.
 
 == Topics in this section ==
-{{MEF with ATF Links}}
+{{Template:MEF with ATF Links}}
