@@ -94,13 +94,4 @@ m_settingsService.RegisterSettings(this,
 
 <code>SettingService</code> implements the <code>PresentUserSettings()</code> method to show the settings to a user for editing. In addition, it registers and implements a command to display the dialog. The command is activated by the '''Edit > Preferences''' menu item. Preferences are displayed in a tree list editor.
 
-
 == Topics in this section ==
-'''''[[ATF Application Basics and Services]]'''''
-* [[WinForms Application]]
-* [[WPF Application]]
-* [[ControlHostService Component]]
-* [[CommandService Component]]
-* '''[[SettingsService Component]]'''
-* [[StatusService Component]]
-* [[Other ATF Services]]
