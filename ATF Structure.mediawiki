@@ -1,6 +1,3 @@
-ATF's structure can be visualized in a variety of ways:
+ATF's structure can be visualized in a variety of ways.
 
-* [[ATF Frameworks]]: Frameworks in ATF.
-* [[ATF Namespaces]]: ATF is organized under a single namespace <code>Sce.Atf</code> with numerous nested namespaces.
-* [[ATF Assemblies]]: ATF is divided into several assemblies.
-* [[ATF Functional Areas]]: Look here to find what you need to work in various functional areas.
+
