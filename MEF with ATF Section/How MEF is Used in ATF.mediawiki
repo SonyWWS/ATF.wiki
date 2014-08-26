@@ -296,13 +296,4 @@ Note that <code>GetExportedValue()</code> is called after all components are ini
 
 ATF implements this interface mainly in its classes that directly support WinForms and WPF, such as classes in the Application Shell Framework, as described in [[ATF Frameworks]].
 
-
 == Topics in this section ==
-'''''[[MEF with ATF]]'''''
-* [[What is MEF]]
-* '''[[How MEF is Used in ATF]]'''
-* [[Initializing Components]]
-* [[Using ATF Components]]
-* [[Creating MEF Components]]
-* [[Important ATF Components]]
-* [[Finding ATF Components]]

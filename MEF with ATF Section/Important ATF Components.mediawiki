@@ -104,13 +104,4 @@ Samples also implement components applications can use or adapt. Each component 
 * <code>SourceControlContext</code>: Implement a context for source control. [[ATF Code Editor Sample]].
 * <code>TreeLister</code>: Display a tree view of user interface data. Use the context registry to track the active UI data as documents are opened and closed. [[ATF DOM Tree Editor Sample]].
 
-
 == Topics in this section ==
-'''''[[MEF with ATF]]'''''
-* [[What is MEF]]
-* [[How MEF is Used in ATF]]
-* [[Initializing Components]]
-* [[Using ATF Components]]
-* [[Creating MEF Components]]
-* '''[[Important ATF Components]]'''
-* [[Finding ATF Components]]
