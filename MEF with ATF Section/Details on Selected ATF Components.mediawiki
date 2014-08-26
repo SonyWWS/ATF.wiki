@@ -4,7 +4,7 @@ This topic shows some ATF components that might be useful in your ATF applicatio
 
 HistoryLister creates a window with a list of actions in the history stack which can be undone and redone.
 
-[[images/HistoryLister.jpg]]
+[[/images/HistoryLister.jpg]]
 
 A description of each action is listed. The last action that is undoable is highlighted. Undoing and redoing actions moves the highlight.
 
@@ -27,7 +27,7 @@ The Skin Editor dialog has a '''File''' menu with these items:
 
 The Skin Editor dialog's left pane lists the categories of controls:
 
-[[images/SkinEditor.jpg]]
+[[/images/SkinEditor.jpg]]
 
 Selecting a category shows the properties of controls in appropriate value editors that allow you to change these properties. Property changes are immediately reflected in the user interface's appearance, both of the Skin Editor dialog itself as well as the running application.
 
