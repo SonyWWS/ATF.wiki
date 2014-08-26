@@ -32,15 +32,4 @@ Use the optional image argument in <code>ControlInfo</code>, <code>ControlDef</c
 
 You can use your own image or get a standard image with one of the <code>ResourceUtil.GetImage()</code> methods.
 
-
 == Topics in this section ==
-'''''[[Controls in ATF]]'''''
-* [[Using Controls in ATF]]
-* [[ControlInfo and ControlDef Classes]]
-* '''[[ATF Control Groups]]'''
-* [[Registering Controls]]
-* [[Creating Control Clients]]
-* [[Using WinForms Controls in WPF]]
-* [[Adaptable Controls]]
-* [[ATF Custom Controls]]
-* [[ATF Custom Dialogs]]
