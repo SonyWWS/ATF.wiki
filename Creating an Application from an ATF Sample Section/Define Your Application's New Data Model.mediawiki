@@ -148,14 +148,4 @@ These parameters provide the input file <code>items.xsd</code>, the output file 
 
 The type and attribute names in <code>Schema.cs</code> determine many of the changes you need to make in your application, because the type and attribute names are frequently used.
 
-
-
 == Topics in this section ==
-'''''[[Creating an Application from an ATF Sample]]'''''
-* [[Choose ATF Sample to Base Application On]]
-* [[Copy ATF Sample and Run It]]
-* [[Start Customizing Your Application Software]]
-* '''[[Define Your Application's New Data Model]]'''
-* [[Modify Your Application's Existing Software]]
-* [[Add New Code and Parts to Your Application]]
-* [[Build, Run, and Debug Your Application]]
