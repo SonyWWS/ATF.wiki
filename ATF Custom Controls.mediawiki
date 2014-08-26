@@ -2,6 +2,8 @@ __TOC__
 
 ATF offers a variety of controls to augment standard .NET controls. You can use WinForms controls in WPF applications; for more information, see [[Using WinForms Controls in WPF]]. WPF also offers some controls of its own, described in [[ATF Custom Controls#wiki-WPF_Controls|WPF Controls]].
 
+
+
 == WinForms Controls ==
 
 {|
