@@ -1,0 +1,8 @@
+[[ATF Application Basics and Services]]
+* [[WinForms Application]]: Show a <code>Main()</code> function pattern common in WinForms application ATF samples and what it accomplishes.
+* [[WPF Application]]: Discuss how WPF applications differ from WinForms ones in basic application structure.
+* [[ControlHostService Component]]: This component is responsible for exposing client Controls in the application's main form.
+* [[CommandService Component]]: Show the basics of supporting commands in ATF.
+* [[SettingsService Component]]: This component manages preferences and their persistence.
+* [[StatusService Component]]: Show how to use this component to display status messages.
+* [[Other ATF Services]]: Describe other services: document management, file dialogs, Help dialog, and resources.
