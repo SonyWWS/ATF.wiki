@@ -11,8 +11,3 @@ ATF is a framework that contains frameworks:
 
 
 == Topics in this section ==
-'''''[[ATF Structure]]'''''
-* '''[[ATF Frameworks]]'''
-* [[ATF Namespaces]]
-* [[ATF Assemblies]]
-* [[ATF Functional Areas]]
