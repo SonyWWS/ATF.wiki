@@ -1,4 +1,4 @@
-'''''[[MEF with ATF]]'''''
+[[MEF with ATF]]
 * [[What is MEF]]: Brief description of MEF with links to more detailed information.
 * [[How MEF is Used in ATF]]: Examine how ATF is used in sample applications to compose components and how components are decorated.
 * [[Initializing Components]]: How component initialization is implemented in ATF.
