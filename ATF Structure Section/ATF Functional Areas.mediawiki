@@ -54,8 +54,3 @@ To find what you need in various functional areas, see the namespaces and framew
 
 
 == Topics in this section ==
-'''''[[ATF Structure]]'''''
-* [[ATF Frameworks]]
-* [[ATF Namespaces]]
-* [[ATF Assemblies]]
-* '''[[ATF Functional Areas]]'''
