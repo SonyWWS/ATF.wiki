@@ -5,9 +5,6 @@ WinForms applications in ATF can have a <code>Main()</code> function with a stan
 
 ATF applications with a <code>Form</code> typically use a <code>MainForm</code> class derived from <code>System.Windows.Forms</code>, which allows ATF to have more control over the <code>Form</code>.
 
-
-
-
 == Initial Setup ==
 
 This initial section of code is from the [[ATF FSM Editor Sample]]:
@@ -143,13 +140,4 @@ A new <code>MainForm</code> is constructed with the <code>ToolStripContainer</co
 
 The final operation needed is to call <code>Application.Run()</code> with the <code>MainForm</code> object to run the application.
 
-
 == Topics in this section ==
-'''''[[ATF Application Basics and Services]]'''''
-* '''[[WinForms Application]]'''
-* [[WPF Application]]
-* [[ControlHostService Component]]
-* [[CommandService Component]]
-* [[SettingsService Component]]
-* [[StatusService Component]]
-* [[Other ATF Services]]
