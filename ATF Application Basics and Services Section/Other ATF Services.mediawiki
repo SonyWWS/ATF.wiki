@@ -43,13 +43,4 @@ See any of the [[ATF Code Samples]] that use <code>HelpAboutCommand</code> for a
 
 The <code>Resources</code> class contains a variety of image resources for standard images. You can use these images for command icons, cursors, and so on. You only need to reference the image resource to have it automatically embedded in your application's resources by the <code>ResourceUtil</code> class.
 
-
 == Topics in this section ==
-'''''[[ATF Application Basics and Services]]'''''
-* [[WinForms Application]]
-* [[WPF Application]]
-* [[ControlHostService Component]]
-* [[CommandService Component]]
-* [[SettingsService Component]]
-* [[StatusService Component]]
-* '''[[Other ATF Services]]'''
