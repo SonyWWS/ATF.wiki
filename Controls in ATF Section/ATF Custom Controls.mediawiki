@@ -204,15 +204,4 @@ ATF offers a variety of controls to augment standard .NET controls. You can use 
 | Combine a slider with a formatted <code>TextBox</code>. Also provide the option of acting in deferred mode, where the slider value is not propagated to the binding source while it is being dragged. Used with property editors. 
 |}
 
-
 == Topics in this section ==
-'''''[[Controls in ATF]]'''''
-* [[Using Controls in ATF]]
-* [[ControlInfo and ControlDef Classes]]
-* [[ATF Control Groups]]
-* [[Registering Controls]]
-* [[Creating Control Clients]]
-* [[Using WinForms Controls in WPF]]
-* [[Adaptable Controls]]
-* '''[[ATF Custom Controls]]'''
-* [[ATF Custom Dialogs]]
