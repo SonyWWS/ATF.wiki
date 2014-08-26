@@ -57,13 +57,3 @@ The <code>IControlHostClient</code> interfaces are also very similar for both. F
 
 
 == Topics in this section ==
-'''''[[Controls in ATF]]'''''
-* '''[[Using Controls in ATF]]'''
-* [[ControlInfo and ControlDef Classes]]
-* [[ATF Control Groups]]
-* [[Registering Controls]]
-* [[Creating Control Clients]]
-* [[Using WinForms Controls in WPF]]
-* [[Adaptable Controls]]
-* [[ATF Custom Controls]]
-* [[ATF Custom Dialogs]]
