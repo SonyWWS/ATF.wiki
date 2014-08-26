@@ -1,0 +1,26 @@
+Microsoft's Managed Extensibility Framework (MEF) allows an application to easily add or remove components. A ''component'' is either an object or a C# type that is added to a special MEF container, so that the component can discover and use other components without having a hard-dependency between them.
+
+Microsoft's MEF documentation calls these components ''extensions'' or ''parts''; this document and the other ATF documents use the term ''component'' or ''MEF component'' if required for clarity.
+
+ATF contains many components to easily provide capabilities common to many applications, so components are an integral part of ATF. Many of these components can be used independently of MEF. Some key components are outlined in [[Important ATF Components]].
+
+It is not in the scope of this reference to discuss MEF in depth, however, it does discuss [[How MEF is Used in ATF]].
+
+You do need to know the basics of MEF to understand how ATF employs it. To learn about MEF, see the following:
+
+* For a brief overview, see [http://mef.codeplex.com/wikipage?title=Overview&referringTitle=Home What is MEF] on CodePlex.
+* For a short introduction showing how to use MEF, see [http://www.milkcarton.com/blog/2009/04/04/5+Minute+Tutorial+On+Managed+Extensibility+Framework+MEF.aspx 5 Minute Tutorial on Managed Extensibility Framework (MEF)].
+* For more details on MEF usage, see [http://mef.codeplex.com/wikipage?title=Guide MEF Programming Guide] on CodePlex.
+* For Microsoft's reference, see [http://msdn.microsoft.com/en-us/library/dd460648 Managed Extensibility Framework] on the MSDN Web site.
+* For the MEF API Reference, see the [http://msdn.microsoft.com/en-us/library/system.componentmodel.composition System.ComponentModel.Composition namespace] on MSDN.
+
+
+== Topics in this section ==
+'''''[[MEF with ATF]]'''''
+* '''[[What is MEF]]'''
+* [[How MEF is Used in ATF]]
+* [[Initializing Components]]
+* [[Using ATF Components]]
+* [[Creating MEF Components]]
+* [[Important ATF Components]]
+* [[Finding ATF Components]]
