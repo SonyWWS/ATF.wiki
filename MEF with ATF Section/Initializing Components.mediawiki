@@ -110,11 +110,3 @@ In summary, if a component requires initialization, it should implement and expo
 
 
 == Topics in this section ==
-'''''[[MEF with ATF]]'''''
-* [[What is MEF]]
-* [[How MEF is Used in ATF]]
-* '''[[Initializing Components]]'''
-* [[Using ATF Components]]
-* [[Creating MEF Components]]
-* [[Important ATF Components]]
-* [[Finding ATF Components]]
