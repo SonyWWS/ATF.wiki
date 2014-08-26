@@ -34,15 +34,4 @@ return new AggregateCatalog(typeCatalog, StandardInteropParts.Catalog, StandardV
 
 After this, the WPF application can use the WinForms-based component controls &mdash; with no additional support from the application.
 
-
 == Topics in this section ==
-'''''[[Controls in ATF]]'''''
-* [[Using Controls in ATF]]
-* [[ControlInfo and ControlDef Classes]]
-* [[ATF Control Groups]]
-* [[Registering Controls]]
-* [[Creating Control Clients]]
-* '''[[Using WinForms Controls in WPF]]'''
-* [[Adaptable Controls]]
-* [[ATF Custom Controls]]
-* [[ATF Custom Dialogs]]
