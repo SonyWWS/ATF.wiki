@@ -30,3 +30,5 @@ The Skin Editor dialog's left pane lists the categories of controls:
 [[images/SkinEditor.jpg]]
 
 Selecting a category shows the properties of controls in appropriate value editors that allow you to change these properties. Property changes are immediately reflected in the user interface's appearance, both of the Skin Editor dialog itself as well as the running application.
+
+== Topics in this section ==
