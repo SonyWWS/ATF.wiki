@@ -25,9 +25,9 @@ For more information on the application shell, see [[ATF Application Basics and 
 
 * <code>StandardFileCommands</code>: implement '''File''' menu commands that modify the document registry: '''New''', '''Open''', '''Save''', '''SaveAs''', '''Save All''', and '''Close'''. '''New''' and '''Open''' commands are created for each component that exports <code>IDocumentClient</code> in the application.
 * <code>AutoDocumentService</code>: open documents from the previous application session or create a new empty document when an application starts.
-* <code>RecentDocumentCommands</code>: add recently opened documents to the application’s '''File > Recent Documents''' submenu.
+* <code>RecentDocumentCommands</code>: add recently opened documents to the applicationï¿½s '''File > Recent Documents''' submenu.
 * <code>DocumentRegistry</code>: hold documents, provide notifications when a document is added or removed, track the most recently active document and the open document contexts, and filter by document type. It implements <code>IDocumentRegistry</code>.
-* <code>MainWindowTitleService</code>: update the main dialog’s title to reflect the current document and its state, i.e., modified or not.
+* <code>MainWindowTitleService</code>: update the main dialogï¿½s title to reflect the current document and its state, i.e., modified or not.
 * <code>FileDialogService</code>: provide standard file dialogs for an application, using the ATF <code>OpenFileDialog</code>, <code>SaveFileDialog</code>, and <code>ConfirmationDialog</code> classes. Required by <code>StandardFileCommands</code>.
 
 For more information on the document framework, see [[Documents in ATF]].
@@ -41,7 +41,7 @@ For details on working with contexts, see [[ATF Contexts]].
 === Property Editing Framework ===
 
 * <code>PropertyEditor</code>: edit object values and attributes using the ATF <code>PropertyGrid</code>, which is a two-column editing control. For more information, see [[Property Editor Components#wiki-PropertyEditor_Component|PropertyEditor Component]].
-* <code>GridPropertyEditor</code>: edit object values and attributes using the ATF <code>GridControl</code>, an ATF spreadsheet-style editing control. For more information, see [[Property Editor Components#wiki-Grid_Property_Editor_Component|Grid Property Editor Component]].
+* <code>GridPropertyEditor</code>: edit object values and attributes using the ATF <code>GridControl</code>, an ATF spreadsheet-style editing control. For more information, see [[Property Editor Components#wiki-GridPropertyEditor_Component|GridPropertyEditor Component]].
 * <code>PropertyEditingCommands</code>: provide the property editing commands '''Reset All''' and '''Reset Current''' in a context menu that can be used inside property editor controls like <code>PropertyGrid</code>. <code>PropertyEditingCommands</code> can be used with ATF property editors or with custom property editors.
 
 For more information about property editing in general, see [[Property Editing in ATF]]. Several samples, such as [[ATF DOM Property Editor Sample]] and [[ATF Simple DOM Editor Sample]] show using property editors. For details on these samples, see [[DOM Property Editor Programming Discussion]] and [[Simple DOM Editor Programming Discussion]].
@@ -91,7 +91,7 @@ For information on creating and working with commands, see [[Commands in ATF]].
 Samples also implement components applications can use or adapt. Each component lists the samples in which it appears.
 
 
-* <code>DomTypes</code>: Use the <code>DomNodeType</code>, <code>ChildInfo</code>, and <code>AttributeInfo</code> DOM metadata classes to describe an application’s Document Object Model (DOM). Normally these are defined by a schema file. This component is in the [[ATF Simple DOM No XML Editor Sample]].
+* <code>DomTypes</code>: Use the <code>DomNodeType</code>, <code>ChildInfo</code>, and <code>AttributeInfo</code> DOM metadata classes to describe an applicationï¿½s Document Object Model (DOM). Normally these are defined by a schema file. This component is in the [[ATF Simple DOM No XML Editor Sample]].
 * <code>GroupingCommands</code>: Define circuit-specific commands for group and ungroup. Grouping takes modules and the connections between them and turns them into a single element that is equivalent. [[ATF Circuit Editor Sample]].
 * <code>LayeringCommands</code>: Component to add an '''Add Layer''' command to an application. [[ATF Circuit Editor Sample]].
 * <code>MasteringCommands</code>: Component that defines circuit-specific commands for '''Master''' and '''Unmaster''' commands. Mastering creates a new type of circuit element from a subcircuit. Any changes to this master element affect all its instances. [[ATF Circuit Editor Sample]].
