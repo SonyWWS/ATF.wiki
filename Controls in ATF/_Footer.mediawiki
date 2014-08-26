@@ -1,0 +1,10 @@
+[[Controls in ATF]]
+* [[Using Controls in ATF]]: Overview of using controls in ATF.
+* [[ControlInfo and ControlDef Classes]]: Description of the <code>ControlInfo</code> (WinForms) and <code>ControlDef</code> (WPF) classes that describe a control's appearance and location in the UI.
+* [[ATF Control Groups]]: About control groups, which provide an initial position for a top-level control.
+* [[Registering Controls]]: How to register controls with the <code>ControlHostService</code> component.
+* [[Creating Control Clients]]: Creating a control client that specifies the control's behavior, if any, when the control gains or loses focus, or is closed.
+* [[Using WinForms Controls in WPF]]: How to use WinForms-based component controls and dialogs in a WPF based application.
+* [[Adaptable Controls]]: Discussion of the <code>AdaptableControl</code> class, which provides a control with adapters.
+* [[ATF Custom Controls]]: Overview of the custom controls ATF provides.
+* [[ATF Custom Dialogs]]: Overview of the standard dialogs in ATF.
