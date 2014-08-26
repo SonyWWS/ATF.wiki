@@ -14,6 +14,5 @@ You do need to know the basics of MEF to understand how ATF employs it. To learn
 * For Microsoft's reference, see [http://msdn.microsoft.com/en-us/library/dd460648 Managed Extensibility Framework] on the MSDN Web site.
 * For the MEF API Reference, see the [http://msdn.microsoft.com/en-us/library/system.componentmodel.composition System.ComponentModel.Composition namespace] on MSDN.
 
-
 == Topics in this section ==
-
+[[include:MEF with ATF Links]]
