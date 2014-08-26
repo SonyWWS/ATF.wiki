@@ -62,6 +62,7 @@ This guide contains the following sections:
 * [[Using ATF Components]]
 * [[Creating MEF Components]]
 * [[Important ATF Components]]
+* [[Details on Selected ATF Components]]
 * [[Finding ATF Components]]
 
 '''[[ATF Application Basics and Services]]'''<br/>[[images/bluefade.png]]
