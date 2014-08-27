@@ -1,6 +1,8 @@
 __TOC__
 
-Statecharts, or state transition diagrams, show states and transitions between them in a state machine. A child state machine can be embedded inside a state. Statecharts are illustrated in the [[ATF State Chart Editor Sample]].
+Statecharts, or state transition diagrams, show states and transitions between them in a state machine. A child state machine can be embedded inside a state. Statecharts are illustrated in the [[ATF State Chart Editor Sample]], as shown in this figure:
+
+[[/images/StateschartSample.jpg]]
 
 A statechart, like a circuit, specializes a graph. The general graph interface
 
