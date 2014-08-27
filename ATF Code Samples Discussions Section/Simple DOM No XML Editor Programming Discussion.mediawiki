@@ -1,6 +1,5 @@
 __TOC__
 
-
 The [[ATF Simple DOM No XML Editor Sample]] is almost exactly the same as the [[ATF Simple DOM Editor Sample]], except for a few things:
 
 * It doesn't offer <code>DomNode</code> searching.
@@ -233,7 +232,7 @@ Again, these statements are almost identical to the equivalent ones in <code>Sch
 
 Simple DOM No XML Editor uses a very simple format to store application data in a text file with the extension <code>.SimpleDomTxt</code>. Consider the following data, with two events, as displayed in the application:
 
-[[images/SimpleDOMNoXMLEditorData.jpg]]
+[[/images/SimpleDOMNoXMLEditorData.jpg]]
 
 This is the corresponding data in the saved file:
 
@@ -324,22 +323,4 @@ EventSequenceDocument eventSequenceDocument = (EventSequenceDocument)document;
 EventSequenceDocument.Write(eventSequenceDocument, stream);
 ```
 
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* '''[[Simple DOM No XML Editor Programming Discussion]]'''
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]

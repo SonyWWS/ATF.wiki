@@ -442,23 +442,4 @@ void ICommandClient.DoCommand(object commandTag)
 
 The <code>commandTag</code> parameter is matched against existing commands in the command lists, and if a match is found, the corresponding command is executed. The Add command logic does additional processing to find the right target provider for the command and uses the target provider's <code>AddTarget()</code> method to add the target. The Remove processing tries to remove each selected target with each target provider's <code>Remove()</code> method, relying on it to do the right thing. <code>Deci4pTargetProvider.Remove()</code> does nothing &mdash; PlayStation&reg;Vita targets can't be added or removed, only discovered &mdash; so that's not a problem. And <code>TcpIpTargetProvider.Remove()</code> checks that the target is one of the TCP targets, so that works also.
 
-
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* '''[[Target Manager Programming Discussion]]'''
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]

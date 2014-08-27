@@ -4,7 +4,6 @@ The [[ATF Using Dom Sample]] is a simple and direct example of how to use the AT
 
 This sample application has no UI. You can run it in a Windows&reg; Command Prompt to see its output text. It saves the application data it creates in an XML file <code>game.xml</code>.
 
-
 == Programming Overview ==
 
 Using Dom has no UI and does not use MEF, and it mainly demonstrates how to create and handle application data with the ATF DOM.
@@ -37,7 +36,7 @@ Using Dom specifies its data model in the XML Schema file <code>game.xsd</code>.
 
 The entire data schema is shown in this view of the Visual Studio XML Schema Explorer, with all types opened to show their attributes and contained objects:
 
-[[images/UsingDomDataModel_RAW.jpg]]
+[[/images/UsingDomDataModel_RAW.jpg]]
 
 Note that "treeType" has no attributes of its own, only the attributes of its base type "gameObjectType":
 
@@ -439,24 +438,4 @@ Next, the XML attribute names are the attribute names defined in the types. For 
 
 In other words, the XML in the Schema nicely parallels the XML in the saved file.
 
-
-
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* '''[[Using Dom Programming Discussion]]'''
-* [[WinForms and WPF Apps Programming Discussion]]

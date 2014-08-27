@@ -2,11 +2,9 @@ __TOC__
 
 Data items in an application can have various attributes/properties. The [[ATF DOM Property Editor Sample]] shows how to use the ATF DOM with an XML Schema to define application data with attributes, whose values can be viewed and edited using the ATF <code>PropertyEditor</code> component. The data model has a large variety of attribute data types, so the sample uses various value editing controls in the property descriptors it uses to specify which attributes to view and edit.
 
-
 Note that ''property'' in the context of this sample refers to an ''attribute'' of an application data type &mdash; not to be confused with a C# property.
 
 For general information on editing properties, see [[Property Editing in ATF]].
-
 
 == Programming Overview ==
 
@@ -14,13 +12,11 @@ The DOM Property Editor sample defines a simple data model with objects that can
 
 The most interesting part of the sample is its <code>SchemaLoader.OnSchemaSetLoaded()</code> method that defines property descriptors to indicate which attributes show up in property editors. The objects' attributes show a wide variety of data types, so various value editors are specified in the property descriptors, appropriate to the attribute's data type. The <code>EmbeddedCollectionEditor</code> is an embedded property editor for adding, removing, and editing items in a collection, and this sample uses it for the collection of objects an orc object can have: armor, weapons, and children. The sample provides <code>EmbeddedCollectionEditor</code> methods to allow you to add, remove, and move items in the collections.
 
-
-
 == DOM Property Editor Data Model ==
 
 This sample has a simple data model, described in this figure from the Visual Studio XML Schema Explorer for the <code>game.xsd</code> type definition file:
 
-[[images/DomPropertyEditorSchema.jpg]]
+[[/images/DomPropertyEditorSchema.jpg]]
 
 The figure shows all attributes and containment relationships of all the types.
 
@@ -184,7 +180,7 @@ gobDescriptors.Add(
 
 First, the string <code>xformCategory</code> is used to specify a category for the attribute. And a <code>NumericTupleEditor</code> is used for the value editor. In the property editor, these attributes are grouped under the category "Transformation" and displayed as specified in the <code>NumericTupleEditor</code>:
 
-[[images/DomPropertyEditorTransformationAttributes.jpg]]
+[[/images/DomPropertyEditorTransformationAttributes.jpg]]
 
 The "translate" attribute's value editor has "Tx", "Ty", and "Tz" labels, specified in the <code>NumericTupleEditor</code> constructor.
 
@@ -218,9 +214,9 @@ private enum OrcGoals
 
 This version of <code>AttributePropertyDescriptor</code> uses a value converter as well; both the value editor and converter use the enumeration <code>OrcGoals</code>, which specifies the range of orc goals. This value editor allows displaying multiple goals at the same time, as seen in the property editor:
 
-[[images/DomPropertyEditorCharacterAttributes.jpg]]
+[[/images/DomPropertyEditorCharacterAttributes.jpg]]
 
-These attributes are in the "Character attributes" category. Both the values "Eat" and "Sleep" are used for "Goals". The "orcType" attribute "emotion" uses a <code>LongEnumEditor</code> value editor, which only shows one value at a time. The values of both these attributes can be changed by clicking the [[images/DomPropertyEditorValueEditorButton.jpg]] button to display an editor. The attributes "skill" and "weight" are displayed in the <code>BoundedIntEditor</code> value editor, which uses a slider to change the value.
+These attributes are in the "Character attributes" category. Both the values "Eat" and "Sleep" are used for "Goals". The "orcType" attribute "emotion" uses a <code>LongEnumEditor</code> value editor, which only shows one value at a time. The values of both these attributes can be changed by clicking the [[/images/DomPropertyEditorValueEditorButton.jpg]] button to display an editor. The attributes "skill" and "weight" are displayed in the <code>BoundedIntEditor</code> value editor, which uses a slider to change the value.
 
 === EmbeddedCollectionEditor Class ===
 
@@ -320,13 +316,13 @@ public static ChildInfo orcChild;
 
 Here's what the "Weapons and Defense" category containing the "armorType" and "clubType" attributes looks like in the <code>EmbeddedCollectionEditor</code>, embedded in the property editor:
 
-[[images/DomPropertyEditorWeaponsAndDefenseAttributes.jpg]]
+[[/images/DomPropertyEditorWeaponsAndDefenseAttributes.jpg]]
 
-Note the buttons for "Armor": [[images/EmbeddedCollectionEditorAddButton.jpg]] to add armor items, [[images/EmbeddedCollectionEditorRemoveButton.jpg]] to remove selected armor, and [[images/EmbeddedCollectionEditorMoveUpButton.jpg]] or [[images/EmbeddedCollectionEditorMoveDownButton.jpg]] for moving selected armor items up or down. Clicking one of these buttons invokes the appropriate delegate specified previously for the <code>EmbeddedCollectionEditor</code>.
+Note the buttons for "Armor": [[/images/EmbeddedCollectionEditorAddButton.jpg]] to add armor items, [[/images/EmbeddedCollectionEditorRemoveButton.jpg]] to remove selected armor, and [[/images/EmbeddedCollectionEditorMoveUpButton.jpg]] or [[/images/EmbeddedCollectionEditorMoveDownButton.jpg]] for moving selected armor items up or down. Clicking one of these buttons invokes the appropriate delegate specified previously for the <code>EmbeddedCollectionEditor</code>.
 
 Similarly, the "Children" category contains an <code>EmbeddedCollectionEditor</code> for managing the collection of orc children. Each child is an "orcType" object, so it contains an <code>EmbeddedCollectionEditor</code> for its own "Weapons and Defense" and "Children" categories, and so on:
 
-[[images/DomPropertyEditorChildrenAttributes_RAW.jpg]]
+[[/images/DomPropertyEditorChildrenAttributes_RAW.jpg]]
 
 Finally, notice that the "orcType" object shown above contains a variety of value editors and value converters appropriate for the type of data, such as:
 
@@ -336,23 +332,4 @@ Finally, notice that the "orcType" object shown above contains a variety of valu
 * <code>ArrayEditor</code> for "textureArray".
 * <code>FolderUriEditor</code> for "resourceFolder".
 
-
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* '''[[DOM Property Editor Programming Discussion]]'''
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]

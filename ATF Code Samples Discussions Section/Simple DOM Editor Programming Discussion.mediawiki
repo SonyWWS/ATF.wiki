@@ -1,6 +1,5 @@
 __TOC__
 
-
 The [[ATF Simple DOM Editor Sample]] shows defining a data model in an XML Schema, editing them, and saving the edited data in an XML file. Application data is displayed in two <code>ListView</code> controls, and its properties can be examined in two property editors.
 
 This application's data consist of sequences of events, which can contain resources. The sequence of events is displayed in the main <code>ListView</code> control, and the resources of the selected event are listed in the '''Resources''' <code>ListView</code> control.
@@ -46,7 +45,7 @@ Simple DOM Editor adds a few custom components of its own:
 
 This application creates and edits event sequences. An event has attributes, such as duration, and can contain one or more resources, such as animations. The sample defines its data model in the XML Schema Definition (XSD) language in the type definition file <code>eventSequence.xsd</code>. This figure shows the Visual Studio '''XML Schema Explorer''' view of the sample's data definition:
 
-[[images/SimpleDOMEditorXMLSchema.jpg]]
+[[/images/SimpleDOMEditorXMLSchema.jpg]]
 
 This tree view shows that an "Event", <code>eventType</code>, contains a "Resource", <code>resourceType</code>,  and has "name", "time", and "duration" attributes. The XML Schema for this type definition shows a different view of the same thing:
 
@@ -1199,7 +1198,7 @@ Search results are displayed in the <code>ListBox</code> of a <code>DomNodeSearc
 
 The following illustration shows a name search using <code>DomNodeNameSearchService</code>, finding one <code>DomNode</code> and displaying it in its <code>ListView</code>. When the found node is selected in this <code>ListView</code> hit list, the node's properties are displayed in both property editors. In addition, the "Name" value of the event that was found is highlighted in the property editors, which is the subselection.
 
-[[images/SimpleDOMEditorSearch.jpg]]
+[[/images/SimpleDOMEditorSearch.jpg]]
 
 These search components use the <code>EventSequenceContext</code> for a subselection context, so an <code>EventSequenceContext</code> must be the active context for these components' controls to be active. This means the main <code>ListView</code> must be active, rather than the '''Resources''' <code>ListView</code>, because the main <code>ListView</code> uses an <code>EventSequenceContext</code>, but the '''Resources''' <code>ListView</code> uses <code>EventContext</code>.
 
@@ -1216,22 +1215,4 @@ As noted previously, an <code>EventSequenceContext</code> in <code>m_editingCont
 
 The handler <code>subSelectionContext_SelectionChanged</code> invalidates and refreshes the editing controls. It also calls <code>PropertyView.OnSubSelectionChanged()</code>, which selects the property that is in the subselection, that is, the property that was found in the search. This results in the attribute standing out in the property editor, as seen in the previous illustration. In the '''Property Editor''' window, the name of the attribute ("Name") is highlighted; in the '''Grid Property Editor''' window, the attribute's value is marked bold.
 
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* '''[[Simple DOM Editor Programming Discussion]]'''
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]

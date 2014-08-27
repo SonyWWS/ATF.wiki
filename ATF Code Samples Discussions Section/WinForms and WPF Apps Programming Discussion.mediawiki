@@ -1,6 +1,5 @@
 __TOC__
 
-
 These two applications are very simplified versions of the [[ATF Simple DOM Editor Sample]], whose coding is described in detail in [[Simple DOM Editor Programming Discussion]]. These samples are adapted somewhat along the lines of the application developed starting with the Simple DOM Editor, described in [[Creating an Application from an ATF Sample]].
 
 The main point of these samples is to show how to develop both WinForms and WPF samples using ATF. The same ATF techniques are used as in Simple DOM Editor, so these two samples don't illustrate anything additional about ATF, per se.
@@ -52,22 +51,4 @@ Similarly, Wpf App shows a typical WPF application. It has these things:
 
 For a fuller description of creating an ATF application for WPF, see [[WPF Application]].
 
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* '''[[WinForms and WPF Apps Programming Discussion]]'''

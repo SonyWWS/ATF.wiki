@@ -8,8 +8,6 @@ The [[ATF Diagram Editor Sample]] serves as a great example of how powerful MEF 
 
 Thus Diagram Editor can edit circuits, simple state machines, and statecharts.
 
-
-
 == Programming Overview ==
 
 Diagram Editor provides all of its capabilities by adding graph components from the graph samples to its MEF <code>TypeCatalog</code>. Everything else that is needed is included by referencing it, such as XML Schema files from <code>SchemaLoader</code> classes. The <code>TypeCatalog</code> includes (almost) a superset of the components in the three graph editor samples, so Diagram Editor provides all the capabilities those components do.
@@ -58,22 +56,4 @@ Circuit Editor, however, has several more listed that provide important capabili
 
 Some of the components in Circuit Editor are not listed in Diagram Editor, such as <code>GraphViewCommands</code> or any of the template related components like <code>TemplateLister</code>. This means that Diagram Editor doesn't have the commands to increase or decrease the magnification of the graph using zoom presets, because <code>GraphViewCommands</code> provides that. Nor does it have templates. These absences also demonstrate how capabilities can be easily removed from (or added to) applications by encapsulating them in components.
 
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* '''[[Diagram Editor Programming Discussion]]'''
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]

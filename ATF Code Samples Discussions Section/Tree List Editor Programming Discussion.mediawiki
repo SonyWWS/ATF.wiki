@@ -4,7 +4,6 @@ The [[ATF Tree List Editor Sample]] demonstrates how to use the ATF tree control
 
 Tree List Editor also demonstrates how to create data and display its properties in a <code>PropertyEditor</code> component.
 
-
 == Programming Overview ==
 
 The <code>CommonEditor</code> component is the base class for most of the tree editors in Tree List Editor. It shows how to use the <code>TreeListViewEditor</code> class, which uses a <code>TreeListView</code> with a <code>TreeListViewAdapter</code>. <code>CommonEditor</code> creates a <code>UserControl</code> to hold the <code>TreeListViewEditor</code> and related tool buttons and provides the control host client for the <code>UserControl</code>. The tool buttons generate tree data and perform other functions that are handled by <code>CommonEditor</code>'s methods.
@@ -873,23 +872,4 @@ If there are items to add in <code>m_queueInserts</code>, it calls <code>AddItem
 
 Finally, <code>EndUpdate()</code> redraws the tree.
 
-
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* '''[[Tree List Editor Programming Discussion]]'''
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]

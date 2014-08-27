@@ -4,7 +4,6 @@ The [[ATF DOM Tree Editor Sample]] is an editor for UI elements, which are hiera
 
 The sample also illustrates the <code>CurveEditor</code> component, which allows you to draw curves in a window. For more information on using it, see [[Property Editor Components#wiki-CurveEditor_Component|CurveEditor Component]].
 
-
 == Programming Overview ==
 
 This sample defines its data model in an XML Schema and uses the ATF DOM to handle application data, including persisting data. Containment relationships are an important part of the data model and affect how the document can be edited.
@@ -28,7 +27,7 @@ DOM Tree Editor defines its types in an XML Schema type definition file <code>UI
 
 The base type is "UIObjectType" representing UI elements; most of the other types are based on "UIObjectType", including the root type "UIType". The root type is the type of the root <code>DomNode</code> in the tree. Most of the objects, such as animations and textures, are of "UIObjectType". A couple types, "UISpriteType" and "UITextItemType", are of type "UIControlType" &mdash; also based on "UIObjectType". This figure from the Visual Studio XML Schema Explorer shows the type base relations:
 
-[[images/DOMTreeEditorDataTypes.jpg]]
+[[/images/DOMTreeEditorDataTypes.jpg]]
 
 This figure also shows the containment relationships: all the object types that can contain objects of other types have their nodes opened to show their child types. For instance, the root type "UIType" can contain an object of "UIPackageType", which can contain objects of types "UIFormType", "UIShaderType", "UITextureType", and "UIFontType". These relationships are enforced by the DOM Tree Editor when you drag objects from the palette onto other objects, as described in [[DOM Tree Editor Programming Discussion#wiki-Context_Handling|Context Handling]]. The first object you can drag onto the editing window is a package, for example, because the root type "UIType" only contains "UIPackageType".
 
@@ -363,7 +362,7 @@ To display property attributes of application data in property editors, you must
 
 DOM Tree Editor offers a rich variety of types in its data model to demonstrate the various value editors and their controls. For instance, this figure shows texture properties, its attributes taking on several different types:
 
-[[images/ValueEditorsDOMTreeEditor.jpg]]
+[[/images/ValueEditorsDOMTreeEditor.jpg]]
 
 This shows several value editors:
 
@@ -496,22 +495,4 @@ The inner loop in <code>ParseAnnotations()</code> must do special processing to 
 
 For more information on parsing annotations, see the ''ATF Programmer's Guide: Document Object Model (DOM)''.
 
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* '''[[DOM Tree Editor Programming Discussion]]'''
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]
