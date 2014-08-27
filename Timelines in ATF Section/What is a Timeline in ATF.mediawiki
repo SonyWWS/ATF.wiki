@@ -1,6 +1,6 @@
 A ''timeline'' is a graphical representation of a time sequence. It contains events, which start at some time and have an arbitrary duration. In the figure, the [[ATF Timeline Editor Sample]] shows a timeline in an opened file. The x-axis represents time.
 
-[[images/SampleTimeline.jpg]]
+[[/images/SampleTimeline.jpg]]
 
 A timeline consists of a hierarchy of objects:
 
@@ -26,11 +26,4 @@ Timeline support resides in two namespaces in two assemblies:
 * <code>Sce.Atf.Controls.Timelines</code>: Timeline classes and interfaces that are UI-platform-agnostic (''i.e.'', don't depend on Windows&reg; Forms or WPF). In the <code>Atf.Gui</code> assembly.
 * <code>Sce.Atf.Controls.Timelines.Direct2D</code>: Classes for working with timeline elements, including a renderer, control, and manipulators, that are dependent on the Windows&reg; Forms UI platform and use Direct2D to render timeline objects. (There are no WPF counterparts). In the <code>Atf.Gui.WinForms</code> assembly.
 
-
-
 == Topics in this section ==
-'''''[[Timelines in ATF]]'''''
-* '''[[What is a Timeline in ATF]]'''
-* [[Timeline Interfaces]]
-* [[WinForms Timeline Renderers, Controls, and Manipulators]]
-* [[General Timeline Classes]]
