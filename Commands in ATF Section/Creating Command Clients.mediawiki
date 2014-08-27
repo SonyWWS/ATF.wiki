@@ -1,6 +1,5 @@
 __TOC__
 
-
 == ICommandClient interface ==
 
 A command client implements the <code>ICommandClient</code> interface, which consists of these methods:
@@ -12,8 +11,6 @@ void UpdateCommand(object commandTag, CommandState commandState);
 ```
 
 Both WinForms and WPF use the same <code>ICommandClient</code> interface.
-
-
 
 == CanDoCommand Method ==
 
@@ -146,14 +143,4 @@ public void DoCommand(object commandTag)
         ...
 ```
 
-
 == Topics in this section ==
-'''''[[Commands in ATF]]'''''
-* [[Using Commands in ATF]]
-* [[CommandInfo and CommandDef Classes]]
-* [[ATF Command Groups]]
-* [[Using Standard Command Components]]
-* [[Registering Menus and Commands]]
-* '''[[Creating Command Clients]]'''
-* [[Using WinForms Commands in WPF]]
-* [[Using Context Menus]]
