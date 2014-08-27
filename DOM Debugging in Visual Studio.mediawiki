@@ -1,6 +1,6 @@
 For the upcoming release of ATF 3.6, in late July, the DomNode and DomNodeAdapter will present additional diagnostic information about themselves in the Visual Studio debugger.
 
-[[images/Dom debugging 2.png]]
+[[images/DomDebugging2.png]]
 
 Each attribute name is displayed next to the attribute's value. If there is no "local" value, then the default value is displayed. Previously, there was no way to directly see the default value in the m_data array.
 
@@ -10,7 +10,7 @@ If you need to identify what objects will receive one of the six DomNode events 
 
 DomNodes now display a hash code in addition to their DomNodeType. This will greatly help identify particular DomNodes. The hash codes should be the equivalent of unique IDs for the current debugging session; they're supposed to be unique to the whole AppDomain.
 
-[[images/Dom debugging 3.png]]
+[[images/DomDebugging3.png]]
 
 For the sake of completeness, the DomNode extensions (which are almost always DomNodeAdapters) can be listed, too. Previously, these were only visible in the m_data array.
 
