@@ -8,8 +8,6 @@ These components are used in ATF applications to make them scriptable. They allo
 
 <code>BasicPythonService</code> sets up the Python scripting engine and imports many common .NET and ATF types into the Python namespace. <code>BasicPythonService</code> is derived from <code>ScriptingService</code>, so it provides a scripting service for Python.
 
-
-
 You can use <code>BasicPythonService</code> by itself. However, consider using <code>ScriptConsole</code> and <code>AtfScriptVariables</code> as additional MEF components to provide a console and set script variables for common ATF services. For information on these components, see [[General ATF Scripting Support]].
 
 <code>BasicPythonService</code> overrides <code>ImportAllTypes()</code> and <code>ImportType()</code> to perform these methods for Python.
@@ -114,15 +112,4 @@ Calling <code>LoadAssembly()</code> adds the assembly's namespaces to the script
 
 For information on how Python is used to test applications, see [[ATF Test Code#wiki-Python_Functional_Tests|Python Functional Tests]]. For details on script creation, see [[Writing Python Scripts for ATF Applications]].
 
-
-
 == Topics in this section ==
-'''''[[Development, Debugging, and Testing]]'''''
-* [[Debugging the DOM with Visual Studio]]
-* [[Visual Studio Debugger Display Attributes and Other Features]]
-* [[Using DomExplorer]]
-* [[Using the DomRecorder Component]]
-* [[General ATF Scripting Support]]
-* '''[[Scripting Applications with Python]]'''
-* [[ATF Test Code]]
-* [[Writing Python Scripts for ATF Applications]]
