@@ -150,7 +150,7 @@ private class AttributeDebugger
 
 <code>AttributeDebugger</code> is a container for <code>AttributeInfo</code> for the <code>DomNode</code>. Setting the <code>Name</code> property in <code>DebuggerDisplayAttribute</code> indicates that the string value of <code>AttributeInfo</code> appears in the "Name" column. The value of <code>DebuggerDisplayAttribute</code>'s constructor's parameter appears in the "Value" column. This illustration shows the display produced by this class using this attribute:
 
-[[images/DomDebuggingAttributes.png]]
+[[/images/DomDebuggingAttributes.png]]
 
 The opened "name" node shows <code>AttributeDebugger</code>'s fields <code>AttributeInfo</code> and <code>Value</code>. Note that the contents of the "Name" and "Value" columns do indeed match <code>AttributeInfo</code> and <code>Value</code>.
 
@@ -194,23 +194,12 @@ Similarly to <code>AttributeDebugger</code>, <code>ChildDebugger</code> uses <co
 
 In addition, <code>DebuggerBrowsableAttribute</code> marks the <code>ChildInfo</code> and <code>Child</code> fields to restrict their display. To see what this attribute does, here's the <code>DomNodeDebugger.Children</code> node displayed with <code>DebuggerBrowsableAttribute</code> marking the fields in <code>ChildDebugger</code>:
 
-[[images/DomDebuggingChildren.jpg]]
+[[/images/DomDebuggingChildren.jpg]]
 
 Here is <code>DomNodeDebugger.Children</code> displayed without <code>DebuggerBrowsableAttribute</code>:
 
-[[images/DomDebuggingChildren2.jpg]]
+[[/images/DomDebuggingChildren2.jpg]]
 
 Note the differences under the opened "module" node, the first <code>DomNode</code> child. Without <code>DebuggerBrowsableAttribute</code> on the <code>Child</code> field to hide its root, an extra <code>Child</code> node appears, which is redundant because the <code>DomNode</code>'s information is already displayed. Without <code>DebuggerBrowsableAttribute</code> on the <code>ChildInfo</code> field to never display it, there's also an additional <code>ChildInfo</code> node, which is also redundant, because that node is already in the child's displayed information.
 
-
-
 == Topics in this section ==
-'''''[[Development, Debugging, and Testing]]'''''
-* [[Debugging the DOM with Visual Studio]]
-* '''[[Visual Studio Debugger Display Attributes and Other Features]]'''
-* [[Using DomExplorer]]
-* [[Using the DomRecorder Component]]
-* [[General ATF Scripting Support]]
-* [[Scripting Applications with Python]]
-* [[ATF Test Code]]
-* [[Writing Python Scripts for ATF Applications]]
