@@ -162,23 +162,8 @@ public static class gameType
 
 Thus, the first line of <code>Initialize()</code> calls <code>XmlSchemaTypeCollection.GetNodeType()</code> to get the <code>DomNodeType</code> for the type "gameType" and places the reference to it in <code>gameType.Type</code>. Similarly, the second line sets a reference to an <code>AttributeInfo</code> for the "name" attribute, and the third a reference to the <code>ChildInfo</code> for children of this type of node.
 
-
-
 == Creating Metadata Objects without a Type Loader ==
 
 You could create metadata objects manually without a type loader, but it's much easier to derive a type loader from <code>XmlSchemaTypeLoader</code>. For an example of creating metadata objects from the [[ATF Simple DOM No XML Editor Sample]], see [[Simple DOM No XML Editor Programming Discussion#wiki-Defining_Data_Model_Without_an_XML_Schema|Defining Data Model Without an XML Schema]]. This is useful to study any way, because it shows the kind of work the type loader does.
 
-
-
 == Topics in this section ==
-'''''[[DOM in a Nutshell]]'''''
-* [[What is the DOM For]]
-* [[It All Starts With Data]]
-* [[DomNodes and DOM Metadata Classes]]
-* '''[[Type Loaders]]'''
-* [[DOM Adapters]]
-* [[DOM Property Descriptors]]
-* [[Using DOM Metadata for Palettes and Other Items]]
-* [[DOM Persistence]]
-* [[DOM Debugging]]
-* [[DOM Use in Simple DOM Editor]]
