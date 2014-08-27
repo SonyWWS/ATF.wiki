@@ -1,6 +1,5 @@
 __TOC__
 
-
 Graph support in ATF includes a variety of interfaces for general graphs, circuits, and statecharts. These interfaces reside in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace and <code>Atf.Gui</code> assembly.
 
 == IGraph and Related Interfaces ==
@@ -165,13 +164,4 @@ This table lists the other graph interfaces and their derivation. It includes In
 | Interface for states in state-transition diagrams, such as statecharts. For more information, see [[Statechart Graph Support#wiki-Statechart_Interfaces|Statechart Interfaces]]. 
 |}
 
-
 == Topics in this section ==
-'''''[[Graphs in ATF]]'''''
-* [[What is a Graph in ATF]]
-* [[Graph Data Model]]
-* [[Types of Graphs]]
-* '''[[ATF Graph Interfaces]]'''
-* [[General Graph Support]]
-* [[Circuit Graph Support]]
-* [[Statechart Graph Support]]
