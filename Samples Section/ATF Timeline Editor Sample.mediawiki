@@ -23,6 +23,8 @@ To learn about the programming of this sample, see [[Timeline Editor Programming
 # Double-click the TimelineEditor.exe in ATF\Samples\TimelineEditor\bin\Release.
 # The TimelineEditor window appears.
 
+[[/images/TimeLineEditorSample.jpg]]
+
 TimelineEditor has the following panes:
 * Palette: the timeline parts palette with these parts:
 ** Marker: marks a global event, for example, 6 minutes into an animation, your world blows up. Markers apply globally and are owned by the timeline document: they do not belong to animation tracks or groups. Markers are drawn across all tracks.

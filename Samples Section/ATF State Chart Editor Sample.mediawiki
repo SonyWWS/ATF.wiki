@@ -28,6 +28,8 @@ For details on the internals of this sample, see [[State Chart Editor Programmin
 # Double-click the StatechartEditor.exe in ATF\Samples\StatechartEditor\bin\Release.
 # The StatechartEditor window appears.
 
+[[/images/StateschartSample.jpg]]
+
 StatechartEditor has the following panes:
 * Palette (Statecharts): the Statechart parts palette: Comment, State, Start State, Final State, History State, Conditional State
 * Property Editor:edit the selected statechart element's property in a list control

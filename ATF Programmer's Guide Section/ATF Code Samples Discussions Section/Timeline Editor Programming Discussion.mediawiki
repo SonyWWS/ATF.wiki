@@ -4,6 +4,10 @@ A ''timeline'' is a graphical representation of a time-sequence. Timelines conta
 
 The [[ATF Timeline Editor Sample]] is a relatively full-featured timeline editor that allows creating and editing timelines. This sample is built using ATF's timeline facilities. For details, see [[Timelines in ATF]].
 
+This figure shows the timeline editor:
+
+[[/images/TimeLineEditorSample.jpg]]
+
 == Programming Overview ==
 
 Timeline Editor shows how to use ATF's timeline facilities, which include interfaces and classes to render, display, and manipulate timelines. General non platform-specific items are in the <code>Sce.Atf.Controls.Timelines</code> namespace and <code>Atf.Gui</code> assembly. WinForms classes are in the <code>Sce.Atf.Controls.Timelines.Direct2D</code> namespace and <code>Atf.Gui.WinForms</code> assembly. For a discussion of timeline support, see [[Timelines in ATF]].
