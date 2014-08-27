@@ -1,16 +1,12 @@
 __TOC__
 
-
 Several ATF components provide services document handlers can use.
 
 Many of the sample applications use all of these components. Some of these components depend on each other, as noted in the discussion below on component requirements.
 
-
-
 == DocumentRegistry Component ==
 
 As previously discussed, the <code>DocumentRegistry</code> component tracks open documents (objects implementing <code>IDocument</code>) for an application and implements <code>IDocumentRegistry</code>.
-
 
 To use this component, simply add it to the application's MEF catalog. It doesn't import anything, so no other components are required to use it.
 
@@ -65,8 +61,6 @@ Most of these requirements are easily met by including the indicated components.
 
 The last requirement is the most demanding: the application must implement <code>IDocumentClient</code> for every document type it supports. For details on doing this, see [[Implementing a Document and Its Client]]. Just as for <code>StandardFileCommands</code>, the application can have as many <code>IDocumentClient</code> implementers as it wants.
 
-
-
 == MainWindowTitleService Component ==
 
 <code>MainWindowTitleService</code> updates the application main form's title to reflect the current document and indicate whether it is dirty or not.
@@ -76,10 +70,4 @@ The last requirement is the most demanding: the application must implement <code
 * <code>DocumentRegistry</code> component or some other component implementing <code>IDocumentRegistry</code>.
 * <code>IMainWindow</code> implementer, which is met by creating a <code>MainForm</code> component.
 
-
 == Topics in this section ==
-'''''[[Documents in ATF]]'''''
-* [[What is a Document in ATF]]
-* [[Document Registry and Services]]
-* '''[[Document Handling Components]]'''
-* [[Implementing a Document and Its Client]]
