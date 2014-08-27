@@ -50,7 +50,7 @@ State Chart Editor's data model is defined in the XML Schema file <code>Statecha
 
 The most used parent type is "stateBaseType", on which all the other state types are based. This figure from the Visual Studio XML Schema Explorer of the schema file shows types' base types and also has parent types' nodes opened to show their child types:
 
-[[images/StateChartEditorDataModel_RAW.jpg]]
+[[/images/StateChartEditorDataModel_RAW.jpg]]
 
 This differs from the Fsm Editor in its hierarchy. The "stateType" type can contain "reactionType" and "statechartType" types. The "statechartType" type contains only "stateBaseType", representing all the various state types, including "stateType" the only non-psedudo-state type. This means that a state can contain states (all the different ones) and transitions, since a transition is a "reactionType". The type "statechartDocumentType", based on "statechartType", is the root type and can contain "transitionType", "annotationType", and "prototypeFolderType", which allows it to contain everything. Thus, the "stateType" type does not need to contain annotations or prototypes, which simplifies it.
 
@@ -305,7 +305,7 @@ This sample, like Fsm Editor, uses the control adapters <code>D2dGraphNodeEditAd
 
 When the cursor moves over a state, this information window displays:
 
-[[images/HoverDisplay.jpg]]
+[[/images/HoverDisplay.jpg]]
 
 Both this sample and Fsm Editor use a <code>HoverAdapter</code> to display information when the cursor hovers over canvas items:
 
@@ -458,7 +458,7 @@ The subsequent code uses a <code>StringBuilder</code> to build the hover text fr
 
 When the state object is selected, these property values are shown in the property editor:
 
-[[images/StatePropertyEditor.jpg]]
+[[/images/StatePropertyEditor.jpg]]
 
 This is the same object that was hovered over in the previous figure, and the property values are the same as shown in the hover window, just as expected, because they come from the same source.
 
@@ -684,22 +684,4 @@ protected override void OnEnding(object sender, EventArgs e)
 
 This method iterates through the <code>DomNode</code> set in <code>m_modified</code> and throws <code>InvalidTransactionException</code> if a locked <code>DomNode</code> was modified.
 
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* '''[[State Chart Editor Programming Discussion]]'''
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]
