@@ -549,7 +549,7 @@ This node basically specifies that any of its child node renderable objects shou
 
 To demonstrate what this means, this figure shows a model drawn using the transformations performed by this DOM adapter:
 
-[[images/seymourplane.jpg]]
+[[/images/seymourplane.jpg]]
 
 Now, suppose that this line is removed from the <code>ModelViewer</code> component defining the DOM extensions, so the transform doesn't occur:
 
@@ -559,7 +559,7 @@ Register<RenderTransform>(Sce.Atf.Collada.Schema.node.Type);
 
 Here is the resulting model:
 
-[[images/seymourplaneNoTransform.jpg]]
+[[/images/seymourplaneNoTransform.jpg]]
 
 The propellor is now in the cockpit, which is very bad news for the pilot! This group of renderable objects was not transformed properly.
 
@@ -587,22 +587,4 @@ The <code>RenderPrimitives.Render()</code> method is called to render the object
 
 Both <code>Init()</code> and <code>RenderPrimitives.Render()</code> actually use OpenGL&reg; to perform the rendering. OpenGL&reg;'s operation is beyond the scope of this discussion.
 
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* '''[[Model Viewer Programming Discussion]]'''
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]
