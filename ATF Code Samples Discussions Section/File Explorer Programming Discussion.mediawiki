@@ -526,22 +526,4 @@ public class CreationTimeDataExtension : IFileDataExtension
 
 <code>GetValue()</code> extracts the creation time from the given <code>FileSystemInfo</code>, returning it as a string.
 
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* '''[[File Explorer Programming Discussion]]'''
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]
