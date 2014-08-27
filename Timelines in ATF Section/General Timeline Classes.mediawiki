@@ -2,7 +2,6 @@ __TOC__
 
 Like the interfaces discussed in [[Timeline Interfaces]], these classes are UI-platform-agnostic and reside in the <code>Sce.Atf.Controls.Timelines</code> namespace and <code>Atf.Gui</code> assembly. These classes provide information needed for rendering and displaying timelines.
 
-
 == Timeline Constraint Classes ==
 
 <code>TimelineConstraints</code> is an abstract class with methods that test whether certain constraints on timeline objects are met. Various manipulators and the timeline control use these methods to determine whether a given change to an event or interval is valid or not. For instance, the time line control tests that a pasted interval does not overlap the other intervals in a track.
@@ -65,12 +64,4 @@ The class provides methods to add path-rectangle pairs, to obtain the rectangle 
 
 <code>TimelineReferenceOptions</code> contains options for <code>ITimelineReference</code> for user interfaces, and so on. Its <code>Expanded</code> property indicates whether or not the referenced timeline should have all its groups displayed on their own rows in the timeline control.
 
-
-
-
 == Topics in this section ==
-'''''[[Timelines in ATF]]'''''
-* [[What is a Timeline in ATF]]
-* [[Timeline Interfaces]]
-* [[WinForms Timeline Renderers, Controls, and Manipulators]]
-* '''[[General Timeline Classes]]'''
