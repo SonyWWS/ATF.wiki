@@ -1,6 +1,5 @@
 __TOC__
 
-
 ATF provides the most support for the circuit type of graph. The [[ATF Circuit Editor Sample]] shows how to use the ATF circuit graph facilities, which do much of the work of handling circuit graphs for you. For a discussion of this sample's programming, see [[Circuit Editor Programming Discussion]], which also refers back to this topic for classes and interfaces that are not part of the sample.
 
 A circuit specializes a graph. The general graph interface
@@ -448,7 +447,7 @@ The <code>D2dCircuitRenderer</code> class renders circuit graphs. It draws graph
 
 <code>D2dSubCircuitRenderer</code> is a subgraph renderer that draws subnodes as circuit elements, and subedges as wires. It also draws virtual representations of group pins for editing. It is used for rendering groups.
 
-<code>D2dSubCircuitRenderer</code> derives from <code>D2dCircuitRenderer</code>. It uses <code>D2dCircuitRenderer</code>'s <code>Draw()</code> methods directly. It also draws the visibility icon ( [[images/GroupPinVisibilityIcon.jpg]]) that toggles the group pin's visibility and draws floating group pins. It provides a <code>Pick()</code> method to pick the visibility icon and floating group pins.
+<code>D2dSubCircuitRenderer</code> derives from <code>D2dCircuitRenderer</code>. It uses <code>D2dCircuitRenderer</code>'s <code>Draw()</code> methods directly. It also draws the visibility icon ( [[/images/GroupPinVisibilityIcon.jpg]]) that toggles the group pin's visibility and draws floating group pins. It provides a <code>Pick()</code> method to pick the visibility icon and floating group pins.
 
 <code>D2dSubgraphAdapter</code> requires a <code>D2dSubCircuitRenderer</code> object to render the circuit. For more information on <code>D2dSubgraphAdapter</code>, see [[General Graph Support#wiki-Direct2D_Adapters|Direct2D Adapters]]. <code>D2dGraphEdgeEditAdapter</code> also requires a renderer, which can be a <code>D2dSubCircuitRenderer</code>. The [[ATF Circuit Editor Sample]] shows using a <code>D2dSubCircuitRenderer</code> with both <code>D2dSubgraphAdapter</code> and <code>D2dGraphEdgeEditAdapter</code>. For a discussion of doing this, see [[Circuit Editor Programming Discussion#wiki-Circuit_Document_Display_and_Control_Adapters|Circuit Document Display and Control Adapters]].
 
@@ -499,7 +498,7 @@ protected override void OnChildInserted(object sender, ChildEventArgs e)
 
 <code>GroupPinEditor</code> is a control adapter for adding floating group pin location and label editing capabilities to a subgraph control, for instance, a control containing a group. Here is a window showing a group in the [[ATF Circuit Editor Sample]]:
 
-[[images/GroupEditor.jpg]]
+[[/images/GroupEditor.jpg]]
 
 <code>GroupPinEditor</code> allows a user to drag any of the group pins, boxed in the orange rectangles. <code>GroupPinEditor</code> also gives the ability to edit group pin labels by:
 
@@ -527,13 +526,4 @@ Schema.connectionType.Type.Define(new ExtensionInfo<WireStyleProvider<Module, Co
 
 For more information on <code>IEdgeStyleProvider</code>, see [[ATF Graph Interfaces]].
 
-
 == Topics in this section ==
-'''''[[Graphs in ATF]]'''''
-* [[What is a Graph in ATF]]
-* [[Graph Data Model]]
-* [[Types of Graphs]]
-* [[ATF Graph Interfaces]]
-* [[General Graph Support]]
-* '''[[Circuit Graph Support]]'''
-* [[Statechart Graph Support]]

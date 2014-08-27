@@ -1,19 +1,16 @@
 __TOC__
 
-
 ATF supports general purpose and specialized graphs, such as circuits and statecharts. This section briefly describes support for the different kinds of graphs. ATF graph support is described in further detail in other sections:
 
 * [[General Graph Support]]
 * [[Circuit Graph Support]]
 * [[Statechart Graph Support]]
 
-
-
 == General Purpose Graphs ==
 
 The simplest graph has nodes and connecting edges, as in the [[ATF Fsm Editor Sample]], representing a simple state machine. In this graph, states are the nodes and transitions are the connecting edges:
 
-[[images/FsmEditor.png]]
+[[/images/FsmEditor.png]]
 
 In ATF, the general interface for a graph is
 
@@ -33,7 +30,7 @@ For more information on the general purpose <code>IGraph</code> interface, see [
 
 ATF provides extensive support for circuit graphs. In a circuit, nodes are circuit elements, such as OR gates, that define input and output "pins", and edges are connecting wires connecting input pins to output pins. The [[ATF Circuit Editor Sample]] exercises the ATF circuit graph classes, and is illustrated in this figure:
 
-[[images/CircuitEditor.png]]
+[[/images/CircuitEditor.png]]
 
 The <code>Circuit</code> class specializes the <code>IGraph</code> interface:
 
@@ -53,7 +50,7 @@ Each of the interface parameters here derive from the parameters in the general 
 
 Statecharts, also known as state transition diagrams, show states and transitions, and allow embedding a child machine inside a state. The [[ATF State Chart Editor Sample]] employs statecharts, as in this figure:
 
-[[images/StateschartSample.jpg]]
+[[/images/StateschartSample.jpg]]
 
 Statecharts in ATF specialize the <code>IGraph</code> interface to this:
 
@@ -66,13 +63,4 @@ The statechart unique items are:
 <code>IState</code>: Interface for states in state-transition diagrams.
 <code>BoundaryRoute</code>: Transition between states.
 
-
 == Topics in this section ==
-'''''[[Graphs in ATF]]'''''
-* [[What is a Graph in ATF]]
-* [[Graph Data Model]]
-* '''[[Types of Graphs]]'''
-* [[ATF Graph Interfaces]]
-* [[General Graph Support]]
-* [[Circuit Graph Support]]
-* [[Statechart Graph Support]]

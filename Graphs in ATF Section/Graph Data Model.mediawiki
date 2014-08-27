@@ -14,14 +14,4 @@ In the ATF DOM, each graph element is represented by a <code>DomNode</code>, and
 
 For more information on the ATF DOM, see the ''ATF Programmer's Guide: Document Object Model (DOM)'', downloadable from [[ATF Documentation]].
 
-
-
 == Topics in this section ==
-'''''[[Graphs in ATF]]'''''
-* [[What is a Graph in ATF]]
-* '''[[Graph Data Model]]'''
-* [[Types of Graphs]]
-* [[ATF Graph Interfaces]]
-* [[General Graph Support]]
-* [[Circuit Graph Support]]
-* [[Statechart Graph Support]]

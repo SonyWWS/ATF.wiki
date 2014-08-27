@@ -1,9 +1,8 @@
 __TOC__
 
-
 A ''graph'' is a collection of nodes with connecting edges. For example, this figure shows the [[ATF Fsm Editor Sample]] application window, which contains a simple state machine. In this graph, states are the nodes and transitions are the connecting edges:
 
-[[images/FsmEditor.png]]
+[[/images/FsmEditor.png]]
 
 ATF supports a variety of graphs and demonstrates them in samples: basic graphs in [[ATF Fsm Editor Sample]], statecharts in [[ATF State Chart Editor Sample]], and circuits in [[ATF Circuit Editor Sample]]. Graph support resides in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace, split across two assemblies:
 
@@ -17,13 +16,4 @@ Each of these assemblies has a folder for classes dedicated to circuit graphs, w
 
 You can also see these folders in Visual Studio's Solution Explorer pane under these assemblies.
 
-
 == Topics in this section ==
-'''''[[Graphs in ATF]]'''''
-* '''[[What is a Graph in ATF]]'''
-* [[Graph Data Model]]
-* [[Types of Graphs]]
-* [[ATF Graph Interfaces]]
-* [[General Graph Support]]
-* [[Circuit Graph Support]]
-* [[Statechart Graph Support]]
