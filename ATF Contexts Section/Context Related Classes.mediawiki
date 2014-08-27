@@ -137,12 +137,4 @@ A few other classes that use contexts are mentioned here.
 | DOM adapter enabling <code>DomNode</code>s to be searched, to supply the search results, and to have those results replaced with other data. 
 |}
 
-
 == Topics in this section ==
-'''''[[ATF Contexts]]'''''
-* [[What is a Context]]
-* [[Context Registry]]
-* [[Context Interfaces]]
-* [[Context Classes]]
-* '''[[Context Related Classes]]'''
-* [[Implementing a Context Interface]]
