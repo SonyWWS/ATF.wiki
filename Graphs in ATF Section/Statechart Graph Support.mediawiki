@@ -1,6 +1,5 @@
 __TOC__
 
-
 Statecharts, or state transition diagrams, show states and transitions between them in a state machine. A child state machine can be embedded inside a state. Statecharts are illustrated in the [[ATF State Chart Editor Sample]].
 
 A statechart, like a circuit, specializes a graph. The general graph interface
@@ -100,13 +99,4 @@ This assembly contains the rendering class for statecharts.
 
 Like the other rendering classes, <code>D2dStatechartRenderer</code> works with an adapter. For example, the [[ATF State Chart Editor Sample]] defines its own private class <code>StatechartGraphAdapter</code> derived from <code>D2dGraphAdapter</code> that takes a <code>D2dStatechartRenderer</code> in its constructor. Both <code>D2dGraphNodeEditAdapter</code> and <code>D2dGraphEdgeEditAdapter</code> also require a renderer, which can be a <code>D2dStatechartRenderer</code>. The [[ATF State Chart Editor Sample]] shows using a <code>D2dStatechartRenderer</code> with its <code>StatechartGraphAdapter</code> adapter for drawing statecharts, as well as with the adapters <code>D2dGraphNodeEditAdapter</code> and <code>D2dGraphEdgeEditAdapter</code>.
 
-
 == Topics in this section ==
-'''''[[Graphs in ATF]]'''''
-* [[What is a Graph in ATF]]
-* [[Graph Data Model]]
-* [[Types of Graphs]]
-* [[ATF Graph Interfaces]]
-* [[General Graph Support]]
-* [[Circuit Graph Support]]
-* '''[[Statechart Graph Support]]'''
