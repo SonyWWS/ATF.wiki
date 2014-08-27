@@ -1,11 +1,3 @@
 You generally need to add commands to your application's menus and tool strips. ATF manages the command GUI and infrastructure for menus, menu items, and toolstrips. You provide command descriptions and the command action. ATF also provides components for creating and implementing many standard menus and menu items, requiring minimal extra coding.
 
-* [[Using Commands in ATF]]: Overview of how commands are handled in ATF.
-* [[CommandInfo and CommandDef Classes]]: Description of classes that describes command UI info.
-* [[ATF Command Groups]]: Description of command groups and how commands are added to them.
-* [[Using Standard Command Components]]: Outline of the components that add common commands to applications.
-* [[Registering Menus and Commands]]: How to create new menus and register commands.
-* [[Creating Command Clients]]: Creating command clients that implement command actions.
-* [[Using WinForms Commands in WPF]]: How to use WinForms-based command components in a WPF based application.
-* [[Using Context Menus]]: How to use context menus in ATF.
 
