@@ -2,10 +2,7 @@ __TOC__
 
 ''You can persist application data with the <code>DomXmlWriter</code> and <code>DomXmlReader</code> classes.''
 
-
 It's not very useful to create application data if it can't be persisted, that is, stored in some form that can be read back into the application later for further work. ATF provides classes to write application data to XML and then read it back into the application. It is easiest to do this if your DOM uses an XML Schema for its type definitions and a schema loader based on <code>XmlSchemaTypeLoader</code>.
-
-
 
 == Writing Application Data ==
 
@@ -73,23 +70,8 @@ Note that after you read an XML file, there are usually other steps you need to 
 
 For simplicity, some code was omitted from the previous example, but you can view it in entirety in the [[ATF Fsm Editor Sample]] or other ATF samples.
 
-
 == Persisting Data Without XML ==
 
 If you have not used an XML Schema to define your data model or don't want to use XML as the persistence format for your <code>DomNode</code> trees, you need to create your own reader and writer classes. You can use <code>DomXmlReader</code> and <code>DomXmlWriter</code> as starting points for your own persistence methods. The [[ATF Simple DOM No XML Editor Sample]] provides an example of an application that uses the DOM, but does not use XML for its data model or for its persistence format. The <code>Read()</code> and <code>Write()</code> methods in its <code>EventSequenceDocument</code> class read and write persistent data in a simple format. For details, see this sample's code and read [[Simple DOM No XML Editor Programming Discussion#wiki-Persisting_Data|Persisting Data]] in the [[Simple DOM No XML Editor Programming Discussion]].
 
-
-
-
 == Topics in this section ==
-'''''[[DOM in a Nutshell]]'''''
-* [[What is the DOM For]]
-* [[It All Starts With Data]]
-* [[DomNodes and DOM Metadata Classes]]
-* [[Type Loaders]]
-* [[DOM Adapters]]
-* [[DOM Property Descriptors]]
-* [[Using DOM Metadata for Palettes and Other Items]]
-* '''[[DOM Persistence]]'''
-* [[DOM Debugging]]
-* [[DOM Use in Simple DOM Editor]]
