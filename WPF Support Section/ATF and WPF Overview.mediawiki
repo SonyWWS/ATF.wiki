@@ -1,3 +1,5 @@
+__TOC__
+
 ATF provides support for common WPF features. Some of these are essentially WPF "flavors" of capabilities in WinForms, such as docking. Other features are WPF only, such as behaviors.
 
 Note that many ATF features can be used as is in WPF applications. For example, all of the DOM except for UI items like <code>DomRecorder</code>, can be used in a WPF application.
