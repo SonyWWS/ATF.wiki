@@ -19,7 +19,7 @@ For details on programming in the sample, see [[WinForms and WPF Apps Programmin
 # Double-click the WinFormsApp.exe in ATF\Samples\WinFormsApp\bin\Release.
 # A dialog appears with a list box for application data.
 
-[[images/WinFormsApp.png]]
+[[/images/WinFormsApp.png]]
 
 == Menu and Toolbar Options ==
 
@@ -52,3 +52,5 @@ Modules perform these functions:
 * Editors.cs: Implements IDocumentClient to open, show, save and close documents.
 * SchemaLoader.cs: Loads the event schema, registers data extensions on the DOM types, annotates the types with display information and PropertyDescriptors.
 * EventContext.cs and WinGuiCommonDataContext.cs: Provide a context for data.
+
+== Topics in this section ==

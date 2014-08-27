@@ -19,7 +19,7 @@ For details on programming in the sample, see [[WinForms and WPF Apps Programmin
 # Double-click the <code>WpfApp.exe</code> in <code>ATF\Samples\WpfApp\bin\Release</code>.
 # A dialog appears with a list box for application data.
 
-[[images/WpfApp.png]]
+[[/images/WpfApp.png]]
 
 == Menu and Toolbar Options ==
 
@@ -47,3 +47,5 @@ Modules perform these functions:
 * <code>Editors.cs</code>: Implements <code>IDocumentClient</code> to open, show, save and close documents.
 * <code>SchemaLoader.cs</code>: Loads the event schema, registers data extensions on the DOM types, annotates the types with display information and <code>PropertyDescriptor</code> objects.
 * <code>EventContext.cs</code> and <code>WinGuiCommonDataContext.cs</code>: Provide a context for data.
+
+== Topics in this section ==

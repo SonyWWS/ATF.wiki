@@ -28,3 +28,5 @@ Modules perform these functions:
 * Program.cs: Contains the Main program. This loads the schema and creates and saves the game data.
 * GameSchemaLoader.cs: Derive from XmlSchemaTypeLoader to customize a schema loader.
 * Various files in the Schemas folder: Game object accessors.
+
+== Topics in this section ==
