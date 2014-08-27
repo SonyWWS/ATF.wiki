@@ -19,7 +19,7 @@ For a description of the sample's programming, see [[Code Editor Programming Dis
 # Double-click the CodeEditor.exe in ATF\Samples\CodeEditor\bin\Release.
 # A dialog appears with an empty text window.
 
-[[images/CodeEditor.png]]
+[[/images/CodeEditor.png]]
 
 == Menu Options ==
 
@@ -70,3 +70,5 @@ Modules perform these functions:
 * Editors.cs: Sets up the ActiproSoftare SyntaxEditor control that does the editing. Sets up document clients for the different language types the editor supports.
 * CodeDocument.cs: Defines the CodeDocument class, which implements the IDocument interface. Editors.cs creates a CodeDocument instance for every open document. CodeDocument performs the general document actions such as saving and reading text to and from files.
 * SourceControlContext.cs: Defines the SourceControlContext class, which implements ISourceControlContext. The PerforceService, SourceControlCommands and SourceControlContext components actually do the source control management work.
+
+== Topics in this section ==

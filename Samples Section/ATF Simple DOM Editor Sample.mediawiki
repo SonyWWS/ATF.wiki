@@ -25,7 +25,7 @@ For information about programming in this sample, see [[Simple DOM Editor Progra
 # If the Event sequence file window that shows the edited file was closed without opening another file when SimpleDomEditor ran the last time, a Save As window appears. In this case, choose the location and new file name for your event sequence file, then click Save. You can also create or open a file using toolbar buttons or the File menu item.
 # The SimpleDomEditor window appears.
 
-[[images/SimpleDomEditor.png]]
+[[/images/SimpleDomEditor.png]]
 
 SimpleDomEditor has the following windows:
 * Palette (Events and Resources): choose Event, Animation, or Geometry.
@@ -62,3 +62,5 @@ Modules perform these functions:
 * EventSequenceContext.cs, EventContext.cs: Implement the ATF interfaces IInstancingContext, ISelectionContext, and IHistoryContext to adapt data so that ATF command components can be used to get undo/redo, cut/paste, and selection commands.
 * DomNodeNameSearchControl.cs: Defines a simple GUI for searching and replacement of DomNode names on the currently active document.
 * HelpAboutCommand.cs: Implements a standard Help/About dialog.
+
+== Topics in this section ==

@@ -25,7 +25,7 @@ For information about programming in this sample, see [[Simple DOM No XML Editor
 # Double-click the SimpleDomNoXmlEditor.exe in ATF\Samples\SimpleDomNoXmlEditor\bin\Release.
 # The SimpleDomNoXmlEditor window appears.
 
-[[images/SimpleDomNoXmlEditor.png]]
+[[/images/SimpleDomNoXmlEditor.png]]
 
 SimpleDomNoXmlEditor has the following window panes:
 * Palette (Events and Resources): choose Event, Animation, or Geometry.
@@ -60,3 +60,5 @@ Modules perform these functions:
 * EventSequenceContext.cs, EventContext.cs: Use IListView, IItemView, and IObservableContext interfaces to adapt data to a list.
 * EventSequenceContext.cs, EventContext.cs: Implement the ATF interfaces IInstancingContext, ISelectionContext, and IHistoryContext to adapt data so that ATF command components can be used to get undo/redo, cut/paste, and selection commands.
 * HelpAboutCommand.cs: Implements a standard Help/About dialog.
+
+== Topics in this section ==

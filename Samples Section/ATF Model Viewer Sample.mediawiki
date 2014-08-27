@@ -23,7 +23,7 @@ To run the sample, double-click <code>ModelViewer.exe</code> in <code>ATF\Sample
 
 A dialog appears with an empty canvas. You can open a model file to view it in the canvas.
 
-[[images/ModelViewer.png]]
+[[/images/ModelViewer.png]]
 
 === Menu Options ===
 
@@ -99,3 +99,4 @@ Modules perform these functions:
 * RenderPrimitives.cs: <code>RenderPrimitives</code> class DOM adapter that does the work of rendering the model, using OpenGL&reg;.
 * RenderTransform.cs: <code>RenderTransform</code> class DOM adapter that applies the appropriate transform for rendering objects so they appear in the proper place in the model.
 
+== Topics in this section ==

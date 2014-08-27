@@ -48,3 +48,5 @@ The menu bar contains:
 == How to Use StatechartEditor ==
 
 StatechartEditor opens with an empty canvas grid. Drag statechart elements from the Palette onto the canvas to work with them. Click the tabs for the various panes to view and edit statechart and statechart element properties.
+
+== Topics in this section ==
