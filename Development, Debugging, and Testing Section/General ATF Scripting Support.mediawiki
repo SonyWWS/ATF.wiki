@@ -4,7 +4,6 @@ ATF provides facilities to script your applications. Scripts allow access to C# 
 
 This section describes the general scripting facilities. As far as a specific scripting language goes, ATF provides support for Python. For details on Python scripting facilities, see [[Scripting Applications with Python]] and [[Writing Python Scripts for ATF Applications]].
 
-
 == Support Classes ==
 
 ATF's general scripting support comes in the following classes, which are MEF components or the base for them:
@@ -166,15 +165,4 @@ These are the methods of note in <code>AutomationService</code>:
 * <code>SendMessage()</code>: Send a message using LiveConnect.
 * <code>GetLastMessage()</code>: Get the last message received from LiveConnect.
 
-
-
 == Topics in this section ==
-'''''[[Development, Debugging, and Testing]]'''''
-* [[Debugging the DOM with Visual Studio]]
-* [[Visual Studio Debugger Display Attributes and Other Features]]
-* [[Using DomExplorer]]
-* [[Using the DomRecorder Component]]
-* '''[[General ATF Scripting Support]]'''
-* [[Scripting Applications with Python]]
-* [[ATF Test Code]]
-* [[Writing Python Scripts for ATF Applications]]
