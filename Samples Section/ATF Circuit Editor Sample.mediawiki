@@ -40,7 +40,7 @@ For details of programming this sample, see [[Circuit Editor Programming Discuss
 # The CircuitEditor window appears.
 # You can open a sample file data\Example.circuit in the Circuit Editor project files.
 
-[[images/CircuitEditor.png]]
+[[/images/CircuitEditor.png]]
 
 CircuitEditor has the following panes:
 * Palette (Circuit Modules): the Circuit parts palette: Comment, Button, Light, Speaker, And, Or, and Sound.
@@ -131,3 +131,5 @@ To create a prototype:
 # Paste into the prototype pane.
 # Click the "Prototypes" label and enter the name of the prototype.
 # Drag prototypes onto the canvas to instantiate new elements from the prototype.
+
+== Topics in this section ==
