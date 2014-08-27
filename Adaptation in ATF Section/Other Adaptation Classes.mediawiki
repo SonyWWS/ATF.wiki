@@ -58,12 +58,4 @@ These classes provide a variety of adaptations. Some of these types of adaptatio
 | Wrap a <code>TreeListView</code> and allow a user to supply data to the <code>TreeListView</code> through the <code>ITreeListView</code> interface and the <code>View</code> property of the <code>TreeListViewAdapter</code>. The [[ATF Tree List Editor Sample]] uses <code>TreeListViewAdapter</code>. 
 |}
 
-
 == Topics in this section ==
-'''''[[Adaptation in ATF]]'''''
-* [[What is Adaptation]]
-* [[General Adaptation Interfaces]]
-* [[General Adaptation Classes]]
-* [[Control Adapters]]
-* '''[[Other Adaptation Classes]]'''
-* [[Adapting to All Available Interfaces]]
