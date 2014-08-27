@@ -83,3 +83,5 @@ There are two types of scaling:
 * Drag the left or right border of a selected interval. If you have several intervals that represent the same event, you can drag the left or right edge of any selected intervals. The selected intervals scale by the same amount. Note that the scaling is not proportional: the selected intervals scale by the same distance along the timeline.
 
 * Use the black scaling bar that appears on the horizontal timeline scale when you select any number of timeline objects (intervals, keys, or markers). The scaling bar scales the selected portion of the timeline. All timeline objects within the selected interval scale relative to each other; intervals that were adjacent before scaling remain adjacent with no gaps or overlaps.
+
+== Topics in this section ==
