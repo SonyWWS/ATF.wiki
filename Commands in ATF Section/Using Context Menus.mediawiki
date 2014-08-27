@@ -1,6 +1,5 @@
 __TOC__
 
-
 Context menus display a list of commands, typically in response to mouse clicks on a control.
 
 For WinForms, the <code>ICommandService</code> interface provides this method to display a context menu for commands, given a collection of commands:
@@ -81,14 +80,4 @@ private void dockPaneStrip_MouseUp(object sender, MouseEventArgs e)
 }
 ```
 
-
 == Topics in this section ==
-'''''[[Commands in ATF]]'''''
-* [[Using Commands in ATF]]
-* [[CommandInfo and CommandDef Classes]]
-* [[ATF Command Groups]]
-* [[Using Standard Command Components]]
-* [[Registering Menus and Commands]]
-* [[Creating Command Clients]]
-* [[Using WinForms Commands in WPF]]
-* '''[[Using Context Menus]]'''

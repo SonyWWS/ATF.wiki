@@ -1,6 +1,5 @@
 ATF provides components that add commands commonly used in applications.
 
-
 To use one of these components, do the following:
 
 # Add the component to the MEF type catalog, as described in [[How MEF is Used in ATF]].
@@ -456,14 +455,4 @@ The following table shows the ATF components that add standard commands and the 
 | Display '''Manage Layouts''' dialog
 |}
 
-
 == Topics in this section ==
-'''''[[Commands in ATF]]'''''
-* [[Using Commands in ATF]]
-* [[CommandInfo and CommandDef Classes]]
-* [[ATF Command Groups]]
-* '''[[Using Standard Command Components]]'''
-* [[Registering Menus and Commands]]
-* [[Creating Command Clients]]
-* [[Using WinForms Commands in WPF]]
-* [[Using Context Menus]]

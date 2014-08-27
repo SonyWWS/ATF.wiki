@@ -36,14 +36,4 @@ return new AggregateCatalog(typeCatalog, StandardInteropParts.Catalog, StandardV
 
 After this, the WPF application can use the WinForms-based commands component &mdash; with no additional support from the application.
 
-
 == Topics in this section ==
-'''''[[Commands in ATF]]'''''
-* [[Using Commands in ATF]]
-* [[CommandInfo and CommandDef Classes]]
-* [[ATF Command Groups]]
-* [[Using Standard Command Components]]
-* [[Registering Menus and Commands]]
-* [[Creating Command Clients]]
-* '''[[Using WinForms Commands in WPF]]'''
-* [[Using Context Menus]]

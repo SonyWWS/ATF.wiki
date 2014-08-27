@@ -1,6 +1,5 @@
 __TOC__
 
-
 == Commands ==
 
 A ''command'' is an action that is invoked from a menu item or tool strip button. You can create menu items and tool strip buttons and associate them with commands. The command specifies its appearance and behavior in the UI: text, icon, keyboard shortcut, and actual command action.
@@ -68,14 +67,4 @@ The command context changes when a control gains or loses focus. Your applicatio
 
 For more information about contexts, see [[ATF Contexts]].
 
-
 == Topics in this section ==
-'''''[[Commands in ATF]]'''''
-* '''[[Using Commands in ATF]]'''
-* [[CommandInfo and CommandDef Classes]]
-* [[ATF Command Groups]]
-* [[Using Standard Command Components]]
-* [[Registering Menus and Commands]]
-* [[Creating Command Clients]]
-* [[Using WinForms Commands in WPF]]
-* [[Using Context Menus]]
