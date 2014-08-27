@@ -8,7 +8,9 @@ Several components encapsulate value editing controls. Many of the samples, such
 
 === GridPropertyEditor Component ===
 
-The <code>GridPropertyEditor</code> component displays items with properties in a spreadsheet type control, allowing you to see the properties of all selected items. On the other hand, you can't see categories or child properties with this control, because there is only one line per property.
+The <code>GridPropertyEditor</code> component displays items with properties in a spreadsheet type control, allowing you to see the properties of all selected items. On the other hand, you can't see categories or child properties with this control, because there is only one line per property. This figure shows a GridPropertyEditor used in the [[ATF Timeline Editor Sample]]:
+
+[[/images/GridPropertyEditor.jpg]]
 
 Like the [[Property Editor Components#wiki-ListViewEditor_Component|ListViewEditor Component]], <code>GridPropertyEditor</code> provides a <code>Configure()</code> method to set up the component and can be overridden to configure the control differently, such as with a different kind of grid control:
 
@@ -31,7 +33,9 @@ protected virtual void Configure(out GridControl gridControl, out ControlInfo co
 
 === PropertyEditor Component ===
 
-The <code>PropertyEditor</code> component displays items with properties in a two-column control, so you can see the properties of only one selected item. On the other hand, you can see categories and child properties with this control, because it is a multi-line control.
+The <code>PropertyEditor</code> component displays items with properties in a two-column control, so you can see the properties of only one selected item. On the other hand, you can see categories and child properties with this control, because it is a multi-line control. This figure shows a PropertyEditor used in the [[ATF Timeline Editor Sample]] with one of the selected items shown from the previous figure:
+
+[[/images/PropertyEditor2.jpg]]
 
 Like <code>ListViewEditor</code> and <code>GridPropertyEditor</code>, <code>PropertyEditor</code> provides a <code>Configure()</code> method to set up the component and can be overridden to configure the control differently, such as with a different kind of property grid control:
 
