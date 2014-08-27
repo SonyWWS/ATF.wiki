@@ -4,12 +4,9 @@ These classes are responsible for drawing timelines in a control and providing e
 
 There are both Direct2D and GDI versions of all the classes. You should use the much faster Direct2D versions, because the GDI versions are obsolete.
 
-
 == Timeline Renderers ==
 
 The timeline renderers draw timeline objects on a canvas provided by a timeline control.
-
-
 
 === D2dTimelineRenderer Class ===
 
@@ -176,11 +173,4 @@ The classes discussed here are the Direct2D versions. There is an older set of c
 
 The GDI classes are obsolete. You should use the much faster classes in the <code>Sce.Atf.Controls.Timelines.Direct2D</code> namespace.
 
-
-
 == Topics in this section ==
-'''''[[Timelines in ATF]]'''''
-* [[What is a Timeline in ATF]]
-* [[Timeline Interfaces]]
-* '''[[WinForms Timeline Renderers, Controls, and Manipulators]]'''
-* [[General Timeline Classes]]
