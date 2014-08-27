@@ -4,11 +4,4 @@ In ATF, such instancing is done through the <code>IInstancingContext</code> inte
 
 Because selected objects are the ones edited with <code>IInstancingContext</code>, an editing application needs to have a selection mechanism. It can do this by creating a context class that derives from <code>EditingContext</code> or <code>SelectionContext</code>, or implements <code>ISelectionContext</code>. For more general information on contexts, see [[ATF Contexts]].
 
-
 == Topics in this section ==
-'''''[[Instancing In ATF]]'''''
-* '''[[What is Instancing]]'''
-* [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]
-* [[StandardEditCommands and Instancing]]
-* [[Drag and Drop and Instancing]]
-* [[Implementing Instancing]]
