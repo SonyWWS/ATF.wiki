@@ -360,7 +360,7 @@ Data describing other data. In the ATF DOM, metadata classes provide information
 
 ===== Multicast Domain Name System (mDNS) =====
 
-Zero configuration host name resolution service, used by Bonjour. For more information, see the Wikipedia article [[http://en.wikipedia.org/wiki/Multicast''DNS|Multicast DNS]]. See _Bonjour''.
+Zero configuration host name resolution service, used by Bonjour. For more information, see the Wikipedia article [http://en.wikipedia.org/wiki/Multicast_DNS Multicast DNS]. See ''Bonjour''.
 
 
 == N ==
@@ -371,14 +371,14 @@ A data point (DomNode) in a tree of application data. An item to be connected in
 
 ===== NUnit =====
 
-Unit-testing framework for all .NET languages. For more information, see the [[http://www.nunit.org|NUnit site]]. 
+Unit-testing framework for all .NET languages. For more information, see the [http://www.nunit.org NUnit site]. 
 
 
 == O ==
 
 ===== Open Sound Control (OSC) =====
 
-Open, transport-independent, message-based protocol developed for communication among computers, sound synthesizers, and other multimedia devices, according to its specification. For a general introduction to OSC on Wikipedia, see [[http://en.wikipedia.org/wiki/Open_Sound_Control|Open Sound Control]] and [[http://opensoundcontrol.org/spec-1_0|The Open Sound Control 1.0 Specification]].
+Open, transport-independent, message-based protocol developed for communication among computers, sound synthesizers, and other multimedia devices, according to its specification. For a general introduction to OSC on Wikipedia, see [http://en.wikipedia.org/wiki/Open_Sound_Control Open Sound Control] and [http://opensoundcontrol.org/spec-1_0 The Open Sound Control 1.0 Specification].
 
 ===== OSC client =====
 
@@ -588,7 +588,7 @@ A connection between pins in a circuit graph. See ''connection'', ''circuit''.
 
 ===== XML Schema Definition Language (XSD), XML Schema =====
 
-An XML-based language for specifying the structure of an XML document. In the ATF DOM, can be used to define the data model's types. For a reference, see [[http://www.w3schools.com/schema]]. See ''data model'', ''type definition (DOM)''.
+An XML-based language for specifying the structure of an XML document. In the ATF DOM, can be used to define the data model's types. For a reference, see http://www.w3schools.com/schema. See ''data model'', ''type definition (DOM)''.
 
 ===== XmlSchemaTypeLoader =====
 
