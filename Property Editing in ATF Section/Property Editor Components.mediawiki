@@ -1,20 +1,14 @@
 __TOC__
 
-
 Several editors are MEF components. They are built on top of other controls to provide their capabilities.
-
-
 
 == Property Editor Containers ==
 
 Several components encapsulate value editing controls. Many of the samples, such as [[ATF Timeline Editor Sample]], use both of these components, described below, to show different views of properties.
 
-
-
 === GridPropertyEditor Component ===
 
 The <code>GridPropertyEditor</code> component displays items with properties in a spreadsheet type control, allowing you to see the properties of all selected items. On the other hand, you can't see categories or child properties with this control, because there is only one line per property.
-
 
 Like the [[Property Editor Components#wiki-ListViewEditor_Component|ListViewEditor Component]], <code>GridPropertyEditor</code> provides a <code>Configure()</code> method to set up the component and can be overridden to configure the control differently, such as with a different kind of grid control:
 
@@ -34,8 +28,6 @@ protected virtual void Configure(out GridControl gridControl, out ControlInfo co
 <code>GridView</code> is a spreadsheet-like control for displaying properties of many objects simultaneously. Only properties that are in common with all selected objects are displayed.
 
 <code>GridView</code> is the real work horse of the <code>GridPropertyEditor</code> component, providing most of its functionality. <code>GridView</code> derives from [[Property Editor Components#wiki-PropertyView|PropertyView]], which also provides capabilities.
-
-
 
 === PropertyEditor Component ===
 
@@ -82,7 +74,7 @@ You can use this component to edit curves. It integrates <code>CurveEditingContr
 
 For an example of using it, see the [[ATF DOM Tree Editor Sample]], whose curve editing window is shown in this illustration:
 
-[[images/CurveEditor.jpg]]
+[[/images/CurveEditor.jpg]]
 
 For details on the Curve Editor, see <a href="files/Atf-CurveEditor-User_Prog_Guide.pdf">''ATF Curve Editor User and Programming Guide''</a>.
 
@@ -109,14 +101,4 @@ protected virtual void Configure(
 
 <code>ListViewEditor</code> offers a variety of other services to the control, such as setting up event handling and persistence for the list layout.
 
-
 == Topics in this section ==
-'''''[[Property Editing in ATF]]'''''
-* [[Using Properties in ATF]]
-* [[Selection Property Editing Context]]
-* [[Property Descriptors]]
-* [[Value Editors]]
-* [[Value Editors and Value Editing Controls]]
-* [[Value Converters]]
-* '''[[Property Editor Components]]'''
-* [[Implementing a Property Editor]]
