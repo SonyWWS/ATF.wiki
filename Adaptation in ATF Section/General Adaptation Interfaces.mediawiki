@@ -47,12 +47,4 @@ The class <code>Sce.Atf.Dom.TypeAdapterCreator<T></code> implements <code>IAdapt
 
 <code>IAdapterCreator</code> is also used in making lists of DOM adapters for each <code>DomNodeType</code>. For this discussion, see [[Adapting to All Available Interfaces]].
 
-
 == Topics in this section ==
-'''''[[Adaptation in ATF]]'''''
-* [[What is Adaptation]]
-* '''[[General Adaptation Interfaces]]'''
-* [[General Adaptation Classes]]
-* [[Control Adapters]]
-* [[Other Adaptation Classes]]
-* [[Adapting to All Available Interfaces]]
