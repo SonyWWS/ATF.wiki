@@ -1,6 +1,5 @@
 __TOC__
 
-
 Implement the <code>IInstancingContext</code> interface in a class that provides services for a context in the application. This usually means implementing other interfaces as well. As previously noted, the <code>ISelectionContext</code> interface must be implemented, so items can be selected in that context.
 
 For example, the [[ATF Simple DOM Editor Sample]] implements a context for its '''Resources''' window's <code>ListView</code> with its <code>EventContext</code> class. This class implements <code>IInstancingContext</code> and is derived from <code>EditingContext</code>, which implements <code>ISelectionContext</code>:
@@ -22,12 +21,4 @@ The [[ATF Simple DOM Editor Sample]] implements <code>IInstancingContext</code> 
 
 You can also use <code>IInstancingContext</code> with drag and drop editing. To learn how the [[ATF Simple DOM Editor Sample]] uses drag and drop for its editing with <code>IInstancingContext</code>, see the previous topic, [[Drag and Drop and Instancing]].
 
-
-
 == Topics in this section ==
-'''''[[Instancing In ATF]]'''''
-* [[What is Instancing]]
-* [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]
-* [[StandardEditCommands and Instancing]]
-* [[Drag and Drop and Instancing]]
-* '''[[Implementing Instancing]]'''

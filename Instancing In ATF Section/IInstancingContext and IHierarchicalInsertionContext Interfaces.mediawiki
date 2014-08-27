@@ -40,15 +40,8 @@ These components use <code>ApplicationUtil</code>'s <code>CanInsert()</code> and
 
 In addition, the <code>LayeringContext</code> class implements <code>IHierarchicalInsertionContext</code> for contexts with a hierarchy of layer objects. The [[ATF Circuit Editor Sample]] uses this context for its '''Layers''' window, which allows you to create layers of objects. You can control a layer and its individual object's visibility with check boxes in this window. You can also drag layers under other layers, so there is a hierarchy of layers, as shown in this illustration:
 
-[[images/CircuitSampleLayers.jpg]]
+[[/images/CircuitSampleLayers.jpg]]
 
 The visibility of lower layers is controlled its parent layers' visibility.
 
-
 == Topics in this section ==
-'''''[[Instancing In ATF]]'''''
-* [[What is Instancing]]
-* '''[[IInstancingContext and IHierarchicalInsertionContext Interfaces]]'''
-* [[StandardEditCommands and Instancing]]
-* [[Drag and Drop and Instancing]]
-* [[Implementing Instancing]]
