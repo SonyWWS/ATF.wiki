@@ -1,8 +1,6 @@
 __TOC__
 
-
 The context registry tracks all context interface or class objects in an application, maintaining a collection of contexts. In particular, the registry tracks the active context, which is usually determined by the currently active control. The <code>IContextRegistry</code> interface provides the framework to do all of this.
-
 
 == IContextRegistry Interface ==
 
@@ -198,12 +196,4 @@ public void Paste()
 
 Note that <code>GetActiveContext()</code> returns the actual context object. It is first adapted to an <code>IInstancingContext</code> and then adapted to <code>ITransactionContext</code>. The object's underlying class must therefore implement <code>ITransactionContext</code> for this to work.
 
-
 == Topics in this section ==
-'''''[[ATF Contexts]]'''''
-* [[What is a Context]]
-* '''[[Context Registry]]'''
-* [[Context Interfaces]]
-* [[Context Classes]]
-* [[Context Related Classes]]
-* [[Implementing a Context Interface]]
