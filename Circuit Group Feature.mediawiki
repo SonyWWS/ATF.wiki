@@ -542,7 +542,7 @@ ReferenceValidator.Suspended  ?( Need to traceback in Creature Editor for a nece
 * The group pin's position is persisted, but not the 'pinned' status. I think the pinned status should be persisted, too. (fixed)
 * The expanded group in a circuit canvas should be drawn over adjacent circuit elements and collapsed groups. Currently, it appears to be random as to whether or not the expanded circuit group is drawn over or underneath adjacent circuit elements.
 * The bounding box around circuit elements is too large. It extends significantly beyond the bottom visible portion of the circuit element.(fixed)
-* clicking over an nested group expander fails to expend the nested group
+* Clicking over an nested group expander fails to expend the nested group.
 
 = Issues =
 
