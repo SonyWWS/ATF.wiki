@@ -4,7 +4,6 @@ You can write Python scripts to test your application or perform other tasks tha
 
 Python tests for the [[ATF Circuit Editor Sample]] illustrate these scripts and what's required to use them. This section shows some of these Python test scripts and associated code in the sample that supports scripting. For details on the programming in this sample, see [[Circuit Editor Programming Discussion]].
 
-
 == Setting Up Scripting ==
 
 === Importing Components ===
@@ -392,15 +391,4 @@ In the Python scripts:
 * For generic methods, put the appropriate type in square brackets, as shown in [[Writing Python Scripts for ATF Applications#wiki-Adding_Objects_to_the_Circuit|Adding Objects to the Circuit]].
 * Write your own utility functions and place them in a common module &mdash; or use existing functions, such as the ones described in [[Writing Python Scripts for ATF Applications#wiki-Test_Module|Test Module]]. Check out the utility modules in ATF in <code>Test\FunctionalTests\CommonTestScripts</code>.
 
-
-
 == Topics in this section ==
-'''''[[Development, Debugging, and Testing]]'''''
-* [[Debugging the DOM with Visual Studio]]
-* [[Visual Studio Debugger Display Attributes and Other Features]]
-* [[Using DomExplorer]]
-* [[Using the DomRecorder Component]]
-* [[General ATF Scripting Support]]
-* [[Scripting Applications with Python]]
-* [[ATF Test Code]]
-* '''[[Writing Python Scripts for ATF Applications]]'''

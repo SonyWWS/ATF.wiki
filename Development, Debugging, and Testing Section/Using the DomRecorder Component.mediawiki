@@ -2,18 +2,15 @@ __TOC__
 
 The <code>DomRecorder</code> component records DOM events on the active context and displays them in a list in a window. These logged events can also be retrieved programmatically.
 
-
 == Importing the DomRecorder Component ==
 
 Because it's a MEF component, it's simple to use <code>DomRecorder</code>. Add it to the <code>TypeCatalog</code> with the other MEF components. For information on how to do this, see [[How MEF is Used in ATF]]. The [[ATF Circuit Editor Sample]] uses this component.
-
-
 
 == DomRecorder User Interface ==
 
 <code>DomRecorder</code> adds a '''DOM Recorder''' window to the application, as seen in this figure:
 
-[[images/DomRecorder.jpg]]
+[[/images/DomRecorder.jpg]]
 
 You can select events in the list. '''Ctrl +''' click adds to the selection; '''Shift +''' click selects a range of events.
 
@@ -113,11 +110,11 @@ In general, you do not need to do this. Most listeners are probably DOM adapters
 
 The [[ATF Circuit Editor Sample]] imports <code>DomRecorder</code>. The illustration shows an opened circuit file and the DOM events recorded and displayed in the '''DOM Recorder''' window:
 
-[[images/DomRecorderCircuitEditor.jpg]]
+[[/images/DomRecorderCircuitEditor.jpg]]
 
 None of these events are part of a transaction, and so no transaction events are recorded; the '''Trans.#''' column is all -1. When an And gate is dragged onto the circuit, events enclosed by a transaction named "Drag and Drop" are recorded:
 
-[[images/DomRecorderCircuitEditor1.jpg]]
+[[/images/DomRecorderCircuitEditor1.jpg]]
 
 Note that the transaction number is now 1. Four events are bounded by the transaction that all refer to the same added <code>DomNode</code>:
 
@@ -150,15 +147,4 @@ Note that the transaction number is now 1. Four events are bounded by the transa
 </ol>
 According to the '''Deep Analysis''' column, there are no event listeners until the <code>DomNode</code> is actually added. Afterwards, there are 14 listeners, two of which derive from <code>HistoryContext</code> and are recording commands on the history stack.
 
-
-
 == Topics in this section ==
-'''''[[Development, Debugging, and Testing]]'''''
-* [[Debugging the DOM with Visual Studio]]
-* [[Visual Studio Debugger Display Attributes and Other Features]]
-* [[Using DomExplorer]]
-* '''[[Using the DomRecorder Component]]'''
-* [[General ATF Scripting Support]]
-* [[Scripting Applications with Python]]
-* [[ATF Test Code]]
-* [[Writing Python Scripts for ATF Applications]]

@@ -2,7 +2,7 @@ __TOC__
 
 The <code>DomNode</code> class has the <code>_DebugInfo</code> property that gathers information about the node's contents and formats it so the information is easier to access. The illustration shows this property for a <code>DomNode</code>:
 
-[[images/Dom debugging 2.png]]
+[[/images/Dom debugging 2.png]]
 
 Note that the value of the <code>DomNode</code> itself (<code>this</code>) shows a hash code along with the node's <code>DomNodeType</code>. Hash codes are the equivalent of unique IDs for the current debugging session; they are unique to the <code>AppDomain</code>, the application domain that is an isolated environment where applications execute.
 
@@ -46,7 +46,7 @@ The open node in the figure also shows the name and value.
 
 All extensions defined for the <code>DomNode</code>'s type are also listed, including their count, as shown in this figure:
 
-[[images/Dom debugging 3.png]]
+[[/images/Dom debugging 3.png]]
 
 The value has three parts:
 
@@ -54,20 +54,8 @@ The value has three parts:
 * The HashCode of the <code>DomNode</code>.
 * The <code>DomNodeType</code> of the <code>DomNode</code>.
 
-
 == Enhancing Visual Studio ==
 
 The information under <code>_DebugInfo</code> is provided by creating new classes in <code>DomNode</code> and marking these classes with special attributes. You can use these techniques to enhance the display of your own classes and data. For details, see [[Visual Studio Debugger Display Attributes and Other Features]].
 
-
-
 == Topics in this section ==
-'''''[[Development, Debugging, and Testing]]'''''
-* '''[[Debugging the DOM with Visual Studio]]'''
-* [[Visual Studio Debugger Display Attributes and Other Features]]
-* [[Using DomExplorer]]
-* [[Using the DomRecorder Component]]
-* [[General ATF Scripting Support]]
-* [[Scripting Applications with Python]]
-* [[ATF Test Code]]
-* [[Writing Python Scripts for ATF Applications]]
