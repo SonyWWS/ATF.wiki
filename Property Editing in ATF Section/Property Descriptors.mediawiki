@@ -1,6 +1,5 @@
 __TOC__
 
-
 == PropertyDescriptor Class ==
 
 The property descriptors ATF uses all derive from the <code>System.ComponentModel.PropertyDescriptor</code> class, a public abstract class. From this base class, ATF derives <code>Sce.Atf.Controls.PropertyEditing.PropertyDescriptor</code>. This ATF class is also abstract, so ATF in turn derives classes from it. In this documentation, <code>PropertyDescriptor</code> refers to ATF's <code>Sce.Atf.Controls.PropertyEditing.PropertyDescriptor</code> unless <code>System.ComponentModel.PropertyDescriptor</code> is specified.
@@ -250,14 +249,4 @@ The value type converter for the "color" property is given by
 converter="Sce.Atf.Controls.PropertyEditing.IntColorConverter"
 ```
 
-
 == Topics in this section ==
-'''''[[Property Editing in ATF]]'''''
-* [[Using Properties in ATF]]
-* [[Selection Property Editing Context]]
-* '''[[Property Descriptors]]'''
-* [[Value Editors]]
-* [[Value Editors and Value Editing Controls]]
-* [[Value Converters]]
-* [[Property Editor Components]]
-* [[Implementing a Property Editor]]
