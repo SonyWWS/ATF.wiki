@@ -508,37 +508,32 @@ The framework provides GroupingCommands as a MEF component.  Very similar to DOM
 
 This section can be safely ignored for clients that just integrate the circuit grouping features provided in ATF framework. For those who like to dig into the source code or plan to heavily customize the ATF’s circuit implementation, here are more technical guides.
 
-
-
-
 == Framework ==
 
-''new interfaces''
+=== New interfaces ===
+
 Atf.Gui\Controls\Adaptable\Graphs\ICircuitGroupPin.cs
 
-''new classes''
+=== New classes ===
 
-
-Atf.Gui\Controls\Adaptable\Graphs\CircuitGroupPinInfo.cs
-Atf.Gui.WinForms\Controls\Adaptable\Graphs\D2dSubgraphAdapter.cs
-Atf.Gui.WinForms\Controls\Adaptable\Graphs\D2dSubCircuitRenderer.cs
-Framework\Atf.Gui.WinForms\Controls\Adaptable\Graphs\CircuitGroupPinInfo.cs
-Atf.Gui.WinForms\Controls\Adaptable\DiagramPin.cs
+* Atf.Gui\Controls\Adaptable\Graphs\CircuitGroupPinInfo.cs
+* Atf.Gui.WinForms\Controls\Adaptable\Graphs\D2dSubgraphAdapter.cs
+* Atf.Gui.WinForms\Controls\Adaptable\Graphs\D2dSubCircuitRenderer.cs
+* Framework\Atf.Gui.WinForms\Controls\Adaptable\Graphs\CircuitGroupPinInfo.cs
+* Atf.Gui.WinForms\Controls\Adaptable\DiagramPin.cs
 
 == Sample ==
 
-''new interfaces''
+=== New interfaces ===
+
 Samples\CircuitEditor\IGraphContainer.cs ( used in CircuitEditorSample.EditingContext to apply editing operations both to Circuit or Group. If you double click a group element, the group editor will open in a separate window, which is another full-fledged graph editor with added features for floating group pins)
 
-''new classes''
+=== New classes ===
 
-
-Samples\CircuitEditor\GroupPinEditor.cs
-Samples\CircuitEditor\SubGraphValidator.cs
-Samples\CircuitEditor\PinTarget.cs
-
-Samples\CircuitEditor\CircuitUtil.cs
-
+* Samples\CircuitEditor\GroupPinEditor.cs
+* Samples\CircuitEditor\SubGraphValidator.cs
+* Samples\CircuitEditor\PinTarget.cs
+* Samples\CircuitEditor\CircuitUtil.cs
 
 ReferenceValidator.Suspended  ?( Need to traceback in Creature Editor for a necessary case)
 
