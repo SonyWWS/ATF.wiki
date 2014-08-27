@@ -4,8 +4,6 @@ __TOC__
 
 Nearly all applications work with data of some sort: text, art work, timelines, circuits, and so on. Creating this data is the main purpose of most applications &mdash; data is central and vital. Once you create data, you want to save it &mdash; and then get it back later to work on some more, editing what you have already crafted and adding to it. Application data is the DOM's bailiwick. This section discusses how the various DOM features aid in handling application data. The term DOM refers not only to the DOM framework, but to data following this model.
 
-
-
 == Data Model ==
 
 Unless your application is working with some previously defined (and perhaps standard) data format, one of the first things you do in developing an application is to create a model for your data. You need to explore what your application does and produces in terms of its end product &mdash; the application data.
@@ -101,17 +99,4 @@ The Using Dom sample has a very simple data structure: it has only one root and 
 
 As will be seen in subsequent sections, the type of the root element is very important. For example, events monitored on a node are generally also monitored on all of its child nodes. And these event listeners, which are DOM adapters, are specified on the type of the node.
 
-
-
 == Topics in this section ==
-'''''[[DOM in a Nutshell]]'''''
-* [[What is the DOM For]]
-* '''[[It All Starts With Data]]'''
-* [[DomNodes and DOM Metadata Classes]]
-* [[Type Loaders]]
-* [[DOM Adapters]]
-* [[DOM Property Descriptors]]
-* [[Using DOM Metadata for Palettes and Other Items]]
-* [[DOM Persistence]]
-* [[DOM Debugging]]
-* [[DOM Use in Simple DOM Editor]]
