@@ -1,6 +1,5 @@
 __TOC__
 
-
 The <code>CommandService</code> component handles creating menus and registering commands, which makes them available for use in menus and tool strips. After registration, you create command clients for the commands you have just registered to specify what the commands actually do. For details, see [[Creating Command Clients]].
 
 <code>CommandService</code> implements <code>ICommandService</code>, which provides methods to create menus and register commands. <code>ICommandService</code> is different for WinForms and WPF, though both offer similar capabilities.
@@ -161,14 +160,4 @@ var commandItem = m_commandService.RegisterCommand(
 
 This registration specifies the command visibility explicitly. This component also provides the <code>ICommandClient</code> for the command.
 
-
 == Topics in this section ==
-'''''[[Commands in ATF]]'''''
-* [[Using Commands in ATF]]
-* [[CommandInfo and CommandDef Classes]]
-* [[ATF Command Groups]]
-* [[Using Standard Command Components]]
-* '''[[Registering Menus and Commands]]'''
-* [[Creating Command Clients]]
-* [[Using WinForms Commands in WPF]]
-* [[Using Context Menus]]
