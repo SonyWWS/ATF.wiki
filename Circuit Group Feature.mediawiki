@@ -1,6 +1,5 @@
 This page describes the Circuit Group and Circuit Template features. For an overview of Circuit Editor sample app, which demonstrates these features, please see the [[ATF Circuit Editor Sample]] page.
 
-
 = Why Grouping? =
 
 * data are often hierarchical in nature
@@ -9,7 +8,6 @@ This page describes the Circuit Group and Circuit Template features. For an over
 * clarity, reusability, sharing and maintainability
 
 The main design goal is to support hierarchical circuit elements. The group node should be able to encapsulate sub-graphs made up of other circuit elements and itself be a circuit element. It should be able to be drawn expanded (showing the internal graph), or collapsed as a normal circuit element.
-
 
 = Features =
 
@@ -25,15 +23,13 @@ The main design goal is to support hierarchical circuit elements. The group node
 
 A circuit group node is created by selecting several nodes in a graph, and clicking on the '''Group''' command (by default available from toolbar, context menu, or menu). Any connections between the selected nodes are included in the sub-graph. Connections to nodes outside the sub-graph are automatically turned into group pins on the group node, and these external connections are rerouted via group pins.
 
-
-[[images/OrginalGraph.PNG]]
+[[/images/OrginalGraph.png]]
 
 '''Fig.1. Original graph'''
 
 If we select node '''A1''' and '''A2''', then group the 2 nodes, we get a new group node that is collapsed initially after creation:
 
-
-[[images/Grouping2Nodes.PNG]]
+[[/images/Grouping2Nodes.png]]
 
 '''Fig.2. After grouping 2 middle nodes A1 and A2'''
 
@@ -41,24 +37,19 @@ Note the new group node in collapsed state is displayed just like a regular circ
 
 The current implementation supports only automatic group pin creation and removal. Group pins cannot be manually created or deleted, but their visibility may be edited. An internal pin is exposed as a group pin using the policy: an internal pin must be exposed if there are external edges connected to it before the grouping, and the connected pin must always visible; an internal pin can not be exposed if there is an internal edge connected to the pin and the pin does not accept multiple edges. An exposed group pin will be automatically removed if the sub-node it associates with is removed from the group.
 
-
 The group pin name by default follows the convention of subnode-name:sub-pin-name, but you can manually edit the group pin name in the sub-graph  editor.
 
-
-
-[[images/ExpandedGroupNode.PNG]]
+[[/images/ExpandedGroupNode.png]]
 
 '''Fig.3. Expand the group node by clicking upper-left '+' of the group title'''
 
 When the group node is collapsed the group pin labels will always be visible. In expanded state, group pins are shown as orange box on the left and right borders of  expanded group. The group pin labels are not shown to save the real-estate for connections on either side of the pin (internal and external), however the label can be seen by mouse hovering over the orange box of the group pin.
 
-
 = Group Pin Edit & Display =
 
 You can edit group pins of a group node by double-clicking the group node to open a sub-graph editor.
 
-
-[[images/SubgraphEditor.PNG]]
+[[/images/SubgraphEditor.png]]
 
 '''Fig.4. Open the sub-graph editor by double-clicking the group node'''
 
@@ -72,15 +63,13 @@ Note the orange bare pin boxes (with labels) anchored on the left and  right edg
 
 == Pin manipulation: position & order ==
 
-
 There are two ways to adjust  Y position of a group pin (the X  is  auto-positioned to the window edge). You can either pick a group pin box  and drag in Y direction directly; or you can select sub-nodes and drag  them  around, its exposed group pin Y positions will follow  automatically by the y location of the source pin, but care is taken to  avoid overlapping group pins.
 
-[[images/BeforeMoveA1.PNG]]
+[[/images/BeforeMoveA1.png]]
 
 '''Fig.5 Main graph(left) and sub-graph(right) before moving sub-node A1 in sub-graph editor'''
 
-
-[[images/AfterMoveA1.PNG]]
+[[/images/AfterMoveA1.png]]
 
 '''Fig.6 Main graph(left) and sub-graph(right) after dragging down sub-node A1 in sub-graph editor'''
 
@@ -93,7 +82,7 @@ Figure 5 shows the view of original graph. Figure 6 shows the result after selec
 
 Pins have a little thumb tack icon that by default is not pushed, so when you adjust the vertical positioning of the internal node, the position of the group pin can slide with it. You can click that little icon so when it is pushed, the group pin will be locked in its current position when you adjust its internal node positions. Fig.7. shows the case where a group pin is "'''pinned'''". 
 
-[[images/Pinned.PNG]]
+[[/images/Pinned.png]]
 
 '''Figure 7. Group Pin "A1:In1" pinned'''
 
@@ -101,7 +90,7 @@ Pins have a little thumb tack icon that by default is not pushed, so when you ad
 
 The default group pin label is "\{node label\}: \{pin label\}". You can edit this to be an arbitrary name. Any changes will propagate up to the top graph.
 
-[[images/RenamePin.PNG]]
+[[/images/RenamePin.png]]
 
 '''Fig.8. Group pin A2:In1  is being edited to “M”'''
 
@@ -111,32 +100,29 @@ You can edit the group pin label by selecting the group pin node in the sub-grap
 
 The sub-graph editor opens a separate window for group pin editing , sub-node/sub-edge creation and deletion. But sometime we want to edit an existing group node by moving existing elements into or out of a group node. Essentially, the circuit document and the group node both acts like graph element containers, and when a group node is expanded in the main graph view, we allow add/remove items to a group container just by  dragging selected nodes in/out of the container area.
 
-[[images/BeforeCrossMove.PNG]]
+[[/images/BeforeCrossMove.png]]
 
 '''Figure 9: Original graph before cross-container moving'''
 
 Figure 9 shows the original graph. By selecting "MoveIn" node and drag the node inside expanded group node then drop, the "MoveIn" node will be moved into the group node, see Figure 10:
 
-[[images/AfterCrossMoveIn.PNG]]
+[[/images/AfterCrossMoveIn.png]]
 
 '''Figure 10: After dragging "MoveIn" node into the group node'''
 
 Note the group node size is automatically increased to display all its children. You can set the minimal size of the group node by dragging its right or bottom border when it is expanded. Similarly, you can move elements out of a group container:
 
-[[images/AfterCrossMoveOut.PNG]]
+[[/images/AfterCrossMoveOut.png]]
 
 '''Figure 11: After dragging "MoveOut" node out of the group node'''
 
 Note moving nodes across containers will update the connections accordingly so an edge connects to the same targeted pins after moving.
 
-
-
-
 = Sharing with Template Library =
 
 Template library facilitates graph reuse, sharing and editing. The library is organized as a tree view of folders/templates in a typical dockable pane:
 
-[[images/TemplateLibaray.PNG]]
+[[/images/TemplateLibrary.png]]
 
 '''Figure 12. Template Library View'''
 
@@ -144,13 +130,13 @@ You can rearrange the library by dragging items to/from folders.
 
 A template is created by selecting an element in the graph window, right click,choosing "Promote To Template Library", as shown here:
 
-[[images/BeforePromote.PNG]]
+[[/images/BeforePromote.png]]
 
 '''Figure 12: Promote an node instance to template library'''
 
 You can easily create a template instance in your graph by dragging the selected template in the template library window and drop it to your graph window:
 
-[[images/TemplateInstance.PNG]]
+[[/images/TemplateInstance.png]]
 
 '''Figure 14: Create a template instance by drag & drop'''
 
@@ -158,12 +144,11 @@ Figure 14 shows the result of dragging  & dropping  the just promoted group temp
 
 A template instance can be converted back to an copy instance(by right-clicking the instance node then choosing "Demote To Copy Instance" from the context menu), which will just replace itself with a copy of the original, allowing it to be modified from the original without effecting other .template instance. See Figure 15:
 ----
-[[images/Demote.PNG]]
+[[/images/Demote.png]]
 
 '''Figure 15: Convert a template instance back to copy instance'''
 ----
 Note: currently only in-document sharing is implemented. The future versions of the template library is expected to support template folders whose contents can reside in external documents .
-
 
 = Client Code Adaption =
 
