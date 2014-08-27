@@ -130,12 +130,4 @@ The <code>Sce.Atf.Dom.EditingContext</code> is a generic editing context for app
 
 For more information on <code>IHistoryContext</code>, <code>ITransactionContext</code>, and <code>ISelectionContext</code>, see [[Context Interfaces]].
 
-
 == Topics in this section ==
-'''''[[ATF Contexts]]'''''
-* [[What is a Context]]
-* [[Context Registry]]
-* [[Context Interfaces]]
-* '''[[Context Classes]]'''
-* [[Context Related Classes]]
-* [[Implementing a Context Interface]]
