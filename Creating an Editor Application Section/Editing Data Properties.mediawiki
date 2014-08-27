@@ -33,10 +33,3 @@ Property descriptors provide information that property editors need to display a
 To learn how the [[ATF Simple DOM Editor Sample]] defines descriptors, see [[Simple DOM Editor Programming Discussion#wiki-Create_Property_Descriptors|Create Property Descriptors]]. For details on types of property descriptors and ways of creating them, see [[Property Descriptors]] in the [[Property Editing in ATF]] section.
 
 == Topics in this section ==
-'''''[[Creating an Editor Application]]'''''
-* [[Designing the Application Data Model with the DOM]]
-* [[Creating Documents for Application Data]]
-* [[Editing and Selecting Data with Contexts]]
-* [[Creating Data Instances]]
-* '''[[Editing Data Properties]]'''
-* [[Role Playing with Adaptation]]
