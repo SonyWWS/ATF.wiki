@@ -1,9 +1,1 @@
 ATF provides services for application contexts with interfaces and classes.
-
-* [[What is a Context]]: Define contexts and discuss how ATF provides services for them.
-* [[Context Registry]]: The <code>ContextRegistry</code> component tracks all context objects in an application.
-* [[Context Interfaces]]: ATF's context interfaces and their usage.
-* [[Context Classes]]: Classes that implement services for a context.
-* [[Context Related Classes]]: Classes that use context interfaces and classes for their operation.
-* [[Implementing a Context Interface]]: Implementing context interfaces.
-
