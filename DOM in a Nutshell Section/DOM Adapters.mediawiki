@@ -504,17 +504,4 @@ For an explanation of why an interface implemented by a DOM adapter defined on a
 
 Normally, the root <code>DomNode</code> is adapted to validators and to DOM adapters providing context interfaces. This way, DOM adapters can use ''any'' interface implemented by ''any'' DOM adapter initialized for the root <code>DomNode</code>. In addition, DOM adapters initialized on the root <code>DomNode</code> can listen to events on ''all'' <code>DomNode</code>s in the tree.
 
-
-
 == Topics in this section ==
-'''''[[DOM in a Nutshell]]'''''
-* [[What is the DOM For]]
-* [[It All Starts With Data]]
-* [[DomNodes and DOM Metadata Classes]]
-* [[Type Loaders]]
-* '''[[DOM Adapters]]'''
-* [[DOM Property Descriptors]]
-* [[Using DOM Metadata for Palettes and Other Items]]
-* [[DOM Persistence]]
-* [[DOM Debugging]]
-* [[DOM Use in Simple DOM Editor]]
