@@ -14,7 +14,7 @@
 | [[/images/NaughtyDog_Surfer.png|width=432px]]  <br/>Surfer シェーダーエディター 
 | Naughty Dog 社のシェーダーエディターでは ATF 2 が使用されています。
 |-
-| [[/images/Guerrilla_CoreTextEditor.PNG|width=432px]]  <br/>CoreText Editor 
+| [[/images/Guerrilla_CoreTextEditor.png|width=432px]]  <br/>CoreText Editor 
 | CoreText Editor は、Guerrilla Games 社が開発した映像シーケンスエディタです。 ATF 3 を使用しています。
 |-
 | [[/images/SantaMonicaStudios_CreatureEditor.jpg|width=432px]]  <br/>Creature Editor 
@@ -23,7 +23,7 @@
 | [[/images/LBP_PSP_2.png|width=432px]]  <br/>リトルビッグプラネット PSP&reg; Level Editor 
 | リトルビッグプラネット PSP&reg; Level Editor は Cambridge Studio によって開発されました。 ATF 2 の Level Editor を使って書かれています。
 |-
-| [[/images/Home_Repertoire_2.JPG|width=432px]]  <br/>Repertoire 
+| [[/images/Home_Repertoire_2.jpg|width=432px]]  <br/>Repertoire 
 | Repertoire は、Home チームの Ryan Wallace さんが開発したアニメーションロジックエディタです (ステートマシンに類似)。 このツールは ATF 3 を使って書かれています。
 |-
 | [[/images/ATG_Sulpha.png|width=432px]]  <br/>Sulpha 
