@@ -17,10 +17,3 @@ The class <code>Sce.Atf.Dom.EditingContext</code> is a generic editing context f
 The [[ATF Simple DOM Editor Sample]]'s <code>EventContext</code> class derives from <code>EditingContext</code> and is used for editing an event in a sequence. In this editor, it means editing the resources associated with an event, which are displayed in a <code>ListView</code> control. <code>EventContext</code> implements several interfaces to enable this editing. For example, <code>IListView</code> provides an enumeration of objects that can be used as tags, one per row, in a list control, so it's ready made for a <code>ListView</code>. For more information on this and other interfaces used by <code>EventContext</code>, see [[Simple DOM Editor Programming Discussion#wiki- IListView_and_IItemView_Interfaces| IListView and IItemView Interfaces ]]. For a discussion of what <code>EventContext</code> does, see [[Simple DOM Editor Programming Discussion#wiki-EventContext_Class|EventContext Class]].
 
 == Topics in this section ==
-'''''[[Creating an Editor Application]]'''''
-* [[Designing the Application Data Model with the DOM]]
-* [[Creating Documents for Application Data]]
-* '''[[Editing and Selecting Data with Contexts]]'''
-* [[Creating Data Instances]]
-* [[Editing Data Properties]]
-* [[Role Playing with Adaptation]]
