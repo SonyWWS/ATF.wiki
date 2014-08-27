@@ -40,13 +40,13 @@ This guide contains the following sections:
 
 == Topics ==
 
-'''[[ATF Structure]]'''<br/>[[images/bluefade.png]]
+'''[[ATF Structure]]'''<br/>[[/images/bluefade.png]]
 * [[ATF Frameworks]]
 * [[ATF Namespaces]]
 * [[ATF Assemblies]]
 * [[ATF Functional Areas]]
 
-'''[[Creating an Application from an ATF Sample]]'''<br/>[[images/bluefade.png]]
+'''[[Creating an Application from an ATF Sample]]'''<br/>[[/images/bluefade.png]]
 * [[Choose ATF Sample to Base Application On]]
 * [[Copy ATF Sample and Run It]]
 * [[Start Customizing Your Application Software]]
@@ -55,7 +55,7 @@ This guide contains the following sections:
 * [[Add New Code and Parts to Your Application]]
 * [[Build, Run, and Debug Your Application]]
 
-'''[[MEF with ATF]]'''<br/>[[images/bluefade.png]]
+'''[[MEF with ATF]]'''<br/>[[/images/bluefade.png]]
 * [[What is MEF|What is MEF]]
 * [[How MEF is Used in ATF]]
 * [[Initializing Components]]
@@ -65,7 +65,7 @@ This guide contains the following sections:
 * [[Details on Selected ATF Components]]
 * [[Finding ATF Components]]
 
-'''[[ATF Application Basics and Services]]'''<br/>[[images/bluefade.png]]
+'''[[ATF Application Basics and Services]]'''<br/>[[/images/bluefade.png]]
 * [[WinForms Application]]
 * [[WPF Application]]
 * [[ControlHostService Component]]
@@ -74,7 +74,7 @@ This guide contains the following sections:
 * [[StatusService Component]]
 * [[Other ATF Services]]
 
-'''[[Controls in ATF]]'''<br/>[[images/bluefade.png]]
+'''[[Controls in ATF]]'''<br/>[[/images/bluefade.png]]
 * [[Using Controls in ATF]]
 * [[ControlInfo and ControlDef Classes]]
 * [[ATF Control Groups]]
@@ -85,7 +85,7 @@ This guide contains the following sections:
 * [[ATF Custom Controls]]
 * [[ATF Custom Dialogs]]
 
-'''[[Commands in ATF]]'''<br/>[[images/bluefade.png]]
+'''[[Commands in ATF]]'''<br/>[[/images/bluefade.png]]
 * [[Using Commands in ATF]]
 * [[CommandInfo and CommandDef Classes]]
 * [[ATF Command Groups]]
@@ -95,7 +95,7 @@ This guide contains the following sections:
 * [[Using WinForms Commands in WPF]]
 * [[Using Context Menus]]
 
-'''[[Adaptation in ATF]]'''<br/>[[images/bluefade.png]]
+'''[[Adaptation in ATF]]'''<br/>[[/images/bluefade.png]]
 * [[What is Adaptation]]
 * [[General Adaptation Interfaces]]
 * [[General Adaptation Classes]]
@@ -103,7 +103,7 @@ This guide contains the following sections:
 * [[Other Adaptation Classes]]
 * [[Adapting to All Available Interfaces]]
 
-'''[[ATF Contexts]]'''<br/>[[images/bluefade.png]]
+'''[[ATF Contexts]]'''<br/>[[/images/bluefade.png]]
 * [[What is a Context]]
 * [[Context Registry]]
 * [[Context Interfaces]]
@@ -111,7 +111,7 @@ This guide contains the following sections:
 * [[Context Related Classes]]
 * [[Implementing a Context Interface]]
 
-'''[[DOM in a Nutshell]]'''<br/>[[images/bluefade.png]]
+'''[[DOM in a Nutshell]]'''<br/>[[/images/bluefade.png]]
 * [[What is the DOM For]]
 * [[It All Starts With Data]]
 * [[DomNodes and DOM Metadata Classes]]
@@ -123,20 +123,20 @@ This guide contains the following sections:
 * [[DOM Debugging]]
 * [[DOM Use in Simple DOM Editor]]
 
-'''[[Instancing In ATF]]'''<br/>[[images/bluefade.png]]
+'''[[Instancing In ATF]]'''<br/>[[/images/bluefade.png]]
 * [[What is Instancing]]
 * [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]
 * [[StandardEditCommands and Instancing]]
 * [[Drag and Drop and Instancing]]
 * [[Implementing Instancing]]
 
-'''[[Documents in ATF]]'''<br/>[[images/bluefade.png]]
+'''[[Documents in ATF]]'''<br/>[[/images/bluefade.png]]
 * [[What is a Document in ATF]]
 * [[Document Registry and Services]]
 * [[Document Handling Components]]
 * [[Implementing a Document and Its Client]]
 
-'''[[Property Editing in ATF]]'''<br/>[[images/bluefade.png]]
+'''[[Property Editing in ATF]]'''<br/>[[/images/bluefade.png]]
 * [[Using Properties in ATF]]
 * [[Selection Property Editing Context]]
 * [[Property Descriptors]]
@@ -146,7 +146,7 @@ This guide contains the following sections:
 * [[Property Editor Components]]
 * [[Implementing a Property Editor]]
 
-'''[[Creating an Editor Application]]'''<br/>[[images/bluefade.png]]
+'''[[Creating an Editor Application]]'''<br/>[[/images/bluefade.png]]
 * [[Designing the Application Data Model with the DOM]]
 * [[Creating Documents for Application Data]]
 * [[Editing and Selecting Data with Contexts]]
@@ -154,7 +154,7 @@ This guide contains the following sections:
 * [[Editing Data Properties]]
 * [[Role Playing with Adaptation]]
 
-'''[[Graphs in ATF]]'''<br/>[[images/bluefade.png]]
+'''[[Graphs in ATF]]'''<br/>[[/images/bluefade.png]]
 * [[What is a Graph in ATF]]
 * [[Graph Data Model]]
 * [[Types of Graphs]]
@@ -163,13 +163,13 @@ This guide contains the following sections:
 * [[Circuit Graph Support]]
 * [[Statechart Graph Support]]
 
-'''[[Timelines in ATF]]'''<br/>[[images/bluefade.png]]
+'''[[Timelines in ATF]]'''<br/>[[/images/bluefade.png]]
 * [[What is a Timeline in ATF]]
 * [[Timeline Interfaces]]
 * [[WinForms Timeline Renderers, Controls, and Manipulators]]
 * [[General Timeline Classes]]
 
-'''[[Development, Debugging, and Testing]]'''<br/>[[images/bluefade.png]]
+'''[[Development, Debugging, and Testing]]'''<br/>[[/images/bluefade.png]]
 * [[Debugging the DOM with Visual Studio]]
 * [[Visual Studio Debugger Display Attributes and Other Features]]
 * [[Using DomExplorer]]
@@ -179,11 +179,11 @@ This guide contains the following sections:
 * [[ATF Test Code]]
 * [[Writing Python Scripts for ATF Applications]]
 
-'''[[Special Topics]]'''<br/>[[images/bluefade.png]]
+'''[[Special Topics]]'''<br/>[[/images/bluefade.png]]
 * [[LiveConnectService Component]]
 * [[OSC Support]]
 
-'''[[ATF Code Samples Discussions]]'''<br/>[[images/bluefade.png]]
+'''[[ATF Code Samples Discussions]]'''<br/>[[/images/bluefade.png]]
 * [[Circuit Editor Programming Discussion]]
 * [[Code Editor Programming Discussion]]
 * [[Diagram Editor Programming Discussion]]
@@ -201,4 +201,4 @@ This guide contains the following sections:
 * [[Using Dom Programming Discussion]]
 * [[WinForms and WPF Apps Programming Discussion]]
 
-'''[[ATF Glossary]]'''<br/>[[images/bluefade.png]]
+'''[[ATF Glossary]]'''<br/>[[/images/bluefade.png]]
