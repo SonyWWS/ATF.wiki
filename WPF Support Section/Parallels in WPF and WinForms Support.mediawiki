@@ -17,3 +17,5 @@ DOM support is largely platform agnostic, too. The main difference is that WPF h
 Some features are similar in both platforms, but provided in a different way.
 
 For example, both platforms offer window docking. A WinForms ATF application uses <code>WindowLayoutService</code> to implement a dock, but WPF's docking support is in the namespace <code>Sce.Atf.Wpf.Docking</code>. Both platforms implement a distinct <code>WindowLayoutServiceCommands</code> component, but both derive from the common <code>Sce.Atf.Applications.WindowLayoutServiceCommandsBase</code>.
+
+== Topics in this section ==

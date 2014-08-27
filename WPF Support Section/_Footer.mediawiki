@@ -1,5 +1,4 @@
-This section describes how ATF supports writing Windows Presentation Foundation (WPF) applications.
-
+[[WPF Support]]
 * [[ATF and WPF Overview]]: Overview of what ATF offers for WPF.
 * [[Parallels in WPF and WinForms Support]]: Discusses features WPF offers that are similar to WinForms.
 * [[WPF Features in ATF]]: Describes WPF capabilities not analogous to WinForms.

@@ -1,0 +1,2 @@
+This section describes how ATF supports writing Windows Presentation Foundation (WPF) applications.
+
