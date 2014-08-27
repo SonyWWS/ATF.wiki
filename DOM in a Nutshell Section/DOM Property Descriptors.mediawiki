@@ -2,7 +2,6 @@ __TOC__
 
 ''DOM property descriptors describe type attributes, allow you to easily edit object attributes in property editors, and can be specified in constructors or annotations in the type definition file.''
 
-
 As part of their definition, a data model's types have attributes, which can be considered properties of objects of these types. Applications often have property editor controls to modify these object properties. ''Property descriptors'' are metadata for class properties that describe these attributes/properties.
 
 Controls like property editors get all the information they need to edit properties from property descriptors. The DOM uses property descriptor classes to describe properties of DOM types: their attributes and child node types. After you create these descriptors, it's easy to implement property editing in your application using ATF property editing control components, such as <code>PropertyEditor</code> and <code>GridPropertyEditor</code>. For information on using properties in general, see the [[Property Editing in ATF]] section.
@@ -19,7 +18,7 @@ Information provided by a property descriptor can include such items as the disp
 
 The .NET <code>System.ComponentModel</code> namespace defines the basic <code>PropertyDescriptor</code> and <code>PropertyDescriptorCollection</code> classes. ATF extends this <code>PropertyDescriptor</code> to provide an abstract <code>Sce.Atf.Dom.PropertyDescriptor</code> class that is itself extended to describe attributes and children of <code>DomNode</code> objects. ATF's <code>PropertyEditor</code>, shown in the figure, and <code>GridPropertyEditor</code> components both use property descriptors for the information they need to display and edit properties.
 
-[[images/PropertyEditor.jpg]]
+[[/images/PropertyEditor.jpg]]
 
 ATF extends its abstract class <code>Sce.Atf.Dom.PropertyDescriptor</code> to define property descriptors for these items:
 
@@ -112,16 +111,4 @@ For example, the [[ATF Timeline Editor Sample]]'s <code>timeline.xsd</code> type
 
 Timeline Editor overrides <code>XmlSchemaTypeLoader.ParseAnnotations()</code>, and this override method gets information from the annotation to create palette items. Note that this annotation applies to the entire type &mdash; not an attribute of the type. For details on how it handles this annotation, see [[Timeline Editor Programming Discussion#wiki-Annotation_Parsing|Annotation Parsing]] in [[Timeline Editor Programming Discussion]].
 
-
 == Topics in this section ==
-'''''[[DOM in a Nutshell]]'''''
-* [[What is the DOM For]]
-* [[It All Starts With Data]]
-* [[DomNodes and DOM Metadata Classes]]
-* [[Type Loaders]]
-* [[DOM Adapters]]
-* '''[[DOM Property Descriptors]]'''
-* [[Using DOM Metadata for Palettes and Other Items]]
-* [[DOM Persistence]]
-* [[DOM Debugging]]
-* [[DOM Use in Simple DOM Editor]]
