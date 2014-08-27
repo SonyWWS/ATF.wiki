@@ -1,6 +1,5 @@
 __TOC__
 
-
 This section covers classes that offer general graph support. It's split in two parts by these assemblies:
 
 * <code>Atf.Gui</code>: Graph element classes and interfaces that are UI-platform-agnostic (such as Windows&reg; Forms or WPF).
@@ -88,7 +87,7 @@ The <code>GraphViewCommands</code> component is the command client for zoom comm
 
 <code>NumberedRoute</code> is used to route directed graph edges, so that multiple edges connecting the same nodes do not overlap in rendering. An index indicates the degree of curving: route 0 is a straight line between nodes, route 1 is a slight arc, route 2 is a more curved arc, and so on. This illustration shows how multiple edges are displayed in the [[ATF FSM Editor Sample]] between "State1" and "State2" in the group of nodes at the bottom:
 
-[[images/FsmEditor.png]]
+[[/images/FsmEditor.png]]
 
 === Direct2D Classes ===
 
@@ -201,13 +200,4 @@ Do not use the following obsolete classes, which have been superseded by their D
 | 
 |}
 
-
 == Topics in this section ==
-'''''[[Graphs in ATF]]'''''
-* [[What is a Graph in ATF]]
-* [[Graph Data Model]]
-* [[Types of Graphs]]
-* [[ATF Graph Interfaces]]
-* '''[[General Graph Support]]'''
-* [[Circuit Graph Support]]
-* [[Statechart Graph Support]]
