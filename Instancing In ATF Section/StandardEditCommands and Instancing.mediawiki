@@ -1,6 +1,5 @@
 __TOC__
 
-
 The Instancing Framework's component is <code>StandardEditCommands</code> (in the <code>Sce.Atf.Applications</code> namespace), which provides editing commands. <code>StandardEditCommands</code> implements the standard '''Edit''' menu's '''Cut''', '''Copy''', '''Paste''', and '''Delete''' commands.
 
 <code>StandardEditCommands</code> also provides edit commands on a context menu. For details on how it does this, see [[Using Context Menus]].
@@ -121,11 +120,4 @@ The current context is also cast as a <code>ISelectionContext</code>, so it must
 
 The other editing cases in <code>ICommandClient.DoCommand()</code> are similar to the "Cut" case in their use of <code>IInstancingContext</code> methods. <code>StandardEditCommands.Paste()</code> also employs a transaction.
 
-
 == Topics in this section ==
-'''''[[Instancing In ATF]]'''''
-* [[What is Instancing]]
-* [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]
-* '''[[StandardEditCommands and Instancing]]'''
-* [[Drag and Drop and Instancing]]
-* [[Implementing Instancing]]
