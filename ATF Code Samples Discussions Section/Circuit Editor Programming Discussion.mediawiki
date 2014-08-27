@@ -1,6 +1,5 @@
 __TOC__
 
-
 The [[ATF Circuit Editor Sample]] allows constructing circuits by dragging circuit items from the palette onto a document canvas and connecting their pins. You can edit the circuit, including grouping items, as well as creating reusable prototypes and templates from groups of elements. The editor allows collections of items to be added to layers, and the visibility of of layers and their individual items can be toggled.
 
 This sample makes heavy use of the graph interfaces and classes in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace, especially the circuit related ones.
@@ -96,7 +95,7 @@ Note that these classes all derive from classes in the <code>Sce.Atf.Controls.Ad
 All the sample's data types are shown in this figure from the Visual Studio XML Schema Explorer, which shows that some types are extensions of others:
 
 
-[[images/CircuitEditorXSD.jpg]]
+[[/images/CircuitEditorXSD.jpg]]
 
 Several types are based on the "circuitType", "pinType", and "moduleType" types, whose nodes are open to show their attributes.
 
@@ -125,7 +124,7 @@ In this list, the second level entries are listed under the type they extend:
 
 Examining the XML in a circuit file saved from the application illustrates the circuit data types. Here is a circuit graph in Circuit Editor:
 
-[[images/CircuitSample1.jpg]]
+[[/images/CircuitSample1.jpg]]
 
 Here's is its <code>.circuit</code> file, with some data omitted (...) to clarify the data hierarchy:
 
@@ -711,11 +710,9 @@ The <code>MouseDown</code> handler does different things, depending on which par
 
 * Group expander button: toggle the group contents' visibility.
 * Pin: allow dragging a connection to another pin without having to keep the mouse button pressed.
-* Group pin visibility icon ( [[images/GroupPinVisibilityIcon.jpg]]): toggle the group pin's visibility.
+* Group pin visibility icon ( [[/images/GroupPinVisibilityIcon.jpg]]): toggle the group pin's visibility.
 
 All these mouse down actions are performed as transactions, in an <code>ITransactionContext</code> adapted from the <code>DomNode</code> tree's root <code>DomNode</code>, ultimately provided by the <code>CircuitEditingContext</code>, described in [[Circuit Editor Programming Discussion#wiki-CircuitEditingContext_Class|CircuitEditingContext Class]].
-
-
 
 == Context Classes ==
 
@@ -1025,23 +1022,4 @@ The component's <code>IInitializable.Initialize()</code> method sets up palette 
 
 <code>PrintableDocument</code> is defined as the DOM adapter for the circuit type, because the document represents a circuit.
 
-
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* '''[[Circuit Editor Programming Discussion]]'''
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]
