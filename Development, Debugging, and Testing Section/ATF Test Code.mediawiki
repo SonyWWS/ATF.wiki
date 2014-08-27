@@ -9,8 +9,6 @@ The <code>Test</code> folder in the ATF distribution contains two folders with d
 
 Code for these tests resides in the Visual Studio solution <code>Everything.sln</code> in the ATF <code>Test</code> folder. This solution builds the test applications executables <code>FunctionalTests.exe</code> and <code>UnitTests.exe</code>.
 
-
-
 These test applications run in a separate thread from the ATF application being tested.
 
 ATF has several classes to facilitate writing applications that test or otherwise interact with ATF-based applications by using scripts. <code>FunctionalTestBase</code> and <code>TestBase</code> contain base methods that can be used in test applications. <code>FunctionalTestBase</code> is an abstract class that <code>TestBase</code> derives from, so you would use <code>TestBase</code> in your application. For descriptions of these classes' operation, see [[ATF Test Code#wiki-FunctionalTestBase_Class|FunctionalTestBase Class]] and [[ATF Test Code#wiki-TestBase_Class|TestBase Class]].
@@ -144,15 +142,4 @@ The <code>FunctionalTestBase.ExecuteFullTest()</code> method described in [[ATF 
 
 To learn more about script creation, see [[Writing Python Scripts for ATF Applications]].
 
-
-
 == Topics in this section ==
-'''''[[Development, Debugging, and Testing]]'''''
-* [[Debugging the DOM with Visual Studio]]
-* [[Visual Studio Debugger Display Attributes and Other Features]]
-* [[Using DomExplorer]]
-* [[Using the DomRecorder Component]]
-* [[General ATF Scripting Support]]
-* [[Scripting Applications with Python]]
-* '''[[ATF Test Code]]'''
-* [[Writing Python Scripts for ATF Applications]]
