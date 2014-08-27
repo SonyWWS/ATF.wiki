@@ -1,6 +1,6 @@
 <code>DomExplorer</code>, in the <code>Sce.Atf.Dom namespace</code>, is a MEF component you can use to visualize the contents of a <code>DomNode</code> tree in a tree view. The [[ATF DOM Tree Editor Sample]] imports <code>DomExplorer</code>, whose window is shown in this figure:
 
-[[images/DomExplorer.jpg]]
+[[/images/DomExplorer.jpg]]
 
 The left pane of DOM explorer shows a tree view of all the nodes in the application data's <code>DomNode</code> tree. <code>DomNode</code>s are listed by name, taken from the <code>DomNodeType.Name</code> property. All the node's DOM adapters are listed as its children, along with all the interfaces that node implements, in parentheses after the adapter name. For example, the "Package" node has two adapters:
 
@@ -15,15 +15,4 @@ To learn more about the DOM Tree Editor sample and its DOM adapters, see [[DOM T
 
 You can add DOM Explorer to an application by adding the <code>DomExplorer</code> component to the <code>TypeCatalog</code> of the application, as you would any other MEF component.
 
-
-
 == Topics in this section ==
-'''''[[Development, Debugging, and Testing]]'''''
-* [[Debugging the DOM with Visual Studio]]
-* [[Visual Studio Debugger Display Attributes and Other Features]]
-* '''[[Using DomExplorer]]'''
-* [[Using the DomRecorder Component]]
-* [[General ATF Scripting Support]]
-* [[Scripting Applications with Python]]
-* [[ATF Test Code]]
-* [[Writing Python Scripts for ATF Applications]]
