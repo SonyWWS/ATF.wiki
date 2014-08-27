@@ -18,7 +18,7 @@ To learn about the internals of this sample, see [[FSM Editor Programming Discus
 # Double-click the FsmEditor.exe in ATF\Samples\FsmEditor\bin\Release.
 # The FsmEditor window appears. 
 
-[[images/FsmEditor.png]]
+[[/images/FsmEditor.png]]
 
 FsmEditor has the following panes:
 * Palette (FSM): the FSM parts palette:  State and Comment
@@ -74,3 +74,5 @@ Modules perform these functions:
 * EditingContext.cs: Adapts FSM for editing. Implements ISelectionContext, IValidationContext, ITransactionContext, IHistoryContext, IInstancingContext, and IEditableGraph, for editing by AdaptableControl.
 
 Note that FsmEditor makes heavy use of adaptation to take advantage of ATF modules to display and handle states and transitions.
+
+== Topics in this section ==
