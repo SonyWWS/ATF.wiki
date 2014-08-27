@@ -1,6 +1,5 @@
 __TOC__
 
-
 A ''value converter'' converts a property value between its internal data representation in a value editor and a form that appears in a value editing control.
 
 For instance, a value converter for an integer value in a value editor would convert back and forth between an <code>int</code> value and a string representation of the integer that can be displayed in a value editing control. A color converter could convert color stored as an ARGB <code>int</code> value to or from color or string types.
@@ -215,14 +214,4 @@ public override object ConvertTo(ITypeDescriptorContext context,
 
 Note that this method calls <code>TypeConverter.GetConverter()</code> to get a converter from an ARGB <code>int</code> to a <code>string</code>, which uses the context. It also calls the base method <code>TypeConverter.ConvertTo()</code> to complete the conversion in some cases.
 
-
 == Topics in this section ==
-'''''[[Property Editing in ATF]]'''''
-* [[Using Properties in ATF]]
-* [[Selection Property Editing Context]]
-* [[Property Descriptors]]
-* [[Value Editors]]
-* [[Value Editors and Value Editing Controls]]
-* '''[[Value Converters]]'''
-* [[Property Editor Components]]
-* [[Implementing a Property Editor]]

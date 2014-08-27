@@ -11,14 +11,4 @@ These properties are obtained every time the selection changes, that is, when th
 
 Thus the context can provide a collection of property descriptors whose properties all apply to the current selection. Each property descriptor, in turn, provides all the information needed to edit its property.
 
-
 == Topics in this section ==
-'''''[[Property Editing in ATF]]'''''
-* [[Using Properties in ATF]]
-* '''[[Selection Property Editing Context]]'''
-* [[Property Descriptors]]
-* [[Value Editors]]
-* [[Value Editors and Value Editing Controls]]
-* [[Value Converters]]
-* [[Property Editor Components]]
-* [[Implementing a Property Editor]]

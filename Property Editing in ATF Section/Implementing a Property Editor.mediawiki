@@ -1,6 +1,5 @@
 __TOC__
 
-
 You can implement a property editor in your application by following these steps:
 
 # Define the data whose properties you want to examine.
@@ -10,11 +9,9 @@ You can implement a property editor in your application by following these steps
 # Use existing or create new property editing components to display properties of selected items.
 # Add property editing components to the application's MEF type catalog and initialize them.
 
-
 == Define Application Data and Properties ==
 
 You can describe data in your application many ways. If application data is defined in an ATF DOM, you can create property editors in a fairly straightforward fashion.
-
 
 You can also generate your own non-DOM data and examine it with property editors, which is what the [[ATF Tree List Editor Sample]] does. For a detailed description of how this sample works, see [[Tree List Editor Programming Discussion]].
 
@@ -96,14 +93,4 @@ Doing this guarantees that the properties you set up in the property descriptors
 
 For more information, see [[WinForms Application#wiki-Metadata_Driven_Property_Editing|Metadata Driven Property Editing]].
 
-
 == Topics in this section ==
-'''''[[Property Editing in ATF]]'''''
-* [[Using Properties in ATF]]
-* [[Selection Property Editing Context]]
-* [[Property Descriptors]]
-* [[Value Editors]]
-* [[Value Editors and Value Editing Controls]]
-* [[Value Converters]]
-* [[Property Editor Components]]
-* '''[[Implementing a Property Editor]]'''

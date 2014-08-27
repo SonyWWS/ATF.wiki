@@ -1,6 +1,5 @@
 __TOC__
 
-
 Every property descriptor has an explicit or implicit ''value editor'' to allow a user to edit the property value described by the descriptor. The <code>PropertyDescriptor.GetEditor()</code> method returns the editor for a given type. If the property descriptor class derived from <code>PropertyDescriptor</code> does not implement <code>GetEditor()</code>, the base <code>PropertyDescriptor.GetEditor()</code> method is called:
 
 ```cs
@@ -25,9 +24,9 @@ There are two types of value editors: those that derive from <code>UITypeEditor<
 
 == UITypeEditor Class ==
 
-[http://msdn.microsoft.com/en-us/library/vstudio/system.drawing.design.uitypeeditor%28v=vs.100%29 System.Drawing.Design.UITypeEditor] is a base class for a value editor with a value editing control that either drops down, such as a color swatch, or displays a modal dialog, such as a file selection dialog. It may also display no interactive control at all, although this option is not used in ATF. The property editor for this property typically shows either a tab [[images/ValueEditingControlTab.jpg]] or an ellipsis button [[images/EllipsisButton.jpg]] to display either  the drop down control or dialog. The illustration below, for instance, shows the <code>ColorEditor</code> drop down value editing control used in the [[ATF Timeline Editor Sample]].
+[http://msdn.microsoft.com/en-us/library/vstudio/system.drawing.design.uitypeeditor%28v=vs.100%29 System.Drawing.Design.UITypeEditor] is a base class for a value editor with a value editing control that either drops down, such as a color swatch, or displays a modal dialog, such as a file selection dialog. It may also display no interactive control at all, although this option is not used in ATF. The property editor for this property typically shows either a tab [[/images/ValueEditingControlTab.jpg]] or an ellipsis button [[/images/EllipsisButton.jpg]] to display either  the drop down control or dialog. The illustration below, for instance, shows the <code>ColorEditor</code> drop down value editing control used in the [[ATF Timeline Editor Sample]].
 
-[[images/ColorEditor.jpg]]
+[[/images/ColorEditor.jpg]]
 
 === Implementing a UITypeEditor ===
 
@@ -244,7 +243,7 @@ Such editors need to implement <code>IPropertyEditor.GetEditingControl()</code>,
 
 <code>BoolEditor</code> is used in several samples, including the [[ATF Simple DOM Editor Sample]]. This figure shows the property editor for an "Animation" object:
 
-[[images/SimpleDOMEditorAnimationProps.jpg]]
+[[/images/SimpleDOMEditorAnimationProps.jpg]]
 
 The "Compressed" Boolean property is shown with the check box associated with the <code>BoolEditor</code>.
 
@@ -306,14 +305,4 @@ public void Initialize(string[] parameters)
 
 Value converters also use the <code>IAnnotatedParams</code> interface, as described in [[Value Converters#wiki-IAnnotatedParams_Interface|IAnnotatedParams Interface]].
 
-
 == Topics in this section ==
-'''''[[Property Editing in ATF]]'''''
-* [[Using Properties in ATF]]
-* [[Selection Property Editing Context]]
-* [[Property Descriptors]]
-* '''[[Value Editors]]'''
-* [[Value Editors and Value Editing Controls]]
-* [[Value Converters]]
-* [[Property Editor Components]]
-* [[Implementing a Property Editor]]
