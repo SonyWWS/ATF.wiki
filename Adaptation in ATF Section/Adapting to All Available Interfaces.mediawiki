@@ -257,12 +257,4 @@ m_lockingContext = this.Cast<ILockingContext>(); // required ILockingContext
 
 The field <code>m_lockingContext</code> is set to the DOM adapter <code>EditingContext</code>, which implements <code>ILockingContext</code>, so it fills the bill.
 
-
 == Topics in this section ==
-'''''[[Adaptation in ATF]]'''''
-* [[What is Adaptation]]
-* [[General Adaptation Interfaces]]
-* [[General Adaptation Classes]]
-* [[Control Adapters]]
-* [[Other Adaptation Classes]]
-* '''[[Adapting to All Available Interfaces]]'''
