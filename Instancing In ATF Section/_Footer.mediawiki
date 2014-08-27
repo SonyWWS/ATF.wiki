@@ -1,0 +1,6 @@
+[[Instancing In ATF]]
+* [[What is Instancing|What is Instancing]]: Generally describes instancing, which also requires instances to be selectable.
+* [[IInstancingContext and IHierarchicalInsertionContext Interfaces]]: Discuss the <code>IInstancingContext</code> interface and its editing methods.
+* [[StandardEditCommands and Instancing]]: Show how the <code>StandardEditCommands</code> component works with instancing.
+* [[Drag and Drop and Instancing]]: Explain how drag and drop is used with instancing.
+* [[Implementing Instancing]]: Point to examples of implementing instancing in the [[ATF Simple DOM Editor Sample]].
