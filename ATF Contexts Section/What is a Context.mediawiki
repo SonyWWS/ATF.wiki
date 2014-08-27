@@ -1,6 +1,5 @@
 __TOC__
 
-
 == Context Definition ==
 
 A ''context'' is the environment or interrelated conditions in which something exists or occurs. A context can also be seen as a set of circumstances or certain situations in an application.
@@ -66,13 +65,4 @@ The type <code>eventSequenceType</code> has several DOM adapters defined. <code>
 
 The type <code>eventType</code> has the defined DOM adapter <code>EventContext</code>, which also implements <code>EditingContext</code>, so event objects can also use all <code>EditingContext</code>'s context interfaces.
 
-
-
 == Topics in this section ==
-'''''[[ATF Contexts]]'''''
-* '''[[What is a Context]]'''
-* [[Context Registry]]
-* [[Context Interfaces]]
-* [[Context Classes]]
-* [[Context Related Classes]]
-* [[Implementing a Context Interface]]

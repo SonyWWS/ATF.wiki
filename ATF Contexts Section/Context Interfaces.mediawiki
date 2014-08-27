@@ -143,13 +143,4 @@ The following table lists the context interfaces and describes the kind of conte
 | <code>StandardShowCommands</code> component 
 |}
 
-
-
 == Topics in this section ==
-'''''[[ATF Contexts]]'''''
-* [[What is a Context]]
-* [[Context Registry]]
-* '''[[Context Interfaces]]'''
-* [[Context Classes]]
-* [[Context Related Classes]]
-* [[Implementing a Context Interface]]

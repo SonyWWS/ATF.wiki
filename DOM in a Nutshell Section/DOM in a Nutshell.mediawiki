@@ -10,16 +10,4 @@ This guide shows you what the DOM is and how to use it. It does not explain ever
 
 The ATF DOM is not related to the W3C DOM, nor is it limited to XML DOM concepts.
 
-* [[What is the DOM For|What is the DOM For]]: Overview of the DOM's features and advantages.
-* [[It All Starts With Data]]: Defining application data models with types, especially using XML Schema.
-* [[DomNodes and DOM Metadata Classes]]: The fundamental <code>DomNode</code> class and its type metadata classes, such as <code>DomNodeType</code>. Application data resides in a tree of <code>DomNode</code>s.
-* [[Type Loaders]]: Loading the type definition file into the application to use the file's data types and create type metadata class objects.
-* [[DOM Adapters]]: DOM adapters allow adapting <code>DomNode</code>s to other types and monitor events in the <code>DomNode</code> tree to validate data.
-* [[DOM Property Descriptors]]: DOM property descriptors make it easy to use property editors on application data and are stored in type metadata.
-* [[Using DOM Metadata for Palettes and Other Items]]: Type metadata can hold all sorts of data, such as palette object information.
-* [[DOM Persistence]]: Persisting application data using classes to write the <code>DomNode</code> tree to XML and read it back to a <code>DomNode</code> tree.
-* [[DOM Debugging]]: ATF tools to facilitate debugging DOM code.
-* [[DOM Use in Simple DOM Editor]]: Explains how the [[ATF Simple DOM Editor Sample]] uses the DOM.
-
 For more details on the DOM and how to use it, download the ''ATF Programmer's Guide: Document Object Model (DOM)'' from [[ATF Documentation]].
-

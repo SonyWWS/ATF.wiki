@@ -1,6 +1,5 @@
 __TOC__
 
-
 You implement a context interface by creating a class that implements all the context (and other) interfaces you want to use. The objects created from this class can later be obtained from the <code>ContextRegistry</code>, which tracks the existing context objects. These objects can then be cast to objects implementing the various interfaces.
 
 Various context interfaces have various points of view about the context. Hence there is a great variety in these implementations.
@@ -112,12 +111,4 @@ The <code>CanCopy()</code> method is identical in both samples. Both use the <co
 
 The [[ATF Simple DOM Editor Sample]] implements several context interfaces. For programming details, see [[Simple DOM Editor Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
 
-
 == Topics in this section ==
-'''''[[ATF Contexts]]'''''
-* [[What is a Context]]
-* [[Context Registry]]
-* [[Context Interfaces]]
-* [[Context Classes]]
-* [[Context Related Classes]]
-* '''[[Implementing a Context Interface]]'''
