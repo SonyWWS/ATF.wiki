@@ -1,12 +1,10 @@
 __TOC__
 
-
 == Property Editing Overview ==
 
 Applications typically create and edit data, so editing data objects' properties is one of the fundamental purposes of an application. For instance, one of the main functions of a vector graphics application is to change graphical object's properties, such as line width, thickness, and color.
 
 Applications usually provide property editor controls for the application's data objects. These editors may go by various names, such as object inspectors, but their function is the same. Typically the property editor displays a collection of properties belonging to the selected object or properties common to all selected objects. For each property, the editor must provide an appropriate value editor control for that property's data type. A color editor control is very different from a numerical editor control, for instance.
-
 
 Because the property editor shows properties for a selection, it is dependent on the current context. Property editors can only be used when there is a selection and the active context is one in which properties can be edited. ATF uses the context to determine which property editors are appropriate. For more information, see [[Selection Property Editing Context]] and [[ATF Contexts]].
 
@@ -49,14 +47,4 @@ These property editors are designed to show the common properties of selected ob
 
 For details, see [[Property Editor Components]].
 
-
 == Topics in this section ==
-'''''[[Property Editing in ATF]]'''''
-* '''[[Using Properties in ATF]]'''
-* [[Selection Property Editing Context]]
-* [[Property Descriptors]]
-* [[Value Editors]]
-* [[Value Editors and Value Editing Controls]]
-* [[Value Converters]]
-* [[Property Editor Components]]
-* [[Implementing a Property Editor]]
