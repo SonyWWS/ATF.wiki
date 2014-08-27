@@ -8,17 +8,4 @@ ATF provides a variety of facilities to make it easier to debug the DOM:
 
 These topics are a part of the section [[Development, Debugging, and Testing]], which describes ATF debugging in general.
 
-
-
 == Topics in this section ==
-'''''[[DOM in a Nutshell]]'''''
-* [[What is the DOM For]]
-* [[It All Starts With Data]]
-* [[DomNodes and DOM Metadata Classes]]
-* [[Type Loaders]]
-* [[DOM Adapters]]
-* [[DOM Property Descriptors]]
-* [[Using DOM Metadata for Palettes and Other Items]]
-* [[DOM Persistence]]
-* '''[[DOM Debugging]]'''
-* [[DOM Use in Simple DOM Editor]]

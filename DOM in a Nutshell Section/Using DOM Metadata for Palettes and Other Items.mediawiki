@@ -2,10 +2,7 @@ __TOC__
 
 ''You can add metadata to <code>DomNodeType</code> objects to do various things, such as setting up a palette.''
 
-
 Besides adding information to <code>DomNodeType</code> objects to specify property descriptors for attributes, as shown in [[DOM Property Descriptors]], you can add information that serves other purposes, such as describing objects in a palette. Add this information by calling the <code>NamedMetadata.SetTag()</code> method.
-
-
 
 == NamedMetadata Tag Methods ==
 
@@ -49,17 +46,4 @@ For details on how the [[ATF Simple DOM Editor Sample]] creates and uses a palet
 
 You can also add palette information with annotations in the type definition if you are using an XML Schema. For an example of how to do this from the [[ATF Timeline Editor Sample]], see [[DOM Property Descriptors#wiki-Other_Uses_of_Annotations|Other Uses of Annotations]].
 
-
-
 == Topics in this section ==
-'''''[[DOM in a Nutshell]]'''''
-* [[What is the DOM For]]
-* [[It All Starts With Data]]
-* [[DomNodes and DOM Metadata Classes]]
-* [[Type Loaders]]
-* [[DOM Adapters]]
-* [[DOM Property Descriptors]]
-* '''[[Using DOM Metadata for Palettes and Other Items]]'''
-* [[DOM Persistence]]
-* [[DOM Debugging]]
-* [[DOM Use in Simple DOM Editor]]

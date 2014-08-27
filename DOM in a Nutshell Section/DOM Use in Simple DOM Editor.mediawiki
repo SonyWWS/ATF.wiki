@@ -2,19 +2,15 @@ __TOC__
 
 ''This section shows how the [[ATF Simple DOM Editor Sample]] uses DOM concepts and operations discussed in the previous sections of [[DOM in a Nutshell]].''
 
-
 The [[Simple DOM Editor Programming Discussion]] section in [[ATF Code Samples Discussions]] explains how this sample works in general. The topic here goes into the specifics of how this sample uses the DOM, and references the appropriate parts of the more general section.
 
 Simple DOM Editor edits sequences of events and can save an event sequence to a document file &mdash; and then read it back for further editing. Its UI is seen in the figure below.
 
 This sample application can have multiple documents open. Each event has attributes and can also contain any number of animation and geometry resources. Event sequences are created by dragging event objects from the palette onto the <code>ListView</code> control associated with a document, in the "Untitled.xml" tab in the figure. Resources are added to an event by dragging a resource from the palette to the '''Resources''' tab (also a <code>ListView</code>) when an event is selected. When an event or resource object is selected in either <code>ListView</code>, its attributes can be edited in either a <code>PropertyEditor</code> or <code>GridPropertyEditor</code>; both editors show the same attributes but organize them differently. Selected objects can also be copied, cut, deleted, and pasted. Each event sequence, event, and resource object is represented by a <code>DomNode</code>.
 
-
-
-[[images/SimpleDOMEditorDialog.jpg]]
+[[/images/SimpleDOMEditorDialog.jpg]]
 
 This sample provides two ways of editing application data: creating objects by dragging them from the palette, and editing these objects' attributes in a property editor. This section demonstrates how this editing takes place using the DOM.
-
 
 == Data Model ==
 
@@ -282,22 +278,8 @@ For a DOM related discussion, see [[DOM Property Descriptors]]. For a broader de
 
 Because Simple DOM Editor uses an XML Schema to specify its data model and a schema loader derived from <code>XmlSchemaTypeLoader</code>, it can easily save its application data and read it back later using ATF classes and XML.
 
-
 Simple DOM Editor uses a <code>DomXmlWriter</code> object to write application data &mdash; in a tree of <code>DomNode</code>s &mdash; to an XML file. It reads the file contents back to a <code>DomNode</code> tree with the same data using <code>DomXmlReader</code>.
 
 For a general description of these classes, see [[DOM Persistence]]. For details on how Simple DOM Editor uses <code>DomXmlReader</code> to read a document from XML, see [[Simple DOM Editor Programming Discussion#wiki-Opening_a_Document|Opening a Document]] in [[Simple DOM Editor Programming Discussion]]. For the sample's writing the document to XML with <code>DomXmlWriter</code>, see [[Simple DOM Editor Programming Discussion#wiki-Saving_a_Document|Saving a Document]] in [[Simple DOM Editor Programming Discussion]].
 
-
-
 == Topics in this section ==
-'''''[[DOM in a Nutshell]]'''''
-* [[What is the DOM For]]
-* [[It All Starts With Data]]
-* [[DomNodes and DOM Metadata Classes]]
-* [[Type Loaders]]
-* [[DOM Adapters]]
-* [[DOM Property Descriptors]]
-* [[Using DOM Metadata for Palettes and Other Items]]
-* [[DOM Persistence]]
-* [[DOM Debugging]]
-* '''[[DOM Use in Simple DOM Editor]]'''
