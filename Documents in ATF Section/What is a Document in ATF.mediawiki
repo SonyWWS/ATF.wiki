@@ -2,7 +2,6 @@ __TOC__
 
 A ''document'' is a file containing application data. Nearly all applications process data, so most have documents that can be saved and opened for later modification.
 
-
 == IDocument Interface ==
 
 In ATF, a document object implements the <code>IDocument</code> interface. <code>IDocument</code> derives from <code>IResource</code>, an interface for resources that have a type and unique resource identifier (URI).
@@ -46,10 +45,4 @@ An application typically provides one <code>IDocumentClient</code> interface for
 * Name of an "Open document" icon used in the UI, such as on a menu item or button.
 * Whether the client can open multiple documents simultaneously.
 
-
 == Topics in this section ==
-'''''[[Documents in ATF]]'''''
-* '''[[What is a Document in ATF]]'''
-* [[Document Registry and Services]]
-* [[Document Handling Components]]
-* [[Implementing a Document and Its Client]]

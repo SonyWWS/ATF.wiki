@@ -2,7 +2,6 @@ __TOC__
 
 This section reviews how a document and its client are implemented, as demonstrated in the [[ATF Simple DOM Editor Sample]].
 
-
 == Implementing IDocument ==
 
 Simple DOM Editor implements <code>IDocument</code> in its <code>EventSequenceDocument</code> class by deriving from <code>DomDocument</code>, which implements <code>IDocument</code>.
@@ -198,10 +197,4 @@ public void Close(IDocument document)
 }
 ```
 
-
 == Topics in this section ==
-'''''[[Documents in ATF]]'''''
-* [[What is a Document in ATF]]
-* [[Document Registry and Services]]
-* [[Document Handling Components]]
-* '''[[Implementing a Document and Its Client]]'''
