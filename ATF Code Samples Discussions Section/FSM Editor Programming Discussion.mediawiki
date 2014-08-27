@@ -67,7 +67,7 @@ Like most of the samples, this one defines a data model using an XML Schema. The
 
 This schema is simple; no types are based on other types. Some types can have child types. In this figure from the Visual Studio XML Schema Explorer of the schema files, the parent types' nodes are opened to show their child types:
 
-[[images/FSMEditorDataModel.jpg]]
+[[/images/FSMEditorDataModel.jpg]]
 
 FSM Editor uses the <code>GenSchemaDef.bat</code> command file for DomGen to create the <code>Schema</code> class (containing type metadata classes) from the XML Schema files.
 
@@ -508,27 +508,8 @@ transition.Route = routes++;
 
 This allows the <code>NumberedRoute</code>s to be set up so the transition arrows don't overlap.
 
-
 == Palette Operations ==
 
 FSM Editor creates and uses a palette with its <code>PaletteClient</code> class and palette data set up, described in [[FSM Editor Programming Discussion#wiki-FSM_Editor_Data_Model|FSM Editor Data Model]]. Palette implementation is very similar to the [[ATF Simple DOM Editor Sample]]. For details on setting up a palette, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]] in [[Simple DOM Editor Programming Discussion]].
 
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* '''[[FSM Editor Programming Discussion]]'''
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* [[Timeline Editor Programming Discussion]]
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]
