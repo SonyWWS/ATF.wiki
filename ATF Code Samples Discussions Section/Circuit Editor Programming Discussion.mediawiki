@@ -7,7 +7,7 @@ This sample makes heavy use of the graph interfaces and classes in the <code>Sce
 * For all topics related to graph support in ATF, see [[Graphs in ATF]].
 * For a general description of circuits, see [[Types of Graphs#wiki-Circuit_Graphs|Circuit Graphs]].
 * For details on circuit support, see [[Circuit Graph Support]].
-
+* For information on circuit groups and templates features, see [[Circuit Group Feature]].
 
 == Programming Overview ==
 
