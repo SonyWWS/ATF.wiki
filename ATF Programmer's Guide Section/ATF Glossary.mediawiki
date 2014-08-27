@@ -588,7 +588,7 @@ A connection between pins in a circuit graph. See ''connection'', ''circuit''.
 
 ===== XML Schema Definition Language (XSD), XML Schema =====
 
-An XML-based language for specifying the structure of an XML document. In the ATF DOM, can be used to define the data model's types. For a reference, see http://www.w3schools.com/schema. See ''data model'', ''type definition (DOM)''.
+An XML-based language for specifying the structure of an XML document. In the ATF DOM, can be used to define the data model's types. For a reference, see [http://www.w3schools.com/schema]. See ''data model'', ''type definition (DOM)''.
 
 ===== XmlSchemaTypeLoader =====
 
