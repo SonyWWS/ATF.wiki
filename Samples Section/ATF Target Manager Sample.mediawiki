@@ -18,7 +18,7 @@ To learn about TargetManager's implementation, see [[Target Manager Programming 
 # Double-click the TargetManager.exe in ATF\Samples\TargetManager\bin\Release.
 # A dialog appears listing all targets.
 
-[[images/TargetManager.png]]
+[[/images/TargetManager.png]]
 
 == Menu Options ==
 
@@ -44,3 +44,5 @@ Click on one of the Add New... buttons at the bottom of the dialog to add a targ
 Modules perform these functions:
 
 * Program.cs: Contains the Main program. It creates a TypeCatalog listing the ATF classes used, which are instantiated using MEF. It uses TargetEnumerationService along with TcpIpTargetProvider and Deci4pTargetProvider, so no other modules are needed.
+
+== Topics in this section ==
