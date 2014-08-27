@@ -1,6 +1,5 @@
 __TOC__
 
-
 The <code>CommandInfo</code> and <code>CommandDef</code> classes describe a command's interaction with the UI: its visibility, location, and appearance, as described in [[Using Commands in ATF#wiki-Registering_Commands|Registering Commands]]. This information is needed to register a command.
 
 
@@ -85,14 +84,4 @@ var commandItem = m_commandService.RegisterCommand(
     Sce.Atf.Applications.CommandVisibility.None), this);
 ```
 
-
 == Topics in this section ==
-'''''[[Commands in ATF]]'''''
-* [[Using Commands in ATF]]
-* '''[[CommandInfo and CommandDef Classes]]'''
-* [[ATF Command Groups]]
-* [[Using Standard Command Components]]
-* [[Registering Menus and Commands]]
-* [[Creating Command Clients]]
-* [[Using WinForms Commands in WPF]]
-* [[Using Context Menus]]
