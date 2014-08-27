@@ -4,7 +4,6 @@ A ''timeline'' is a graphical representation of a time-sequence. Timelines conta
 
 The [[ATF Timeline Editor Sample]] is a relatively full-featured timeline editor that allows creating and editing timelines. This sample is built using ATF's timeline facilities. For details, see [[Timelines in ATF]].
 
-
 == Programming Overview ==
 
 Timeline Editor shows how to use ATF's timeline facilities, which include interfaces and classes to render, display, and manipulate timelines. General non platform-specific items are in the <code>Sce.Atf.Controls.Timelines</code> namespace and <code>Atf.Gui</code> assembly. WinForms classes are in the <code>Sce.Atf.Controls.Timelines.Direct2D</code> namespace and <code>Atf.Gui.WinForms</code> assembly. For a discussion of timeline support, see [[Timelines in ATF]].
@@ -29,7 +28,7 @@ When a property of a timeline object changes, the <code>TimelineValidator</code>
 
 Like many of the samples, the data model for Timeline Editor has two types of hierarchy: containment and data type derivation. This is shown in the Visual Studio XML Schema Explorer view of the schema file <code>timeline.xsd</code>, with the nodes for the container types and base type open:
 
-[[images/TimelineEditorSchema.jpg]]
+[[/images/TimelineEditorSchema.jpg]]
 
 === Containment Hierarchy ===
 
@@ -147,7 +146,7 @@ The type definition for "keyType" illustrates a special property descriptor:
 
 The "Special Event" property also has an editor defined for it: <code>FlagsUITypeEditor</code> that handles dynamic flag enumerations to select as many flags as desired in a list box. This editor gets additional support in the annotation parser described in [[Timeline Editor Programming Discussion#wiki-Annotation_Parsing|Annotation Parsing]]. The figure shows this value editor in the '''Property Editor''' when a key object is selected in the timeline:
 
-[[images/KeyPropertyEditor.jpg]]
+[[/images/KeyPropertyEditor.jpg]]
 
 === Annotation Parsing ===
 
@@ -905,23 +904,4 @@ Only event timeline objects are checked:
 
 If the changed attribute is not a start time, the validator attempts to adapt the <code>DomNode</code> to <code>Interval</code>. If successful, it checks whether the changed attribute is for the interval length. In that case, it checks that the new interval length is an integer and raises an exception if it isn't.
 
-
-
 == Topics in this section ==
-'''''[[ATF Code Samples Discussions]]'''''
-* [[Circuit Editor Programming Discussion]]
-* [[Code Editor Programming Discussion]]
-* [[Diagram Editor Programming Discussion]]
-* [[DOM Property Editor Programming Discussion]]
-* [[DOM Tree Editor Programming Discussion]]
-* [[File Explorer Programming Discussion]]
-* [[FSM Editor Programming Discussion]]
-* [[Model Viewer Programming Discussion]]
-* [[Simple DOM Editor Programming Discussion]]
-* [[Simple DOM No XML Editor Programming Discussion]]
-* [[State Chart Editor Programming Discussion]]
-* [[Target Manager Programming Discussion]]
-* '''[[Timeline Editor Programming Discussion]]'''
-* [[Tree List Editor Programming Discussion]]
-* [[Using Dom Programming Discussion]]
-* [[WinForms and WPF Apps Programming Discussion]]
