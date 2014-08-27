@@ -33,3 +33,5 @@ FileExplorer is a sample viewer that displays the user's file hierarchy and file
 == How to Use FileExplorer ==
 
 Expand and collapse file hierarchies by clicking the "+" or "-" sign next to folder names. 
+
+== Topics in this section ==
