@@ -1,6 +1,8 @@
 __TOC__
 
-The [[ATF State Chart Editor Sample]] shows another example of using the ATF graph framework to create a graph editor for a statechart, which is a way of graphically presenting a state machine. It bears a strong resemblance to the [[ATF Fsm Editor Sample]] and somewhat to [[ATF Circuit Editor Sample]], which are also graph editors based on ATF graph facilities.
+The [[ATF State Chart Editor Sample]] shows another example of using the ATF graph framework to create a graph editor for a statechart, which is a way of graphically presenting a state machine. It bears a strong resemblance to the [[ATF Fsm Editor Sample]] and somewhat to [[ATF Circuit Editor Sample]], which are also graph editors based on ATF graph facilities. This figure shows the statechart editor sample application:
+
+[[/images/StateschartSample.jpg]]
 
 ATF offers support for statecharts in its graph classes. For more details, see [[Statechart Graph Support]].
 
