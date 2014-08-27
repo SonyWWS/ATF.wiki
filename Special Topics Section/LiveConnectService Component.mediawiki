@@ -2,8 +2,6 @@ __TOC__
 
 <code>LiveConnectService</code> provides a simple zero-configuration communications technology between computers on a network subnet or between programs on a single computer. The underlying technology is ''multicast DNS'' (mDNS). Apple popularized this network protocol with their Bonjour product, and Bonjour is currently required to be installed in order for <code>LiveConnectService</code> to work. For more information about mDNS and Bonjour, see the Wikipedia article [http://en.wikipedia.org/wiki/Multicast_DNS Multicast DNS]. To install Bonjour, the easiest way is to download and install iTunes. Sony developers with a SHIP account can get the Bonjour installer from <code>\NoDistro\ThirdParty\Wws.LiveConnect</code> in the <code>wws_atf</code> directory.
 
-
-
 == Bonjour Overview ==
 
 Bonjour allows you to send messages to a single named client or to broadcast messages to a set of clients who have subscribed to a message group, also known as a channel. During its initialization, each Bonjour instance must advertise the groups that can be broadcast to and also subscribe to groups. Advertising allows Bonjour instances to discover each other's groups. Subscribing associates a group with a callback that processes messages to that group.
@@ -88,8 +86,4 @@ Note that the event handler <code>s_liveConnectService_MessageReceived()</code> 
 
 The [[ATF Timeline Editor Sample]] uses <code>LiveConnectService</code> in its <code>TimelineEditor</code> component to send and receive messages in a very similar way to <code>AutomationService</code>.
 
-
 == Topics in this section ==
-'''''[[Special Topics]]'''''
-* '''[[LiveConnectService Component]]'''
-* [[OSC Support]]

@@ -22,15 +22,15 @@ Guerrilla Games is using the Lemur iPad&reg; application, developed by the Liine
 
 CoreText Editor can do two-way communication with Liine Lemur:
 
-[[images/Liine Lemur with CTE.jpg|thumbnail,border=1]]
+[[/images/Liine Lemur with CTE.jpg|thumbnail,border=1]]
 
 CoreText Editor's <code>NodeTypePaletteItem</code> from the <code>DomNodeTypes</code> can be used to populate the OSC addresses and then the properties can be filtered in various ways. This is all client-side.
 
-[[images/CoreTextEditor1.png|thumbnail,border=1]]
+[[/images/CoreTextEditor1.png|thumbnail,border=1]]
 
 Guerrilla Games prepared this video to show how they are using OSC:
 
-[https://www.youtube.com/watch?v=s123eCd0RUY [[images/Guerrilla-StartButton.png]]]
+[https://www.youtube.com/watch?v=s123eCd0RUY [[/images/Guerrilla-StartButton.png]]]
 
 
 == Overview of ATF OSC Coverage ==
@@ -282,7 +282,7 @@ In the application's <code>TypeCatalog</code>, the <code>OscCommandReceiver</cod
 
 <code>OscDialog</code> derives from <code>System.Windows.Forms.Form</code> and creates the OSC information dialog, shown in this illustration:
 
-[[images/OscDialog2.png]]
+[[/images/OscDialog2.png]]
 
 The dialog's <code>ListView</code> shows all mapped OSC addresses along with their associated property name, data type, and C# class. It also provides information, such as the application's local IP address and port number that you might need to configure other OSC applications/devices.
 
@@ -309,11 +309,6 @@ To create a button in Lemur that can execute commands in the ATF OSC-enabled app
 # For every ATF application command you want to use, set the OSC address to be the command name, which usually looks something like "/File/Save". If the command name has spaces in it, remove the spaces, because these are removed by <code>OscService</code>, as mentioned in [[OSC Support#wiki-Mapping_an_OSC_Address_onto_a_C_Sharp_Class_Property|Mapping an OSC Address onto a C Sharp Class Property]].
 # Set the trigger condition to be when the value goes from 0 to positive. This prevents the command from being executed twice on each button click.
 
-[[images/Creating Command Buttons in Lemur.png|thumbnail,border=1]]
-
-
+[[/images/Creating Command Buttons in Lemur.png|thumbnail,border=1]]
 
 == Topics in this section ==
-'''''[[Special Topics]]'''''
-* [[LiveConnectService Component]]
-* '''[[OSC Support]]'''
