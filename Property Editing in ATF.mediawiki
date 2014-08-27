@@ -4,16 +4,6 @@ Note that ''property'' in the context of this topic refers to an attribute of ap
 
 The [[ATF Timeline Editor Sample]] in the figure features two different property editors in the "Property Editor" and "Grid Property Editor" tabs:
 
-[[images/TimeLineEditorSample.jpg]]
+[[/images/TimeLineEditorSample.jpg]]
 
-This section covers the following topics:
-
-* [[Using Properties in ATF]]: Overview of the ATF property editing process.
-* [[Selection Property Editing Context]]: How the <code>SelectionPropertyEditingContext</code> class is used in editing properties.
-* [[Property Descriptors]]: Discusses various kinds of <code>PropertyDescriptor</code> classes and how they are created from constructors or XML Schema annotations.
-* [[Value Editors]]: Types of value editors and how they are implemented.
-* [[Value Editors and Value Editing Controls]]: Survey of the various kinds of ATF value editors and their associated value controls.
-* [[Value Converters]]: How value converters convert values between value editors and value controls.
-* [[Property Editor Components]]: Discussion of widely used ATF property editor components.
-* [[Implementing a Property Editor]]: How to implement a property editor.
-
+This section covers the following topics.
