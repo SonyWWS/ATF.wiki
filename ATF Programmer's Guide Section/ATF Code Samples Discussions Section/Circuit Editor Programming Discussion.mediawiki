@@ -211,14 +211,150 @@ The main container is the "circuitDocument" type. Its name is "circuit" and it c
 
 == DOM Adapters ==
 
-As previously mentioned, nearly all the types in Circuit Editor have DOM adapters, and most of these adapters are defined in <code>SchemaLoader.RegisterCircuitExtensions()</code>. The following table lists the type, its DOM adapter, interfaces the adapter implements, the base class the adapter derives from in <code>Sce.Atf.Controls.Adaptable.Graphs</code> (unless indicated otherwise), and any interfaces this base class implements plus the class the base derives from, if any.
+As previously mentioned, nearly all the types in Circuit Editor have DOM adapters (<code>missingTemplateType</code> is the only exception). Several types have more than one adapter, such as <code>circuitDocumentType</code> (the root element type) and <code>circuitType</code>.
+
+Some adapters are defined in <code>SchemaLoader.OnSchemaSetLoaded()</code>. These adapters are illustrated in the following table that lists
+
+* Type.
+* Type's DOM adapter (in <code>CircuitEditorSample</code> unless noted otherwise).
+* Interfaces the adapter implements.
+* Base class the adapter derives from in <code>Sce.Atf.Controls.Adaptable.Graphs</code> (unless indicated otherwise).
+* Class this base derives from (not shown if it's <code>DomNodeAdapter</code>), plus any interfaces this class implements.
+
+{|
+! style="text-align:left;"| Type
+! DOM Adapter
+! Adapter implements 
+! Adapter derives from<br/>(its base)
+! Base derives from,<br/>implements
+|-
+| circuitDocumentType
+| <code>CircuitDocument</code>
+| 
+| <code>CircuitDocument</code>
+| <code>Sce.Atf.Dom.DomDocument</code>
+|-
+| circuitDocumentType
+| <code>Sce.Atf.Dom.MultipleHistoryContext</code>
+|
+| <code>Sce.Atf.Dom.Observer</code>
+| 
+|-
+| circuitDocumentType
+| <code>PrototypingContext</code>
+| 
+| <code>PrototypingContext</code>
+| <code>Sce.Atf.Dom.SelectionContext</code>, 
+<code>IInstancingContext</code>, <code>IPrototypingContext</code>, 
+<code>IObservableContext</code>, <code>INamingContext</code>
+|-
+| circuitDocumentType
+| <code>TemplatingContext</code>
+| 
+| <code>Sce.Atf.Dom.TemplatingContext</code>
+| <code>Sce.Atf.Dom.SelectionContext</code>, 
+<code>IInstancingContext</code>, <code>ITemplatingContext</code>, 
+<code>IObservableContext</code>, <code>INamingContext</code>
+|-
+| circuitDocumentType
+| <code>MasteringValidator</code>
+| 
+| <code>Sce.Atf.Dom.Validator</code>
+| <code>Sce.Atf.Dom.Observer</code>
+|-
+| circuitDocumentType
+| <code>CategoryUniqueIdValidator</code>
+| 
+| <code>Sce.Atf.Dom.CategoryUniqueIdValidator</code>
+| <code>Sce.Atf.Dom.IdValidator</code>
+|-
+| circuitDocumentType
+| <code>CircuitValidator</code>
+| 
+| <code>CircuitValidator</code>
+| <code>Sce.Atf.Dom.Validator</code>
+|-
+| circuitDocumentType
+| <code>ReferenceValidator</code>
+| 
+| <code>Sce.Atf.Dom.Validator</code>
+| <code>Sce.Atf.Dom.Observer</code>
+|-
+| circuitType
+| <code>GlobalHistoryContext</code>
+| 
+| <code>Sce.Atf.Dom.Observer</code>
+| 
+|-
+| circuitType
+| <code>ViewingContext</code>
+| <code>IViewingContext</code>, <code>ILayoutContext</code>
+| <code>Sce.Atf.Dom.Validator</code>
+| <code>Sce.Atf.Dom.Observer</code>
+|-
+| circuitType
+| <code>LayeringContext</code>
+| 
+| <code>LayeringContext</code>
+| <code>Sce.Atf.Dom.SelectionContext</code>, 
+<code>IInstancingContext</code>, <code>IHierarchicalInsertionContext</code>, <code>ILayeringContext</code>,
+<code>IObservableContext</code>, <code>INamingContext</code>
+|-
+| circuitType
+| <code>PrintableDocument</code>
+| <code>IPrintableDocument</code>
+| <code>DomNodeAdapter</code>
+| 
+|-
+| groupType
+| <code>CircuitEditingContext</code>
+| <code>IEditableGraphContainer<Module, Connection, ICircuitPin></code>
+| <code>CircuitEditingContext</code>
+| <code>EditingContext</code>,
+<code>IEnumerableContext</code>, <code>INamingContext</code>, <code>IInstancingContext</code>, 
+<code>IObservableContext</code>, <code>IColoringContext</code>,
+<code>IEditableGraphContainer<Element, Wire, ICircuitPin></code>
+|-
+| groupType
+| <code>Group</code>
+| <code>ICircuitGroupType<Module, Connection, ICircuitPin></code>, <code>IGraph<Module, Connection, ICircuitPin></code>
+| <code>Group</code>
+| <code>Element</code>, 
+<code>ICircuitGroupType<Element, Wire, ICircuitPin></code>, <code>IGraph<Element, Wire, ICircuitPin></code>, <code>IAnnotatedDiagram</code>, <code>ICircuitContainer</code>
+|-
+| groupType
+| <code>ViewingContext</code>
+| <code>IViewingContext</code>, <code>ILayoutContext</code>
+| <code>Validator</code>
+| <code>Sce.Atf.Dom.Observer</code>
+|-
+| subCircuitType
+| <code>SubCircuit</code>
+| 
+| <code>SubCircuit</code>
+| <code>Circuit</code>, <code>ICircuitElementType</code>
+|-
+| subCircuitInstanceType
+| <code>SubCircuitInstance</code>
+| 
+| <code>SubCircuitInstance</code>
+| <code>Sce.Atf.Controls.Adaptable.Graphs.Element</code>
+|-
+| connectionType
+| <code>WireStyleProvider<Module, Connection, ICircuitPin></code>
+| <code>IEdgeStyleProvider</code>
+| <code>DomNodeAdapter</code>
+| 
+|}
+
+Other adapters are defined in <code>SchemaLoader.RegisterCircuitExtensions()</code>, which adapts the default implementation of circuit types for most of the types. These adapters are illustrated in the following table, which has the same format as the preceding table.
 
 {|
 ! style="text-align:left;"| Type 
-! DOM Adapter<br/> Class 
+! DOM Adapter
 ! Implements 
 ! Derives from 
-! Base class derives from, <br/>implements 
+! Base class derives from,<br/>implements 
 |-
 | annotationType 
 | <code>Annotation</code> 
@@ -284,7 +420,7 @@ As previously mentioned, nearly all the types in Circuit Editor have DOM adapter
 | <code>Module</code> 
 | 
 | <code>Element</code> 
-| <code>ICircuitElement</code>, <code>IVisible</code> 
+| <code>ICircuitElement</code>, <code>IVisible</code>
 |-
 | pinType 
 | <code>Pin</code> 
