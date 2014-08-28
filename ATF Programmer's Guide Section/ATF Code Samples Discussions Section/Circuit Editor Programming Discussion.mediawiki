@@ -23,8 +23,6 @@ The <code>CircuitEditingContext</code> is the editing context for containers, su
 
 Circuit Editor contains several windows, mainly to handle ways of grouping and reusing controls: '''Prototypes''', '''Templates''', and '''Layers'''. '''Templates''' and '''Layers''' can have folders, which are handled as types with their own DOM adapters. Circuit Editor also provides a Mastering facility for reusable items. Some of these facilities also need their own contexts and command clients.
 
-
-
 == Graphs and Circuits ==
 
 A circuit is a graph, and so this sample uses the graphical classes in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace. These classes include ones specifically tailored to circuit graphs, and these classes do most of the work of the sample application. In fact, about half the classes in Circuit Editor are derived from classes of the same name in <code>Sce.Atf.Controls.Adaptable.Graphs</code>, such as <code>Circuit</code>, <code>CircuitEditingContext</code>, and <code>Pin</code>. In this discussion, the class in Circuit Editor is referred to by its name, such as <code>Circuit</code>; the class it derives from in <code>Sce.Atf.Controls.Adaptable.Graphs</code> is referred to as the base class, to avoid having to specify the namespace each time.
@@ -70,8 +68,6 @@ The parameters in the <code>IGraph<Module, Connection, ICircuitPin></code> inter
 
 For more information about <code>IGraph</code> and other graph interfaces, see [[ATF Graph Interfaces]].
 
-
-
 == Circuit Editor Data Model ==
 
 Circuit Editor defines its data model with an XML Schema in the <code>Circuit.xsd</code> type definition file. The DomGen tool is used to generate a <code>Schema</code> class containing metadata classes for the types, as in many of the samples, like [[ATF Simple DOM Editor Sample]]. Circuit Editor also defines a ?<code>SchemaLoader</code> class that uses these metadata classes in a variety of ways, to define DOM adapters, for instance. For general information about data modeling in graphs, see [[Graph Data Model]].
@@ -111,6 +107,7 @@ In this list, the second level entries are listed under the type they extend:
 * moduleType: module with name, label, and position, and can be referenced by connections.
 ** groupTemplateRefType: reference instance to a group.
 ** groupType: collection of modules,  internal connections between them, input and output pins (group pins), and annotations.
+** missingModuleType: module for external template that is missing.
 ** moduleTemplateRefType: reference instance to a module.
 ** subCircuitInstanceType: module whose type is defined by a subcircuit (master).
 * pinType: pin with name and type that determines connection type.
@@ -119,6 +116,7 @@ In this list, the second level entries are listed under the type they extend:
 * prototypeType: set of modules and connections among them that can be copied and pasted into a circuit.
 * templateFolderType: hierarchy containing templates.
 * templateType: module that can be referenced in a circuit.
+** missingTemplateType: module for external template that is missing.
 
 === Circuit XML Data ===
 
@@ -210,7 +208,6 @@ The main container is the "circuitDocument" type. Its name is "circuit" and it c
 * subCircuit
 * prototypeFolder
 * templateFolder
-
 
 == DOM Adapters ==
 
@@ -809,11 +806,9 @@ DOM adapters, such as <code>Prototype</code>, are discussed in [[Circuit Editor 
 
 The <code>PrototypeLister</code> component completes the prototype implementation, providing a tree control in which to list prototypes. Circuit Editor simply includes <code>PrototypeLister</code> in its MEF <code>TypeCatalog</code>.
 
-
-
 === Template Handling ===
 
-Templates are similar to prototypes in that both allow saving parts of a circuit and organizing these items in a window with a tree control, from which the item can be dragged back onto the circuit canvas. The two differ in what can be copied and how it is copied: a template can be made only from module or group using a menu item. Note that promoting a module or group to a template changes the selected item into a template. In addition, changing one instance of a template changes them all.
+Templates are similar to prototypes in that both allow saving parts of a circuit and organizing these items in a window with a tree control, from which the item can be dragged back onto the circuit canvas. The two differ in what can be copied and how it is copied: a template can be made only from module or group using a menu item. A template may also reference a module or group in an external file. (Provision is made for these files being missing.) Note that promoting a module or group to a template changes the selected item into a template. In addition, changing one instance of a template changes them all.
 
 Like prototypes, most of the template classes derive from classes by the same name in another namespace: <code>Sce.Atf.Dom</code> in this case. These classes are all DOM adapters.
 
@@ -883,9 +878,10 @@ so the <code>ProxyGroup</code> is constructed using the underlying <code>Group</
 
 ==== TemplatingCommands Component ====
 
-<code>TemplatingCommands</code> is a command client that provides three commands:
+<code>TemplatingCommands</code> is a command client that provides these commands:
 
 * Add Template Folder: Add a template folder to the '''Templates''' window.
+* Import Templates from Document...: Import templates from an external <code>.circuit</code> document.
 * Promote To Template Library: Make the selected module a template, copying it to the '''Templates''' window. The selected item is copied and through the <code>TemplatingContext</code>'s <code>Insert()</code> method, added to the list of templates. The original item is replaced by a template instance.
 * Demote To Copy Instance: Make the selected template instance a module that is no longer a template.
 
