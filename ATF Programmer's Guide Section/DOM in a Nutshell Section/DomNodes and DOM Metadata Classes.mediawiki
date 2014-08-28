@@ -37,6 +37,7 @@ Because <code>DomNode</code>s are tree nodes, the <code>DomNode</code> class has
 * <code>DomNode GetChild(ChildInfo childInfo)</code>: Get the child corresponding to the given child metadata <code>ChildInfo</code> when the child is not in a list.
 * <code>RemoveFromParent()</code>: Remove the <code>DomNode</code> from its parent. The <code>DomNode</code> as a child of its parent can be in a list or not.
 * <code>DomNode GetLowestCommonAncestor(DomNode node1, DomNode node2)</code>: Get the lowest common ancestor (LCA) of a pair of DOM nodes. The LCA is the common ancestor of the two nodes that is furthest from the root node.
+*  <code>Copy()</code>: Several methods with different parameters to make deep copies of <code>DomNode</code> trees.
 
 As application data changes, you can modify <code>DomNode</code>s to keep in sync with the changes. For example, if new data is added, you can add <code>DomNode</code>s at appropriate places in the tree.
 
