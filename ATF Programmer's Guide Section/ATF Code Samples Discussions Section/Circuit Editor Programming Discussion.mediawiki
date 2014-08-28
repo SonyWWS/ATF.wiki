@@ -221,6 +221,8 @@ Some adapters are defined in <code>SchemaLoader.OnSchemaSetLoaded()</code>. Thes
 * Base class the adapter derives from in <code>Sce.Atf.Controls.Adaptable.Graphs</code> (unless indicated otherwise).
 * Class this base derives from (not shown if it's <code>DomNodeAdapter</code>), plus any interfaces this class implements.
 
+These DOM adapters perform a variety of functions. For instance, <code>CategoryUniqueIdValidator</code> ensures locally unique IDs, which is necessary because the template tree has mixed internal and external (imported from other document) nodes, where the node IDs in external documents may collide with the IDs of internal nodes.
+
 {|
 ! style="text-align:left;"| Type
 ! DOM Adapter
