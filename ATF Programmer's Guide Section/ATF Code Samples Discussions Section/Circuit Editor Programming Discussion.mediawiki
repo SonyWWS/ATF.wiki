@@ -350,11 +350,11 @@ Some adapters are defined in <code>SchemaLoader.OnSchemaSetLoaded()</code>. Thes
 Other adapters are defined in <code>SchemaLoader.RegisterCircuitExtensions()</code>, which adapts the default implementation of circuit types for most of the types. These adapters are illustrated in the following table, which has the same format as the preceding table.
 
 {|
-! style="text-align:left;"| Type 
+! style="text-align:left;"| Type
 ! DOM Adapter
-! Implements 
-! Derives from 
-! Base class derives from,<br/>implements 
+! Adapter implements 
+! Adapter derives from<br/>(its base)
+! Base derives from,<br/>implements
 |-
 | annotationType 
 | <code>Annotation</code> 
