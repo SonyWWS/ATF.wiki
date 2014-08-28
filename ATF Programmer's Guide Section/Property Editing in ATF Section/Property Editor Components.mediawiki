@@ -37,6 +37,8 @@ The <code>PropertyEditor</code> component displays items with properties in a tw
 
 [[/images/PropertyEditor2.jpg]]
 
+This editor has a button ([[/images/DefaultButtonIcon.jpg]]) that resets all properties to their default values, if the property has one. Selecting an individual property also displays this button for many of the value editors, allowing you to reset this individual property to its default.
+
 Like <code>ListViewEditor</code> and <code>GridPropertyEditor</code>, <code>PropertyEditor</code> provides a <code>Configure()</code> method to set up the component and can be overridden to configure the control differently, such as with a different kind of property grid control:
 
 ```cs
