@@ -216,7 +216,11 @@ This version of <code>AttributePropertyDescriptor</code> uses a value converter 
 
 [[/images/DomPropertyEditorCharacterAttributes.jpg]]
 
-These attributes are in the "Character attributes" category. Both the values "Eat" and "Sleep" are used for "Goals". The "orcType" attribute "emotion" uses a <code>LongEnumEditor</code> value editor, which only shows one value at a time. The values of both these attributes can be changed by clicking the [[/images/DomPropertyEditorValueEditorButton.jpg]] button to display an editor. The attributes "skill" and "weight" are displayed in the <code>BoundedIntEditor</code> value editor, which uses a slider to change the value.
+These attributes are in the "Character attributes" category. Both the values "Eat" and "Sleep" are used for "Goals". The values of this attribute can be changed by selecting the attribute and then clicking the now visible [[/images/DomPropertyEditorValueEditorButton.jpg]] button to display the editor.
+
+The "orcType" attributes "level" and "emotion" both use a <code>LongEnumEditor</code> value editor, which only shows one value at a time. The value editor for each of these attributes is displaying both an image and a name for the current value. The value of an attribute can be changed by clicking the [[/images/DomPropertyEditorValueEditorButton2.jpg]] button on the right to display the list and then selecting an item.
+
+The attributes "skill" and "weight" are displayed in the <code>BoundedIntEditor</code> value editor, which uses a slider to change the value.
 
 === EmbeddedCollectionEditor Class ===
 
