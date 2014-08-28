@@ -42,7 +42,14 @@ For details on working with contexts, see [[ATF Contexts]].
 
 * <code>PropertyEditor</code>: edit object values and attributes using the ATF <code>PropertyGrid</code>, which is a two-column editing control. For more information, see [[Property Editor Components#wiki-PropertyEditor_Component|PropertyEditor Component]].
 * <code>GridPropertyEditor</code>: edit object values and attributes using the ATF <code>GridControl</code>, an ATF spreadsheet-style editing control. For more information, see [[Property Editor Components#wiki-GridPropertyEditor_Component|GridPropertyEditor Component]].
-* <code>PropertyEditingCommands</code>: provide the property editing commands '''Reset All''' and '''Reset Current''' in a context menu that can be used inside property editor controls like <code>PropertyGrid</code>. <code>PropertyEditingCommands</code> can be used with ATF property editors or with custom property editors.
+* <code>PropertyEditingCommands</code>: provide property editing commands in a context menu that can be used inside property editor controls like <code>PropertyGrid</code>. <code>PropertyEditingCommands</code> can be used with ATF property editors or with custom property editors. It provides:
+** Copy Property: Copy this property's value to the local clipboard.
+** Paste Property: Paste the local clipboard into this property's value.
+** Reset Property: Reset the current property to its default value.
+** Copy All: Copy all properties to the local clipboard.
+** Paste All: Paste the local clipboard into all properties.
+** Reset All: Reset all properties to their default values.
+** View In Text Editor: Open the file in the associated text editor.
 
 For more information about property editing in general, see [[Property Editing in ATF]]. Several samples, such as [[ATF DOM Property Editor Sample]] and [[ATF Simple DOM Editor Sample]] show using property editors. For details on these samples, see [[DOM Property Editor Programming Discussion]] and [[Simple DOM Editor Programming Discussion]].
 
