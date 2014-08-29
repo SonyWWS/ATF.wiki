@@ -1,4 +1,4 @@
-[日本語訳](#japanese)は、英語に続く後半をご覧ください。
+[[Authoring-Tools-Framework-3.8-RELEASED#japanese|日本語訳]]は、英語に続く後半をご覧ください。
 
 The Authoring Tools Framework (ATF) 3.8 Release has many improvements and bug fixes, reflecting six months of work and client contributions. There are several major feature additions and some breaking changes. Please see below for details.
 
@@ -519,12 +519,12 @@ Updated WinGui samples:
 
 <a name="japanese">
 
-## Authoring Tools Framework 3.8 をリリース
+== Authoring Tools Framework 3.8 をリリース ==
 
 Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業とクライアントからの協力により、多くの改良およびバグ修正が含まれています。 数件の主要な機能追加および互換性に影響のある変更点が含まれます。 詳細は、以下を参照してください。
 
 === 主要な新機能 ===
-* 2014 年 3 月 10 日に、[https://github.com/SonyWWS/ATF GitHub] でオープンソースとしてリリース。Apache 2.0 ライセンスに準拠します。
+* 2014 年 3 月 10 日に、[https://github.com/SonyWWS/ATF](GitHub)でオープンソースとしてリリース。Apache 2.0 ライセンスに準拠します。
 * Windows Presentation Foundation (WPF) の対応をクライアントから大幅に統合。
 * Skin Editor を追加。これにより現在のスキンを編集し、新規のスキンファイルを作成できます。 Timeline Editor サンプルアプリケーションを使い、[表示] > [Edit&nbsp;Skin] コマンドからお試しください。
 * History Lister 機能を追加。元に戻す/やり直しのスタックの、視覚的な表示と操作が可能になりました。 Circuit Editor のサンプルアプリケーションを使い、[ウィンドウ] -> [History] コマンドからお試しください。 
