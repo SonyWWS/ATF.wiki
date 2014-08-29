@@ -564,7 +564,7 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 ** Sce.Atf.Controls.Timelines.Direct2D.D2dTimelineControl &ndash; events パラメーターを持つ GetBoundingRect() を削除。 このパラメーターは常に無視されていました。パラメーターのない GetBoundingRect() を使用してください。
 ** Sce.Atf.Perforce.PerforceService &ndash; ShowErrors プロパティを削除。 このプロパティは無効でした。 エラーや警告の表示は、Sce.Atf.Outputs、OutputService および ErrorDialogService をご覧ください。
  
-Vex3F などのほとんどの math クラスにおいて ToString() メソッドが改善され、ヨーロッパ言語での使用が可能になり、振る舞いの一貫性が高まりました。小数点としてコンマ (,) を使用する言語では、リストの数字はセミコロン (;) で区切らなければならないところを、以前のバージョンでは、現在の文化圏の設定に関わらず、数字の区切りにコンマ (,) がハードコードされているという問題がありました。詳細は、[https://github.com/SonyWWS/ATF/issues/5] を参照してください。
+* Vex3F などのほとんどの math クラスにおいて ToString() メソッドが改善され、ヨーロッパ言語での使用が可能になり、振る舞いの一貫性が高まりました。小数点としてコンマ (,) を使用する言語では、リストの数字はセミコロン (;) で区切らなければならないところを、以前のバージョンでは、現在の文化圏の設定に関わらず、数字の区切りにコンマ (,) がハードコードされているという問題がありました。詳細は、[https://github.com/SonyWWS/ATF/issues/5] を参照してください。
 ** StringUtil.GetNumberListSeparator(IFormatProvider) を追加。
 ** FloatArrayConverter: 現在の文化圏の設定に基づいて、コンマ (,) もしくはセミコロン (;) の適切な数字の区切り文字を使用するように変更。
 *** 以前の振る舞い: ToString() はヨーロッパ文化圏での永続化や GUI には無効でした。 英語圏では永続化や GUI で有効です。 ToString(null, null) は ToString() と同じです。 ToString(“G”, englishCulture) は英語の GUI で有効です。 かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 ToString(“G”, euroCulture) はどの文化圏の GUI でも無効です。  かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 ToString(“R”, CultureInfo.InvariantCulture) はどの文化圏の永続化でも有効です。  かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 
