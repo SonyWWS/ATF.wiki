@@ -564,21 +564,21 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 ** Sce.Atf.Controls.Timelines.Direct2D.D2dTimelineControl &ndash; events パラメーターを持つ GetBoundingRect() を削除。 このパラメーターは常に無視されていました。パラメーターのない GetBoundingRect() を使用してください。
 ** Sce.Atf.Perforce.PerforceService &ndash; ShowErrors プロパティを削除。 このプロパティは無効でした。 エラーや警告の表示は、Sce.Atf.Outputs、OutputService および ErrorDialogService をご覧ください。
  
-* Vex3F などのほとんどの math クラスにおいて ToString() メソッドが改善され、ヨーロッパ言語での使用が可能になり、振る舞いの一貫性が高まりました。小数点としてコンマ (,) を使用する言語では、リストの数字はセミコロン (;) で区切らなければならないところを、以前のバージョンでは、現在の文化圏の設定に関わらず、数字の区切りにコンマ (,) がハードコードされているという問題がありました。詳細は、[https://github.com/SonyWWS/ATF/issues/5] を参照してください。
+* Vec3F などのほとんどの math クラスにおいて ToString() メソッドが改善され、ヨーロッパ言語での使用が可能になり、振る舞いの一貫性が高まりました。小数点としてコンマ (,) を使用する言語では、リストの数字はセミコロン (;) で区切らなければならないところを、以前のバージョンでは、現在の文化圏の設定に関わらず、数字の区切りにコンマ (,) がハードコードされているという問題がありました。詳細は、[https://github.com/SonyWWS/ATF/issues/5] を参照してください。
 ** StringUtil.GetNumberListSeparator(IFormatProvider) を追加。
-** FloatArrayConverter: 現在の文化圏の設定に基づいて、コンマ (,) もしくはセミコロン (;) の適切な数字の区切り文字を使用するように変更。
+** FloatArrayConverter: 現在の文化圏の設定に基づいて、数字の区切り文字として、コンマ (,) もしくはセミコロン (;) の適切な方を使用するように変更。
 *** 以前の振る舞い: ToString() はヨーロッパ文化圏での永続化や GUI には無効でした。 英語圏では永続化や GUI で有効です。 ToString(null, null) は ToString() と同じです。 ToString(“G”, englishCulture) は英語の GUI で有効です。 かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 ToString(“G”, euroCulture) はどの文化圏の GUI でも無効です。  かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 ToString(“R”, CultureInfo.InvariantCulture) はどの文化圏の永続化でも有効です。  かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 
 *** 現在の振る舞い: ToString() はすべての文化圏の GUI で有効です。 英語圏では永続化や GUI で有効です。  ToString(null, null) は ToString() と同じです。 ToString(“G”, englishCulture) は英語の GUI で有効です。 ToString(“G”, euroCulture) はヨーロッパ言語の GUI で有効です。 ToString(“R”, CultureInfo.InvariantCulture) はどの文化圏の永続化でも有効です。
  
 * Sce.Atf.Controls.Adaptable.Graphs.D2dGraphRenderer のプロパティにスペルミスがありました。 MaxiumEdgeThickness というプロパティ名を MaximumEdgeThickness に変更しました。
 * Sce.Atf.Dom.Template の 抽象 Model プロパティを削除し、Target プロパティを抽象プロパティに変更。 派生クラスを使用するクライアントは、Model プロパティを Target プロパティに変更することにより、コンパイルエラーが解消します。 Target プロパティと Model プロパティは同じものであり、クラスが不必要に複雑になったため、この互換性に影響のある変更を行いました。
-* PerforceService.RequestProcessed に誤って含まれていたセッターを削除。 呼び出し元から Perforce リクエストがすべて処理されたかどうかは、PerforceService 内部の情報であるため、確認が不可能でした。 
-* Sce.Atf.Controls.PropertyEditing.LongEnumEditor に以下の互換性に影響のある変更が追加されました: 
+* PerforceService.RequestProcessed に誤って含まれていたセッターを削除。 Perforce リクエストがすべて処理されたかどうかは、PerforceService 内部の情報であるため、呼び出し元からの確認が不可能でした。 
+* Sce.Atf.Controls.PropertyEditing.LongEnumEditor に以下の互換性に影響のある変更が追加されました。
 ** デフォルトでは、ユーザーによるコンボボックスへの任意のテキスト入力が不可能になりました。 これは最も期待されていた振る舞いです。 任意のユーザー入力を許可するには、TextEditEnabled を true に設定します。 
 ** Initialize(string[]) が明示的なインターフェイスの実装になりました。 代わりに DefineEnum(string[]) を使用してください。 
 ** DropDownHeight を削除。 ドロップダウンアイテムのリストの高さの最大値を指定するには、代わりに MaxDropDownItems を使用してください。 
 ** DefineEnum(string[] names, int[] values) を削除。values パラメーターが常に無視されていたためです。 
-** パブリック静的イベント EnumSelectionChanging を削除。リスナーは編集中の LongEnumEditor オブジェクトではなく、選択したアイテムしか知ることができないため、リクエストしたクライアントはこのイベントを使用しませんでした。そのため、このイベントは一般的に有用ではないと判断しました。 
+** ** パブリック静的イベント EnumSelectionChanging を削除。リクエストしたクライアントがこのイベントを使用しないこと、および。リスナーからは選択されたアイテムしかわからず、編集中の LongEnumEditor オブジェクトは知ることができないためです。このような理由から、このイベントは一般的に有用ではないと判断しました。 
 * IFileDialogService 呼び出しが System.Windows.Forms.DialogResult ではなく Sce.Atf.Applications.FileDialogResult を返すように変更。WinForms への依存性を解消します。
 
  
