@@ -1,4 +1,4 @@
-［日本語］(#japanese) 訳は、英語に続く後半をご覧ください。
+[日本語訳](japanese)は、英語に続く後半をご覧ください。
 
 The Authoring Tools Framework (ATF) 3.8 Release has many improvements and bug fixes, reflecting six months of work and client contributions. There are several major feature additions and some breaking changes. Please see below for details.
 
@@ -517,8 +517,9 @@ Updated WinGui samples:
 * Improved separation of WinForms from WPF. 
 * Enhanced WpfApp to use some of the new WPF functionality. Added some sample data and a viewing pane that tracks the active document’s current selection.
 
-## <a name="japanese"> 日本語
-# Authoring Tools Framework 3.8 をリリース
+<a href="japanese">
+
+= Authoring Tools Framework 3.8 をリリース =
 
 Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業とクライアントからの協力により、多くの改良およびバグ修正が含まれています。 数件の主要な機能追加および互換性に影響のある変更点が含まれます。 詳細は、以下を参照してください。
 
