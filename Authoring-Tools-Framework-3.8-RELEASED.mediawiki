@@ -535,7 +535,7 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 サンプルアプリケーションはすべて、Windows 8 および Windows 8.1 上で正常に動作します。唯一、Direct2D のパフォーマンスが Windows 7 上に比べて大抵の場合遅く、ばらつきがあるという問題点があります。Windows 8 に比べると Windows 8.1 上の方が、全体的によいパフォーマンスが出ています。これは、新しいドライバーのリリースを重ねるにしたがい、改善して行くことが期待されます。また ATF 3.8 では、自動化された機能テストに断続的なエラーが起きるようになりました。自動化サービスの例外が発生し、テストの実行がハングします。 この問題は Windows 8 および 8.1 でのみ発生します。サンプルアプリケーションはすべて、手動で問題なく実行できます。
 
 === 互換性に影響する変更点 ===
-* 以下のメソッド、プロパティおよび型は、以前の ATF リリースで既に廃止され、ソニー・コンピュータエンタテインメント社内向けにリリースされた ATF 3.7 以降では、GitHub でのリリース以前に削除されています。 以下に示す削除済みの廃止項目は、GitHub 上のユーザーには影響はありません。 なお、この一覧には、内部 Legacy ディレクトリの項目は含みません。
+* 以下のメソッド、プロパティ、および型は、以前の ATF リリースで既に廃止されており、ソニー・コンピュータエンタテインメント社内向けにリリースされた ATF 3.7 以降、および GitHub でのリリース以前に削除されています。GitHub のユーザーには、以下に示す削除済みの廃止項目の影響はありません。なお、この一覧には、内部 Legacy ディレクトリの項目は含みません。
 ** Sce.Atf.Selection &ndash; Toggle(IEnumerable<T> の項目) を削除。 代わりに ToggleRange を使用してください。
 ** Sce.Atf.VectorMath.Matrix3F &ndash; 用途がなく現在のオブジェクト「this」を返すのみだったプロパティ M を削除。
 ** Sce.Atf.VectorMath.Matrix4F
@@ -564,7 +564,7 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 ** Sce.Atf.Controls.Timelines.Direct2D.D2dTimelineControl &ndash; events パラメーターを持つ GetBoundingRect() を削除。 このパラメーターは常に無視されていました。パラメーターのない GetBoundingRect() を使用してください。
 ** Sce.Atf.Perforce.PerforceService &ndash; ShowErrors プロパティを削除。 このプロパティは無効でした。 エラーや警告の表示は、Sce.Atf.Outputs、OutputService および ErrorDialogService をご覧ください。
  
-Vex3F などのほとんどの math クラスにおいて、ヨーロッパ言語の使用を可能にし、振る舞いの一貫性を高めるために ToString() メソッドが改善されています。 小数点としてコンマ (,) を使用する言語では、リストの数字はセミコロン (;) で区切らなければならないところを、以前のバージョンでは、現在の文化圏の設定に関わらず、数字の区切りにコンマ (,) がハードコードされているという問題がありました。 解決された問題の詳細: https://github.com/SonyWWS/ATF/issues/5
+Vex3F などのほとんどの math クラスにおいて ToString() メソッドが改善され、ヨーロッパ言語での使用が可能になり、振る舞いの一貫性が高まりました。小数点としてコンマ (,) を使用する言語では、リストの数字はセミコロン (;) で区切らなければならないところを、以前のバージョンでは、現在の文化圏の設定に関わらず、数字の区切りにコンマ (,) がハードコードされているという問題がありました。詳細は、[https://github.com/SonyWWS/ATF/issues/5] を参照してください。
 ** StringUtil.GetNumberListSeparator(IFormatProvider) を追加。
 ** FloatArrayConverter: 現在の文化圏の設定に基づいて、コンマ (,) もしくはセミコロン (;) の適切な数字の区切り文字を使用するように変更。
 *** 以前の振る舞い: ToString() はヨーロッパ文化圏での永続化や GUI には無効でした。 英語圏では永続化や GUI で有効です。 ToString(null, null) は ToString() と同じです。 ToString(“G”, englishCulture) は英語の GUI で有効です。 かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 ToString(“G”, euroCulture) はどの文化圏の GUI でも無効です。  かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 ToString(“R”, CultureInfo.InvariantCulture) はどの文化圏の永続化でも有効です。  かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 
