@@ -869,7 +869,7 @@ void IControlHostClient.Activate(Control control)
 }
 ```
 
-<code>Close()</code> performs a similar operation to <code>Activate()</code>, but with the aim of closing things out. It uses the <code>IDocumentService</code>, provided by the <code>StandardFileCommands</code> component in this sample, to close the document. If it succeeds, it then removes the context associated with the document from the <code>ContextRegistry</code>.
+<code>Close()</code> performs a similar operation to <code>Activate()</code>, but with the aim of closing things out. It uses the <code>IDocumentService</code> in the variable <code>m_documentService</code>, provided by the <code>StandardFileCommands</code> component in this sample, to close the document. If it succeeds, it then removes the context associated with the document from the <code>ContextRegistry</code>.
 
 ```cs
 bool IControlHostClient.Close(Control control)
@@ -897,9 +897,9 @@ Document data is held in a tree of <code>DomNode</code>s. The editor components 
 
 === EventListEditor Component ===
 
-<code>EventListEditor</code> edits the event sequence document in a <code>ListView</code> on a tab. Several documents can be opened at a time, one to each tab in the central window. An <code>EventSequenceContext</code> owns the <code>ListView</code> for each document.
+<code>EventListEditor</code> edits the event sequence document in a <code>ListView</code> on a tab. Several documents can be opened at a time, one to each tab in the central window. There is an <code>EventSequenceContext</code> for each document, and it owns the document's <code>ListView</code>.
 
-The constructor sets up event handling for context changes, that is, tracking which <code>ListView</code> is active:
+The <code>EventListEditor</code> constructor sets up event handling for context changes, that is, tracking which <code>ListView</code> is active:
 
 ```cs
 m_contextRegistry.ActiveContextChanged += new EventHandler(contextRegistry_ActiveContextChanged);
@@ -963,7 +963,7 @@ private void listView_DragDrop(object sender, DragEventArgs e)
 }
 ```
 
-This method can treat the current <code>EventSequenceContext</code> as an <code>IInstancingContext</code>, because <code>EventSequenceContext</code> implements <code>IInstancingContext</code>. It uses this <code>IInstancingContext</code> to check if the drag and drop editing operation can occur, that is, can the type represented by the dragged icon be inserted into the <code>ListView</code>? If so, it uses a <code>ITransactionContext</code> to perform the insertion, so that it can be undone if desired. Note that both the <code>CanInsert()</code> and <code>Insert()</code> methods are invoked on the <code>IInstancingContext</code>. The methods actually invoked are in the <code>IInstancingContext</code> implementation of <code>EventSequenceContext</code>, discussed in [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]]. Also note that the <code>ITransactionContext</code> can be used here, because one of the classes <code>EventSequenceContext</code> derives from implements <code>ITransactionContext</code>, as mentioned in [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]],
+This method can treat the current <code>EventSequenceContext</code> as an <code>IInstancingContext</code>, because <code>EventSequenceContext</code> implements <code>IInstancingContext</code>. It uses this <code>IInstancingContext</code> to check if the drag and drop editing operation can occur, that is, can the type represented by the dragged icon be inserted into the <code>ListView</code>? If so, it uses a <code>ITransactionContext</code> to perform the insertion, so that it can be undone if desired. Note that both the <code>CanInsert()</code> and <code>Insert()</code> methods are invoked on the <code>IInstancingContext</code>. The methods actually invoked are in the <code>IInstancingContext</code> implementation of <code>EventSequenceContext</code>, discussed in [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]]. Also note that the <code>ITransactionContext</code> can be used here, because one of the classes <code>EventSequenceContext</code> derives from implements <code>ITransactionContext</code>, as mentioned in [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]].
 
 The mouse up event is handled by <code>listView_MouseUp</code> and checks for a right-button click to determine whether to display a context menu:
 
@@ -1065,7 +1065,7 @@ Schema.eventType.Type.Define(new ExtensionInfo<Event>());
 Schema.eventType.Type.Define(new ExtensionInfo<EventContext>());
 ```
 
-Both these adaptations are used in this method. The method gets the last selected event item in the current <code>EventSequenceContext</code>'s <code>ListView</code> as an <code>Event</code> in this line:
+Both these adaptations are used in the <code>UpdateEvent()</code> method. This method gets the last selected event item in the current <code>EventSequenceContext</code>'s <code>ListView</code> as an <code>Event</code> in this line:
 
 ```cs
 nextEvent = m_eventSequenceContext.Selection.GetLastSelected<Event>();
