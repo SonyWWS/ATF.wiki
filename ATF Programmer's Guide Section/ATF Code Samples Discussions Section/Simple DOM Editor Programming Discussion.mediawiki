@@ -799,6 +799,7 @@ The <code>document</code> is saved in the context's <code>ListView</code> for fu
 ```cs
 context.ListView.Tag = document;
 ```
+
 <code>ListView</code> is a property of <code>EventSequenceContext</code> that gets the <code>ListView</code> control associated with the context.
 
 Finally, the <code>ListView</code> control is registered with the <code>ControlHostService</code> component.
