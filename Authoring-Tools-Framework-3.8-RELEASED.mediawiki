@@ -578,7 +578,7 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 ** Initialize(string[]) が明示的なインターフェイスの実装になりました。 代わりに DefineEnum(string[]) を使用してください。 
 ** DropDownHeight を削除。 ドロップダウンアイテムのリストの高さの最大値を指定するには、代わりに MaxDropDownItems を使用してください。 
 ** DefineEnum(string[] names, int[] values) を削除。values パラメーターが常に無視されていたためです。 
-** ** パブリック静的イベント EnumSelectionChanging を削除。リクエストしたクライアントがこのイベントを使用しないこと、および。リスナーからは選択されたアイテムしかわからず、編集中の LongEnumEditor オブジェクトは知ることができないためです。このような理由から、このイベントは一般的に有用ではないと判断しました。 
+** パブリック静的イベント EnumSelectionChanging を削除。リクエストしたクライアントがこのイベントを使用しないこと、および。リスナーからは選択されたアイテムしかわからず、編集中の LongEnumEditor オブジェクトは知ることができないためです。このような理由から、このイベントは一般的に有用ではないと判断しました。 
 * IFileDialogService 呼び出しが System.Windows.Forms.DialogResult ではなく Sce.Atf.Applications.FileDialogResult を返すように変更。WinForms への依存性を解消します。
 
  
@@ -663,32 +663,32 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 '''プロパティ編集'''
 * 新規のカスタムボタン OverlayButton を追加。
 * PropertyGridView が現在選択中のプロパティのリセットボタンを表示。
-* PropertyGrid に [Reset all properties] ボタンを追加。
-* PropertyEditingCommands をリファクタリングし、より多くの機能を追加。 次のコンテキストメニューを追加しました:
+* PropertyGrid に [すべてのプロパティをリセット] ボタンを追加。
+* PropertyEditingCommands をリファクタリングし、より多くの機能を追加。 次のコンテキストメニューを追加しました。
 ** プロパティ値をコピー
 ** プロパティを貼り付け
 ** プロパティをリセット
 ** すべてをコピー
-** すべてを貼り付け
+** すべてに貼り付け
 ** すべてのプロパティをリセット
 ** テキストエディターに表示
 * PropertyGridView で描画が 1 ピクセルずれるエラーを修正。
 * PropertyEditingControl の OnPaint メソッドおよび OnBackColorChanged メソッドを削除。
 * PropertyEditingControl: クライアントから報告された再現できない問題を修正。カスタムエディターを表示するためにプロパティのドロップダウンボタンを 2 度クリックすると、2 度目にはエディターが表示されない問題がありました。 この修正は、既に false である m_dropDownForm.Visible を false に設定するものであり、安全です。
 * PropertyGridView が矢印やタブキーを処理できるようになりました。
-* Enter キーを押すと、以下の UITypeEditor で次の入力ボックスにフォーカスが移動するようになりました:
+* Enter キーを押すと、以下の UITypeEditor で次の入力ボックスにフォーカスが移動するようになりました。
 ** NumericTupleEditor
 ** NumericMatrixEditor
 ** ArrayEditor
 * EmbeddedCollectionEditor: 
 ** 同じトランザクション内でアイテムが追加された後に削除された場合、この 2 つのイベントがお互いを取り消さないバグを修正。
-** ユーザーによる「＋」もしくは「-」ボタンの押下に反応して、ObservableContext が ItemInserted もしくは ItemRemoved を発生させなかった場合、以前はアイテムの挿入や削除が不可能でしたが、今リリースからはアイテムの一覧が常に更新されるようになりました。
-* LongEnumEditor: 全面的な書き直し。 画像が表示できるようになりました。 リセットボタンでプロパティの元の値を復元します。 * 以下の互換性に影響のある変更が追加されました:
+** ユーザーによる「＋」もしくは「-」ボタンの押下に反応して、ObservableContext が ItemInserted もしくは ItemRemoved を発生させなかった場合、以前はアイテムの挿入や削除が不可能でしたが、今リリースからはアイテムの一覧が常にアップデートされるようになりました。
+* LongEnumEditor: 全面的な書き直し。 画像が表示できるようになりました。 リセットボタンでプロパティの元の値を復元します。以下の互換性に影響のある変更が追加されました。
 ** デフォルトでは、ユーザーによるコンボボックスへの任意のテキスト入力が不可能になりました。 これは最も期待されていた振る舞いです。 任意のユーザー入力を許可するには、TextEditEnabled を true に設定します。
 ** Initialize(string[]) が明示的なインターフェイスの実装になりました。 代わりに DefineEnum(string[]) を使用してください。
 ** DropDownHeight を削除。 ドロップダウンアイテムのリストの高さの最大値を指定するには、代わりに MaxDropDownItems を使用してください。
 ** オーバーロードの public void DefineEnum(string[] names, int[] values) を削除。values パラメーターが常に無視されていたためです。
-** パブリック静的イベント EnumSelectionChanging を削除。リスナーは編集中の LongEnumEditor オブジェクトではなく、選択したアイテムしか知ることができないため、リクエストしたクライアントはこのイベントを使用しませんでした。そのため、このイベントは一般的に有用ではないと判断しました。
+** パブリック静的イベント EnumSelectionChanging を削除。リクエストしたクライアントはこのイベントを使用しないこと、リスナーは選択したアイテムしか知ることができず、編集中の LongEnumEditor オブジェクトは分からないためです。そのため、このイベントは一般的に有用ではないと判断しました。
 * NumericTextBox: マウスクリックで、プロパティエディターの入力ボックスの内容を選択します。
 * DomPropertyEditor サンプル: 新しい Level プロパティを Orc に追加し、enum 値の整数もしくは文字列としての表示を実行します。
  
