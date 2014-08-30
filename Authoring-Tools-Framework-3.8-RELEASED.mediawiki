@@ -710,13 +710,13 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
  
 '''ソース管理'''
 * PerforceService.GetInfo() - p4 コマンドの fstat が失敗し、エラーメッセージが提供されない場合には、エラーメッセージの出力を試みないように変更。
-* Perforce の .NET ライブラリを更新してハートブリードのバグに対処。http://www.perforce.com/blog/140422/heartbleed-vulnerability-update-patched-perforce-clients-now-available
-* PerforceService: マルチスレッドアクセスの問題に対処し、大幅なクリーンアップをしました。 詳細: 
-** ConnectionManager: P4API.NET オブジェクトは一度に 1 つしかアクセスできないため、ガードを追加。
-** FileInfo: コードにかなりのオーバーヘッドが加わるため、PerforceRequestQueue クラスを必要とする登録リクエストの方式を廃止。 この機能の利点は、ファイルに対して保留中の Perforce サーバーリクエストがある場合は常に、未知の状態を返すことでした。 代わりに最後の既知の状態を使用してください。
+* Perforce の .NET ライブラリをアップデートしてハートブリードのバグに対処。 http://www.perforce.com/blog/140422/heartbleed-vulnerability-update-patched-perforce-clients-now-available を参照してください。
+* PerforceService: マルチスレッドアクセスの問題に対処し、大幅なクリーンアップをしました。具体的には次のとおりです。 
+** ConnectionManager: P4API.NET オブジェクトは一度に 1 スレッドしかアクセスできないため、ガードを追加。
+** FileInfo: PerforceRequestQueue クラスを必要とし、コードにかなりのオーバーヘッドを加える登録リクエストの方式を廃止。この機能の利点は、ファイルに対して保留中の Perforce サーバーリクエストがある場合は常に、「状態不明」を返すことでした。このような場合は、代わりに最後の既知の状態を使用してください。
 ** PerforceRequest: この内部クラスで使われていないプロパティを削除。
-** PerforceRequestQueue: この内部クラスを完全に削除。 必要な機能が追加されなかったことが理由です。
-** バックグラウンドスレッドの書き直し。2 秒のポーリング方式ではなく、イベントをトリガーする方式を使用するようになりました。 ロジックが簡潔になり、UI の応答性やパフォーマンスの改善が見込まれます。
+** PerforceRequestQueue: この内部クラスを完全に削除。必要な機能が追加されなかったことが理由です。
+** バックグラウンドスレッドの書き直し。2 秒のポーリング方式ではなく、イベントをトリガーする方式を使用するようになりました。ロジックが簡潔になり、UI の応答性やパフォーマンスの改善が見込まれます。
 ** GUI スレッドとワーカースレッドの両方からアクセスされる、共有オブジェクトにロックを追加。
 ** ワーカースレッドに複数の Perforce リクエストが保留中の場合、それらのリクエストは 1 つにまとめられ、Perforce サーバーに対してすべての関連ファイルを一度にクエリします。 以前のバージョンでは、保留中のリクエストがそれぞれ Perforce サーバーに別のクエリを行っていました。 数百もしくは数千個のファイルに対するステータスのクエリが、大幅に効率的になります。
 * PerforceService ConnectionManager が例外を ValidateConnection() で処理するようになりました。
