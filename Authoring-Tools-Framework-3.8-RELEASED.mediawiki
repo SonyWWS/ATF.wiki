@@ -647,7 +647,7 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 * D2dGeometry Bounds プロパティの追加。
 * D2dTextLayout および D2dTextFormat のメモリリークを修正。
 * D2dTextFormat で正しい FontHeight の計算を使用するようになりました。
-* 長いマーカーラベルに対応するため、ラベルおよびチップ管理の処理を改良。
+* 長いマーカーラベルに対応するため、ラベルおよびヒント管理の処理を改良。
 * D2dCircuitRenderer: 
 ** 要素の描画をカスタム化するためのプロパティを追加: RoundedBorder、TitleBackgroundFilled、および PinDrawStyle。
 ** カスタム化された要素を描画するための、保護された仮想メソッドを追加: GetElementTitle および GetElementDisplayName。 
@@ -656,7 +656,7 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 ** GetElementSizeInfo: オプションのタイトルパラメーターを追加。要素サイズの計算に、カスタム化されたタイトルテキストのサイズを含めます。
 ** ElementTypeInfo: Title フィールドを追加。キャッシュされたタイトルが異なる場合は、キャッシュされたデータが無効とされ、要素のサイズを再計算します。 Creature Editor が同じ型の要素に異なるタイトルをつけている場合があるため、タイトルの値をキャッシュする必要があります。
 ** 展開したグループをレンダリングするための、高さの計算方法を変更。
-* 派生クラスがマウスのヒット記録へのアクセスが必要となる場合に備え、D2dGraphEdgeEditAdapter の DraggingContext ゲッターの MousePick を更新。
+* 派生クラスがマウスのヒット記録へのアクセスを必要とする場合に備え、D2dGraphEdgeEditAdapter の DraggingContext ゲッターの MousePick をアップデート。
 * D2dGraphAdapter: エッジ編集時のカーソルをカスタム化する OverRouteCursor、FromPlaceCursor、ToPlaceCursor および InadmissibleCursor を追加。
 * D2dGraphAdapter: 幅と高さが不正に計測される原因の GetBounds() メソッドの問題を修正。
  
