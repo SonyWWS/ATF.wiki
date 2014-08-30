@@ -578,7 +578,7 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 ** Initialize(string[]) が明示的なインターフェイスの実装になりました。 代わりに DefineEnum(string[]) を使用してください。 
 ** DropDownHeight を削除。 ドロップダウンアイテムのリストの高さの最大値を指定するには、代わりに MaxDropDownItems を使用してください。 
 ** DefineEnum(string[] names, int[] values) を削除。values パラメーターが常に無視されていたためです。 
-** パブリック静的イベント EnumSelectionChanging を削除。リクエストしたクライアントがこのイベントを使用しないこと、および。リスナーからは選択されたアイテムしかわからず、編集中の LongEnumEditor オブジェクトは知ることができないためです。このような理由から、このイベントは一般的に有用ではないと判断しました。 
+** パブリック静的イベント EnumSelectionChanging を削除。リクエストしたクライアントがこのイベントを使用しないこと、および、リスナーからは選択されたアイテムしかわからず、編集中の LongEnumEditor オブジェクトは知ることができないためです。このような理由から、このイベントは一般的に有用ではないと判断しました。 
 * IFileDialogService 呼び出しが System.Windows.Forms.DialogResult ではなく Sce.Atf.Applications.FileDialogResult を返すように変更。WinForms への依存性を解消します。
 
  
@@ -688,7 +688,7 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 ** Initialize(string[]) が明示的なインターフェイスの実装になりました。 代わりに DefineEnum(string[]) を使用してください。
 ** DropDownHeight を削除。 ドロップダウンアイテムのリストの高さの最大値を指定するには、代わりに MaxDropDownItems を使用してください。
 ** オーバーロードの public void DefineEnum(string[] names, int[] values) を削除。values パラメーターが常に無視されていたためです。
-** パブリック静的イベント EnumSelectionChanging を削除。リクエストしたクライアントはこのイベントを使用しないこと、リスナーは選択したアイテムしか知ることができず、編集中の LongEnumEditor オブジェクトは分からないためです。そのため、このイベントは一般的に有用ではないと判断しました。
+パブリック静的イベント EnumSelectionChanging を削除。リクエストしたクライアントがこのイベントを使用しないこと、および。リスナーからは選択されたアイテムしかわからず、編集中の LongEnumEditor オブジェクトは知ることができないためです。このような理由から、このイベントは一般的に有用ではないと判断しました。 
 * NumericTextBox: マウスクリックで、プロパティエディターの入力ボックスの内容を選択します。
 * DomPropertyEditor サンプル: 新しい Level プロパティを Orc に追加し、enum 値の整数もしくは文字列としての表示を実行します。
  
