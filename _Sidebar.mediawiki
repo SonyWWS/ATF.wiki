@@ -2,6 +2,7 @@
 === About ===
 
 * [[Home|ATF Home]]
+* [https://github.com/SonyWWS/LevelEditor/wiki/LevelEditor-Open-Source-Press-Release News]
 * [[ATF Features & Benefits|Features & Benefits]]
 * [[ATF Adoption|Adoption]]
 * [[Roadmap]]
