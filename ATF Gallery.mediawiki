@@ -6,7 +6,7 @@ To see the full size image, right click on an image and choose "Open image in ne
 ! style="text-align:left;"| Image 
 !  Description 
 |-
-| [[images/NaughtyDog_charter-gompa-gate01.jpg?raw=true|width=432px]] <br/>Charter level editor  
+| [[images/NaughtyDog_charter-gompa-gate01.jpg|width=432px]] <br/>Charter level editor  
 | Naughty Dog's Charter level editor uses ATF 1. 
 |-
 | [[images/NaughtyDog_Surfer.png|width=432px]] <br/>Surfer shader editor
