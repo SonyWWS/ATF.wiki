@@ -1,0 +1,405 @@
+﻿<a href="ATF Technology and Sample App Matrix"><img src="images/view_in_en.gif"/></a>
+
+{|
+! style="text-align:left;"| テクノロジー / サンプル 
+! [[ATF Circuit Editor Sample_j|Circuit Editor]] 
+! [[ATF Code Editor Sample_j|Code Editor]]
+! [[ATF Diagram Editor Sample_j|Diagram Editor]]*
+! [[ATF DOM Tree Editor Sample_j|DOM Tree Editor]]
+! [[ATF File Explorer Sample_j|File Explorer]]
+! [[ATF Model Viewer Sample_j|ModelViewer]]
+! [[ATF DOM Property Editor Sample_j|DOM Property Editor]]
+! [[ATF Simple DOM Editor Sample_j|Simple DOM Editor]]
+! [[ATF Simple DOM No XML Editor Sample_j|Simple DOM No XML]]
+! [[ATF Target Manager Sample_j|Target Manager]]
+! [[ATF Timeline Editor Sample_j|Timeline Editor]]
+! [[ATF Tree List Editor Sample_j|Tree List Editor]]
+! [[ATF Using Dom Sample_j|Using Dom]]
+! [[ATF Wpf App Sample_j|Wpf App]]
+|-
+| MEF (Managed Extensibility Framework) 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]]
+|-
+| DOM (Document Object Model) 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+|-
+| XML, スキーマ 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]]
+|-
+| GUI、ドッキング、コマンド 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]]
+|-
+| WPF (Windows&reg; Presentation Foundation) 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]]
+|-
+| ドキュメント 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]]
+|-
+| プロパティ編集 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+|-
+| 子プロパティ、サブカテゴリ、、プロパティコレクション 
+| 
+| 
+| 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| 
+| 
+| 
+| 
+|
+|-
+| 回路、FSM、ステートチャート 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|
+|-
+| ツリーコントロール 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+|
+|-
+| ツリーリストビュー 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+|
+|-
+| タイムライン 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+|
+|-
+| 曲線編集 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|
+|-
+| Direct2D 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+|
+|-
+| 3D、OpenGL&reg;
+| 
+| 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|
+|-
+| スキン編集
+| 
+|  
+|  
+|  
+|  
+|  
+| [[/images/GreenCheckmarkIcon.jpg]] 
+|
+|  
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+|  
+|  
+| 
+|-
+| 検索および置換 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| 
+| 
+| 
+|
+|-
+| Python スクリプティﾝグ 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]]
+|-
+| Window Layout Service 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]]
+|-
+| フィルターされたツリービュー 
+| 
+| 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|
+|-
+| Live Connect 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+|
+|-
+| Skinning Service 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+|
+|-
+| Target Service 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| 
+| 
+| 
+|
+|-
+| Open Sound Control 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+|
+|}
+
+(*) [[ATF FSM Editor Sample_j|FSM Editor]]、および [[ATF State Chart Editor Sample_j|Statechart Editor]] は、[[ATF Circuit Editor Sample_j|Circuit Editor]] 同様、その大部分が [[ATF Diagram Editor Sample_j|Diagram Editor]] に 含まれているため、リストには含まれていません。[[ATF Win Forms App Sample_j|Win Forms App]] もリストに含まれていませんが、これは、Win Forms App が、[[ATF Using Dom Sample_j|Using Dom]] 以外のすべてのサンプルに含まれる基本的な WinForms アプリケーションであるためです。
