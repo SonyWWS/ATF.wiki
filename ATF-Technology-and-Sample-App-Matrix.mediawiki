@@ -343,7 +343,6 @@
 |-
 | Filtered tree view 
 |
-|
 | 
 |  
 |  
