@@ -1,7 +1,5 @@
 == Authoring Tools Framework ==
 
-=== Survey ===
-
 * [[Documentation Survey]]
 
 === About ===
