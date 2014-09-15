@@ -1,7 +1,7 @@
 ﻿[[Home_j|日本語で表示]][[images/flag_jp.png]]
 
 
-'''''Please take the [[Documentation Survey]].'''''
+'''''Please take the [[Documentation Survey]].''''' We would like your feedback on how to improve ATF documentation.
 
 == Introduction ==
 
