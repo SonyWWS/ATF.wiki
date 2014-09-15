@@ -1,0 +1,26 @@
+We want your feedback to help us improve ATF documentation.
+
+The fundamental question is: What would help you learn and use ATF?
+
+In reflecting on this, you might want to consider:
+
+* What topics would you like to see covered in the documentation that aren't currently?
+
+* What parts of the documentation need the most improvement?
+
+* How can we improve documentation organization?
+
+* Do you like the formatting of document pages? Any suggestions? More graphics and screen shots? Color usage?
+
+* Access: Do you like online documents? A wiki? Would you prefer downloaded documentation? In what formats: PDF, ePub, mobi, others?
+
+* What other items would you find useful:
+** More test code?
+** Tutorials? What topics?
+** Reference cards, that is, a few pages containing key information?
+** FAQ?
+** More videos? What topics?
+** Examples? What areas?
+** More samples? What areas?
+
+Please send responses to [mailto:gary_staas@playstation.sony.com Gary] by Friday, September 26, 2014. Thanks!
