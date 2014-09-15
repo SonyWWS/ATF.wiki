@@ -104,4 +104,4 @@ This is a major release that contains better implementations of large aspects of
 
 '''ATF 1.1''' released August, 2006
 
-'''ATF''' was started probably before 2006, because by May of 2006, there was a Level Editor demo and a version of the Document Object Model (DOM).
+'''ATF''' was started in late 2004 or early 2005, by [[Bill Budge|http://en.wikipedia.org/wiki/Bill_Budge]]. By May of 2006, there was a level editor demo and a version of the Document Object Model (DOM).

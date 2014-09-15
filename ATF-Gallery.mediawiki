@@ -16,7 +16,7 @@ To see the full size image, right click on an image and choose "Open image in ne
 | CoreText Editor, developed by Guerrilla, is a cinematic sequence editor. It uses ATF 3. 
 |-
 | [[images/SantaMonicaStudios_CreatureEditor.jpg|width=432px]] <br/>Creature Editor
-| Creature Editor, developed by Santa Monica Studios, is an animation blending tool. It was written using ATF 3. 
+| Creature Editor, developed by Santa Monica Studio, is an animation blending tool. It was written using ATF 3. 
 |-
 | [[images/LBP_PSP_2.png|width=432px]] <br/>LittleBigPlanet PSP&reg; Level Editor
 | LittleBigPlanet PSP&reg; Level Editor, developed by Cambridge Studio. Was written using ATF 2's Level Editor. 
