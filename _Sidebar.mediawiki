@@ -1,6 +1,6 @@
 == Authoring Tools Framework ==
 
-* '''[[Documentation Survey]]'''
+* '''[[Documentation Survey|DOCUMENTATION SURVEY]]'''
 
 === About ===
 
