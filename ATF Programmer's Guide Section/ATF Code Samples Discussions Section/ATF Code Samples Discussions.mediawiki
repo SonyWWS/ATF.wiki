@@ -1,4 +1,4 @@
-ATF samples show how to use ATF to accomplish various tasks using ATF technology. This section overviews them and also discusses in depth how their programming employs ATF.
+ATF samples show how to to accomplish various tasks using ATF technology. This section overviews them and also discusses in depth how their programming employs ATF.
 
 These samples' complexity varies greatly. Here's a suggested order for studying them, simplest first, most complicated last:
 

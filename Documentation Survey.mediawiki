@@ -4,6 +4,8 @@ The fundamental question is: What would help you learn and use ATF?
 
 In reflecting on this, you might want to consider:
 
+* What would help you get started using ATF?
+
 * What topics would you like to see covered in the documentation that aren't currently?
 
 * What parts of the documentation need the most improvement?
