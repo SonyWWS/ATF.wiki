@@ -1,13 +1,13 @@
 Table
 
-{| class="wikitable" style="color:green; background-color:#ffffcc;" cellpadding="10"
-| Document 
+{|
+! style="color: black; background-color: #ffffcc;" width="85%"| Document 
 ! Updated in Release 
 ! Version Date 
 ! Description 
-|-
+|-style="font-style: italic; color: green;"
 | <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a> 
-| 3.8
+| style="text-align:right;"| 3.8
 | 15Aug14
 | ATF API Reference (CHM)
 |}
