@@ -1,7 +1,7 @@
 Table
-
+Test of text wrapping
 {|
-! style="color: black; background-color: #ffffcc;" width="85%"| Document 
+! class="wikitable" style="float:right; margin-left: 10px;"| Document 
 ! Updated in Release 
 ! Version Date 
 ! Description 
@@ -11,3 +11,4 @@ Table
 | 15Aug14
 | ATF API Reference (CHM)
 |}
+Test after this for wrap
