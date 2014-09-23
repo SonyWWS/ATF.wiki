@@ -1,4 +1,4 @@
-== Authoring Tools Framework ==
+[[images/ATFIcon.png]]
 
 * '''[[Documentation Survey|DOCUMENTATION SURVEY]]'''
 
