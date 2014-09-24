@@ -1,1 +1,1 @@
- <center>This text will be center-aligned.</center> 
+<font size="3" color="red">This is some text!</font>
