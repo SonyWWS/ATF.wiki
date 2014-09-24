@@ -1,5 +1,13 @@
-Text here Text hereText hereText hereText hereText hereText hereText hereText here Text here Text here Text here Text here Text here Text here [[images/ATFIcon.png|thumbnail|alt="Stuff"]] around
-
-<img src="images/ATFIcon.png"/>
-
-<a href="ATF Gallery_j"><img src="images/view_in_jp.gif"/></a>
+{| class="wikitable" style="text-align: center; color: green;"
+|Orange
+|Apple
+|12,333.00
+|-
+|Bread
+|Pie
+|500.00
+|-
+|Butter
+|Ice cream
+|1.00
+|}
