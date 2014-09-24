@@ -1,13 +1,4 @@
-{| class="wikitable" style="text-align: center; color: green;"
-|Orange
-|Apple
-|12,333.00
-|-
-|Bread
-|Pie
-|500.00
-|-
-|Butter
-|Ice cream
-|1.00
-|}
+<pre style="color: red">Text is '''preformatted''' 
+with a style and 
+''markups'' '''''cannot''''' be done
+</pre>
