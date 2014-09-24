@@ -1,6 +1,1 @@
-<code>test</code>
-<dfn>sdf;dajf</dfn>
-<samp>dkshfsdkjhf</samp>
-<kbd>hjdshjs</kbd>
-<var>sdhadlsjdskhflah</var>
-<big>khdslkfhda</big>
+ <center>This text will be center-aligned.</center> 
