@@ -1,4 +1,4 @@
-This page describes the Circuit Group and Circuit Template features. For an overview of Circuit Editor sample app, which demonstrates these features, please see the [[ATF Circuit Editor Sample]] page.
+This page describes the Circuit Group and Circuit Template features. For an overview of Circuit Editor sample application, which demonstrates these features, see the [[ATF Circuit Editor Sample]] page. Also see [[Circuit Editor Programming Discussion]] for details about how this sample works.
 
 = Why Grouping? =
 
@@ -148,7 +148,7 @@ A template instance can be converted back to an copy instance(by right-clicking 
 
 '''Figure 15: Convert a template instance back to copy instance'''
 ----
-Note: currently only in-document sharing is implemented. The future versions of the template library is expected to support template folders whose contents can reside in external documents .
+Note: The template library also supports template folders whose contents can reside in external documents.
 
 = Client Code Adaption =
 
@@ -221,7 +221,7 @@ Note:
 
 CircuitValidator  tracks changes made to the graph hierarchy during any transaction, and doing its duties at 3 stages.
 
-# Editing tracking stage: during the editing, it observes Dom node insertions, deletions, or attribute changes by marking  the associated circuit or group node dirty .
+# Editing tracking stage: during the editing, it observes Dom node insertions, deletions, or attribute changes by marking  the associated circuit or group node dirty.
 # Fixing stage: at the end of  each editing(more precisely, at the ending of each transaction call Validator.OnEnding()),   it walks through all the graph nodes marked dirty and try to fix up misaligned data. For example, when you delete a sub-node in a group, all its exposed group pins should be deleted too during this fixing stage. Another example: when you move a sub-node out of the group node, all edges previously connected to the sub-node internally needs to be reallgined if they become  external edges in the parent container.
 # Validation stage: after each editing(more precisely, after  each transaction call Validator.OnEnded()), it walks through all the graph containers in the current document( i.e. circuits and groups), and validates that  each graph container is in a valid state. This stage does not involve data changes, and currently is only activated for debug build for performance consideration.
 
