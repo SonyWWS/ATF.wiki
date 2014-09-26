@@ -15,6 +15,7 @@
 * [[ATF Getting Started|Getting Started]]
 * [[ATF Requirements & Dependencies|Requirements & Dependencies]]
 * [[ATF Documentation|Documentation]]
+* [[ATF Tutorials]]
 * [[ATF Programmer's Guide]]
 * [[ATF Code Samples|Code Samples]]
 * [[ATF Technology and Sample App Matrix|Technology and Samples Matrix]]
