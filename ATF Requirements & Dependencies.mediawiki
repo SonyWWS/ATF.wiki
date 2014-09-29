@@ -10,7 +10,7 @@
 
 * You need the Microsoft .NET 4.0 Framework or later to run ATF applications and Visual Studio. You can download it [http://www.microsoft.com/en-us/download/details.aspx?id=17851 here].
 
-* To use Live Connect, a local network broadcasting service, you must have Bonjour installed. Bonjour is installed with iTunes and some other products. Within Sony, the installers, Bonjour64.msi (for 64-bit Windows) and Bonjour.msi (for 32-bit Windows) are located in the ATF non-public directory: \NoDistro\ThirdParty\Wws.LiveConnect.
+* To use Live Connect, a local network broadcasting service, you must have Bonjour installed. Bonjour is installed with iTunes and some other products. Within Sony, the installers, Bonjour64.msi (for 64-bit Windows) and Bonjour.msi (for 32-bit Windows) are located in the ATF non-public directory <code>\NoDistro\ThirdParty\Wws.LiveConnect</code>.
 
 * All other dependencies are included with ATF. The <code>ThirdParty</code> folder in the ATF distribution contains what's needed from third parties.
 
