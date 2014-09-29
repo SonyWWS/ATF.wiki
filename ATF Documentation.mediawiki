@@ -5,8 +5,13 @@ The ATF API Reference is a CHM file that describes the ATF API, including its cl
 
 ----
 == Wiki-based ==
-[[ATF Getting Started]] gives a high-level overview and downloading instructions.
-[[ATF Programmer's Guide]] is the index to our comprehensive wiki-based documentation.
+
+Much of ATF's documentation is wiki-based:
+
+* [[ATF Getting Started]] gives a high-level overview and downloading instructions.
+* [[ATF Tutorials]] help programmers learn to write ATF applications.
+* [[ATF Programmer's Guide]] is the index to our comprehensive wiki-based documentation.
+* [[ATF Reference]] lists reference items, such as the [[ATF Glossary]].
 
 == Downloadable ==
 These downloadable documents cover more focused topics. They are also available in ATF release packages in the <code>ATF/Docs</code> directory.
