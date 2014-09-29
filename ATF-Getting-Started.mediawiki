@@ -15,11 +15,11 @@ ATF is an open source project on GitHub. The [https://github.com/SonyWWS/ATF ATF
 
 === ZIP file ===
 
-For members of SCE with SHIP accounts, current and past versions are available as [http://content.ship.scea.com/share/page/site/AuthoringToolsFramework_ATFSVNTrunkBuilds/documentlibrary ZIP files].
+For Sony employees who are members of SCE with SHIP accounts, current and past versions are available as [http://content.ship.scea.com/share/page/site/AuthoringToolsFramework_ATFSVNTrunkBuilds/documentlibrary ZIP files].
 
 === Package Manager ===
 
-For members of SCE with SHIP accounts, the Package Manager is a good way to get updates, since it can update multiple components of the WWS SDK together, taking into account dependencies.
+For Sony employees who are members of SCE with SHIP accounts, the Package Manager is a good way to get updates, since it can update multiple components of the WWS SDK together, taking into account dependencies.
 # Download the [http://svn3.ship.scea.com/svn/wws_sdk_packages_full/wwspm.exe Package Manager].
 # Place the <code>wwspm.exe</code> file at the root of your WWS SDK folder.
 # Run the following command from your WWS SDK root folder:
@@ -49,4 +49,4 @@ The ATF source is organized into a set of Visual Studio solution and project fil
 
 == Joining the ATF Community ==
 
-Ask questions, request features, and report problems on our [https://github.com/SonyWWS/ATF/issues GitHub issue tracker]. Members of SCE with SHIP accounts can also use the [http://forums.ship.scea.com/jive/forum.jspa?forumID=844 private forum].
+Ask questions, request features, and report problems on our [https://github.com/SonyWWS/ATF/issues GitHub issue tracker]. Sony employees who are members of SCE with SHIP accounts can also use the [http://forums.ship.scea.com/jive/forum.jspa?forumID=844 private forum].
