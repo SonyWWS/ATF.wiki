@@ -18,8 +18,6 @@ This ''Guide'' discusses the ATF Document Object Model (DOM) in the [[DOM in a N
 
 This guide contains the following sections:
 
-* [[ATF Structure]]: Structure of ATF, guiding you to find what you need to develop specific items in ATF.
-* [[Creating an Application from an ATF Sample]]: Starting with an ATF sample, shows how to develop a new application.
 * [[MEF with ATF]]: Introduction to the Managed Extensibility Framework (MEF), and how to use existing MEF components in ATF and develop your own components.
 * [[ATF Application Basics and Services]]: Information on basic structure of an ATF-based application, for both WinForms and ATF, including discussing the Application Shell Framework.
 * [[Controls in ATF]]: How to use controls in ATF, including the {{ControlHostService}} component, and a survey of ATF custom controls and dialogs.
@@ -30,13 +28,11 @@ This guide contains the following sections:
 * [[Instancing In ATF]]: Using the Instancing Framework, which works with object instances that can be edited, that is, copied, inserted, or deleted.
 * [[Documents in ATF]]: Using components to track documents that a user is working on.
 * [[Property Editing in ATF]]: How to edit properties of application data, setting up property descriptors, value editors, editing controls, and converters, and using property editing components.
-* [[Creating an Editor Application]]: Shows how to create an editor application using the facilities ATF offers.
 * [[Graphs in ATF]]: Description of graph support in ATF, such as in circuits and statecharts.
 * [[Timelines in ATF]]: Discussion of timelines, which are graphical representations of time-sequences.
 * [[Development, Debugging, and Testing]]: Discusses techniques for developing, debugging, and testing applications developed using ATF.
 * [[Special Topics]]: Covers topics of special interest to some developers.
 * [[ATF Code Samples Discussions]]: Overview of ATF samples, including their programming.
-* [[ATF Glossary]]: Glossary defining ATF technical terms and utilities.
 
 == Topics ==
 
@@ -45,15 +41,6 @@ This guide contains the following sections:
 * [[ATF Namespaces]]
 * [[ATF Assemblies]]
 * [[ATF Functional Areas]]
-
-'''[[Creating an Application from an ATF Sample]]'''<br/>[[/images/bluefade.png]]
-* [[Choose ATF Sample to Base Application On]]
-* [[Copy ATF Sample and Run It]]
-* [[Start Customizing Your Application Software]]
-* [[Define Your Application's New Data Model]]
-* [[Modify Your Application's Existing Software]]
-* [[Add New Code and Parts to Your Application]]
-* [[Build, Run, and Debug Your Application]]
 
 '''[[MEF with ATF]]'''<br/>[[/images/bluefade.png]]
 * [[What is MEF|What is MEF]]
@@ -145,14 +132,6 @@ This guide contains the following sections:
 * [[Value Converters]]
 * [[Property Editor Components]]
 * [[Implementing a Property Editor]]
-
-'''[[Creating an Editor Application]]'''<br/>[[/images/bluefade.png]]
-* [[Designing the Application Data Model with the DOM]]
-* [[Creating Documents for Application Data]]
-* [[Editing and Selecting Data with Contexts]]
-* [[Creating Data Instances]]
-* [[Editing Data Properties]]
-* [[Role Playing with Adaptation]]
 
 '''[[Graphs in ATF]]'''<br/>[[/images/bluefade.png]]
 * [[What is a Graph in ATF]]
