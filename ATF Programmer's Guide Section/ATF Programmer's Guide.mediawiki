@@ -1,3 +1,5 @@
+__TOC__
+
 The ''ATF Programmer's Guide'' assists programmers in writing ATF applications. Its topics include:
 
 * Using and creating Managed Extensibility Framework (MEF) components in ATF to quickly add capabilities to your application.
@@ -6,9 +8,8 @@ The ''ATF Programmer's Guide'' assists programmers in writing ATF applications. 
 
 Start learning how to use ATF at [[ATF Getting Started]] and [[ATF Tutorials]].
 
-
-'''ATF Application Basics'''
-<br/>[[/images/bluefade.png]]
+===ATF Application Basics===
+[[/images/bluefade.png]]<br/>
 Learn the basics of building an ATF application.
 
 * [[ATF Application Basics and Services]]: Information on basic structure of an ATF-based application, for both WinForms and ATF, including discussing the Application Shell Framework.
@@ -16,16 +17,14 @@ Learn the basics of building an ATF application.
 * [[Commands in ATF]]: Adding custom commands for application menus, buttons, and other controls, including context menus.
 * [[Documents in ATF]]: Using components to track documents that a user is working on.
 
-
-'''Using Managed Extensibility Framework (MEF)'''
-<br/>[[/images/bluefade.png]]
+===Using Managed Extensibility Framework (MEF)===
+[[/images/bluefade.png]]<br/>
 ATF uses MEF to make it easy to build applications with its extensive set of components.
 
 * [[MEF with ATF]]: Introduction to the Managed Extensibility Framework (MEF), and how to use existing MEF components in ATF and develop your own components.
 
-
-'''Key ATF Application Features'''
-<br/>[[/images/bluefade.png]]
+===Key ATF Application Features===
+[[/images/bluefade.png]]<br/>
 Use these powerful ATF features to speed development.
 
 * [[Adaptation in ATF]]: How to support different kinds of data models and managed data stores, such as a DOM or other CLR objects, by converting objects to other types.
@@ -33,31 +32,27 @@ Use these powerful ATF features to speed development.
 * [[Property Editing in ATF]]: How to edit properties of application data, setting up property descriptors, value editors, editing controls, and converters, and using property editing components.
 * [[ATF Contexts]]: Using the variety of ATF contexts, which are logical views of application data presented to a user for viewing or editing.
 
-
-'''Using the Document Object Model (DOM)'''
-<br/>[[/images/bluefade.png]]
+===Using the Document Object Model (DOM)===
+[[/images/bluefade.png]]<br/>
 Using the DOM simplifies a lot of development. Some important concepts, such as adaptation and contexts, apply to the DOM, and you should probably read the sections [[Adaptation in ATF]] and [[ATF Contexts]] before the DOM section. For more details on using the ATF DOM, download the ''ATF Programmer's Guide: Document Object Model (DOM)'' from [[ATF Documentation]].
 
 * [[DOM in a Nutshell]]: What you need to know to use the ATF Document Object Model (DOM), which is a framework for managing application data as a tree of nodes that can be adapted to other objects, edited, monitored, and stored persistently.
 
-
-'''Development Process'''
-<br/>[[/images/bluefade.png]]
+===Development Process===
+[[/images/bluefade.png]]<br/>
 These ATF features aid development and debugging.
 
 * [[Development, Debugging, and Testing]]: Discusses techniques for developing, debugging, and testing applications developed using ATF.
 
-
-'''Samples'''
-<br/>[[/images/bluefade.png]]
+===Samples===
+[[/images/bluefade.png]]<br/>
 ATF's samples demonstrate ATF's features. For information on adapting a sample to a new application, see [[Creating an Application from an ATF Sample]].
 
 * [[ATF Code Samples|Code Samples]]: General description of ATF code samples.
 * [[ATF Code Samples Discussions]]: Overview of ATF samples, including their programming.
 
-
-'''Specialized Topics'''
-<br/>[[/images/bluefade.png]]
+===Specialized Topics===
+[[/images/bluefade.png]]<br/>
 These ATF features can be especially useful in developing game tools.
 
 * [[Graphs in ATF]]: Description of graph support in ATF, such as in circuits and statecharts.
