@@ -2,13 +2,15 @@
 
 === Requirements ===
 
-* Windows&reg; 7 or Windows&reg; 8, for the circuit, FSM, statechart, and timeline editors, because they use Direct2D. Windows&reg; XP is supported for all other sample apps.
-* Microsoft Visual Studio 2010
-* OpenGL&reg; 2.0 (for 3D applications)
+* You must have Windows&reg; 7 or Windows&reg; 8 for the circuit, FSM, statechart, and timeline editor samples, because they use Direct2D. Windows&reg; XP is supported for all other sample applications. For a description of these and other samples, see [[ATF Code Samples]].
+* Microsoft Visual Studio 2010 or later is required to compile ATF solution and project files.
+* OpenGL&reg; 2.0 is needed for 3D applications.
 
 === Dependencies ===
 
-The Microsoft .NET 4.0 Framework is required for Visual Studio 2010.
+* You need the Microsoft .NET 4.0 Framework or later to run ATF applications and Visual Studio. You can download it [http://www.microsoft.com/en-us/download/details.aspx?id=17851 here].
 
-All other dependencies are included with the ATF package.   
+* To use Live Connect, a local network broadcasting service, you must have Bonjour installed. Bonjour is installed with iTunes and some other products. Within Sony, the installers, Bonjour64.msi (for 64-bit Windows) and Bonjour.msi (for 32-bit Windows) are located in the ATF non-public directory: \NoDistro\ThirdParty\Wws.LiveConnect.
+
+* All other dependencies are included with ATF. The <code>ThirdParty</code> folder in the ATF distribution contains what's needed from third parties.
 
