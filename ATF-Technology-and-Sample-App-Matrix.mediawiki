@@ -1,5 +1,7 @@
 <a href="ATF Technology and Sample App Matrix_j"><img src="images/view_in_jp.gif"/></a>
 
+This table shows which samples illustrate various technologies and ATF features.
+
 {|
 ! style="text-align:left;"| Tech/Sample
 ! [https://github.com/SonyWWS/LevelEditor/wiki LevelEditor] 
