@@ -46,11 +46,12 @@ These ATF features aid development and debugging.
 
 ===Samples===
 [[/images/bluefade.png]]<br/>
-ATF's samples demonstrate ATF's features. For information on adapting a sample to a new application, see [[Creating an Application from an ATF Sample]].
+ATF's samples demonstrate its features. 
 
 * [[ATF Code Samples|Code Samples]]: General description of ATF code samples.
 * [[ATF Technology and Sample App Matrix|Samples Matrix]]: Shows how samples illustrate various technologies and ATF features.
-* [[ATF Code Samples Discussions]]: Overview of ATF samples, including their programming.
+* [[Creating an Application from an ATF Sample]]: How to adapt a sample to a new application.
+* [[ATF Code Samples Discussions]]: Discusses the samples' programming.
 
 ===Specialized Topics===
 [[/images/bluefade.png]]<br/>
