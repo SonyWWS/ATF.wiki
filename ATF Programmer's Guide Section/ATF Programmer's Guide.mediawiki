@@ -49,6 +49,7 @@ These ATF features aid development and debugging.
 ATF's samples demonstrate ATF's features. For information on adapting a sample to a new application, see [[Creating an Application from an ATF Sample]].
 
 * [[ATF Code Samples|Code Samples]]: General description of ATF code samples.
+* [[ATF Technology and Sample App Matrix|Samples Matrix]]: Shows how samples illustrate various technologies and ATF features.
 * [[ATF Code Samples Discussions]]: Overview of ATF samples, including their programming.
 
 ===Specialized Topics===
