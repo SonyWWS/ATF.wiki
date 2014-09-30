@@ -1,7 +1,5 @@
 [[images/ATFIcon.png]]
 
-* '''[[Documentation Survey|DOCUMENTATION SURVEY]]'''
-
 === About ===
 
 * [[Home|ATF Home]]
