@@ -16,7 +16,7 @@ Here's all you need to download and build ATF.
 
 Find out what ATF offers in building applications to help you create games.
 
-* [[ATF Videos]]: Watch the ''ATF Overview'' video.
+* [[ATF Videos]]: Watch the ''ATF Overview'' video to get an idea of what ATF can do.
 * [[ATF Features & Benefits]]: Highlights of the many features and benefits of ATF.
 * [[High Level View of ATF]]: Essence of ATF.
 * [[ATF Gallery|Views of ATF]]: Gallery of applications people have built from ATF.
@@ -39,7 +39,7 @@ Microsoft's Managed Extensibility Framework (MEF) allows you to create component
 
 === Samples ===
 [[/images/bluefade.png]]<br/>
-These samples demonstrate Various ATF features.
+These samples demonstrate various ATF features.
 
 * [[ATF Code Samples|Code Samples]]: General description of ATF code samples.
 * [[ATF Technology and Sample App Matrix|Samples Matrix]]: Shows how samples illustrate various technologies and ATF features.
