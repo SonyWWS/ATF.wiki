@@ -14,11 +14,9 @@ Not all of the features of OSC 1.0 are supported in ATF. The '\' and '?' wildcar
 
 For a general introduction to OSC on Wikipedia, see [http://en.wikipedia.org/wiki/Open_Sound_Control Open Sound Control]. For the OSC 1.0 specification, see [http://opensoundcontrol.org/spec-1_0 The Open Sound Control 1.0 Specification]. For information on version 1.1, see [http://cnmat.berkeley.edu/publication/features_and_future_open_sound_control_version_1_1_nime Features and Future of Open Sound Control version 1.1 for NIME]. For OSC in general, see [http://opensoundcontrol.org/]. For OSC best practices, see [http://opensoundcontrol.org/files/osc-best-practices-final.pdf Best Practices for Open Sound Control].
 
-
-
 == OSC Usage Example ==
 
-Guerrilla Games is using the Lemur iPad&reg; application, developed by the Liine company, to communicate with their CoreText Editor. It has integrated its CoreText Editor with ATF's OSC support.
+Guerrilla Games is using the Lemur iPad&reg; application, developed by the Liine company, to communicate with their CoreText Editor. It has integrated its CoreText Editor with ATF's OSC support. To observe it in action, watch the video ''iPad® OSC Demo by Guerrilla Games'' at [[ATF Videos]].
 
 CoreText Editor can do two-way communication with Liine Lemur:
 
