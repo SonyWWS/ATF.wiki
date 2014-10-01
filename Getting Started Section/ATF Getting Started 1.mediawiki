@@ -22,32 +22,32 @@ Find out what ATF offers in building applications to help you create games.
 * [[ATF Gallery|Views of ATF]]: Gallery of applications people have built from ATF.
 * [[ATF Adoption]]: Teams that have used ATF and their projects.
 
-=== ATF Frameworks ===
+=== ATF Basic Frameworks ===
 [[/images/bluefade.png]]<br/>
 
-xxxxxx
+This section describes the frameworks and elements underlying ATF, discussing common components, classes, and interfaces.
 
-* [[xxxxxxxxxxxxxx]]: xxxxxx
+* [[Core ATF Frameworks]]: These frameworks are the backbone of ATF.
 * [[ATF Structure]]: Structure of ATF, guiding you to find what you need to develop specific items in ATF.
 
 === Leveraging ATF Components in Building Applications ===
 [[/images/bluefade.png]]<br/>
 
-Microsoft's Managed Extensibility Framework (MEF) allows you to create components that you can easily use in an application. 
+Microsoft's Managed Extensibility Framework (MEF) allows you to use existing ATF components and create new ones that you can easily use in your application. The core ATF frameworks are based on components, and these components can be modified or replaced altogether with your own components if standard components do not meet your needs.
 
-* [[MEF with ATF]]: Introduction to MEF, and how to use existing MEF components in ATF and develop your own components.
+* [[MEF with ATF]]: Introduction to MEF. See how to use existing ATF components and develop your own.
 
 === Samples ===
 [[/images/bluefade.png]]<br/>
-These samples demonstrate various ATF features.
+ATF samples demonstrate numerous ATF features.
 
 * [[ATF Code Samples|Code Samples]]: General description of ATF code samples.
-* [[ATF Technology and Sample App Matrix|Samples Matrix]]: Shows how samples illustrate various technologies and ATF features.
+* [[ATF Technology and Sample App Matrix|Samples Matrix]]: Shows which samples illustrate various technologies and ATF features.
 * [[Creating an Application from an ATF Sample]]: Shows how to  adapt a sample to a new application.
 * [[ATF Code Samples Discussions]]: Discusses the samples' programming.
 
 === Next Steps ===
 [[/images/bluefade.png]]<br/>
-Here are some steps to learn more about ATF.
+Here are your next steps to learn more about ATF.
 
 * [[Steps to Learn ATF]]
