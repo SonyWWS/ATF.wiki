@@ -1,11 +1,11 @@
 <a href="Videos_j"><img src="images/view_in_jp.gif"/></a>
 
 === ATF Overview ===
-An introduction about the great features and options in ATF:
+An introduction about the great features and options in ATF.
 
 [https://www.youtube.com/watch?v=aU-9vzFELxc [[images/ATF_Overview-StartButton.png]]]
 
 === iPad&reg; OSC Demo by Guerrilla Games ===
-Guerrilla Games shows how they use an iPad&reg; with Open Sound Control in their ATF based CoreText Editor:
+Guerrilla Games shows how they use an iPad&reg; with Open Sound Control in their ATF based CoreText Editor.
 
 [https://www.youtube.com/watch?v=s123eCd0RUY [[images/Guerrilla-StartButton.png]]]
