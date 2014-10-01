@@ -49,4 +49,4 @@ These samples demonstrate Various ATF features.
 === Next Steps ===
 [[/images/bluefade.png]]<br/>
 
-* [[Steps in Learning ATF]]
+* [[Steps to Learn ATF]]
