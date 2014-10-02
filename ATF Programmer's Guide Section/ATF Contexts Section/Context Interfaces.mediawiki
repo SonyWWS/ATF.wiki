@@ -4,7 +4,7 @@ This section describes each of ATF's context interfaces and their usage. Other s
 
 == Context Interface List ==
 
-The following table lists the context interfaces and describes the kind of context where the interface can be used.
+The following table lists context interfaces; the context in which the interface can be used (for example, items can be selected); its methods, properties, and events; and some examples of where the context is used.
 
 {|
 ! style="text-align:left;"| Context Interface 
@@ -33,7 +33,7 @@ The following table lists the context interfaces and describes the kind of conte
 | <code>HistoryContext</code> class 
 |-
 | <code>IInstancingContext</code> 
-| Context can instance objects, which requires the ability to copy, insert, and delete items. Consider implementing <code>IHierarchicalInsertionContext</code>, too, if this context has data that is exposed to any kind of tree control, like <code>ProjectLister</code>. <code>IInstancingContext</code> should be used to create new instances, as in "Group"/"Ungroup" commands. In a WinForms application, the object type is probably <code>System.Windows.Forms.IDataObject</code>, and in a WPF application, this object can be a <code>System.Windows.IDataObject</code>. For more details, see [[Instancing In ATF]]. 
+| Context can ''instance'' objects, which requires the ability to copy, insert, and delete items. This interface integrates well with the Windows clipboard, because it uses <code>System.Windows.IDataObject</code>, which is used by the Windows Cut, Copy, Paste, Delete, and drag and drop commands. <code>IInstancingContext</code> should be used to create new instances, as in "Group"/"Ungroup" commands. Consider implementing <code>IHierarchicalInsertionContext</code>, too, if this context has data that is exposed to any kind of tree control, like <code>ProjectLister</code>.  In a WinForms application, the object type is probably <code>System.Windows.Forms.IDataObject</code>, and in a WPF application, this object can be a <code>System.Windows.IDataObject</code>. For more details, see [[Instancing In ATF]]. 
 | <code>CanCopy()</code>, <code>Copy()</code>, <code>CanInsert()</code>, <code>Insert()</code>, <code>CanDelete()</code>, <code>Delete()</code> 
 | Several samples, including [[ATF DOM Tree Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF Simple DOM Editor Sample]] 
 |-
@@ -53,7 +53,7 @@ The following table lists the context interfaces and describes the kind of conte
 | <code>StandardLayoutCommands</code> component. [[ATF Fsm Editor Sample]], [[ATF State Chart Editor Sample]] 
 |-
 | <code>ILockingContext</code> 
-| Items can be locked, so they can't be modified or deleted. Designed for locking individual objects within a document. 
+| Designed for determining whether an object is locked, so the object cannot be changed or deleted. Can use to support read-only documents.
 | <code>IsLocked()</code>, <code>CanSetLocked()</code>, <code>SetLocked()</code> 
 | <code>StandardLockCommands</code>. For locking documents, see <code>ISourceControlContext</code> and <code>SourceControlCommands</code>. 
 |-
@@ -98,7 +98,7 @@ The following table lists the context interfaces and describes the kind of conte
 | [[ATF Simple DOM Editor Sample]] 
 |-
 | <code>ISelectionContext</code> 
-| Items can be selected. This interface distills what it means to have a selection in a context. It provides filtering, so you can get the last selected object of a certain type. It has an efficient method for determining if a selection contains an object. 
+| Items can be selected. This interface distills what it means to have a selection in a context. It provides methods for getting the objects in a selection, setting the selection, and getting the last selection. It also provides filtering, so you can get the last selected object of a certain type. It has events detecting before and after a selection changes. It has an efficient method for determining if a selection contains an object.
 | <code>GetSelection<T>()</code>, <code>GetLastSelected<T>()</code>, <code>SelectionContains()</code>. <code>Selection</code>, <code>LastSelected</code>, <code>SelectionCount</code>. Events <code>SelectionChanging</code>, <code>SelectionChanged</code> 
 | <code>SelectionContext</code> class. Several samples, including [[ATF File Explorer Sample]], [[ATF Simple DOM Editor Sample]], [[ATF Tree List Editor Sample]] 
 |-
@@ -118,17 +118,17 @@ The following table lists the context interfaces and describes the kind of conte
 | <code>TemplatingContext</code> class. <code>TemplateLister</code> component 
 |-
 | <code>ITransactionContext</code> 
-| Data is changed in transactions, which can rolled back, simplifying editor design. Transactions can be cancelled any time before calling <code>End()</code>. Different modules can contribute to an operation without having to know about each other, and if an exception occurs in one module, the whole transaction can be rolled back. 
+| Useful for implementing transactions on data and simplifies editor design. Data is changed in transactions, which can rolled back, simplifying editor design. Transactions can be cancelled any time before calling <code>End()</code>. Different modules can contribute to an operation without having to know about each other, and if an exception occurs in one module, the whole transaction can be rolled back. 
 | <code>Begin()</code>, <code>Cancel()</code>, <code>End()</code>. <code>InTransaction</code> 
 | <code>TransactionContext</code> class. Several samples, including [[ATF DOM Tree Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF Timeline Editor Sample]] 
 |-
 | <code>IValidationContext</code> 
-| Context provides events so listeners can perform validation. It's useful for marking when the user begins and ends logical commands. Validation events allow listeners to update themselves and check constraints more efficiently. 
+| Context provides events for marking when the user begins and ends logical commands, so listeners can perform validation. Validation events allow listeners to update themselves and check constraints more efficiently. Instead of responding to every change in data, validators can wait to check constraints until after an <code>Ending</code> event and then update in one operation. The validator can allow invalid states as data changes, but before validation ends, it can raise an exception if a constraint is not satisfied. Operations can be cancelled.
 | Events <code>Beginning</code>, <code>Cancelled</code>, <code>Ending</code>, <code>Ended</code> 
 | [[ATF Tree List Editor Sample]] 
 |-
 | <code>IViewingContext</code> 
-| Items can be viewed. Its methods check whether objects are or can be made visible, or are framed or can be framed in the current view. 
+| Items can be viewed. Its methods check whether objects are or can be made visible, or are framed or can be framed in the current view. Note that this context could operate on many different kinds of data; this is true of other contexts as well.
 | <code>CanFrame()</code>, <code>Frame()</code>, <code>CanEnsureVisible()</code>, <code>EnsureVisible()</code> 
 | <code>StandardViewCommands</code> component. Several samples, including [[ATF Fsm Editor Sample]], [[ATF State Chart Editor Sample]] 
 |-
