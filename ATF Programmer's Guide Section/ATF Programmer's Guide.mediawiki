@@ -29,8 +29,8 @@ Use these powerful ATF features to speed development.
 
 * [[Adaptation in ATF]]: How to support different kinds of data models and managed data stores, such as a DOM or other CLR objects, by converting objects to other types.
 * [[Instancing In ATF]]: Using the Instancing Framework, which works with object instances that can be edited, that is, copied, inserted, or deleted.
-* [[Property Editing in ATF]]: How to edit properties of application data, setting up property descriptors, value editors, editing controls, and converters, and using property editing components.
 * [[ATF Contexts]]: Using the variety of ATF contexts, which are logical views of application data presented to a user for viewing or editing.
+* [[Property Editing in ATF]]: How to edit properties of application data, setting up property descriptors, value editors, editing controls, and converters, and using property editing components.
 
 === Using the Document Object Model (DOM) ===
 [[/images/bluefade.png]]<br/>
