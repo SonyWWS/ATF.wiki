@@ -20,6 +20,8 @@ You can add other ATF components to the application to implement single-instance
 As an example of customization, you can add a <code>System.Windows.Forms.ToolStripContainer</code> to present command toolbars to the user.
 
 The Application Shell framework can also be used with Windows Presentation Foundation (WPF) applications. There are versions of these components and interfaces for both WinForms and WPF. <code>SettingsService</code> does not interact with a GUI, so it can be used with both WinForms and WPF.
+
+For more information on this framework, see [[ATF Application Basics and Services]].
  
 == Document Framework ==
 
@@ -29,17 +31,17 @@ The ''Document Framework'' enables components in an application to track documen
  
 The Document Framework contains the following interfaces:
 
-* <code>IDocument</code>: The interface for application documents, which provides read-only and dirty properties. This is in the <code>Sce.Atf</code> namespace.
-* <code>IDocumentService</code>: The interface for document services, such as Open, Close, Save, and Save As, and to determine whether or not a document has a title. Notifications allow components to track what the user is doing with the document. Any application managing documents uses <code>IDocumentService</code>.
-* <code>IDocumentRegistry</code>: The interface to the document registry. The document registry holds documents, provides notifications when a document is added or removed, tracks the most recently active document and the open document contexts, and filters by document type. 
-* <code>IDocumentClient</code>: Open, close, and display open documents. Applications should implement a document client for each document type that they can read or write, because this client works with the actual document data. 
+* <code>IDocument</code>: The interface for application documents, which provides read-only and dirty properties. This is in the <code>Sce.Atf</code> namespace. For more information, see [[What is a Document in ATF#wiki-IDocument_Interface|IDocument Interface]].
+* <code>IDocumentService</code>: The interface for document services, such as Open, Close, Save, and Save As, and to determine whether or not a document has a title. Notifications allow components to track what the user is doing with the document. Any application managing documents uses <code>IDocumentService</code>. For details, see [[Document Registry and Services#wiki-IDocumentService_Interface|IDocumentService Interface]].
+* <code>IDocumentRegistry</code>: The interface to the document registry. The document registry holds documents, provides notifications when a document is added or removed, tracks the most recently active document and the open document contexts, and filters by document type. To learn more, see [[Document Registry and Services#wiki-IDocumentRegistry_Interface_and_DocumentRegistry_Component|IDocumentRegistry Interface and DocumentRegistry Component]].
+* <code>IDocumentClient</code>: Open, close, and display open documents. Applications should implement a document client for each document type that they can read or write, because this client works with the actual document data. For details, see [[What is a Document in ATF#wiki-IDocumentClient_Interface|IDocumentClient Interface]].
 
 Here are the Document Framework components (services):
-* <code>StandardFileCommands</code>: Implement File menu commands that modify the document registry: '''New''', '''Open''', '''Save''', '''SaveAs''', '''Save All''', and '''Close'''. New and Open commands are created for each IDocumentClient component in the application. 
-* <code>AutoDocumentService</code>: Open documents from the previous application session or creates a new empty document when an application starts. 
+* <code>StandardFileCommands</code>: Implement File menu commands that modify the document registry: '''New''', '''Open''', '''Save''', '''SaveAs''', '''Save All''', and '''Close'''. New and Open commands are created for each IDocumentClient component in the application. For more information, see [[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]].
+* <code>AutoDocumentService</code>: Open documents from the previous application session or creates a new empty document when an application starts. To learn more, see [[Document Handling Components#wiki-AutoDocumentService_Component|AutoDocumentService Component]].
 * <code>RecentDocumentCommands</code>: Add recently opened documents to the application's '''File > Recent Documents''' submenu.
-* <code>DocumentRegistry</code>: Track the open documents in an application. It can retrieve the active document or most recently active document of a given type.
-* <code>MainWindowTitleService</code>: Update the main dialog's title to reflect the current document and its state, i.e., modified or not.
+* <code>DocumentRegistry</code>: Track the open documents in an application. It can retrieve the active document or most recently active document of a given type. For more information, see [[Document Registry and Services]] and [[Document Handling Components#wiki-DocumentRegistry_Component|DocumentRegistry Component]].
+* <code>MainWindowTitleService</code>: Update the main dialog's title to reflect the current document and its state, i.e., modified or not. For more information, see [[Document Handling Components#wiki-MainWindowTitleService_Component|MainWindowTitleService Component]].
 
 For a further discussion, see [[Documents in ATF]].
 
@@ -47,21 +49,23 @@ For a further discussion, see [[Documents in ATF]].
 
 An application usually needs to add custom commands for its menus, buttons, and other controls. 
 
-The <code>CommandService</code> component (or a custom component like it) is a service to handle commands in menus and toolbars.
+The <code>CommandService</code> component (or a custom component like it) is a service to handle commands in menus and toolbars. <code>CommandService</code> implements the <code>ICommandService</code> interface, which contains methods to register and unregister commands, display context menus, and process keyboard shortcuts. For more information on <code>CommandService</code>, see [[Registering Menus and Commands]].
 
-<code>CommandService</code> implements the <code>ICommandService</code> interface, which contains methods to register and unregister commands, display context menus, and process keyboard shortcuts.  
+The <code>CommandInfo</code> class provides information about a command, such as user interface name and keyboard shortcut. This class also sets up information for common commands, such as the standard File and Edit menu item commands. For more details, see [[CommandInfo and CommandDef Classes#wiki-CommandInfo_Class|CommandInfo Class]].
 
-The <code>CommandInfo</code> class provides information about a command, such as user interface name and keyboard shortcut. This class also sets up information for common commands, such as the standard File and Edit menu item commands.
-
-<code>ICommandClient</code> is the interface you implement so that <code>CommandService</code> calls your command code back when the user clicks on your command's menu item or icon in a tool strip. <code>ICommandClient</code> also determines whether a command can be performed.
+<code>ICommandClient</code> is the interface you implement so that <code>CommandService</code> calls your command code back when the user clicks on your command's menu item or icon in a tool strip. <code>ICommandClient</code> also determines whether a command can be performed. To learn more, see [[Creating Command Clients]].
 
 Several ATF components add sets of commands to an application:
-* <code>StandardFileCommands</code>: Add standard File commands.
+* <code>StandardFileCommands</code>: Add standard File commands. For more information, see [[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]].
 * <code>StandardSelectionCommands</code>: Add standard selection commands.
 * <code>StandardShowCommands</code>: Add standard Show menu item commands: '''Show Selected''', '''Hide Selected''', '''Show Last Hidden''', '''Show All''', and '''Isolate'''.
 * <code>PropertyEditingCommands</code>: Provide property editing commands that can be used in property editor controls, such as a property grid.
 
+To get more information on these command components and others that add commands, see [[Using Standard Command Components]].
+
 These components' code also demonstrates how to add commands to an application.
+
+For a full discussion on using commands, see [[Commands in ATF]].
   
 == Adaptation Framework ==
 
