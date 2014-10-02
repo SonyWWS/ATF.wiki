@@ -72,7 +72,16 @@ The <code>GridView</code> and <code>PropertyGridView</code> classes are the unde
 
 Property changes occur in a <code>ITransactionContext</code> in <code>PropertyView</code>, so that property changes can be undone and redone.
 
+== PropertyEditingCommands ==
 
+<code>PropertyEditingCommands</code> provide property editing commands in a context menu that can be used inside property editor controls like <code>PropertyGrid</code>. <code>PropertyEditingCommands</code> can be used with ATF property editors or with custom property editors. It provides:
+** Copy Property: Copy this property's value to the local clipboard.
+** Paste Property: Paste the local clipboard into this property's value.
+** Reset Property: Reset the current property to its default value.
+** Copy All: Copy all properties to the local clipboard.
+** Paste All: Paste the local clipboard into all properties.
+** Reset All: Reset all properties to their default values.
+** View In Text Editor: Open the file in the associated text editor.
 
 == CurveEditor Component ==
 
