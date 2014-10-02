@@ -11,7 +11,7 @@ Here's the information you need to download and build ATF.
 * [[Installing and Building ATF]]: How to install and build ATF.
 * [[Roadmap|Release Notes]]: Release Notes and version highlights for recent ATF versions.
 
-=== ATF: Is it for You? ===
+=== Is ATF for You ===
 [[/images/bluefade.png]]<br/>
 
 Find out what ATF offers in building applications to help you create games.
