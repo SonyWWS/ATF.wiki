@@ -2,24 +2,24 @@ These frameworks typically define a few interfaces and provide classes or compon
 
 You can modify or replace these components to suit your own purposes, but you may want to keep components general enough so that you can use them in other applications. 
 
-Nearly all the components mentioned here are in the Sce.Atf.Applications namespace. For a description of the main ATF namespaces, see [[ATF Namespaces]].
+Nearly all the components mentioned here are in the <code>Sce.Atf.Applications</code> namespace. For a description of the main ATF namespaces, see [[ATF Namespaces]].
 
 == Application Shell Framework ==
 
 The ''Application Shell Framework'' consists of the core application services and interfaces needed for applications with a GUI:
 
-* ControlHostService: provides a dock in which to hold controls, such as menus and toolbars. Its interface is IControlHostService. The docking control allows moving windows around on the dock, and the current window configuration can be saved. For details, see [[ControlHostService Component]].
-* CommandService: displays currently available application commands to the user in menus and toolbars and provides keyboard shortcuts. Its interface is ICommandService. See [[CommandService Component]] for more information.
-* StatusService: adds a status bar at the bottom of the main form. Its interface is IStatusService. For a further discussion, see [[SettingsService Component]].
-* SettingsService: manages user-editable settings (preferences) and the persistence of these application settings. Its interface is ISettingsService. To learn more, see [[SettingsService Component]].
+* <code>ControlHostService</code>: Provide a dock in which to hold controls, such as menus and toolbars. Its interface is <code>IControlHostService</code>. The docking control allows moving windows around on the dock, and the current window configuration can be saved. For details, see [[ControlHostService Component]].
+* <code>CommandService</code>: Display currently available application commands to the user in menus and toolbars and provides keyboard shortcuts. Its interface is <code>ICommandService</code>. See [[CommandService Component]] for more information.
+* <code>StatusService</code>: Add a status bar at the bottom of the main form. Its interface is <code>IStatusService</code>. For a further discussion, see [[SettingsService Component]].
+* <code>SettingsService</code>: Manage user-editable settings (preferences) and the persistence of these application settings. Its interface is <code>ISettingsService</code>. To learn more, see [[SettingsService Component]].
 
 These services are all components, so you don't need to configure them. Using these components saves you the trouble of developing these common capabilities yourself.
 
-You can add other ATF components to the application to implement single-instance applications (SingleInstanceService), unhandled exception recovery (UnhandledExceptionService), user feedback (UserFeedbackService), and automatic version update (VersionUpdateService). All these components are independent and can be omitted or replaced. 
+You can add other ATF components to the application to implement single-instance applications (<code>SingleInstanceService</code>), unhandled exception recovery (<code>UnhandledExceptionService</code>), user feedback (<code>UserFeedbackService</code>), and automatic version update (<code>VersionUpdateService</code>). All these components are independent and can be omitted or replaced. 
 
-As an example of customization, you can add a System.Windows.Forms.ToolStripContainer to present command toolbars to the user.
+As an example of customization, you can add a <code>System.Windows.Forms.ToolStripContainer</code> to present command toolbars to the user.
 
-The Application Shell framework can also be used with Windows Presentation Foundation (WPF) applications. There are versions of these components and interfaces for both WinForms and WPF. SettingsService does not interact with a GUI, so it can be used with both WinForms and WPF.
+The Application Shell framework can also be used with Windows Presentation Foundation (WPF) applications. There are versions of these components and interfaces for both WinForms and WPF. <code>SettingsService</code> does not interact with a GUI, so it can be used with both WinForms and WPF.
  
 == Document Framework ==
 
@@ -29,17 +29,17 @@ The ''Document Framework'' enables components in an application to track documen
  
 The Document Framework contains the following interfaces:
 
-* IDocument: the interface for application documents, which provides read-only and dirty properties. This is in the Sce.Atf namespace.
-* IDocumentService: the interface for document services, such as Open, Close, Save, and Save As, and to determine whether or not a document has a title. Notifications allow components to track what the user is doing with the document. Any application managing documents uses IDocumentService. 
-* IDocumentRegistry: the interface to the document registry. The document registry holds documents, provides notifications when a document is added or removed, tracks the most recently active document and the open document contexts, and filters by document type. 
-* IDocumentClient: opens, closes, and displays open documents. Applications should implement a document client for each document type that they can read or write, because this client works with the actual document data. 
+* <code>IDocument</code>: The interface for application documents, which provides read-only and dirty properties. This is in the <code>Sce.Atf</code> namespace.
+* <code>IDocumentService</code>: The interface for document services, such as Open, Close, Save, and Save As, and to determine whether or not a document has a title. Notifications allow components to track what the user is doing with the document. Any application managing documents uses <code>IDocumentService</code>.
+* <code>IDocumentRegistry</code>: The interface to the document registry. The document registry holds documents, provides notifications when a document is added or removed, tracks the most recently active document and the open document contexts, and filters by document type. 
+* <code>IDocumentClient</code>: Open, close, and display open documents. Applications should implement a document client for each document type that they can read or write, because this client works with the actual document data. 
 
 Here are the Document Framework components (services):
-* StandardFileCommands: implements File menu commands that modify the document registry: '''New''', '''Open''', '''Save''', '''SaveAs''', '''Save All''', and '''Close'''. New and Open commands are created for each IDocumentClient component in the application. 
-* AutoDocumentService: opens documents from the previous application session or creates a new empty document when an application starts. 
-* RecentDocumentCommands: adds recently opened documents to the application's '''File > Recent Documents''' submenu.
-* DocumentRegistry: tracks the open documents in an application. It can retrieve the active document or most recently active document of a given type.
-* MainWindowTitleService: updates the main dialog's title to reflect the current document and its state, i.e., modified or not.
+* <code>StandardFileCommands</code>: Implement File menu commands that modify the document registry: '''New''', '''Open''', '''Save''', '''SaveAs''', '''Save All''', and '''Close'''. New and Open commands are created for each IDocumentClient component in the application. 
+* <code>AutoDocumentService</code>: Open documents from the previous application session or creates a new empty document when an application starts. 
+* <code>RecentDocumentCommands</code>: Add recently opened documents to the application's '''File > Recent Documents''' submenu.
+* <code>DocumentRegistry</code>: Track the open documents in an application. It can retrieve the active document or most recently active document of a given type.
+* <code>MainWindowTitleService</code>: Update the main dialog's title to reflect the current document and its state, i.e., modified or not.
 
 For a further discussion, see [[Documents in ATF]].
 
@@ -47,19 +47,19 @@ For a further discussion, see [[Documents in ATF]].
 
 An application usually needs to add custom commands for its menus, buttons, and other controls. 
 
-The CommandService component (or a custom component like it) is a service to handle commands in menus and toolbars.
+The <code>CommandService</code> component (or a custom component like it) is a service to handle commands in menus and toolbars.
 
-CommandService implements the ICommandService interface, which contains methods to register and unregister commands, display context menus, and process keyboard shortcuts.  
+<code>CommandService</code> implements the <code>ICommandService</code> interface, which contains methods to register and unregister commands, display context menus, and process keyboard shortcuts.  
 
-The CommandInfo class provides information about a command, such as user interface name and keyboard shortcut. This class also sets up information for common commands, such as the standard File and Edit menu item commands.
+The <code>CommandInfo</code> class provides information about a command, such as user interface name and keyboard shortcut. This class also sets up information for common commands, such as the standard File and Edit menu item commands.
 
-ICommandClient is the interface you implement so that CommandService calls your command code back when the user clicks on your command's menu item or icon in a tool strip. ICommandClient also determines whether a command can be performed.
+<code>ICommandClient</code> is the interface you implement so that <code>CommandService</code> calls your command code back when the user clicks on your command's menu item or icon in a tool strip. <code>ICommandClient</code> also determines whether a command can be performed.
 
 Several ATF components add sets of commands to an application:
-* StandardFileCommands: add standard File commands.
-* StandardSelectionCommands: add standard selection commands.
-* StandardShowCommands: add standard Show menu item commands: '''Show Selected''', '''Hide Selected''', '''Show Last Hidden''', '''Show All''', and '''Isolate'''.
-* PropertyEditingCommands: provide property editing commands that can be used in property editor controls, such as a property grid.
+* <code>StandardFileCommands</code>: Add standard File commands.
+* <code>StandardSelectionCommands</code>: Add standard selection commands.
+* <code>StandardShowCommands</code>: Add standard Show menu item commands: '''Show Selected''', '''Hide Selected''', '''Show Last Hidden''', '''Show All''', and '''Isolate'''.
+* <code>PropertyEditingCommands</code>: Provide property editing commands that can be used in property editor controls, such as a property grid.
 
 These components' code also demonstrates how to add commands to an application.
   
@@ -67,35 +67,35 @@ These components' code also demonstrates how to add commands to an application.
 
 The ''Adaptation Framework'' allows supporting different kinds of data models and managed data stores, such as a DOM or other CLR objects, by converting objects to other types. An adapter for <code>A</code> converts something of a different type than <code>A</code> to the same type as <code>A</code>. Adapters implement the IAdapter interface.
 
-The adaptable interface, IAdaptable, obtains adapters to other types. You don't have to implement the interface on a particular type. You can use IAdaptable to extend type casting. This works for CLR types and DOMs.
+The adaptable interface, <code>IAdaptable</code>, obtains adapters to other types. You don't have to implement the interface on a particular type. You can use <code>IAdaptable</code> to extend type casting. This works for CLR types and DOMs.
 
-The D2dAdaptableControl class represents a base control with adapters. An adapted control can simulate other controls, such as a circuit control. D2dAdaptableControl has the following advantages:
+The <code>D2dAdaptableControl</code> class represents a base control with adapters. An adapted control can simulate other controls, such as a circuit control. <code>D2dAdaptableControl</code> has the following advantages:
 * These controls can be decorated with adapters to add new behavior. You can add functionality from outside the control without using inheritance. You can implement all the new functionality, such as label editing, in the adapter.
-* To add a new feature, just add an adapter&mdash;you don't have to derive from a standard control class. This allows you to easily augment standard controls such as CanvasControl, GraphControl, CircuitControl, StatechartControl, TimelineControl, CurveControl, TreeControl, and PropertyGrid.
+* To add a new feature, just add an adapter&mdash;you don't have to derive from a standard control class. This allows you to easily augment standard controls such as <code>CanvasControl</code>, <code>GraphControl</code>, <code>CircuitControl</code>, <code>StatechartControl</code>, <code>TimelineControl</code>, <code>CurveControl</code>, <code>TreeControl</code>, and <code>PropertyGrid</code>.
 
-AdapterCreator<T> is a useful class that produces adapters of the given type T.
+<code>AdapterCreator<T></code> is a useful class that produces adapters of the given type <code>T</code>.
 
-The Adaptation Framework's interfaces and controls are in the Sce.Atf.Adaptation and Sce.Atf.Controls.Adaptable namespaces.
+The Adaptation Framework's interfaces and controls are in the <code>Sce.Atf.Adaptation</code> and <code>Sce.Atf.Controls.Adaptable</code> namespaces.
 
 == Instancing Framework ==
 
 The ''Instancing Framework'' works with object instances that can be edited, i.e., copied, inserted, or deleted. It enables inserting objects, such as typing text onto a page, pasting from a clipboard, or dropping a circuit element onto a canvas. The Instancing Framework allows making copies or clones of objects and deleting instances.
 
-The Instancing Framework's key interface is IInstancingContext. It provides CanCopy() and Copy(), CanInsert() and Insert(), CanDelete() and Delete() methods. A context should implement this interface if it allows editing objects.
+The Instancing Framework's key interface is <code>IInstancingContext</code>. It provides <code>CanCopy()</code> and <code>Copy()</code>, <code>CanInsert()</code> and <code>Insert()</code>, <code>CanDelete()</code> and <code>Delete()</code> methods. A context should implement this interface if it allows editing objects.
 
-The Instancing Framework's main component is StandardEditCommands, which provides editing commands.
+The Instancing Framework's main component is <code>StandardEditCommands</code>, which provides editing commands.
 
 Two parts of ATF use the Instancing Framework:
-* StandardEditCommands uses IInstancingContext to implement copy, cut, paste, or delete operations.
+* <code>StandardEditCommands</code> uses <code>IInstancingContext</code> to implement copy, cut, paste, or delete operations.
 * Drag and drop operations use the Instancing Framework to insert objects into a context.
 
 Miscellaneous commands, such as grouping commands, also use the Instancing Framework to delete all the objects in a group or insert objects.
 
-The Instancing Framework's component StandardEditCommands references the Context Framework to access context information, such as the active context.
+The Instancing Framework's component <code>StandardEditCommands</code> references the Context Framework to access context information, such as the active context.
 
-The StandardEditCommands component determines whether the active context implements the IInstancingContext interface. StandardEditCommands provides the Edit menu commands '''Cut''', '''Copy''', '''Paste''', and '''Delete''', using the IInstancingContext and (if available) ITransactionContext interfaces to perform the operations. Using ITransactionContext allows commands to be performed as transactions and be undone and redone.
+The <code>StandardEditCommands</code> component determines whether the active context implements the <code>IInstancingContext</code> interface. <code>StandardEditCommands</code> provides the Edit menu commands '''Cut''', '''Copy''', '''Paste''', and '''Delete''', using the <code>IInstancingContext</code> and (if available) <code>ITransactionContext</code> interfaces to perform the operations. Using <code>ITransactionContext</code> allows commands to be performed as transactions and be undone and redone.
 
-IInstancingContext uses the System.Windows.Forms.IDataObject interface, allowing integration with the Windows clipboard, so that data can be both exported from and imported into ATF applications from other applications. Drag and drop operations also use the IDataObject interface.
+<code>IInstancingContext</code> uses the <code>System.Windows.Forms.IDataObject</code> interface, allowing integration with the Windows clipboard, so that data can be both exported from and imported into ATF applications from other applications. Drag and drop operations also use the <code>IDataObject</code> interface.
 
 == Property Editing Framework ==
 
@@ -103,21 +103,21 @@ The ''Property Editing Framework'' works with contexts that allow properties to 
 
 If a context allows property editing, it implements one of these interfaces in the Property Editing Framework:
 
-* IPropertyEditingContext: interface for contexts in which properties can be edited by controls.
-* ISelectionContext: interface for selection contexts to get the current selection and be notified when the selection changes. (Also in the Context Framework.)
+* <code>IPropertyEditingContext</code>: Interface for contexts in which properties can be edited by controls.
+* <code>ISelectionContext</code>: Interface for selection contexts to get the current selection and be notified when the selection changes. (Also in the Context Framework.)
 
 The following are the Property Editing Framework components to edit properties:
-* PropertyEditor: edit object values and attributes using the ATF PropertyGrid, which is a two-column editing control.
-* GridPropertyEditor: edit object values and attributes using the ATF GridControl, a spreadsheet-style editing control.
-* PropertyEditingCommands: provide property editing commands in a context menu that can be used inside property editor controls like PropertyGrid.
+* <code>PropertyEditor</code>: Edit object values and attributes using the ATF <code>PropertyGrid</code>, which is a two-column editing control.
+* <code>GridPropertyEditor</code>: Edit object values and attributes using the ATF <code>GridControl</code>, a spreadsheet-style editing control.
+* <code>PropertyEditingCommands</code>: Provide property editing commands in a context menu that can be used inside property editor controls like <code>PropertyGrid</code>.
 
 Property Editing Framework components use the Context Framework to get the current context.
 
-ATF property editors first check if the active context implements IPropertyEditingContext. If not, they determine if the ISelectionContext interface is implemented, and, if so, operate in standard .NET fashion, using ICustomTypeDescriptor or reflection to get object properties.
+ATF property editors first check if the active context implements <code>IPropertyEditingContext</code>. If not, they determine if the <code>ISelectionContext</code> interface is implemented, and, if so, operate in standard .NET fashion, using <code>ICustomTypeDescriptor</code> or reflection to get object properties.
 
-PropertyEditingCommands operates in a similar way. It provides the property operation commands '''Reset All''' and '''Reset Current''' in a context menu that appears when the user right-clicks a property editing control. PropertyEditingCommands can be used with ATF property editors or with custom property editors.
+<code>PropertyEditingCommands</code> operates in a similar way. It provides the property operation commands '''Reset All''' and '''Reset Current''' in a context menu that appears when the user right-clicks a property editing control. <code>PropertyEditingCommands</code> can be used with ATF property editors or with custom property editors.
 
-The Property Editing Framework components access the Context Framework using the IContextRegistry interface. The Context Framework can be replaced with a custom framework.
+The Property Editing Framework components access the Context Framework using the <code>IContextRegistry</code> interface. The Context Framework can be replaced with a custom framework.
 
 == Context Framework ==
 
@@ -127,27 +127,27 @@ A ''context'' is a "logical view" of some kind of application data that is prese
 
 Application components need context information to track what the user is doing, so that they perform the correct operation on the correct object. Application components can use the Context Framework to track documents currently in the system, check whether a path has changed, update a tab (from inactive to active, for example), undo the last command, keep track of the currently selected objects, and so on.
 
-A ''context registry'' tracks the active contexts in the application. ATF's ContextRegistry component implements the IContextRegistry interface. IContextRegistry maintains active and open contexts, so you can obtain the active context or the most recently active context. IContextRegistry also has events to track context changes. IContextRegistry makes it easy for applications to track what the user is working on and what is currently active. For example, a command can use IContextRegistry to check whether or not a command is doable, i.e., can be performed.
+A ''context registry'' tracks the active contexts in the application. ATF's <code>ContextRegistry</code> component implements the <code>IContextRegistry</code> interface. <code>IContextRegistry</code> maintains active and open contexts, so you can obtain the active context or the most recently active context. <code>IContextRegistry</code> also has events to track context changes. <code>IContextRegistry</code> makes it easy for applications to track what the user is working on and what is currently active. For example, a command can use <code>IContextRegistry</code> to check whether or not a command is doable, i.e., can be performed.
 
-All ATF components access the registry using IContextRegistry.
+All ATF components access the registry using <code>IContextRegistry</code>.
 
-An application may include Editor, Command, and Application View modules, which all need context information. These modules can access the Context Framework with IContextRegistry.
+An application may include Editor, Command, and Application View modules, which all need context information. These modules can access the Context Framework with <code>IContextRegistry</code>.
  
 Each context type has an associated interface indicating what it can do. Context interfaces are designed to perform common application tasks, such as getting the current selection or determining when data has changed. They are designed to be easy to implement and are specific to a particular task.
 
 The main context interfaces are:
-* IViewingContext: For contexts where items can be viewed. Its methods check whether objects are or can be made visible, or are framed or can be framed in the current view. Note that this context could operate on many different kinds of data; this is true of other contexts as well.
-* ILayoutContext: For contexts that support positioning and sizing items. It contains methods for getting and setting item bounding rectangles and for determining which item bounds can be set.
-* IValidationContext: Useful for marking when the user begins and ends logical commands. Validators can wait to check constraints until after an ending event, so the validator can allow invalid states as data changes, but before validation ends, it can raise an exception if a constraint is not satisfied. Observers of the data can respond efficiently: instead of responding to every change in data, they can wait for validation and then update in one operation. Operations can also be cancelled.
-* ISelectionContext: Distills what it means to have a selection in a context. It provides methods for getting the objects in a selection, setting the selection, and getting the last selection. It also provides filtering: you can get the last selected object of a certain type. It has events detecting before and after a selection changes. It has an efficient method for determining if a selection contains an object.
-* IPropertyEditingContext: Allow property editing components to get properties and items with properties, enabling property editing controls to display objects and their properties.
-* IObservableContext: Allow observers of list and tree data to track changes. If an application finds that the active context implements IObservableContext, it can implement an editable view that stays in sync with the data. If applications do not find IObservableContext, they can assume the view is read-only and still consume data.
-* ITransactionContext: Useful for implementing transactions on data. ITransactionContext simplifies editor design. It allows transactions to be cancelled at any time before calling the End() method. Different modules can contribute to an operation without having to know about each other, and if an exception occurs in one module, the whole transaction can be rolled back.
-* IInstancingContext: For contexts that can instance objects: instancing requires the ability to copy, insert, and delete items. This interface integrates well with the Windows clipboard, because it uses System.Windows.IDataObject, which is used by the Windows Cut, Copy, Paste, Delete, and drag and drop commands. IInstancingContext should be used by any code that wants to create new instances, such as "Group"/"Ungroup" commands.
-* ILockingContext: Support read-only documents and lockable objects. ILockingContext determines whether an object is locked, so the object cannot be changed or deleted.
-* IHistoryContext: Enable implementing "Undo"/"Redo" commands. It tracks what has changed since the document was last saved.
+* <code>IViewingContext</code>: For contexts where items can be viewed. Its methods check whether objects are or can be made visible, or are framed or can be framed in the current view. Note that this context could operate on many different kinds of data; this is true of other contexts as well.
+* <code>ILayoutContext</code>: For contexts that support positioning and sizing items. It contains methods for getting and setting item bounding rectangles and for determining which item bounds can be set.
+* <code>IValidationContext</code>: Useful for marking when the user begins and ends logical commands. Validators can wait to check constraints until after an ending event, so the validator can allow invalid states as data changes, but before validation ends, it can raise an exception if a constraint is not satisfied. Observers of the data can respond efficiently: instead of responding to every change in data, they can wait for validation and then update in one operation. Operations can also be cancelled.
+* <code>ISelectionContext</code>: Distill what it means to have a selection in a context. It provides methods for getting the objects in a selection, setting the selection, and getting the last selection. It also provides filtering: you can get the last selected object of a certain type. It has events detecting before and after a selection changes. It has an efficient method for determining if a selection contains an object.
+* <code>IPropertyEditingContext</code>: Allow property editing components to get properties and items with properties, enabling property editing controls to display objects and their properties.
+* <code>IObservableContext</code>: Allow observers of list and tree data to track changes. If an application finds that the active context implements <code>IObservableContext</code>, it can implement an editable view that stays in sync with the data. If applications do not find <code>IObservableContext</code>, they can assume the view is read-only and still consume data.
+* <code>ITransactionContext</code>: Useful for implementing transactions on data. <code>ITransactionContext</code> simplifies editor design. It allows transactions to be cancelled at any time before calling the <code>End()</code> method. Different modules can contribute to an operation without having to know about each other, and if an exception occurs in one module, the whole transaction can be rolled back.
+* <code>IInstancingContext</code>: For contexts that can instance objects: instancing requires the ability to copy, insert, and delete items. This interface integrates well with the Windows clipboard, because it uses <code>System.Windows.IDataObject</code>, which is used by the Windows Cut, Copy, Paste, Delete, and drag and drop commands. <code>IInstancingContext</code> should be used by any code that wants to create new instances, such as "Group"/"Ungroup" commands.
+* <code>ILockingContext</code>: Support read-only documents and lockable objects. <code>ILockingContext</code> determines whether an object is locked, so the object cannot be changed or deleted.
+* <code>IHistoryContext</code>: Enable implementing "Undo"/"Redo" commands. It tracks what has changed since the document was last saved.
 
-ContextRegistry and IContextRegistry and most of the context interfaces mentioned here are in the Sce.Atf.Applications namespace. IValidationContext, IObservableContext, ITransactionContext, and ILockingContext are in Sce.Atf.
+<code>ContextRegistry</code> and <code>IContextRegistry</code> and most of the context interfaces mentioned here are in the <code>Sce.Atf.Applications</code> namespace. <code>IValidationContext</code>, <code>IObservableContext</code>, <code>ITransactionContext</code>, and <code>ILockingContext</code> are in the <code>Sce.Atf</code> namespace.
 
 == Document Object Model (DOM) Framework ==
 
@@ -166,7 +166,7 @@ The ATF DOM offers these advantages:
 * Optional DOM node adapters for unique naming, reference tracking, implementing transactions, and name lookup.
 * DOM node adapters to decouple the data storage (in DOM nodes) from how data is used.
 
-The Sce.Atf.Dom namespace defines the ATF Document Object Model. Classes in this namespace include features to:
+The <code>Sce.Atf.Dom</code> namespace defines the ATF Document Object Model. Classes in this namespace include features to:
 
 * Load and register XML schema type definition files that define the application's data types.
 * Use schema metadata objects to define DOM data types.
