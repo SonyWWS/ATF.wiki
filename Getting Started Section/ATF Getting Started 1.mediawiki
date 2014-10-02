@@ -5,7 +5,7 @@ __TOC__
 === Obtaining ATF ===
 [[/images/bluefade.png]]<br/>
 
-Here's all you need to download and build ATF.
+Here's the information you need to download and build ATF.
 
 * [[ATF Requirements & Dependencies]]: What's required for ATF.
 * [[Installing and Building ATF]]: How to install and build ATF.
@@ -16,7 +16,7 @@ Here's all you need to download and build ATF.
 
 Find out what ATF offers in building applications to help you create games.
 
-* [[ATF Videos]]: Watch the ''ATF Overview'' video to get an idea of what ATF can do.
+* [https://www.youtube.com/watch?v=aU-9vzFELxc ATF Overview]: Watch this video to see what ATF can do. You can view other videos at [[ATF Videos]].
 * [[ATF Features & Benefits]]: Highlights of the many features and benefits of ATF.
 * [[High Level View of ATF]]: Essence of ATF.
 * [[ATF Gallery|Views of ATF]]: Gallery of applications people have built from ATF.
@@ -35,16 +35,20 @@ This section describes the frameworks and elements underlying ATF, discussing co
 
 Microsoft's Managed Extensibility Framework (MEF) allows you to use existing ATF components and create new ones that you can easily use in your application. The core ATF frameworks are based on components, and these components can be modified or replaced altogether with your own components if standard components do not meet your needs.
 
-* [[MEF with ATF]]: Introduction to MEF. See how to use existing ATF components and develop your own.
+* [[MEF with ATF]]: Introduction to MEF. See how to use existing ATF components as well as developing your own.
 
-=== Samples ===
+=== Samples and Tutorials ===
 [[/images/bluefade.png]]<br/>
-ATF samples demonstrate numerous ATF features.
+ATF samples demonstrate numerous ATF features. Tutorials show how to create ATF-based applications.
 
 * [[ATF Code Samples|Code Samples]]: General description of ATF code samples.
 * [[ATF Technology and Sample App Matrix|Samples Matrix]]: Shows which samples illustrate various technologies and ATF features.
-* [[Creating an Application from an ATF Sample]]: Shows how to  adapt a sample to a new application.
-* [[ATF Code Samples Discussions]]: Discusses the samples' programming.
+* [[ATF Tutorials]]: Step through creating applications.
+* [[ATF Code Samples Discussions]]: Discusses the samples' programming. These discussions are in depth and may require referring to the [[ATF Programmer's Guide]].
+
+=== Search ===
+[[/images/bluefade.png]]<br/>
+The ATF wiki is fully searchable. Simply enter "ATF ''search topic''" in your favorite search engine to find what you're looking for.
 
 === Next Steps ===
 [[/images/bluefade.png]]<br/>
