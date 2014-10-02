@@ -1,18 +1,18 @@
-These frameworks typically define a few interfaces and provide classes or components that implement them. 
+These frameworks are the building blocks for ATF applications. These frameworks typically provide their capabilities by defining interfaces along with classes and components that implement them. This section tells you the key interfaces and classes in the framework. Many of these basic classes are MEF components.
 
-You can modify or replace these components to suit your own purposes, but you may want to keep components general enough so that you can use them in other applications. 
+You can modify or replace these classes to suit your own purposes, but you may want to keep classes general enough so that you can use them in other applications. 
 
-Nearly all the components mentioned here are in the <code>Sce.Atf.Applications</code> namespace. For a description of the main ATF namespaces, see [[ATF Namespaces]].
+Nearly all the classes mentioned here are in the <code>Sce.Atf.Applications</code> namespace. For a description of the main ATF namespaces, see [[ATF Namespaces]].
 
-Each section cites corresponding sections in the [[ATF Programmer's Guide]] that you can go to learn more about the topic.
+Each section cites corresponding sections in the [[ATF Programmer's Guide]] where you can go to learn more about the topic.
 
 == Application Shell Framework ==
 
 The ''Application Shell Framework'' consists of the core application services and interfaces needed for applications with a GUI:
 
 * <code>ControlHostService</code>: Provide a dock in which to hold controls, such as menus and toolbars. Its interface is <code>IControlHostService</code>. The docking control allows moving windows around on the dock, and the current window configuration can be saved. For details, see [[ControlHostService Component]].
-* <code>CommandService</code>: Display currently available application commands to the user in menus and toolbars and provides keyboard shortcuts. Its interface is <code>ICommandService</code>. See [[CommandService Component]] for more information.
-* <code>StatusService</code>: Add a status bar at the bottom of the main form. Its interface is <code>IStatusService</code>. For a further discussion, see [[SettingsService Component]].
+* <code>CommandService</code>: Display currently available application commands to the user in menus and toolbars and provide keyboard shortcuts. Its interface is <code>ICommandService</code>. See [[CommandService Component]] for more information.
+* <code>StatusService</code>: Add a status bar at the bottom of the main form. Its interface is <code>IStatusService</code>. For more details, see [[StatusService Component]].
 * <code>SettingsService</code>: Manage user-editable settings (preferences) and the persistence of these application settings. Its interface is <code>ISettingsService</code>. To learn more, see [[SettingsService Component]].
 
 These services are all components, so you don't need to configure them. Using these components saves you the trouble of developing these common capabilities yourself.
@@ -30,17 +30,16 @@ For more details on the Application Shell framework, see [[ATF Application Basic
 A document is a file that an application opens and a user can edit in some fashion. A document's contents could vary from unformatted text to graphics in a scene created by a level editor.
 
 The ''Document Framework'' enables components in an application to track documents that a user is working on and track which document is active. It includes interfaces and components for working with application documents.
- 
-The Document Framework contains the following interfaces:
 
+First, the interfaces:
 * <code>IDocument</code>: The interface for application documents, which provides read-only and dirty properties. This is in the <code>Sce.Atf</code> namespace. For more information, see [[What is a Document in ATF#wiki-IDocument_Interface|IDocument Interface]].
-* <code>IDocumentService</code>: The interface for document services, such as Open, Close, Save, and Save As, and to determine whether or not a document has a title. Notifications allow components to track what the user is doing with the document. Any application managing documents uses <code>IDocumentService</code>. For details, see [[Document Registry and Services#wiki-IDocumentService_Interface|IDocumentService Interface]].
-* <code>IDocumentRegistry</code>: The interface to the document registry. The document registry holds documents, provides notifications when a document is added or removed, tracks the most recently active document and the open document contexts, and filters by document type. To learn more, see [[Document Registry and Services#wiki-IDocumentRegistry_Interface_and_DocumentRegistry_Component|IDocumentRegistry Interface and DocumentRegistry Component]].
+* <code>IDocumentService</code>: Provide document services, such as Open, Close, Save, and Save As, and to determine whether or not a document has a title. Notifications allow components to track what the user is doing with the document. Any application managing documents uses <code>IDocumentService</code>. For details, see [[Document Registry and Services#wiki-IDocumentService_Interface|IDocumentService Interface]].
+* <code>IDocumentRegistry</code>: The interface to the ''document registry''. The document registry holds documents, provides notifications when a document is added or removed, tracks the most recently active document and the open document contexts, and filters by document type. To learn more, see [[Document Registry and Services#wiki-IDocumentRegistry_Interface_and_DocumentRegistry_Component|IDocumentRegistry Interface and DocumentRegistry Component]].
 * <code>IDocumentClient</code>: Open, close, and display open documents. Applications should implement a document client for each document type that they can read or write, because this client works with the actual document data. For details, see [[What is a Document in ATF#wiki-IDocumentClient_Interface|IDocumentClient Interface]].
 
 Here are the Document Framework components (services):
 * <code>StandardFileCommands</code>: Implement File menu commands that modify the document registry: '''New''', '''Open''', '''Save''', '''SaveAs''', '''Save All''', and '''Close'''. New and Open commands are created for each IDocumentClient component in the application. For more information, see [[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]].
-* <code>AutoDocumentService</code>: Open documents from the previous application session or creates a new empty document when an application starts. To learn more, see [[Document Handling Components#wiki-AutoDocumentService_Component|AutoDocumentService Component]].
+* <code>AutoDocumentService</code>: Open documents from the previous application session or create a new empty document when an application starts. To learn more, see [[Document Handling Components#wiki-AutoDocumentService_Component|AutoDocumentService Component]].
 * <code>RecentDocumentCommands</code>: Add recently opened documents to the application's '''File > Recent Documents''' submenu.
 * <code>DocumentRegistry</code>: Track the open documents in an application. It can retrieve the active document or most recently active document of a given type. For more information, see [[Document Registry and Services]] and [[Document Handling Components#wiki-DocumentRegistry_Component|DocumentRegistry Component]].
 * <code>MainWindowTitleService</code>: Update the main dialog's title to reflect the current document and its state, i.e., modified or not. For more information, see [[Document Handling Components#wiki-MainWindowTitleService_Component|MainWindowTitleService Component]].
@@ -53,14 +52,14 @@ An application usually needs to add custom commands for its menus, buttons, and 
 
 The <code>CommandService</code> component (or a custom component like it) is a service to handle commands in menus and toolbars. <code>CommandService</code> implements the <code>ICommandService</code> interface, which contains methods to register and unregister commands, display context menus, and process keyboard shortcuts. For more information on <code>CommandService</code>, see [[Registering Menus and Commands]].
 
-The <code>CommandInfo</code> class provides information about a command, such as user interface name and keyboard shortcut. This class also sets up information for common commands, such as the standard File and Edit menu item commands. For more details, see [[CommandInfo and CommandDef Classes#wiki-CommandInfo_Class|CommandInfo Class]].
+The <code>CommandInfo</code> class provides information about a command, such as user interface name and keyboard shortcut. This class also sets up information for common commands, such as the standard '''File''' and '''Edit''' menu item commands. For more details, see [[CommandInfo and CommandDef Classes#wiki-CommandInfo_Class|CommandInfo Class]].
 
 <code>ICommandClient</code> is the interface you implement so that <code>CommandService</code> calls your command code back when the user clicks on your command's menu item or icon in a tool strip. <code>ICommandClient</code> also determines whether a command can be performed. To learn more, see [[Creating Command Clients]].
 
 Several ATF components add sets of commands to an application:
-* <code>StandardFileCommands</code>: Add standard File commands. For more information, see [[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]].
-* <code>StandardSelectionCommands</code>: Add standard selection commands.
-* <code>StandardShowCommands</code>: Add standard Show menu item commands: '''Show Selected''', '''Hide Selected''', '''Show Last Hidden''', '''Show All''', and '''Isolate'''.
+* <code>StandardFileCommands</code>: Add standard '''File''' menu commands: '''Save''', '''Save As''', '''Save All''', and '''Close'''. For more information, see [[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]].
+* <code>StandardSelectionCommands</code>: Add standard selection commands: '''Select All''', '''Deselect All''', and '''Invert Selection'''.
+* <code>StandardShowCommands</code>: Add standard '''Show''' menu item commands: '''Show Selected''', '''Hide Selected''', '''Show Last Hidden''', '''Show All''', and '''Isolate'''.
 * <code>PropertyEditingCommands</code>: Provide property editing commands that can be used in property editor controls, such as a property grid.
 
 To get more information on these command components and others that add commands, see [[Using Standard Command Components]].
@@ -96,9 +95,9 @@ The Instancing Framework's key interface is <code>IInstancingContext</code>. It 
 Several parts of ATF use the Instancing Framework:
 * <code>StandardEditCommands</code> uses <code>IInstancingContext</code> to implement copy, cut, paste, or delete operations. For more details, see [[StandardEditCommands and Instancing]].
 * Drag and drop operations use the Instancing Framework to insert objects into a context. Drag and drop operations also use the <code>IDataObject</code> interface.
-* Miscellaneous commands, such as grouping commands, use the Instancing Framework to delete all the objects in a group or insert objects.
+* Miscellaneous commands, such as grouping commands, use the Instancing Framework to delete all the objects in a group or insert objects into a group.
 
-The Instancing Framework's component <code>StandardEditCommands</code> also references the Context Framework to access context information, such as the active context. The <code>StandardEditCommands</code> component determines whether the active context implements the <code>IInstancingContext</code> interface. <code>StandardEditCommands</code> provides the Edit menu commands '''Cut''', '''Copy''', '''Paste''', and '''Delete''', using the <code>IInstancingContext</code> and (if available) <code>ITransactionContext</code> interfaces to perform the operations. Using <code>ITransactionContext</code> allows commands to be performed as transactions and be undone and redone.
+The Instancing Framework's component <code>StandardEditCommands</code> also references the Context Framework to access context information, such as the active context. <code>StandardEditCommands</code> determines whether the active context implements the <code>IInstancingContext</code> interface. <code>StandardEditCommands</code> provides the Edit menu commands '''Cut''', '''Copy''', '''Paste''', and '''Delete''', using the <code>IInstancingContext</code> and (if available) <code>ITransactionContext</code> interfaces to perform the operations. Using <code>ITransactionContext</code> allows commands to be performed as transactions and be undone and redone.
 
 To learn more about using instancing, see [[Instancing In ATF]].
 
@@ -116,36 +115,36 @@ Each context type has an associated interface indicating what it can do. Context
 
 The main context interfaces are:
 * <code>IHistoryContext</code>: Track what has changed since the document was last saved to enable implementing "Undo"/"Redo" commands.
-* <code>IInstancingContext</code>: For contexts that can ''instance'' objects, that is, copy, insert, and delete items.
+* <code>IInstancingContext</code>: For contexts that can ''instance'' objects, that is, copy, insert, and delete items. For information on instancing, see [[Core ATF Frameworks#wiki-Instancing_Framework|Instancing Framework]].
 * <code>ILayoutContext</code>: For contexts that support positioning and sizing items. It contains methods for getting and setting item bounding rectangles and for determining which item bounds can be set.
 * <code>ILockingContext</code>: Determine whether an object is locked, so the object cannot be changed or deleted.
 * <code>IObservableContext</code>: Allow observers of list and tree data to track changes, so it could implement an editable view that stays in sync with data.
 * <code>IPropertyEditingContext</code>: Allow property editing components to get properties and items with properties, enabling property editing controls to display objects and their properties.
 * <code>ISelectionContext</code>: Distill what it means to have a selection in a context. It provides methods for getting the objects in a selection, setting the selection, and getting the last selection.
 * <code>ITransactionContext</code>: Useful for implementing transactions on data and simplifies editor design. It allows transactions to be cancelled at any time before finalizing. 
-* <code>IValidationContext</code>: Context provides events for marking when the user begins and ends logical commands, so listeners can perform validation.
+* <code>IValidationContext</code>: Context provides events for marking when the user begins and ends logical commands, so event listeners can perform validation.
 * <code>IViewingContext</code>: For contexts where items can be viewed. Its methods check whether objects are or can be made visible, or are framed or can be framed in the current view.
 
 For more information on these interfaces and where they are used, see [[Context Interfaces]].
 
-<code>ContextRegistry</code> and <code>IContextRegistry</code> and most of the context interfaces mentioned here are in the <code>Sce.Atf.Applications</code> namespace. <code>IValidationContext</code>, <code>IObservableContext</code>, <code>ITransactionContext</code>, and <code>ILockingContext</code> are in the <code>Sce.Atf</code> namespace.
+<code>ContextRegistry</code> and <code>IContextRegistry</code> and most of the context interfaces mentioned here are in the <code>Sce.Atf.Applications</code> namespace. <code>ILockingContext</code>, <code>IObservableContext</code>, <code>ITransactionContext</code>, and <code>IValidationContext</code> are in the <code>Sce.Atf</code> namespace.
 
 For more details on contexts, see [[ATF Contexts]].
 
 == Property Editing Framework ==
 
-The ''Property Editing Framework'' edits properties using controls. For each property, a property value editor must provide an appropriate value editing control for that property's data type. ATF offers a large variety of value editing controls for various types. 
+The ''Property Editing Framework'' edits properties using controls. For each property, a ''property value editor'' provides an appropriate ''value editing control'' for that property's data type. ATF offers a large variety of property value editors and value editing controls for various types. For an overview of property editing, see [[Using Properties in ATF]].
 
 Because a property editor shows properties for a selection, it depends on the current context. Property editors can only be used when there is a selection and the active context allows properties to be edited. ATF uses the context to determine which property editors are appropriate.
 
 If a context allows property editing, it implements one of these interfaces in the Property Editing Framework:
 * <code>IPropertyEditingContext</code>: Interface for contexts in which properties can be edited by controls.
-* <code>ISelectionContext</code>: Interface for selection contexts to get the current selection and be notified when the selection changes. (Also in the Context Framework.)
+* <code>ISelectionContext</code>: Interface for selection contexts to get the current selection and be notified when the selection changes. (Also in the [[Core ATF Frameworks#wiki-Context_Framework|Context Framework]].)
 For more information on these contexts, see [[Selection Property Editing Context]].
 
 The following are the Property Editing Framework components to edit properties:
-* <code>PropertyEditor</code>: Edit object values and attributes using the ATF <code>PropertyGrid</code>, which is a two-column editing control.
-* <code>GridPropertyEditor</code>: Edit object values and attributes using the ATF <code>GridControl</code>, a spreadsheet-style editing control.
+* <code>PropertyEditor</code>: Edit object values and attributes using the ATF <code>PropertyGrid</code>, which is a two-column editing control. Using this component, you can see properties of only one selected item.
+* <code>GridPropertyEditor</code>: Edit object values and attributes using the ATF <code>GridControl</code>, a spreadsheet-style editing control. With this component, you can see properties of all selected items.
 * <code>PropertyEditingCommands</code>: Provide property editing commands, such as '''Reset All''' and '''Reset Current''', in a context menu that can be used inside property editor controls like <code>PropertyGrid</code>.
 For more information on these components, see [[Property Editor Components]].
 
