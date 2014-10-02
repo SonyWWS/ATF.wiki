@@ -1,12 +1,8 @@
 __TOC__
 
-
 This section describes ATF components that provide capabilities needed by many applications, such as common menus and menu items. Each of these components is used in at least one ATF sample, and some components, such as <code>ControlHostService</code>, are used in nearly all samples.
 
 You can also create your own components that perform similar functions and export the same types as these components. You can write the component from scratch, or derive from an existing component, as described in [[Creating MEF Components#wiki-Deriving_from_Components|Deriving from Components]].
-
-
-
 
 == ATF Components ==
 
@@ -42,16 +38,9 @@ For details on working with contexts, see [[ATF Contexts]].
 
 * <code>PropertyEditor</code>: edit object values and attributes using the ATF <code>PropertyGrid</code>, which is a two-column editing control. For more information, see [[Property Editor Components#wiki-PropertyEditor_Component|PropertyEditor Component]].
 * <code>GridPropertyEditor</code>: edit object values and attributes using the ATF <code>GridControl</code>, an ATF spreadsheet-style editing control. For more information, see [[Property Editor Components#wiki-GridPropertyEditor_Component|GridPropertyEditor Component]].
-* <code>PropertyEditingCommands</code>: provide property editing commands in a context menu that can be used inside property editor controls like <code>PropertyGrid</code>. <code>PropertyEditingCommands</code> can be used with ATF property editors or with custom property editors. It provides:
-** Copy Property: Copy this property's value to the local clipboard.
-** Paste Property: Paste the local clipboard into this property's value.
-** Reset Property: Reset the current property to its default value.
-** Copy All: Copy all properties to the local clipboard.
-** Paste All: Paste the local clipboard into all properties.
-** Reset All: Reset all properties to their default values.
-** View In Text Editor: Open the file in the associated text editor.
+* <code>PropertyEditingCommands</code>: provide property editing commands in a context menu that can be used inside property editor controls like <code>PropertyGrid</code>. <code>PropertyEditingCommands</code> can be used with ATF property editors or with custom property editors.
 
-For more information about property editing in general, see [[Property Editing in ATF]]. Several samples, such as [[ATF DOM Property Editor Sample]] and [[ATF Simple DOM Editor Sample]] show using property editors. For details on these samples, see [[DOM Property Editor Programming Discussion]] and [[Simple DOM Editor Programming Discussion]].
+For more details on property editing components, see [[Property Editor Components]]. For more information about property editing in general, see [[Property Editing in ATF]]. Several samples, such as [[ATF DOM Property Editor Sample]] and [[ATF Simple DOM Editor Sample]] show using property editors. For details on these samples, see [[DOM Property Editor Programming Discussion]] and [[Simple DOM Editor Programming Discussion]].
 
 === Instancing Framework ===
 
