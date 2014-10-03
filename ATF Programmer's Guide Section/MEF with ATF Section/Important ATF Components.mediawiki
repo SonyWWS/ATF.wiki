@@ -65,6 +65,8 @@ For information on creating and working with commands, see [[Commands in ATF]].
 * <code>FilteredTreeControlEditor</code>: filtering support for tree editors.
 * <code>TreeListViewEditor</code>: <code>TreeListViewAdapter</code> (tree with lists) with right click context menu editing.
 
+To learn more about controls, see [[Controls in ATF]].
+
 === Window Management ===
 
 * <code>WindowLayoutService</code>: save application window layouts, switch window layouts, and delete layouts.
@@ -73,7 +75,7 @@ For information on creating and working with commands, see [[Commands in ATF]].
 * <code>TabbedControlSelector</code>: enable the user to switch control focus using the '''Ctrl+Tab''' keyboard command, similar to Visual Studio, Windows&reg;, or any tabbed Internet browser application.
 * <code>DefaultTabCommands</code>: provide the default commands related to document tab Controls, such as those that appear in the context menu when right-clicking on a tab.
 
-=== Output, Scripts, and Logging ===
+=== Output, Scripts, Logging, and Debugging ===
 
 * <code>OutputService</code>: display text output to the user in a <code>RichTextBox</code>. You should also include <code>Outputs</code> component when you use <code>OutputService</code>.
 * <code>Outputs</code>: provide static methods for easy access to the output message facilities in the application. In <code>Sce.Atf</code> namespace.
@@ -86,11 +88,16 @@ For information on creating and working with commands, see [[Commands in ATF]].
 * <code>CrashLogger</code>: log unhandled exceptions to a remote server. If used with <code>UnhandledExceptionService</code> component, put <code>CrashLogger</code> before <code>UnhandledExceptionService</code> in the <code>TypeCatalog</code>. In <code>Sce.Atf</code> namespace.
 * <code>UnhandledExceptionService</code>: catch all unhandled exceptions from the UI thread and present the user with the option of continuing the application so work can be saved.
 * <code>HelpAboutCommand</code>: add the '''Help > About''' command, which displays a dialog box with a description of the application plus the ATF version number. Applications should derive from this component.
+* <code>DomRecorder</code>: record DOM events on the active context and displays them in a list in a window.
+
+For more information on scripting and debugging, see [[Development, Debugging, and Testing]].
 
 === Specialized ===
 
-* <code>OscService</code>: process OSC messages by getting and setting properties on C# objects.
+* <code>OscService</code>: process (Open Sound Control) OSC messages by getting and setting properties on C# objects.
 * <code>LemurOscService </code>: provide OSC support compatible with the Lemur iPad® application, from the Liine company. 
+
+For more information on OSC, see [[OSC Support]].
 
 == ATF Samples Components ==
 
