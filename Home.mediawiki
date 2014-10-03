@@ -1,56 +1,21 @@
 ﻿[[Home_j|日本語で表示]][[images/flag_jp.png]]
 
-== Introduction ==
-
-The Authoring Tools Framework (ATF) is a collection of C#/.NET components for building game development tools on Windows&reg;. ATF has been used as the basis for sound modeling and audio bank tools, level editors, character animation blending tools, scripting language debuggers and timeline/sequence tools. See our list of adopters and screenshot gallery. For more information about ATF:
-
-* Wiki-based documentation: [[ATF Programmer's Guide]].
-* PDF documentation files: [[ATF Documentation]].
-* A description of our sample projects: [[ATF Code Samples]].
-* The list of key technologies and the sample apps that demonstrate them: [[ATF Technology and Sample App Matrix]].
+The Authoring Tools Framework (ATF) is a collection of C#/.NET components for building game development tools on Windows&reg;. ATF has been used as the basis for sound modeling and audio bank tools, level editors, character animation blending tools, scripting language debuggers and timeline/sequence tools.
 
 [[images/LBP_PSP_2.png]]
-The LittleBigPlanet Level Editor shown here was developed by Cambridge Studio using ATF. For other applications like this, see the [[ATF Gallery]].
+The LittleBigPlanet Level Editor shown here was developed by Cambridge Studio using ATF. For other applications like this, see the [[ATF Gallery]] and [[ATF Adoption|list of ATF adopters]].
 
-== Downloading ATF ==
+To see what ATF has to offer, look at [[ATF Getting Started#wiki-Is_ATF_for_You|Is ATF for You]]. You'll find high level overviews of ATF in a video, feature descriptions, and the essence of ATF. This section is part of [[ATF Getting Started]], where you can find all sorts of useful links:
+* How to install ATF
+* Basic ATF Frameworks
+* Samples and Tutorials
+* Next Steps
 
-=== GitHub ===
-ATF is an open source project on GitHub. The ATF GitHub repository contains the latest public release.
+Some other useful information sources about ATF:
 
-=== ZIP file ===
-For Sony employees and contractors, current and past versions are available as ZIP files.
+* [[ATF Programmer's Guide]]: A guide to programming with ATF.
+* [[ATF Documentation]]: PDF documentation files.
+* [[ATF Code Samples]]: A description of our sample projects.
+* [[ATF Technology and Sample App Matrix]]: List of key technologies and the sample applications that demonstrate them.
+* [[ATF Reference]]: Reference material, such as a glossary and API Reference.
 
-=== Package Manager ===
-For Sony employees and contractors, the Package Manager is a good way to get updates, since it can update multiple components of the WWS SDK together, taking into account dependencies.
-
-# Download the Package Manager
-# Place the <code>wwspm.exe</code> file at the root of your WWS SDK folder.
-# Run the following command from your WWS SDK root folder:
-
-```
-> wwspm install wws_atf
-```
-
-Or, if you are updating an existing installation:
-
-```
-> wwspm update wws_atf
-```
-
-== Directory Contents ==
-
-The ATF release package contains the following subdirectories:
-
-* <code>DevTools</code>: Tools to help our clients set-up, port, and manage their ATF projects.
-* <code>Docs</code>: ATF Documentation including programmer and reference documentation.
-* <code>Framework</code>: Reusable .NET components, written in C#, for building your applications. Clients should avoid modifying this code.
-* <code>Samples</code>: Code for sample applications that demonstrate various aspects of the ATF and its features. Clients are encouraged to start with a sample app and then modify it.
-* <code>Test</code>: Unit tests and Everything.sln, which is our one solution file that references all source code in an ATF distribution.
-* <code>ThirdParty</code>: pre-compiled managed and unmanaged dlls that are licensed to be used by ATF.
-
-== Building ATF ==
-
-The ATF source is organized into a set of Visual Studio solution and project files. The main solution files are:
-
-* <code>\Samples\Samples.vs2010.sln</code>: includes all of the ATF 3 samples and framework.
-* <code>\Test\Everything.vs2010.sln</code>: includes ATF 3 framework and samples, as well as unit tests, functional tests, and development tools.
