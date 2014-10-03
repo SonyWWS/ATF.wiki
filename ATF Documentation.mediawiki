@@ -9,8 +9,9 @@ The ATF API Reference is a CHM file that describes the ATF API, including its cl
 Much of ATF's documentation is wiki-based:
 
 * [[ATF Getting Started]] gives a high-level overview and downloading instructions.
+* [[ATF Videos]] introduce you to ATF at a high level.
 * [[ATF Tutorials]] help programmers learn to write ATF applications.
-* [[ATF Programmer's Guide]] is the index to our comprehensive wiki-based documentation.
+* [[ATF Programmer's Guide]] is our Guide to programming ATF.
 * [[ATF Reference]] lists reference items, such as the [[ATF Glossary]].
 
 == Downloadable ==
@@ -30,7 +31,7 @@ These downloadable documents cover more focused topics. They are also available 
 | <a href="../tree/master/Docs/Atf-GettingStarted.pdf">Getting Started with ATF</a> 
 | 3.7 
 | 28Jan14 
-| Provides an introduction and a description of the most important components of the Authoring Tools Framework 
+| Obsolete. See [[ATF Getting Started]] instead. Provides an introduction and a description of the most important components of the Authoring Tools Framework 
 |-
 | <a href="files/ATF Tech Talk.pptx">ATF Tech Talk PowerPoint</a> 
 |  
@@ -53,9 +54,11 @@ These downloadable documents cover more focused topics. They are also available 
 | Compares ATF and Qt for developing game tools 
 |}
 
-== PDF Searching ==
+== Searching ==
 
-All PDF documents have a search index that allows you to search all of them at once. The search hits list all documents found and each instance of the search string, allowing you to go immediately to the page with the found text highlighted.
+The ATF wiki is fully searchable. Simply enter "ATF ''search topic''" in your favorite search engine to find what you're looking for. 
+
+The PDF documents have a search index that allows you to search all of them at once. The search hits list all documents found and each instance of the search string, allowing you to go immediately to the page with the found text highlighted.
 
 First, download the <a href="files/ATFDocs.zip">search index</a> and unzip it into the folder with the PDF documents. To start searching, select '''Edit > Advanced Search''' in Reader or Acrobat. For more information, see [[Advanced Searching PDF Documents]].
 
