@@ -72,7 +72,7 @@ The <code>GridView</code> and <code>PropertyGridView</code> classes are the unde
 
 Property changes occur in a <code>ITransactionContext</code> in <code>PropertyView</code>, so that property changes can be undone and redone.
 
-== PropertyEditingCommands ==
+== PropertyEditingCommands Component ==
 
 <code>PropertyEditingCommands</code> provide property editing commands in a context menu that can be used inside property editor controls like <code>PropertyGrid</code>. <code>PropertyEditingCommands</code> can be used with ATF property editors or with custom property editors. It provides:
 * Copy Property: Copy this property's value to the local clipboard.
