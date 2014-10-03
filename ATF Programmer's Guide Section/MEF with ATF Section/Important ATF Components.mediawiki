@@ -13,7 +13,7 @@ These components are all in the <code>Sce.Atf.Applications</code> namespace, unl
 * <code>ControlHostService</code>: provide a dock in which to hold controls, such as menus and toolbars. Its interface is <code>IControlHostService</code>. The docking control allows moving windows around on the dock, and the window configuration can be saved. For details, see [[ControlHostService Component]].
 * <code>CommandService</code>: display currently available application commands to the user in menus and toolbars and provide keyboard shortcuts. Its interface is <code>ICommandService</code>. For more information, see [[CommandService Component]].
 * <code>StatusService</code>: add a status bar at the bottom of the main form. Its interface is <code>IStatusService</code>. For details, see [[StatusService Component]].
-* <code>SettingsService</code>: manage user-editable settings (preferences) and the persistence of these application settings. Its interface is <code>ISettingsService</code>. For more information, see [[SettingsService Component]].
+* <code>SettingsService</code>: manage user-editable settings (preferences) and the persistence of these application settings, plus a settings command and dialog. Its interface is <code>ISettingsService</code>. For more information, see [[SettingsService Component]].
 
 For more information on the application shell, see [[ATF Application Basics and Services]].
 
@@ -30,7 +30,7 @@ For more information on the document framework, see [[Documents in ATF]].
 
 === Context Framework ===
 
-* <code>ContextRegistry</code>: tracks the active contexts in the application. It implements <code>IContextRegistry</code>.
+* <code>ContextRegistry</code>: tracks the active contexts in the application with change notification. It implements <code>IContextRegistry</code>.
 
 For details on working with contexts, see [[ATF Contexts]].
 
@@ -38,7 +38,7 @@ For details on working with contexts, see [[ATF Contexts]].
 
 * <code>PropertyEditor</code>: edit object values and attributes using the ATF <code>PropertyGrid</code>, which is a two-column editing control. For more information, see [[Property Editor Components#wiki-PropertyEditor_Component|PropertyEditor Component]].
 * <code>GridPropertyEditor</code>: edit object values and attributes using the ATF <code>GridControl</code>, an ATF spreadsheet-style editing control. For more information, see [[Property Editor Components#wiki-GridPropertyEditor_Component|GridPropertyEditor Component]].
-* <code>PropertyEditingCommands</code>: provide property editing commands in a context menu that can be used inside property editor controls like <code>PropertyGrid</code>. <code>PropertyEditingCommands</code> can be used with ATF property editors or with custom property editors.
+* <code>PropertyEditingCommands</code>: provide property editing commands in a context menu that can be used inside property editor controls like <code>PropertyGrid</code>. <code>PropertyEditingCommands</code> can be used with ATF property editors or with custom property editors. For more details, see [[Property Editor Components#wiki-PropertyEditingCommands_Component|PropertyEditingCommands Component]].
 
 For more details on property editing components, see [[Property Editor Components]]. For more information about property editing in general, see [[Property Editing in ATF]]. Several samples, such as [[ATF DOM Property Editor Sample]] and [[ATF Simple DOM Editor Sample]] show using property editors. For details on these samples, see [[DOM Property Editor Programming Discussion]] and [[Simple DOM Editor Programming Discussion]].
 
@@ -55,14 +55,21 @@ For information about instancing, see [[Instancing In ATF]].
 * <code>StandardFileExitCommand</code>: add the '''File > Exit''' command that closes the application's main form.
 * <code>StandardPrintCommands</code>: add standard printing commands to '''File''' menu: '''Print''', '''PageSetup''', and '''PrintPreview'''.
 * <code>StandardViewCommands</code>: add the standard viewing commands on contexts implementing the <code>IViewingContext</code> interface.
+* <code>SourceControlCommands</code>: implement source control commands.
 
 For information on creating and working with commands, see [[Commands in ATF]].
 
+=== Controls ===
+
+* <code>TreeControlEditor</code>: generic tree editor.
+* <code>FilteredTreeControlEditor</code>: filtering support for tree editors.
+* <code>TreeListViewEditor</code>: <code>TreeListViewAdapter</code> (tree with lists) with right click context menu editing.
+
 === Window Management ===
 
-* <code>WindowLayoutService</code>: save application window layouts.
+* <code>WindowLayoutService</code>: save application window layouts, switch window layouts, and delete layouts.
 * <code>WindowLayoutServiceCommands</code>: commands for handling application window layouts in the '''Window > Layouts''' submenu: '''Save Layout As''', '''Manage Layouts''', and '''Default'''.
-* <code>PaletteService</code>: manage the global palette of objects that can be dragged onto other controls.
+* <code>PaletteService</code>: manage the global palette of objects that can be dragged onto other controls, creating an instance of the object.
 * <code>TabbedControlSelector</code>: enable the user to switch control focus using the '''Ctrl+Tab''' keyboard command, similar to Visual Studio, Windows&reg;, or any tabbed Internet browser application.
 * <code>DefaultTabCommands</code>: provide the default commands related to document tab Controls, such as those that appear in the context menu when right-clicking on a tab.
 
@@ -80,21 +87,28 @@ For information on creating and working with commands, see [[Commands in ATF]].
 * <code>UnhandledExceptionService</code>: catch all unhandled exceptions from the UI thread and present the user with the option of continuing the application so work can be saved.
 * <code>HelpAboutCommand</code>: add the '''Help > About''' command, which displays a dialog box with a description of the application plus the ATF version number. Applications should derive from this component.
 
+=== Specialized ===
+
+* <code>OscService</code>: process OSC messages by getting and setting properties on C# objects.
+* <code>LemurOscService </code>: provide OSC support compatible with the Lemur iPad® application, from the Liine company. 
+
 == ATF Samples Components ==
 
 Samples also implement components applications can use or adapt. Each component lists the samples in which it appears.
 
-* <code>DomTypes</code>: Use the <code>DomNodeType</code>, <code>ChildInfo</code>, and <code>AttributeInfo</code> DOM metadata classes to describe an application's Document Object Model (DOM). Normally these are defined by a schema file. This component is in the [[ATF Simple DOM No XML Editor Sample]].
-* <code>GroupingCommands</code>: Define circuit-specific commands for group and ungroup. Grouping takes modules and the connections between them and turns them into a single element that is equivalent. [[ATF Circuit Editor Sample]].
-* <code>LayeringCommands</code>: Component to add an '''Add Layer''' command to an application. [[ATF Circuit Editor Sample]].
-* <code>MasteringCommands</code>: Component that defines circuit-specific commands for '''Master''' and '''Unmaster''' commands. Mastering creates a new type of circuit element from a subcircuit. Any changes to this master element affect all its instances. [[ATF Circuit Editor Sample]].
-* <code>ModelViewer</code>: View a 3D model. [[ATF Model Viewer Sample]].
-* <code>ModulePlugin</code>: Add module types to an editor. This class adds sample audio modules. [[ATF Circuit Editor Sample]].
-* <code>PaletteClient</code>: Populate a palette with types, such as basic Finite State Machine (FSM) types. [[ATF Diagram Editor Sample]], [[ATF DOM Tree Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF Simple DOM Editor Sample]], [[ATF Simple DOM No XML Editor Sample]], and [[ATF State Chart Editor Sample]].
-* <code>RenderView</code>: Render a 3D scene from the active document. [[ATF Model Viewer Sample]].
-* <code>ResourceListEditor</code>: Register a slave <code>ListView</code> control to display and edit resources that belong to the most recently selected event. It handles drag and drop and right-click context menus for the <code>ListView</code> control. [[ATF Simple DOM Editor Sample]] and [[ATF Simple DOM No XML Editor Sample]].
-* <code>SchemaLoader</code>: Load the user interface schema, register data extensions on the DOM types, and annotate the types with display information and property descriptors. [[ATF Circuit Editor Sample]], [[ATF Diagram Editor Sample]], [[ATF DOM Tree Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF Simple DOM Editor Sample]], [[ATF State Chart Editor Sample]], [[ATF Timeline Editor Sample]], [[ATF Win Forms App Sample]], and [[ATF Wpf App Sample]].
-* <code>SourceControlContext</code>: Implement a context for source control. [[ATF Code Editor Sample]].
-* <code>TreeLister</code>: Display a tree view of user interface data. Use the context registry to track the active UI data as documents are opened and closed. [[ATF DOM Tree Editor Sample]].
+* <code>DomTypes</code>: use the <code>DomNodeType</code>, <code>ChildInfo</code>, and <code>AttributeInfo</code> DOM metadata classes to describe an application's Document Object Model (DOM). Normally these are defined by a schema file. This component is in the [[ATF Simple DOM No XML Editor Sample]].
+* <code>GroupingCommands</code>: define circuit-specific commands for group and ungroup. Grouping takes modules and the connections between them and turns them into a single element that is equivalent. [[ATF Circuit Editor Sample]].
+* <code>LayeringCommands</code>: component to add an '''Add Layer''' command to an application. [[ATF Circuit Editor Sample]].
+* <code>MasteringCommands</code>: component that defines circuit-specific commands for '''Master''' and '''Unmaster''' commands. Mastering creates a new type of circuit element from a subcircuit. Any changes to this master element affect all its instances. [[ATF Circuit Editor Sample]].
+* <code>ModelViewer</code>: view a 3D model. [[ATF Model Viewer Sample]].
+* <code>ModulePlugin</code>: add module types to an editor. This class adds sample audio modules. [[ATF Circuit Editor Sample]].
+* <code>PaletteClient</code>: populate a palette with types, such as basic Finite State Machine (FSM) types. [[ATF Diagram Editor Sample]], [[ATF DOM Tree Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF Simple DOM Editor Sample]], [[ATF Simple DOM No XML Editor Sample]], and [[ATF State Chart Editor Sample]].
+* <code>RenderView</code>: render a 3D scene from the active document. [[ATF Model Viewer Sample]].
+* <code>ResourceListEditor</code>: register a slave <code>ListView</code> control to display and edit resources that belong to the most recently selected event. It handles drag and drop and right-click context menus for the <code>ListView</code> control. [[ATF Simple DOM Editor Sample]] and [[ATF Simple DOM No XML Editor Sample]].
+* <code>SchemaLoader</code>: load the user interface schema, register data extensions on the DOM types, and annotate the types with display information and property descriptors. [[ATF Circuit Editor Sample]], [[ATF Diagram Editor Sample]], [[ATF DOM Tree Editor Sample]], [[ATF Fsm Editor Sample]], [[ATF Simple DOM Editor Sample]], [[ATF State Chart Editor Sample]], [[ATF Timeline Editor Sample]], [[ATF Win Forms App Sample]], and [[ATF Wpf App Sample]].
+* <code>SourceControlContext</code>: implement a context for source control. [[ATF Code Editor Sample]].
+* <code>TimelineEditor</code>: create and save timeline documents. [[ATF Timeline Editor Sample]].
+* <code>TimelineCommands</code>: define Timeline-specific commands. [[ATF Timeline Editor Sample]].
+* <code>TreeLister</code>: display a tree view of user interface data. Use the context registry to track the active UI data as documents are opened and closed. [[ATF DOM Tree Editor Sample]].
 
 == Topics in this section ==
