@@ -21,9 +21,9 @@ For more information on the application shell, see [[ATF Application Basics and 
 
 * <code>StandardFileCommands</code>: implement '''File''' menu commands that modify the document registry: '''New''', '''Open''', '''Save''', '''SaveAs''', '''Save All''', and '''Close'''. '''New''' and '''Open''' commands are created for each component that exports <code>IDocumentClient</code> in the application.
 * <code>AutoDocumentService</code>: open documents from the previous application session or create a new empty document when an application starts.
-* <code>RecentDocumentCommands</code>: add recently opened documents to the application�s '''File > Recent Documents''' submenu.
+* <code>RecentDocumentCommands</code>: add recently opened documents to the application's '''File > Recent Documents''' submenu.
 * <code>DocumentRegistry</code>: hold documents, provide notifications when a document is added or removed, track the most recently active document and the open document contexts, and filter by document type. It implements <code>IDocumentRegistry</code>.
-* <code>MainWindowTitleService</code>: update the main dialog�s title to reflect the current document and its state, i.e., modified or not.
+* <code>MainWindowTitleService</code>: update the main dialog's title to reflect the current document and its state, i.e., modified or not.
 * <code>FileDialogService</code>: provide standard file dialogs for an application, using the ATF <code>OpenFileDialog</code>, <code>SaveFileDialog</code>, and <code>ConfirmationDialog</code> classes. Required by <code>StandardFileCommands</code>.
 
 For more information on the document framework, see [[Documents in ATF]].
@@ -80,14 +80,11 @@ For information on creating and working with commands, see [[Commands in ATF]].
 * <code>UnhandledExceptionService</code>: catch all unhandled exceptions from the UI thread and present the user with the option of continuing the application so work can be saved.
 * <code>HelpAboutCommand</code>: add the '''Help > About''' command, which displays a dialog box with a description of the application plus the ATF version number. Applications should derive from this component.
 
-
-
 == ATF Samples Components ==
 
 Samples also implement components applications can use or adapt. Each component lists the samples in which it appears.
 
-
-* <code>DomTypes</code>: Use the <code>DomNodeType</code>, <code>ChildInfo</code>, and <code>AttributeInfo</code> DOM metadata classes to describe an application�s Document Object Model (DOM). Normally these are defined by a schema file. This component is in the [[ATF Simple DOM No XML Editor Sample]].
+* <code>DomTypes</code>: Use the <code>DomNodeType</code>, <code>ChildInfo</code>, and <code>AttributeInfo</code> DOM metadata classes to describe an application's Document Object Model (DOM). Normally these are defined by a schema file. This component is in the [[ATF Simple DOM No XML Editor Sample]].
 * <code>GroupingCommands</code>: Define circuit-specific commands for group and ungroup. Grouping takes modules and the connections between them and turns them into a single element that is equivalent. [[ATF Circuit Editor Sample]].
 * <code>LayeringCommands</code>: Component to add an '''Add Layer''' command to an application. [[ATF Circuit Editor Sample]].
 * <code>MasteringCommands</code>: Component that defines circuit-specific commands for '''Master''' and '''Unmaster''' commands. Mastering creates a new type of circuit element from a subcircuit. Any changes to this master element affect all its instances. [[ATF Circuit Editor Sample]].
