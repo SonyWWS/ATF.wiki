@@ -2,24 +2,24 @@
 
 === About ===
 
-* [[Home|ATF Home]]
-* [https://github.com/SonyWWS/LevelEditor/wiki/LevelEditor-Open-Source-Press-Release News]
-* [[ATF Features & Benefits|Features & Benefits]]
-* [[ATF Adoption|Adoption]]
-* [[Roadmap]]
-
-=== Reference ===
-
+* [[Home]]
 * [[ATF Getting Started|Getting Started]]
-* [[ATF Requirements & Dependencies|Requirements & Dependencies]]
-* [[ATF Documentation|Documentation]]
-* [[ATF Tutorials]]
-* [[ATF Programmer's Guide]]
-* [[ATF Reference]]
-* [[ATF Code Samples|Code Samples]]
-* [[ATF Technology and Sample App Matrix|Technology and Samples Matrix]]
+* [[ATF Features & Benefits|Features & Benefits]]
 * [[ATF Gallery|Gallery]]
+* [[ATF Technology and Sample App Matrix|Technology and Samples Matrix]]
+* [[ATF Adoption|Adoption]]
+* [https://github.com/SonyWWS/LevelEditor/wiki/LevelEditor-Open-Source-Press-Release News]
+
+=== Learning ===
+
+* [[ATF Requirements & Dependencies|Requirements & Dependencies]]
 * [[ATF Videos|Videos]]
+* [[ATF Tutorials|Tutorials]]
+* [[ATF Programmer's Guide|Programmer's Guide]]
+* [[ATF Reference|Reference]]
+* [[ATF Code Samples|Code Samples]]
+* [[ATF Documentation|Downloadable PDF Documentation]]
+* [[Roadmap|Release Notes]]
 
 ----
 &copy; Copyright 2014, Sony Computer Entertainment America LLC
