@@ -264,15 +264,16 @@
 |  
 |  
 |  
-| [[images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
 |
 |  
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
 |  
 |  
+| 
 |-
-| | 検索および置換 
+| 検索および置換 
 | 
 | 
 | 

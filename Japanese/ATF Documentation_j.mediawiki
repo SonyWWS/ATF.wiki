@@ -18,9 +18,9 @@ ATF API リファレンスは CHM ファイルで、クラスおよびインタ�
 ! 説明 
 |-
 | <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a> 
-| 3.7 
-| 2014/5/27
-| ATF API リファレンス
+| 3.8
+| 2014/8/15
+| ATF API リファレンス (CHM)
 |-
 | <a href="../tree/master/Docs/Atf-GettingStarted.pdf">Getting Started with ATF</a> 
 | 3.7 
