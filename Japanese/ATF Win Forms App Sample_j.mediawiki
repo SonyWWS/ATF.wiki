@@ -1,4 +1,4 @@
-<a href="ATF Win Forms App Sample"><img src="../images/view_in_en.gif"/></a>
+<a href="ATF Win Forms App Sample"><img src="images/view_in_en.gif"/></a>
 
 == 説明 ==
 
