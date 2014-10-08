@@ -1,56 +1,21 @@
-<a href="ATF Win Forms App Sample"><img src="../images/view_in_en.gif"/></a>
+<a href="Home"><img src="images/view_in_en.gif"/></a>
 
-== 説明 ==
+Authoring Tools Framework (ATF) は、Windows&reg;マシンで動作するゲーム開発ツールを作成するための C#/.NET コンポーネントの集まりです。ATF は、サウンドモデリングとオーディオバンクのツール、レベルエディター、キャラクターアニメーションのブレンドツール、スクリプト言語デバッガ、タイムライン/シーケンスツールのベースとして使用されてきました。
 
-WinFormsApp は、基本的な WinForms サンプルのアプリケーションです。MEF を使用して、ATF コンポーネントを備えた WinForms アプリケーションを作成する方法を示します。これはエディターのようなアプリケーションの開始点ですが、WinFormsApp では編集機能を提供していません。
+[[images/LBP_PSP_2.png]]
+ここに示すリトルビッグプラネット Level Editor は Cambridge Studio によって ATF を使用して開発されました。同様のアプリケーションの例は、[[ATF Gallery_j|ATF ギャラリー]] および [[ATF Adoption_j|導入状況]] を参照してください。
 
-WinFormsApp サンプルのコードの多くは WpfApp サンプルと共通であるため、この 2 つが提供する機能のセットは似ています。実際、この 2 つのアプリケーションは 2、3 のファイルが異なるだけで、アプリケーションコードの大部分は共通です。このため、ATF アプリケーションを開発して WinForms と WPF 間で容易に変換できます。
+ATF が提供する機能は、[[ATF Getting Started#wiki-Is_ATF_for_You|こちら]]を参照してください。ATF の大まかな概要が、動画、機能の説明、本質などからおわかりいただけます。このセクションは [[ATF Getting Started|ATF ご使用の前に]]の一部で、次のような有用なリンクが提供されています。
+* How to install ATF
+* Basic ATF Frameworks
+* Samples and Tutorials
+* Next Steps
 
-サンプルのプログラム方法に関する詳細は、[[WinForms and WPF Apps Programming Discussion]] をご覧ください。
+ほかにも次のような有用な情報があります。
 
-== WinFormsApp が示す ATF の機能 ==
+* [[ATF Programmer's Guide|ATF プログラマーズガイド (英語)]]: ATF を使用したプログラミングのガイドです。
+* [[ATF Documentation_j|ATF ドキュメント]]: PDF 形式のドキュメント
+*[[ATF Code Samples_j|コードサンプル]]: サンプルプロジェクトの説明
+* [[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]: 主要なテクノロジーと、その例を示すサンプルアプリケーションの一覧表
+* [[ATF Reference|ATF リファレンス (英語)]]: 用語集や API リファレンスなどの関連資料
 
-* アプリケーションをまとめる MEF (Managed Extensibility Framework) の使用。
-* CommandService、SettingsService、ControlHostService、および WindowsLayoutService を含むアプリケーションシェルフレームワークの使用。
-* SchemaLoader を使用したスキーマのロード。
-
-== WinFormsApp の実行 ==
-
-# ATF\Samples\WinFormsApp\bin\Release にある WinFormsApp.exe をダブルクリックします。
-# アプリケーションデータのリストボックスを含むダイアログが表示されます。
-
-[[/images/WinFormsApp.png]]
-
-== メニューおよびツールバーオプション ==
-
-* [ファイル]: [Gui&nbsp;App&nbsp;Data&nbsp;を新規作成]、[Gui&nbsp;App&nbsp;Data&nbsp;を開く]、[保存]､[名前を付けて保存]、[すべて保存]、[閉じる]、および [終了]。
-* [編集]
-** [キーボードショートカット]: [キーボードショートカットをカスタマイズ] ウィンドウを使用して、キーボードショートカットを設定します。
-* [設定を読み込み/保存]: このウィンドウを使用して、現在の WinFormsApp の設定を保存するか、またはファイルからアプリケーション設定を読み込みます。
-** [基本設定]: コマンドアイコンのサイズなど、アプリケーションの詳細を設定します。
-* [ウィンドウ]
-** [左右に並べて表示]: ウィンドウペインを水平に並べて表示します。
-** [上下に並べて表示]: ウィンドウペインを上下に並べて表示します。
-** [重ねて表示]: ウィンドウペインを重ねて表示します。
-** [レイアウト]:
-*** [レイアウトに名前を付けて保存]: 現在のレイアウトに名前を付けて保存します。
-*** [レイアウトを管理]: レイアウトのリストを表示し、リストを管理します。
-** [UI&nbsp;レイアウトをロック] および [UI&nbsp;レイアウトのロックを解除]: ウィンドウペインのレイアウトのロックとロックの解除を切り替えます。
-** チェックボックス付きのメニューアイテムのリスト: コントロールをクリックするとチェックマークが付き、アクティブ化します。
-
-ツールバーでは、レイアウトのロックおよびロック解除、[ファイル] コマンドの保存、名前を付けて保存、すべて保存、新規作成、および開くのボタンを選択的に使用できます。
-
-== WinFormsApp の使用法 ==
-
-WinFormsApp はイベント、アニメーション、その他の型を含むスキーマを提供します。また、スキーマをロードする機能もあります。WinFormsApp には、DomNode に関連したイベントおよびリソースを処理するコードもありますが、アプリケーションデータの作成および変更のための編集機能はありません。
-
-== WinFormsApp のモジュール ==
-
-モジュールには次のような機能があります。
-
-* Program.cs: Main プログラムを含みます。このプログラムが、使用されている ATF クラスおよび内部クラスをリストした TypeCatalog を作成します。
-* Editor.cs: IDocumentClient を実装して、ドキュメントを開き、表示し、保存し、閉じることができるようにします。
-* SchemaLoader.cs: イベントスキーマをロードし、データ拡張を DOM 型に登録し、型に表示情報と PropertyDescriptors の注釈を付けます。
-* EventContext.cs および WinGuiCommonDataContext.cs: データのコンテキストを提供します。
-
-== このセクションのトピック一覧 ==
