@@ -10,7 +10,7 @@ WinFormsApp サンプルのコードの多くは WpfApp サンプルと共通で
 
 == WinFormsApp が示す ATF の機能 ==
 
-* アプリケーションをまとめる MEF (Managed Extensibility Framework) の使用。
+* MEF (Managed Extensibility Framework) を使用したアプリケーションのまとめ。
 * CommandService、SettingsService、ControlHostService、および WindowsLayoutService を含むアプリケーションシェルフレームワークの使用。
 * SchemaLoader を使用したスキーマのロード。
 
