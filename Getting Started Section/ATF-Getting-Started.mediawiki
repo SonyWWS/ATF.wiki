@@ -37,7 +37,7 @@ This section describes the frameworks and elements underlying ATF, discussing co
 
 Microsoft's Managed Extensibility Framework (MEF) allows you to use existing ATF components and create new ones that you can easily use in your application. The core ATF frameworks are based on components, and these components can be modified or replaced altogether with your own components if standard components do not meet your needs.
 
-* [[MEF with ATF]]: Introduction to MEF. See how to use existing ATF components as well as developing your own.
+* [[MEF with ATF]]: Introduction to MEF. See how to use existing ATF components as well as developing your own. Note in particular the [[Important ATF Components]] section that describes various ATF Components you can use to quickly add capabilities to your application.
 
 === Samples and Tutorials ===
 [[/images/bluefade.png]]<br/>
