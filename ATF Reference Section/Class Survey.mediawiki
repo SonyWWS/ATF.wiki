@@ -2,7 +2,7 @@ Since ATF is a very large framework, this survey concentrates on some of the mor
 
 Each section describes a namespace followed by some of its key classes. The class information given here is also available through Intellisense in Visual Studio when you hold the mouse over the class name in a source file.
 
-Classes marked with an asterisk (<nowiki>*</nowiki>) are MEF components, as described in [[MEF with ATF]].
+Classes marked with an asterisk (<nowiki>*</nowiki>) are MEF components, as described in [[MEF with ATF]]. For more information on useful components, see [[Important ATF Components]].
 
 == Sce.Atf ==
 This namespace provides a variety of utilities and MEF components.
