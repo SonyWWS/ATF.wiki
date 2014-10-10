@@ -2,7 +2,7 @@
 
 == 説明 ==
 
-UsingDirect2D は Direct2D および Direct2D をサポートする ATF クラスの使用方法を示すサンプルアプリケーションで、ウィンドウに一連のグラフィックオブジェクトを描きます。UsingDirect2D は MEF を使用しません。
+UsingDirect2D は Direct2D および Direct2D をサポートする ATF クラスの使用方法を示すサンプルアプリケーションで、ウィンドウに一連のグラフィックオブジェクトを描きます。MEF は使用しません。
 
 == UsingDirect2D が示す ATF の機能 ==
 
@@ -28,3 +28,4 @@ UsingDirect2D はウィンドウに一連のグラフィックを描いて、Dir
 * Form1.cs: Direct2D および ATF ヘルパークラスを使用して一連のグラフィックを描きます。
 * GdiCanvas.cs: GDI を使用して様々なグラフィックを描きますが、現在、この機能は使用されていません。
 
+== このセクションのトピック一覧 ==

@@ -2,17 +2,17 @@
 
 == 説明 ==
 
-TreeListEditor はさまざまなツリーリストの使用法を示すサンプルエディタです。
+TreeListEditor はさまざまなツリーリストの使用法を示すサンプルエディターです。
 
-このサンプルの内容は、[[Tree List Editor Programming Discussion]] を参照してください。
+サンプルのプログラム方法に関する詳細は、[[Tree List Editor Programming Discussion]] をご覧ください。
 
 == TreeListEditor が示す ATF の機能 ==
 
 * Managed Extensibility Framework (MEF) を使用した、アプリケーションのまとめとツリーリスト表示の展開。
 * CommandService、SettingsService、ControlHostService、および WindowsLayoutService を含むアプリケーションシェルフレームワークの使用。
 * TreeListView および TreeListViewEditor を使用して、メインダイアログのタブ上にリスト、チェックボックス付きリスト、仮想リスト、およびツリー構造リストを表示する。
-* ITreeListView、IItemView および ISelectionContext インタフェースを使用して、生成されたリストアイテムを含めて選択する。
-* IComparer インタフェースを使用して、列リストを並べ替える。
+* ITreeListView、IItemView および ISelectionContext インターフェイスを使用して、生成されたリストアイテムを含めて選択する。
+* IComparer インターフェイスを使用して、列リストを並べ替える。
 
 == TreeListEditor の実行 ==
 
@@ -23,31 +23,33 @@ TreeListEditor はさまざまなツリーリストの使用法を示すサン�
 
 == メニューオプション ==
 
-* [File] (ファイル): [Exit] (終了) をクリックすると、TreeListEditor が終了します。
-* [Edit] (編集)
-** [Copy] (コピー): ATF によって自動的に追加されていますが、このサンプルでは何もしません。
-** [Select All] (すべて選択): ATF によって自動的に追加されていますが、このサンプルでは何もしません。
-** [Keyboard Shortcuts] (キーボードショートカット): [Customize Keyboard Shortcuts] ウィンドウを使用して、キーボードショートカットを設定します。
-* [Load and Save Settings]: このウィンドウを使用して、現在の TreeListEditor の設定を保存するか、またはファイルからアプリケーション設定を読み込みます。
-** [Preferences] (設定): コマンドアイコンのサイズなど、アプリケーションを設定します。
-* [Window] (ウィンドウ):
-** [Layouts] (レイアウト):
-*** [Save Layout As...] (名前を付けてレイアウトを保存): 現在のレイアウトに名前を付けて保存します。
-*** [Manage Layouts...] (レイアウトの管理): レイアウトのリストを表示し、リストを管理します。
-** [Tile Horizontal] (左右に並べて表示): リストの種類タブを水平に並べて表示します。
-** [Tile Vertical] (上下に並べて表示): リストの種類タブを上下に並べて表示します。
-** [Tile Overlapping] (重ねて表示): リストの種類タブを重ねて表示します。
-** チェックボックス付きのメニューアイテムのリスト: 表示するコントロールのチェックボックスをオンにします。
+* [ファイル]: [終了] をクリックすると、TreeListEditor が終了します。
+* [編集]
+** [コピー]: ATF によって自動的に追加されていますが、このサンプルでは何もしません。
+** [すべて選択]: ATF によって自動的に追加されていますが、このサンプルでは何もしません。
+** [キーボードショートカット]: [キーボードショートカットをカスタマイズ] ウィンドウを使用して、キーボードショートカットを設定します。
+* [設定を読み込み/保存]: このウィンドウを使用して、現在の TreeListEditor の設定を保存するか、またはファイルからアプリケーション設定を読み込みます。
+** [基本設定]: コマンドアイコンのサイズなど、アプリケーションの詳細を設定します。
+* [ウィンドウ]
+** [レイアウト]:
+*** [レイアウトに名前を付けて保存]: 現在のレイアウトに名前を付けて保存します。
+*** [レイアウトを管理]: レイアウトのリストを表示し、リストを管理します。
+** [左右に並べて表示]: リストの種類タブを水平に並べて表示します。
+** [上下に並べて表示]: リストの種類タブを上下に並べて表示します。
+** [重ねて表示]: リストの種類タブを重ねて表示します。
+** チェックボックス付きのメニューアイテムのリスト: チェックマークをオンにすると、コントロールが表示されます。
 
 == TreeListEditor の使用法 ==
 
-試してみたいリストのタブをクリックします。 4 つのリストタブそれぞれにボタンがあり、アイテムの階層のないリストをランダムに生成します。 [Tree List] タブには、階層構造のリストを追加するためのボタンも付いています。 [Raw TreeListView Usage] タブでは、ファイル階層を表示するフォルダを選択できます。 [TreeList] タブと [Raw TreeListView Usage] タブでは選択した項目を削除できます。
+試してみたいリストのタブをクリックします。4 つのリストタブそれぞれにボタンがあり、アイテムの階層のないリストをランダムに生成します。[Tree&nbsp;List] タブには、階層構造のリストを追加するためのボタンも付いています。[Raw&nbsp;TreeListView&nbsp;Usage] タブでは、ファイル階層を表示するフォルダーを選択できます。[Tree&nbsp;List] タブと [Raw&nbsp;TreeListView&nbsp;Usage] タブでは選択した項目を削除できます。
 
 == TreeListEditor のモジュール ==
 
 モジュールには次のような機能があります。
 
-* Program.cs: Main プログラムを含みます。 このプログラムが、使用されている ATF クラスおよび内部クラスをリストした TypeCatalog を作成します。
-* Editors.cs: [List]、[Checked List]、[Virtual List]、および [Tree List] の各タブにユーザインタフェース要素を設定します。
-* RawUsage.cs: [Raw TreeListView Usage] タブにユーザインタフェース要素を設定します。
-* DataGenerator.cs: タブにデータを生成し、 すべてのボタンクリックイベントを処理し、 列の並べ替えを設定し、 Property Editor を設定します。
+* Program.cs: Main プログラムを含みます。このプログラムが、使用されている ATF クラスおよび内部クラスをリストした TypeCatalog を作成します。
+* Editors.cs: [List]、[Checked&nbsp;List]、[Virtual&nbsp;List]、および [Tree&nbsp;List] の各タブにユーザーインターフェイス要素を設定します。
+* RawUsage.cs: [Raw&nbsp;TreeListView&nbsp;Usage] タブにユーザーインターフェイス要素を設定します。
+* DataGenerator.cs: タブにデータを生成し、すべてのボタンクリックイベントを処理し、列の並べ替えを設定し、Property Editor を設定します。
+
+== このセクションのトピック一覧 ==

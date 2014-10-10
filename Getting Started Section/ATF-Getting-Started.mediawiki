@@ -19,6 +19,7 @@ Find out what ATF offers in building applications to help you create games.
 * [https://www.youtube.com/watch?v=aU-9vzFELxc ATF Overview]: Watch this video to see what ATF can do. You can view other videos at [[ATF Videos]].
 * [[ATF Features & Benefits]]: Highlights of the many features and benefits of ATF.
 * [[High Level View of ATF]]: Essence of ATF.
+* <a href="../tree/master/Docs/ATF Qt Comparison.pdf">ATF Qt Comparison</a>: Tells why ATF is a better choice than Qt for developing game tools.
 * [[Important ATF Components]]: ATF Components that provide capabilities you can easily add to your application.
 * [[ATF Gallery|Views of ATF]]: Gallery of applications people have built from ATF.
 * [[ATF Adoption]]: Teams that have used ATF and their projects.
@@ -36,7 +37,7 @@ This section describes the frameworks and elements underlying ATF, discussing co
 
 Microsoft's Managed Extensibility Framework (MEF) allows you to use existing ATF components and create new ones that you can easily use in your application. The core ATF frameworks are based on components, and these components can be modified or replaced altogether with your own components if standard components do not meet your needs.
 
-* [[MEF with ATF]]: Introduction to MEF. See how to use existing ATF components as well as developing your own.
+* [[MEF with ATF]]: Introduction to MEF. See how to use existing ATF components as well as developing your own. Note in particular the [[Important ATF Components]] section that describes various ATF Components you can use to quickly add capabilities to your application.
 
 === Samples and Tutorials ===
 [[/images/bluefade.png]]<br/>

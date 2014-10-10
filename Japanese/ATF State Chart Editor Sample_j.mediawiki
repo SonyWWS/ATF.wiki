@@ -2,25 +2,25 @@
 
 == 説明 ==
 
-StatechartEditor はステートチャート用のサンプルエディタです。データファイル形式の定義に XML スキーマを使用し、XML ステートチャートファイルの読み込みと書き込みを行います。また、ステートと遷移を視覚的に表示して編集できるようにします。AdaptableControl を使用して、ステートチャートを表示および編集します。ドキュメントキャンバス上の付箋紙のような役割を果たす注釈を追加できます。同時に複数のドキュメントを編集できます。標準の編集コマンドの実装には多くの ATF Editor コンポーネントが使用されています。 StatechartEditor には、プロトタイピングの実例も含まれており、ドキュメントに挿入可能なステートチャートフラグメントのカスタムセットを作成する方法が示されています。
+StatechartEditor はステートチャート用のサンプルエディターです。データファイル形式の定義に XML スキーマを使用し、XML ステートチャートファイルの読み込みと書き込みを行います。また、ステートと遷移を視覚的に表示して編集できるようにします。AdaptableControl を使用して、ステートチャートを表示および編集します。ドキュメントキャンバスには、付箋紙のような役割を果たす注釈を追加できます。同時に複数のドキュメントを編集できます。標準の編集コマンドの実装には多くの ATF Editor コンポーネントが使用されています。StatechartEditor には、プロトタイピングの実例も含まれており、ドキュメントに挿入可能なステートチャートフラグメントのカスタムセットを作成する方法が示されています。
 
-このサンプルの内容は、[[State Chart Editor Programming Discussion]] を参照してください。
+サンプルの内容に関する詳細は、[[State Chart Editor Programming Discussion]] をご覧ください。
 
 == StatechartEditor が示す ATF の機能 ==
 
 * Statechart.xsd 内でデータモデルを定義する方法。
 * DOM を使用してメモリ内にデータモデルを格納。
-* アダプタを使用して、ステートチャートデータモデルを作成するために DOM を装飾する。
-* Editor.cs は IDocumentClient を実装してドキュメントフレームワークを使用する方法を示す。これにより、複数のドキュメントの管理、[File] メニューコマンドの実装、起動時にドキュメントを自動新規作成したり開いたりすることが可能。
+* アダプターを使用して、ステートチャートデータモデルを作成するために DOM を装飾する。
+* Editor.cs は IDocumentClient を実装してドキュメントフレームワークを使用する方法を示す。これにより、複数のドキュメントの管理、[ファイル] メニューコマンドの実装、起動時にドキュメントを自動新規作成したり開いたりすることが可能。
 * PaletteClient.cs は、IPaletteClient の実装方法を示し、Statechart パーツパレットの作成に IPaletteService を使用する。
 * ContextRegistry を使用して、アクティブな編集コンテキストを追跡し、編集している場所にアプリケーションコンポーネントが常に適用されるようにする。
 * AdaptableControl を使用して、グラフ抽象化を使いステートチャートを表示および編集する。
 * TransformAdapter、CanvasAdapter、および ViewingAdapter を使用して、ステートチャートキャンバスを実装する。
 * ScrollbarAdapter、AutoTranslateAdapter、MouseTransformManipulater、および MouseWheelManipulator を使用して、ステートチャートキャンバスをパンおよびズームできるようにする。
 * GraphAdapter、GraphNodeEditAdapter、および GraphEdgeEditAdapter を使用して、ステートチャートのステートと遷移を表示し編集可能にする。
-* IHierarchicalNode インタフェースを使用して、ステート内のステートを許可する。
+* IHierarchicalNode インターフェイスを使用して、ステート内のステートを許可する。
 * HoverAdapter を使用して、ステートチャートアイテム上にマウスポインタを移動したときに情報を表示する。
-* Use of AnnotationAdapter to display annotations and edit their text on the statechart canvas.
+* AnnotationAdapter を使用して、ステートチャートキャンバス上に注釈を表示しそのテキストを編集する。
 * PrototypingContext.cs は、IPrototypingContext の実装方法を示し、プロトタイピングを可能にするために PrototypeLister を使用する。
 
 == StatechartEditor の実行 ==
@@ -28,23 +28,27 @@ StatechartEditor はステートチャート用のサンプルエディタです
 # ATF\Samples\StatechartEditor\bin\Release にある StatechartEditor.exe をダブルクリックします。
 # [StatechartEditor] ウィンドウが表示されます。
 
+[[/images/StateschartSample.jpg]]
+
 StatechartEditor には以下のペインがあります。
-* [Palette]: [Statecharts] パーツパレット: [Comment]、[State]、[Start State]、[Final State]、[History State]、[Conditional State]
-* [Property Editor]: 選択したステートチャート要素のプロパティをリストコントロールで編集します。
-* [Grid Property Editor]: 選択したステートチャート要素のプロパティをグリッドコントロールで編集します。
-* [Prototypes]: ステートチャートで使用するように定義したカスタムステートチャートフラグメントを一覧表示します。
+* [パレット]: [Statecharts] パーツパレット: [Comment]、[State]、[Start State]、[Final State]、[History State]、[Conditional State]
+* [プロパティエディター]: 選択したステートチャート要素のプロパティをリストコントロールで編集します。
+* [グリッドプロパティエディター]: 選択したステートチャート要素のプロパティをグリッドコントロールで編集します。
+* [プロトタイプ]: ステートチャートで使用するために定義する、カスタムのステートチャートフラグメントを一覧表示します。
 * キャンバス: ステートチャートを定義、表示、および編集します。ツールバーに含まれるボタンは、ファイル管理用が、保存、名前を付けて保存、すべて保存、印刷、ページ設定、印刷プレビューで、編集用が、切り取り、コピー、貼り付け、削除、元に戻す/やり直し、すべて選択、ロック/ロックの解除です。
 
 メニューバーには次の項目があります。
-* [File]: [New Statechart] (ステートチャートの新規作成)、[Open Statechart] (既存のステートチャートを開く、[Save] (保存)､[Save as] (名前を付けて保存)、[Save all] (すべて保存)、[Close] (閉じる)、[Page Setup] (ページ設定)、[Print Preview] (印刷プレビュー)、[Print] (印刷) および [Exit] (Statechart の終了)。
-* [Edit]: 標準の編集機能 ([Undo]/[Redo] (元に戻す/やり直し)、[Cut] (切り取り)、[Copy] (コピー)、[Paste] (貼り付け)、[Delete] (削除)、[Select All]/[Deselect All] (すべて選択/選択解除)､[Invert Selection] (選択対象を反転する) など) のほかに、次の項目があります。
-** [Keyboard Shortcuts] (キーボードショートカット): [Customize Keyboard Shortcuts] ウィンドウを使用して、キーボードショートカットを設定します。
-** [Load or Save Settings] (設定の読み込み/保存): [Load and Save Settings] ウィンドウを使用して、現在の StatechartEditor の設定を保存するか、またはファイルからアプリケーション設定を読み込みます。
-** [Preferences] (設定): コマンドアイコンのサイズや最後にアクティブになったドキュメントの自動読み込みなど、アプリケーションやドキュメントを設定します。
-* [View]: [Frame Selection] または [Frame All] を選択します。
-* [Format]: ステート要素の配置とサイズを指定します。
-* [Window]: ペインの表示/非表示を切り替え、ドキュメントペインを整理します。
+* [ファイル]: [Statechart&nbsp;を新規作成]、[Statechart&nbsp;を開く]、[保存]､[名前を付けて保存]、[すべて保存]、[閉じる]、[ページ設定]、[印刷プレビュー]、[印刷]、および [終了]。
+* [編集]: 標準の編集機能 ([元に戻す]/[やり直し]、[切り取り]、[コピー]、[貼り付け]、[削除]、[すべて選択]/[すべて選択解除]､[選択を切り替え]) のほかに、次の項目があります。
+** [キーボードショートカット]: [キーボードショートカットをカスタマイズ] ウィンドウを使用して、キーボードショートカットを設定します。
+** [設定を読み込み/保存]: 現在の設定を保存するか、またはファイルからアプリケーション設定を読み込みます。
+** [基本設定]: コマンドアイコンのサイズや最後にアクティブになったドキュメントの自動読み込みなど、アプリケーションやドキュメントを設定します。
+* [表示]: [選択範囲を最大表示] または [全体を最大表示] を選択します。
+* [フォーマット]: ステート要素の配置とサイズを指定します。
+* [ウィンドウ]: ペインの表示/非表示を切り替え、ドキュメントペインを整理します。
 
 == StatechartEditor の使用法 ==
 
-StatechartEditor を開くと空のキャンバスグリッドが表示されます。[Palette] から使用するステートチャート要素をキャンバスにドラッグします。各ペインのタブをクリックして、ステートチャートとステートチャート要素プロパティを表示し編集します。
+StatechartEditor を開くと空のキャンバスグリッドが表示されます。[パレット] から使用するステートチャート要素をキャンバスにドラッグします。各ペインのタブをクリックして、ステートチャートとステートチャート要素プロパティを表示し編集します。
+
+== このセクションのトピック一覧 ==
