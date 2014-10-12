@@ -1,25 +1,23 @@
-<a href="ATF Adoption"><img src="images/view_in_en.gif"/></a>
-
-== 導入状況 ==
+<a href="ATF Adoption"></img src="images/view_in_en.gif"/></a>
 
 次のチームが ATF を現在使用中であるか、使用した経験があります。このほかにも ATF を使用中の、または使用したことがあるチームが存在する可能性があります。[[/images/RedStarIcon.jpg]] は ATF 3 を、[[/images/GreenStarIcon.jpg]] は ATF 2 を示しています。また、[[ATF Gallery_j|スクリーンショットのギャラリー]]も参照してください。
 
 {|
-! style="text-align:left;"| ATF
-! チーム
-! ツール
+! style="text-align:left;"| ATF 
+! チーム 
+! ツール 
 |-
-|
+| 
 | '''SCEA''' 
-|
+| 
 |-
 | [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | Naughty Dog 社 
-| Scream Tool (ATF 3)、Surfer シェーダーエディター (ATF 2)、Charter レベルエディター (ATF 1)
+| Scream Tool (ATF 3)、Surfer シェーダーエディター (ATF 2)、Charter レベルエディター (ATF 1) 
 |-
 | [[/images/RedStarIcon.jpg]] 
 | Santa Monica Studio 
-| アニメーションのブレンドツール Creature Editor と、Metrics Viewer
+| アニメーションのブレンドツール Creature Editor と、Metrics Viewer 
 |-
 | [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | HumaNature Studios 社 
@@ -27,7 +25,7 @@
 |-
 | [[/images/GreenStarIcon.jpg]] 
 | Bend Studio 
-| WPE - レベルエディター、スクリプトデバッガー、リソースマネージャー、StateMachine、SLED
+| WPE - レベルエディター、スクリプトデバッガー、リソースマネージャー、StateMachine、SLED 
 |-
 | [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | Zindagi Games 社 
@@ -43,7 +41,7 @@
 |-
 | [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | TNT Game Technology Group 
-| Native Level Editor、IMAT (Interactive Music Authoring Tool)、Metrics、SLED (Lua IDE およびデバッガー)、StateMachine、LiveEdit
+| Native Level Editor、IMAT (Interactive Music Authoring Tool)、Metrics、SLED (Lua IDE およびデバッガー)、StateMachine、LiveEdit 
 |-
 | [[/images/RedStarIcon.jpg]] 
 | Sanzaru Games 社 
@@ -57,13 +55,13 @@
 | San Diego Studio (MLB) 
 | SLED、Metrics 
 |-
-|
+| 
 | Slant Six Games 社 
 | GATE - レベルエディター 
 |-
-|
+| 
 | NBA チーム 
-| Alchemy - 映像オーサリングツール
+| Alchemy - シネマティクスオーサリングツール 
 |-
 | 
 | SCEA R&D 
@@ -75,7 +73,7 @@
 |-
 | 
 | 
-|
+| 
 |-
 | 
 | '''SCEE''' 
@@ -91,10 +89,7 @@
 |-
 | [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | Cambridge Studio 
-| リトルビッグプラネット ポータブル (PSP&reg;): Level Editor、Moderation Viewer
-TVスーパースター (PS3&trade;): Item Editor、Sequence Editor 
-Killzone&trade; (PlayStation&reg;Vita): Guerrilla Games 社の CoreText Editor と Sequence Editor 
-プロトタイプチーム: StateMachine ベースのダイアログツリーエディター 
+| リトルビッグプラネット ポータブル (PSP&reg;): Level Editor、Moderation Viewer<br/>TVスーパースター (PS3&trade;): Item Editor、Sequence Editor<br/>Killzone (PlayStation&reg;Vita): Guerrilla Games 社の CoreText Editor と Sequence Editor<br/>プロトタイプチーム: StateMachine ベースのダイアログツリーエディター
 |-
 | [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | Home 
@@ -151,40 +146,56 @@ Killzone&trade; (PlayStation&reg;Vita): Guerrilla Games 社の CoreText Editor �
 | [[/images/GreenStarIcon.jpg]] 
 | ポリフォニー・デジタル社 
 | SLED 
+|-
+| 
+| 
+| 
+|-
+| 
+| '''サードパーティ''' 
+| 
+|-
+| [[/images/RedStarIcon.jpg]]
+| Infinity Ward 社
+|
+|-
+| [[/images/RedStarIcon.jpg]]
+| ライアットゲームズ 社
+| ゲームアイテムエディター
+|-
 |}
-
 
 == 使用者の声 ==
 
-'''Simon Hobbs''' さん (London Studio の Eight Days PS3&trade; Team)
+'''Simon Hobbs''' さん (London Studio の Eight Days PS3&trade; チーム)
 
 * 現在、アニメーションツールはアニメーターが使用していますが、とても満足しているようです (特に、元に戻す/やり直しや、切り取り/コピー/貼り付けが実際に機能する点)。
 * 私たちはすべてをゲームにリンクして、アニメーターたちがゲーム環境で再生されているアニメーションを見ることができるようにしましたが、実際はツールが制御しています。
-* アーキテクチャは非常によく設計されているようです。 必要なオブジェクトに常にアクセスできています。完全な機能の新しいエディタやコマンドを簡単に追加できることは素晴らしいです。
-* 注釈機能は役立っています。 わかりやすい名前と説明をすべての編集可能なプロパティに付け、編集不可のプロパティを非表示にすることができました。
+* アーキテクチャは非常によく設計されているようです。必要なオブジェクトに常にアクセスできています。完全な機能の新しいエディターやコマンドを簡単に追加できることは素晴らしいです。
+* 注釈機能は役立っています。わかりやすい名前と説明をすべての編集可能なプロパティに付け、編集不可のプロパティを非表示にすることができました。
 * ツリービューを見やすくするよう、アイコンを独自のタイプに関連付けました。
 * 元に戻すシステムのリファクタリングは、匿名デリゲートを非常に巧く使用しており、以前よりもずっと改良されています。
-* 結論として、全体的にすぐれています。 私は多くの時間を節約できましたし、疲弊しがちなアニメーターたちはより高品質のツールを得て、大変満足しています。
+* 結論として、全体的にすぐれています。私は多くの時間を節約できましたし、疲弊しがちなアニメーターたちはより高品質のツールを得て、大変満足しています。
 * ATF チームの皆さん、大変ありがとうございます。
 
 
-'''Martijn Plak''' さん (Guerrilla Games 社の KILLZONE&trade; PS3&trade; Team)
+'''Martijn Plak''' さん (Guerrilla Games 社の KILLZONE PS3&trade;チーム)
 
-* DOM データストレージを個別のインタフェース実装の使用と組み合わせると、非常に柔軟なシステムを構築できます。
+* DOM データストレージを個別のインターフェイス実装の使用と組み合わせると、非常に柔軟なシステムを構築できます。
 * カスタムデータがフレームワークの下位レイヤーに渡された後であっても、オブジェクトから簡単に取得できます。このようなフレームワークで作業したことは、未だかつてありません。
 * ATF チームは、こちらの依頼に迅速に対応してくれます。バグ修正は迅速で、リリースの割合は高く、改良や機能追加ができるかどうか、常に関心を持っています。
-* コピー、切り取り、貼り付け、削除、元に戻すシステム、基本的なドキュメントの読み込みや保存の処理、リスト形式とツリー形式のビューワなど、アプリケーションに当然あるべき基本的な機能のすべてが、アプリケーションプログラマがあまり手を加えなくても、簡単に展開できます。 このお陰で最初から完成度の高いアプリケーションを作成できます。
-* ATF は平均以上のユーザインタフェースコンポーネントを提供します。 回路 (グラフ) エディタはすぐれていて、私が当初期待していたよりも多くのエディタで役に立ちそうです。多くの場合、これが中心となるビューになるでしょう。
+* コピー、切り取り、貼り付け、削除、元に戻すシステム、基本的なドキュメントの読み込みや保存の処理、リスト形式とツリー形式のビューワなど、アプリケーションに当然あるべき基本的な機能のすべてが、アプリケーションプログラマがあまり手を加えなくても、簡単に展開できます。このお陰で最初から完成度の高いアプリケーションを作成できます。
+* ATF は平均以上のユーザーインターフェイスコンポーネントを提供します。回路 (グラフ) エディターはすぐれていて、私が当初期待していたよりも多くのエディターで役に立ちそうです。多くの場合、これが中心となるビューになるでしょう。
 * タイムラインコンポーネントが追加されていますが、これも非常にすぐれています。
 
 
 '''Martin Froehlich''' さん (Cambridge Studio のリトルビッグプラネット ポータブル)
 
 * 私は 3 か月前に ATF を使い始めましたが、この強力で多機能なフレームワークを非常に気に入っています。
-* レベルエディタのチュートリアルは、使い始めるにあたってとても役立ちます。 保存と読み込みが可能な新しいエンティティや属性を非常に簡単に追加できます。 これを最初の日にすることができました。 実際にプログラミングする必要はありません。 タイプ、属性、および注釈を XML スキーマに追加するだけで、あとは ATF がやってくれます。 レベルエディタのチュートリアルに既にあるタイプは、XML スキーマを編集するためのリファレンスとしてとても便利です。
-* 少し掘り下げていくと、トランスフォームコンストレインの記述、エディタ内での独自のオブジェクトのレンダリング、メニュー項目やボタンの追加、独自のアセットライブラリの追加などは、C# のものとは多少異なる独自のクラスやインタフェースシステムを使った DOM を学習する必要があります。 DOM を理解するのは最初はちょっと大変です。 DOM に背を向けて、旧式のデータドリブンでない C# の方式を取りたくなることがよくありますが、 この誘惑にあらがうことをお勧めします。 DOM を使用すると、すぐに成果が得られます。データ同期、参照解決と管理、ドキュメントの読み込みと保存、無制限の元に戻す操作とやり直し操作など、多くの高度な機能をほとんど無料で入手することができます。 今では、私にとって DOM は本当にわかりやすく、手放せないものとなっています。
-* すべての完全なソースが提供されます。 ATF クラスは頻繁に拡張する必要はありませんが、イベントや仮想メソッドをいくつか基底クラスに追加すると、それ以外のやり方では困難または不可能だった振る舞いを実現できるようになります。
-* サポートは優秀です。 ATF チームは、少なくとも業務時間 (太平洋標準時) の間はいつでもサポートしてくれます。 重大なバグやほかの問題を報告すると、たいていは一両日中に解決されます。
+* レベルエディターのチュートリアルは、使い始めるにあたってとても役立ちます。保存と読み込みが可能な新しいエンティティや属性を非常に簡単に追加できます。これを最初の日にすることができました。実際にプログラミングする必要はありません。タイプ、属性、および注釈を XML スキーマに追加するだけで、あとは ATF がやってくれます。レベルエディターのチュートリアルに既にあるタイプは、XML スキーマを編集するためのリファレンスとしてとても便利です。
+* 少し掘り下げていくと、トランスフォームコンストレインの記述、エディター内での独自のオブジェクトのレンダリング、メニュー項目やボタンの追加、独自のアセットライブラリの追加などは、C# のものとは多少異なる独自のクラスやインターフェイスシステムを使った DOM を学習する必要があります。DOM を理解するのは最初はちょっと大変です。DOM に背を向けて、旧式のデータドリブンでない C# の方式を取りたくなることがよくありますが、この誘惑にあらがうことをお勧めします。DOM を使用すると、すぐに成果が得られます。データ同期、参照解決と管理、ドキュメントの読み込みと保存、無制限の元に戻す操作とやり直し操作など、多くの高度な機能をほとんど無料で入手することができます。今では、私にとって DOM は本当にわかりやすく、手放せないものとなっています。
+* すべての完全なソースが提供されます。ATF クラスは頻繁に拡張する必要はありませんが、イベントや仮想メソッドをいくつか基底クラスに追加すると、それ以外のやり方では困難または不可能だった振る舞いを実現できるようになります。
+* サポートは優秀です。ATF チームは、少なくとも業務時間 (太平洋標準時) の間はいつでもサポートしてくれます。重大なバグやほかの問題を報告すると、たいていは一両日中に解決されます。
 
 
 '''Herbert Law''' さん (SCEA USR&D の Collada Asset Manager 兼 Collada Animator)
@@ -192,10 +203,9 @@ Killzone&trade; (PlayStation&reg;Vita): Guerrilla Games 社の CoreText Editor �
 * データ形式のプラグインシステムにより、Collada と ATGi は共存でき、各形式間でデータを移行する大きな可能性が期待できます。
 * RenderState により、Collada プラグインが Cg Shader を使用する Collada FX をサポートするようになります。
 * DomEditor アーキテクチャを利用すると、SkinningEngine、AnimationEngine、および PhysicsEngine を容易に作成できます。
-* ATF - THC サポートにより、カメラの姿勢をツールから PS3&trade; に送信し、ATF からカメラを制御することでアセットを表示できます。 これは、ATF とターゲットのレンダリングエンジン間での WYSIWYG オーサリングの可能性につながります。
+* ATF - THC サポートにより、カメラの姿勢をツールから PS3&trade; に送信し、ATF からカメラを制御することでアセットを表示できます。これは、ATF とターゲットのレンダリングエンジン間での WYSIWYG オーサリングの可能性につながります。
 * DomCurveEditor は、Animation Engine、Playback Command と併用して Collada 内でアニメーションデータを作成するための優れたツールです。
 * DomTextEditor を使って、見やすいコードビジュアルスタイルで Collada xml と Cg Shaders を編集および表示でき、結果を Design Control に表示することができます。
 * Subversion と Perforce の統合はアセット管理に役立っています。
 * ATF はスキーマから独立しているため、データ形式を柔軟かつ完全に制御できます。
 * 私は、ATF を使って Max と Maya の大部分を作成し直すことができました。
-
