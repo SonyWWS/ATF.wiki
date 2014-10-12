@@ -2,6 +2,8 @@
 
 このサンプルアプリケーションは、広範な種類のプロパティ編集コントロールおよびプロパティ記述子を備えたプロパティ編集の使用例を示します。 プロパティの値は、DOM (ドキュメントオブジェクトモデル) に格納されます。
 
-このサンプルの内容は、[[DOM Property Editor Programming Discussion]] を参照してください。
+サンプルの内容に関する詳細は、[[DOM Property Editor Programming Discussion]] を参照してください。
 
 [[/images/DOMPropertyEditor.jpg]]
+
+== このセクションのトピック一覧 ==
