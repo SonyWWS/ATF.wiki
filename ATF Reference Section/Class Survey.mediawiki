@@ -4,7 +4,7 @@ Each section describes a namespace followed by some of its key classes. The clas
 
 Classes marked with an asterisk (<nowiki>*</nowiki>) are MEF components, as described in [[MEF with ATF]]. For more information on useful components, see [[Important ATF Components]].
 
-For detailed information about these classes, download the <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a>.
+For detailed information about these classes, download the <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a>. These descriptions mention a lot of interfaces, and you can get information on them in the API Reference.
 
 == Sce.Atf ==
 This namespace provides a variety of utilities and MEF components.
@@ -85,11 +85,11 @@ This namespace provides a variety of utilities and MEF components.
 
 '''Selection&lt;T>''': Collection representing a selection. Maintains a <code>LastSelected</code> item and enumerates items in least-recently-selected order. Provides change notification and views filtered by item type. Uses simple casting to convert to other types. <code>T</code> is a selection item.
 
-'''ServerLogger''': A service to log text messages to a remote server. By default, the application name and version number are retrieved from the entry assembly, and logged messages are sent to an ATF server available to all of World Wide Studios.
+'''ServerLogger''': A service to log text messages to a remote server. By default, the application name and version number are retrieved from the entry assembly, and logged messages are sent to an ATF server available to all of Sony's World Wide Studios.
 
 '''Shell32''': Supports interoperability for structures and functions in <code>Shell32.dll</code>.
 
-'''StringLocalizer''': The base class for translating string literals that are embedded in the source code. Translation occurs at run-time. This default implementation does nothing and so would be appropriate for English-only applications (because the ATF uses English literal strings in its source code).
+'''StringLocalizer''': The base class for translating string literals that are embedded in the source code. Translation occurs at run-time. This default implementation does nothing and so would be appropriate for English-only applications (because ATF uses English literal strings in its source code).
 
 '''StringUtil''': String utilities.
 
@@ -123,7 +123,7 @@ This namespace contains classes that specialize in adapting objects to other typ
 '''BindingAdapterObject ''': Generates <code>PropertyDescriptor</code>s based on adapting the adaptee to all possible types and returning descriptors for each adapter.
 
 == Sce.Atf.Applications ==
-These classes offer a variety of services, including many MEF components you can easily incorporate into applications.
+These classes offer a variety of basic application services, including many MEF components you can easily incorporate into applications. For more on ATF application basics, see [[ATF Application Basics and Services]].
 
 '''ApplicationUtil''': Application utilities to reduce duplicate client code and to implement common patterns of using the interfaces in <code>Sce.Atf.Applications</code>.
 
@@ -432,6 +432,8 @@ This namespace contains many basic controls not provided in standard .NET Window
 
 One of the more elaborate controls in this namespace is <code>CanvasControl</code>, which implements a 2D panning and zooming window on a finite size canvas. <code>CanvasControl</code> also implements auto-scrolling, a multiselection drag rectangle, and framing objects in the view. The <code>GraphControl</code> class is similar to <code>CanvasControl</code>, but operates over a logically infinite canvas.
 
+For a discussion of controls, see [[Controls in ATF]].
+
 '''AboutDialog''': A "Help About..." dialog, with Sony Logo and assembly list.
 
 '''BalloonToolTipHelper''': Helper class for displaying balloon tool tips on controls.
@@ -454,7 +456,7 @@ One of the more elaborate controls in this namespace is <code>CanvasControl</cod
 
 '''NumericTupleControl''': Control for editing a numeric tuple (vector) of arbitrary dimension.
 
-'''OpenFilteredFileDialog''': This class behaves the same as the System.Windows.Forms.OpenFileDialog<code>xxxxxxxxx</code> class, but allows a custom file filter to be added to exclude files in the dialog's <code>ListView</code>. Use for importing assets, for instance.
+'''OpenFilteredFileDialog''': This class behaves the same as the <code>System.Windows.Forms.OpenFileDialog</code> class, but allows a custom file filter to be added to exclude files in the dialog's <code>ListView</code>. Use for importing assets, for instance.
 
 '''ProgressDialog''': Progress dialog.
 
@@ -462,11 +464,11 @@ One of the more elaborate controls in this namespace is <code>CanvasControl</cod
 
 '''SplitButton''': Represents a combination of a standard button on the left and a drop-down button on the right that is not limited to the <code>ToolStrip</code>.
 
-'''TabbedControlSelectorDialog''': Dialog that enumerates all controls accessible by the specified IControlHostService<code>xxxxxxxxx</code>.
+'''TabbedControlSelectorDialog''': Dialog that enumerates all controls accessible by the specified <code>IControlHostService</code>.
 
 '''ThumbnailControl''': A thumbnail viewer control.
 
-'''TreeControl''': A tree control to display hierarchical data. Handles user input, including editing. Decides the placement of the images, check box, and label of each item. The TreeItemRenderer<code>xxxxxxxxx</code> decides how to draw the items. The TreeControlAdaptor<code>xxxxxxxxx</code> adapts this tree control to the ITreeAdaptor<code>xxxxxxxxx</code> interface.
+'''TreeControl''': A tree control to display hierarchical data. Handles user input, including editing. Decides the placement of the images, check box, and label of each item. The <code>TreeItemRenderer</code> decides how to draw the items. The <code>TreeControlAdaptor</code> adapts this tree control to the <code>ITreeAdaptor</code> interface.
 
 '''TreeItemRenderer''': Renders the items of a tree control and provides derived classes an opportunity to customize the appearance of the items in the tree control. Is responsible for rendering such things as the label, check box, and expander. However, the <code>TreeControl</code> decides the positions.
 
@@ -479,7 +481,7 @@ One of the more elaborate controls in this namespace is <code>CanvasControl</cod
 == Sce.Atf.Controls.Adaptable ==
 This namespace adds adapters for various controls. For a discussion of adaptation, see [[Adaptation in ATF]].
 
-'''AdaptableControl''': Adaptable control, a control with adapters (decorators). The adaptable control can be converted into any of its adapters using the IAdaptable.As<code>xxxxxxxxx</code> method.
+'''AdaptableControl''': Adaptable control, a control with adapters (decorators). The adaptable control can be converted into any of its adapters using the <code>IAdaptable.As()</code> method.
 
 '''CanvasAdapter''': Basic implementation of a canvas adapter, which defines the canvas bounds and visible window size.
 
@@ -487,9 +489,9 @@ This namespace adds adapters for various controls. For a discussion of adaptatio
 
 <nowiki>*</nowiki>'''DiagramTheme''': Diagram theme, which determines how elements in diagrams are rendered and picked.
 
-'''D2dAdaptableControl''': A control with adapters (decorators); the adaptable control can be converted into any of its adapters using the IAdaptable.As<code>xxxxxxxxx</code> method.
+'''D2dAdaptableControl''': A control with adapters (decorators); the adaptable control can be converted into any of its adapters using the <code>IAdaptable.As()</code> method.
 
-'''D2dAnnotationAdapter''': Adapter that allows AdaptableControl<code>xxxxxxxxx</code> to display and edit diagram annotations (comments).
+'''D2dAnnotationAdapter''': Adapter that allows <code>AdaptableControl</code> to display and edit diagram annotations (comments).
 
 '''D2dGridAdapter''': Adapter to draw a grid on the diagram and to perform layout constraints using that grid.
 
@@ -497,30 +499,32 @@ This namespace adds adapters for various controls. For a discussion of adaptatio
 
 '''DraggingControlAdapter''': Abstract base class for control adapters that drag. It tracks the mouse and handles the logic of determining when a drag has moved enough to be considered a drag.
 
-'''HoverAdapter''': Adapter that uses an IPickingAdapter<code>xxxxxxxxx</code> and a timer to generate events when the user hovers over diagram items.
+'''HoverAdapter''': Adapter that uses an <code>IPickingAdapter</code> and a timer to generate events when the user hovers over diagram items.
 
 '''MouseLayoutManipulator''': Control adapter to add a layout adorner to complex states.
 
-'''MouseTransformManipulator''': Control adapter that converts mouse drags into translations and scales of the canvas using an ITransformAdapter<code>xxxxxxxxx</code>.
+'''MouseTransformManipulator''': Control adapter that converts mouse drags into translations and scales of the canvas using an <code>ITransformAdapter</code>.
 
-'''MouseWheelManipulator''': Control adapter that converts mouse wheel rotation into scales using an ITransformAdapter<code>xxxxxxxxx</code>.
+'''MouseWheelManipulator''': Control adapter that converts mouse wheel rotation into scales using an <code>ITransformAdapter</code>.
 
 '''RectangleDragSelector''': Adapter that allows user to drag-select rectangular regions on the adapted control to modify the selection.
 
 '''ScrollbarAdapter ''': Adapter that adds horizontal and vertical scrollbars to the adapted control.
 
-'''SelectionAdapter''': Adapter that adds mouse click and drag selection to AdaptableControl<code>xxxxxxxxx</code>. The context must be convertible to ISelectionContext<code>xxxxxxxxx</code>.
+'''SelectionAdapter''': Adapter that adds mouse click and drag selection to <code>AdaptableControl</code>. The context must be convertible to <code>ISelectionContext</code>.
 
-'''TransformAdapter''': Adapter that defines a transform for the adapted control consisting of a scale followed by a translation. Implements ITransformAdapter<code>xxxxxxxxx</code>. This transform affects how the canvas is viewed. Other adapters use this class.
+'''TransformAdapter''': Adapter that defines a transform for the adapted control consisting of a scale followed by a translation. Implements <code>ITransformAdapter</code>. This transform affects how the canvas is viewed. Other adapters use this class.
 
-'''ViewingAdapter''': Adapter that defines a viewing context on the adapted control. Requires an ITransformAdapter<code>xxxxxxxxx</code>.
+'''ViewingAdapter''': Adapter that defines a viewing context on the adapted control. Requires an <code>ITransformAdapter</code>.
 
 == Sce.Atf.Controls.Adaptable.Graphs ==
 This namespace’s classes adapt graph controls. Many adapt <code>DomNode</code>s.
 
-'''Circuit''': Adapts DomNode<code>xxxxxxxxx</code> to a circuit and observable context with change notification events.
+For a discussion of graphs and circuits, see [[Graphs in ATF]]. For circuits in particular, see the [[ATF Circuit Editor Sample]] and [[Circuit Editor Programming Discussion]].
 
-'''CircuitDocument''': Adapts the circuit to IDocument<code>xxxxxxxxx</code> and synchronizes URI and dirty bit changes to the ControlInfo<code>xxxxxxxxx</code> instance used to register the viewing control in the UI.
+'''Circuit''': Adapts <code>DomNode</code> to a circuit and observable context with change notification events.
+
+'''CircuitDocument''': Adapts the circuit to <code>IDocument</code> and synchronizes URI and dirty bit changes to the <code>ControlInfo</code> instance used to register the viewing control in the UI.
 
 '''CircuitEditingContext''': Class that defines a circuit editing context. Each context represents a circuit, with a history, selection, and editing capabilities. There may be multiple contexts within a single circuit document, because each sub-circuit has its own editing context.
 
@@ -530,41 +534,41 @@ This namespace’s classes adapt graph controls. Many adapt <code>DomNode</code>
 
 '''D2dDigraphRenderer&lt;TNode, TEdge>''': Standard directed graph renderer that renders nodes as disks and edges as lines or arcs. For this graph renderer, edge routes are integer indices, indicating which line or arc to draw for the edge. This allows multiple edges between a pair of states to be distinguished.
 
-'''D2dGraphAdapter&lt;TNode, TEdge, TEdgeRoute>''': Control adapter to reference and render a graph diagram. It also provides hit testing with the Pick()<code>xxxxxxxxx</code> method and viewing support with the Frame()<code>xxxxxxxxx</code> and EnsureVisible()<code>xxxxxxxxx</code> methods.
+'''D2dGraphAdapter&lt;TNode, TEdge, TEdgeRoute>''': Control adapter to reference and render a graph diagram. It also provides hit testing with the <code>Pick()</code> method and viewing support with the <code>Frame()</code> and <code>EnsureVisible()</code> methods.
 
-'''D2dGraphEdgeEditAdapter&lt;TNode, TEdge, TEdgeRoute>''': Adapter that adds graph edge dragging capabilities to an adapted control with a graph adapter. TNode is the Node type and must implement IGraphNode<code>xxxxxxxxx</code>. TEdge<code>xxxxxxxxx</code> is the edge type and must implement IGraphEdge<code>xxxxxxxxx</code>. TEdgeRoute<code>xxxxxxxxx</code> is the edge route type and must implement IEdgeRoute<code>xxxxxxxxx</code>.
+'''D2dGraphEdgeEditAdapter&lt;TNode, TEdge, TEdgeRoute>''': Adapter that adds graph edge dragging capabilities to an adapted control with a graph adapter. TNode is the Node type and must implement <code>IGraphNode</code>. <code>TEdge</code> is the edge type and must implement <code>IGraphEdge</code>. <code>TEdgeRoute</code> is the edge route type and must implement <code>IEdgeRoute</code>.
 
-'''D2dGraphNodeEditAdapter&lt;TNode, TEdge, TEdgeRoute>''': Adapter that adds graph node dragging capabilities to an adapted control with a graph adapter. TNode is the Node type and must implement IGraphNode<code>xxxxxxxxx</code>. TEdge<code>xxxxxxxxx</code> is the edge type and must implement IGraphEdge<code>xxxxxxxxx</code>. TEdgeRoute<code>xxxxxxxxx</code> is the edge route type and must implement IEdgeRoute<code>xxxxxxxxx</code>.
+'''D2dGraphNodeEditAdapter&lt;TNode, TEdge, TEdgeRoute>''': Adapter that adds graph node dragging capabilities to an adapted control with a graph adapter. TNode is the Node type and must implement <code>IGraphNode</code>. <code>TEdge</code> is the edge type and must implement <code>IGraphEdge</code>. <code>TEdgeRoute</code> is the edge route type and must implement <code>IEdgeRoute</code>.
 
-'''D2dGraphRenderer&lt;TNode, TEdge, TEdgeRoute>''': Abstract base class for graph renderers, which render and hit-test a graph. TNode<code>xxxxxxxxx</code> is the Node type and must implement IGraphNode<code>xxxxxxxxx</code>. TEdge<code>xxxxxxxxx</code> is the edge type and must implement IGraphEdge<code>xxxxxxxxx</code>. TEdgeRoute<code>xxxxxxxxx</code> is the edge route type and must implement IEdgeRoute<code>xxxxxxxxx</code>.
+'''D2dGraphRenderer&lt;TNode, TEdge, TEdgeRoute>''': Abstract base class for graph renderers, which render and hit-test a graph. <code>TNode</code> is the Node type and must implement <code>IGraphNode</code>. <code>TEdge</code> is the edge type and must implement <code>IGraphEdge</code>. <code>TEdgeRoute</code> is the edge route type and must implement <code>IEdgeRoute</code>.
 
 '''D2dStatechartRenderer&lt;TNode, TEdge>''': Class to handle rendering and hit testing in state charts.
 
 '''D2dSubCircuitRenderer&lt;TElement, TWire, TPin>''': Subgraph renderer that draws subnodes as circuit elements, and subedges as wires. Also draws virtual representations of group pins for editing.
 
-'''D2dSubgraphAdapter&lt;TNode,TEdge,TEdgeRoute>''': Control adapter to reference and render a subgraph diagram. Also provides hit testing with the Pick()<code>xxxxxxxxx</code> method, and viewing support with the Frame()<code>xxxxxxxxx</code> and EnsureVisible()<code>xxxxxxxxx</code> methods.
+'''D2dSubgraphAdapter&lt;TNode,TEdge,TEdgeRoute>''': Control adapter to reference and render a subgraph diagram. Also provides hit testing with the <code>Pick()</code> method, and viewing support with the <code>Frame()</code> and <code>EnsureVisible()</code> methods.
 
-'''Element''': Adapts DomNode<code>xxxxxxxxx</code> to circuit element, which is the base circuit element with pins.
+'''Element''': Adapts <code>DomNode</code> to circuit element, which is the base circuit element with pins.
 
 '''GraphHitRecord<TNode, TEdge, TEdgeRoute>''': Hit record specifying the node, edge, and in/out edge routes from graph picking operation.
 
 '''GraphRenderer&lt;TNode, TEdge, TEdgeRoute>''': Abstract base class for graph renderers, which render and hit-test a graph.
 
-'''Group''': Adapts DomNode<code>xxxxxxxxx</code> to group in a circuit.
+'''Group''': Adapts <code>DomNode</code> to group in a circuit.
 
 <nowiki>*</nowiki>'''GroupingCommands''': Component that defines circuit-specific commands for group and ungroup. Grouping takes modules and the connections between them and turns those into a single element that is equivalent.
 
 '''GroupPin''': Adapter for a pin on a group module, with extra information needed to associate the pin on the group with the internal module where it was connected before grouping.  A group pin is a pin on a grouped sub-circuit; it extends the information of a pin to preserve the internal pin/module which is connected to the outside circuit.
 
-'''LayerFolder ''': Adapts DomNode<code>xxxxxxxxx</code> to a layer folder. A layer folder allows a hierarchy of layers to be defined.
+'''LayerFolder ''': Adapts <code>DomNode</code> to a layer folder. A layer folder allows a hierarchy of layers to be defined.
 
 <nowiki>*</nowiki>'''LayeringCommands''': Component to add "Add Layer" command to application.
 
-'''Pin''': Adapts DomNode<code>xxxxxxxxx</code> to a pin in a circuit; used in mastering and as a base class for GroupPin<code>xxxxxxxxx</code>.
+'''Pin''': Adapts <code>DomNode</code> to a pin in a circuit; used in mastering and as a base class for <code>GroupPin</code>.
 
-'''Prototype''': Adapts DomNode<code>xxxxxxxxx</code> to a circuit prototype, which contains modules and connections that can be instanced in a circuit.
+'''Prototype''': Adapts <code>DomNode</code> to a circuit prototype, which contains modules and connections that can be instanced in a circuit.
 
-'''Wire''': Adapts DomNode<code>xxxxxxxxx</code> to connection in a circuit.
+'''Wire''': Adapts <code>DomNode</code> to connection in a circuit.
 
 == Sce.Atf.Controls.ColorEditing ==
 These classes allow color editing.
@@ -580,13 +584,13 @@ This namespace provides curve editing facilities, including a component. For mor
 
 '''CurveCanvas''': Offers methods for drawing and picking curves.
 
-'''CurveEditingControl''': Container control for CurveControl<code>xxxxxxxxx</code>.
+'''CurveEditingControl''': Container control for <code>CurveControl</code>.
 
-<nowiki>*</nowiki>'''CurveEditor''': Component to edit curves using the CurveEditorControl<code>xxxxxxxxx</code>.
+<nowiki>*</nowiki>'''CurveEditor''': Component to edit curves using the <code>CurveEditorControl</code>.
 
-CurveRenderer''': Class used by CurveControl<code>xxxxxxxxx</code> for picking and rendering.
+CurveRenderer''': Class used by <code>CurveControl</code> for picking and rendering.
 
-'''CurveUtils''': Utility class used by CurveControl<code>xxxxxxxxx</code> and client application.
+'''CurveUtils''': Utility class used by <code>CurveControl</code> and client application.
 
 '''HermiteCurveEvaluator''': Evaluator for hermite curve.  A curve evaluator calculates y-coordinates from x-coordinates using appropriate interpolation for a curve.
 
@@ -597,15 +601,15 @@ These classes provide property editors, value editors, and associated classes fo
 
 '''ArrayEditor''': Property editor that allows editing the size, order, and values of an array whose elements are numeric.
 
-'''BoolEditor''': Property editor that supplies CheckBox<code>xxxxxxxxx</code> controls for embedding in complex property editing controls.
+'''BoolEditor''': Property editor that supplies <code>CheckBox</code> controls for embedding in complex property editing controls.
 
-'''BoundedFloatConverter''': TypeConverter<code>xxxxxxxxx</code> for use with BoundedFloatEditor<code>xxxxxxxxx</code>; restricts parsed float values to a specified range.
+'''BoundedFloatConverter''': <code>TypeConverter</code> for use with <code>BoundedFloatEditor</code>; restricts parsed float values to a specified range.
 
-'''BoundedFloatEditor''': Property editor that supplies BoundedFloatControl<code>xxxxxxxxx</code> instances for embedding in complex property editing controls. These display a slider and textbox in the GUI.
+'''BoundedFloatEditor''': Property editor that supplies <code>BoundedFloatControl</code> instances for embedding in complex property editing controls. These display a slider and textbox in the GUI.
 
-'''BoundedIntEditor''': Property editor that supplies IntInputControl<code>xxxxxxxxx</code> instances for embedding in complex property editing controls. These display a slider and textbox in the GUI.
+'''BoundedIntEditor''': Property editor that supplies <code>IntInputControl</code> instances for embedding in complex property editing controls. These display a slider and textbox in the GUI.
 
-'''BoundPropertyDescriptor''': A specialization of System.ComponentModel.PropertyDescriptor<code>xxxxxxxxx</code> that is bound to a specific property of an object or type. If the property's setter is private, the BoundPropertyDescriptor<code>xxxxxxxxx</code>'s IsReadOnly<code>xxxxxxxxx</code> property is true.
+'''BoundPropertyDescriptor''': A specialization of <code>System.ComponentModel.PropertyDescriptor</code> that is bound to a specific property of an object or type. If the property's setter is private, the <code>BoundPropertyDescriptor</code>'s <code>IsReadOnly</code> property is true.
 
 '''CollectionEditingControl''': Collection editing control.
 
@@ -615,57 +619,59 @@ These classes provide property editors, value editors, and associated classes fo
 
 '''ColorPickerEditor''': <code>UITypeEditor</code> class for editing colors.
 
-'''DateTimeEditor''': <code>UITypeEditor</code> class for editing date and time values. The default TypeConverter<code>xxxxxxxxx</code> works if the date is stored in the DOM as a DateTime<code>xxxxxxxxx</code> (if it is specified as xs:dateTime<code>xxxxxxxxx</code> in the schema). Other representations (string, integer number of seconds since some starting date, etc.) require a custom TypeConverter<code>xxxxxxxxx</code> specified in the schema annotation.
+'''DateTimeEditor''': <code>UITypeEditor</code> class for editing date and time values. The default <code>TypeConverter</code> works if the date is stored in the DOM as a <code>DateTime</code> (if it is specified as <code>xs:dateTime</code> in the schema). Other representations (string, integer number of seconds since some starting date, etc.) require a custom <code>TypeConverter</code> specified in the schema annotation.
 
-'''EmbeddedCollectionEditor''': Embedded property editor for adding, removing and editing items in a collection. Supports multiple ItemInserter<code>xxxxxxxxx</code>s, allowing you to insert child items of various types (typically derived from a common base class).
+'''EmbeddedCollectionEditor''': Embedded property editor for adding, removing and editing items in a collection. Supports multiple <code>ItemInserter</code>s, allowing you to insert child items of various types (typically derived from a common base class).
 
-'''EnumTypeConverter''': TypeConverter<code>xxxxxxxxx</code> for use with enum editors; converts int flags to/from strings.
+'''EnumTypeConverter''': <code>TypeConverter</code> for use with enum editors; converts int flags to/from strings.
 
 '''FileUriEditor''': <code>UITypeEditor</code> class for editing file paths stored as strings or URIs.
 
-'''GridControl''': Wrapper Control for the spreadsheet-style GridView<code>xxxxxxxxx</code> control, combining it with a toolbar. Use this as a replacement for the .NET System.Windows.Forms.DataGridView<code>xxxxxxxxx</code>.
+'''GridControl''': Wrapper Control for the spreadsheet-style <code>GridView</code> control, combining it with a toolbar. Use this as a replacement for the .NET <code>System.Windows.Forms.DataGridView</code>.
 
 '''GridView''': Spreadsheet-like control for displaying properties of many objects simultaneously. Only the properties that are in common with all the selected objects are displayed.
 
-'''IntColorConverter''': TypeConverter<code>xxxxxxxxx</code> for use with ColorEditor<code>xxxxxxxxx</code>; converts color stored in DOM as an ARGB int to/from Color<code>xxxxxxxxx</code> or string types.
+'''IntColorConverter''': <code>TypeConverter</code> for use with <code>ColorEditor</code>; converts color stored in DOM as an ARGB int to/from <code>Color</code> or string types.
 
-'''LongEnumEditor''': Property editor that supplies an autocomplete ComboBox<code>xxxxxxxxx</code> to facilitate editing long enum-like attributes and values. The enum list can be updated programmatically. It is recommended that you use the EnumConverter<code>xxxxxxxxx</code> as the TypeConverter<code>xxxxxxxxx</code> for this editor's property to support display names. A LongEnumEditor<code>xxxxxxxxx</code> is created for each <code>PropertyDescriptor</code> for each selection change. <code>PropertyDescriptor</code>s are shared between property editors, like GridView<code>xxxxxxxxx</code> and PropertyGridView<code>xxxxxxxxx</code>.
+'''LongEnumEditor''': Property editor that supplies an autocomplete <code>ComboBox</code> to facilitate editing long enum-like attributes and values. The enum list can be updated programmatically. It is recommended that you use the <code>EnumConverter</code> as the <code>TypeConverter</code> for this editor's property to support display names. A <code>LongEnumEditor</code> is created for each <code>PropertyDescriptor</code> for each selection change. <code>PropertyDescriptor</code>s are shared between property editors, like <code>GridView</code> and <code>PropertyGridView</code>.
 
 '''NestedCollectionEditor''': Nested collections editor.
 
-'''NumericEditor''': Property editor that supplies NumericTextBox<code>xxxxxxxxx</code> controls for embedding in complex property editing controls.
+'''NumericEditor''': Property editor that supplies <code>NumericTextBox</code> controls for embedding in complex property editing controls.
 
-'''NumericMatrixEditor''': Property editor that can provide controls for editing numeric matrices. All numeric types except Decimal<code>xxxxxxxxx</code> are supported. Can be used with the standard .NET PropertyGrid<code>xxxxxxxxx</code>, DataGrid<code>xxxxxxxxx</code>, and DataGridView<code>xxxxxxxxx</code>, as well as the ATF PropertyGrid<code>xxxxxxxxx</code> control.
+'''NumericMatrixEditor''': Property editor that can provide controls for editing numeric matrices. All numeric types except <code>Decimal</code> are supported. Can be used with the standard .NET <code>PropertyGrid</code>, <code>DataGrid</code>, and <code>DataGridView</code>, as well as the ATF <code>PropertyGrid</code> control.
 
-'''NumericTupleEditor''': Property editor that can provide controls for editing numeric tuples (vectors) of arbitrary dimension. All numeric types except Decimal<code>xxxxxxxxx</code> are supported. Can be used with the standard .NET PropertyGrid<code>xxxxxxxxx</code>, DataGrid<code>xxxxxxxxx</code>, and DataGridView<code>xxxxxxxxx</code>, as well as the ATF PropertyGrid<code>xxxxxxxxx</code> control.
+'''NumericTupleEditor''': Property editor that can provide controls for editing numeric tuples (vectors) of arbitrary dimension. All numeric types except <code>Decimal</code> are supported. Can be used with the standard .NET <code>PropertyGrid</code>, <code>DataGrid</code>, and <code>DataGridView</code>, as well as the ATF <code>PropertyGrid</code> control.
 
 '''PropertyEditingContext''': Context in which properties can be edited, holding the selected items whose properties are to be edited. It provides machinery to get the descriptors for the properties being edited and to perform property edits as logical commands for the undo/redo system.
 
-'''PropertyEditingControl''': Universal property editing control that can be embedded in complex property editing controls. It uses TypeConverter<code>xxxxxxxxx</code>s and <code>UITypeEditor</code>s to provide a GUI for every kind of .NET property.
+'''PropertyEditingControl''': Universal property editing control that can be embedded in complex property editing controls. It uses <code>TypeConverter</code>s and <code>UITypeEditor</code>s to provide a GUI for every kind of .NET property.
 
-'''PropertyEditorControlContext''': Context for embedded property editing controls that provides a safe, convenient interface for getting and setting values without worrying about the intricacies of property descriptors and transaction contexts. It is only constructed by PropertyView<code>xxxxxxxxx</code>.
+'''PropertyEditorControlContext''': Context for embedded property editing controls that provides a safe, convenient interface for getting and setting values without worrying about the intricacies of property descriptors and transaction contexts. It is only constructed by <code>PropertyView</code>.
 
-'''PropertyGrid''': Wrapper control for the two-column PropertyGridView<code>xxxxxxxxx</code>, combining it with a toolbar. Use this as a replacement for the .NET System.Windows.Forms.PropertyGrid<code>xxxxxxxxx</code>.
+'''PropertyGrid''': Wrapper control for the two-column <code>PropertyGridView</code>, combining it with a toolbar. Use this as a replacement for the .NET <code>System.Windows.Forms.PropertyGrid</code>.
 
-'''PropertyGridView''': Control for displaying properties in a two column grid, with property names on the left and property values on the right. Properties with associated IPropertyEditor<code>xxxxxxxxx</code> instances can embed controls into the right column, while all other properties are edited in a standard .NET way with a PropertyEditingControl<code>xxxxxxxxx</code>.
+'''PropertyGridView''': Control for displaying properties in a two column grid, with property names on the left and property values on the right. Properties with associated <code>IPropertyEditor</code> instances can embed controls into the right column, while all other properties are edited in a standard .NET way with a <code>PropertyEditingControl</code>.
 
 '''PropertyUtils''': Utilities for working with <code>PropertyDescriptor</code>s.
 
 '''PropertyView''': Base class for complex property editing controls, providing formats, fonts, data binding, persistent settings, and category/property information.
 
-'''UniformArrayEditor&lt;T>''': Property editor that supplies NumericTextBox<code>xxxxxxxxx</code> controls for embedding in complex property editing controls. This class couples 1. an EditingControlContext<code>xxxxxxxxx</code> that considers the property as an array (of arbitrary length) of identical numeric values of type <code>T</code> and 2. the control that displays to the user a single value of type T. <code>T</code> is the numeric type of each array element that is to be edited as a single property. All .NET numeric types are supported, although the scaling factor in NumericEditor<code>xxxxxxxxx</code> is not applied to integer types. See Sce.Controls.NumericTextBox<code>xxxxxxxxx</code> for the list.
+'''UniformArrayEditor&lt;T>''': Property editor that supplies <code>NumericTextBox</code> controls for embedding in complex property editing controls. This class couples 1. an <code>EditingControlContext</code> that considers the property as an array (of arbitrary length) of identical numeric values of type <code>T</code> and 2. the control that displays to the user a single value of type T. <code>T</code> is the numeric type of each array element that is to be edited as a single property. All .NET numeric types are supported, although the scaling factor in <code>NumericEditor</code> is not applied to integer types. See <code>Sce.Controls.NumericTextBox</code> for the list.
 
-'''UniformFloatArrayConverter''': Type converter that can convert a uniform float[]<code>xxxxxxxxx</code> to and from a string of the form "c". This is useful for uniform scale vectors, for example.
+'''UniformFloatArrayConverter''': Type converter that can convert a uniform <code>float[]</code> to and from a string of the form "c". This is useful for uniform scale vectors, for example.
 
 == Sce.Atf.Controls.SyntaxEditorControl ==
-This contains classes for a syntax editor. For an example of usage, see the [[ATF Code Editor Sample]].
+This contains classes for a syntax editor. For an example of its usage, see the [[ATF Code Editor Sample]].
 
 '''BreakpointIndicator''': Breakpoint indicator.
 
-'''SyntaxEditorControl''': Encapsulates the Actipro SyntaxEditor<code>xxxxxxxxx</code> control, implementing ISyntaxEditorControl<code>xxxxxxxxx</code>.
+'''SyntaxEditorControl''': Encapsulates the Actipro <code>SyntaxEditor</code> control, implementing <code>ISyntaxEditorControl</code>.
 
 == Sce.Atf.Controls.Timelines ==
-This namespace defines a Timeline abstraction and control, with Event<code>xxxxxxxxx</code>s, Marker<code>xxxxxxxxx</code>s, Track<code>xxxxxxxxx</code>s, and Track Group<code>xxxxxxxxx</code>s. Note that several of the classes in this namespace have been replaced by classes in Sce.Atf.Controls.Timelines.Direct2D<code>xxxxxxxxx</code>.
+This namespace defines a Timeline abstraction and control, with <code>Event</code>s, <code>Marker</code>s, <code>Track</code>s, and <code>Track Group</code>s. Note that several of the classes in this namespace have been replaced by classes in <code>Sce.Atf.Controls.Timelines.Direct2D</code>.
+
+For an example of a timeline application, see [[ATF Timeline Editor Sample]] and [[Timeline Editor Programming Discussion]].
 
 '''DefaultTimelineConstraints''': Default implementation of the abstract base class for timeline constraints. It ensures that intervals don't overlap by either clipping the new interval or repositioning it to the right.
 
@@ -673,34 +679,36 @@ This namespace defines a Timeline abstraction and control, with Event<code>xxxxx
 
 '''HitRecord''': Holds the results of a hit testing operation.
 
-'''Intervals''': Useful static and extension methods for IInterval<code>xxxxxxxxx</code> objects.
+'''Intervals''': Useful static and extension methods for <code>IInterval</code> objects.
 
 '''TimelineConstraints''': Abstract base class for timeline constraints.
 
-'''TimelineLayout''': A class to associate a timeline object's path with a bounding rectangle in screen space. A timeline object can appear multiple times within a TimelineControl<code>xxxxxxxxx</code> due to referenced sub-documents, including the possibility of the same timeline sub-document being referenced multiple times. Also provides an enumeration of all pairs of paths and rectangles.
+'''TimelineLayout''': A class to associate a timeline object's path with a bounding rectangle in screen space. A timeline object can appear multiple times within a <code>TimelineControl</code> due to referenced sub-documents, including the possibility of the same timeline sub-document being referenced multiple times. Also provides an enumeration of all pairs of paths and rectangles.
 
 '''TimelinePath''': Class for timeline path, which is a sequence of objects in timelines, e.g., groups, tracks, events.
 
 === Interfaces ===
 
-'''IEvent''': Interface for Events, base interface for IMarker<code>xxxxxxxxx</code>, IInterval<code>xxxxxxxxx</code>, and IKey<code>xxxxxxxxx</code>.
+'''IEvent''': Interface for Events, base interface for <code>IMarker</code>, <code>IInterval</code>, and <code>IKey</code>.
 
-'''IGroup''': Interface for Group<code>xxxxxxxxx</code>s, which contain 0 or more tracks and can be expanded or collapsed in a viewing control.
+'''IGroup''': Interface for <code>Group</code>s, which contain 0 or more tracks and can be expanded or collapsed in a viewing control.
 
-'''IInterval''': Interface for Interval<code>xxxxxxxxx</code>s, which are events on a track.
+'''IInterval''': Interface for <code>Interval</code>s, which are events on a track.
 
-'''IMarker''': Interface for Marker<code>xxxxxxxxx</code>s, which are zero length events on all tracks.
+'''IMarker''': Interface for <code>Marker</code>s, which are zero length events on all tracks.
 
-'''ITimeline''': Interface for Timeline<code>xxxxxxxxx</code>s, which contain groups and markers.
+'''ITimeline''': Interface for <code>Timeline</code>s, which contain groups and markers.
 
 '''ITimelineDocument''': Interface for editable timeline documents.
 
-'''ITimelineObject''': Marker interface for objects in Timelines, such as Group<code>xxxxxxxxx</code>s, Track<code>xxxxxxxxx</code>s, and Event<code>xxxxxxxxx</code>s.
+'''ITimelineObject''': Marker interface for objects in Timelines, such as <code>Group</code>s, <code>Track</code>s, and <code>Event</code>s.
 
-'''ITrack''': Interface for Track<code>xxxxxxxxx</code>s, which contain 0 or more Intervals.
+'''ITrack''': Interface for <code>Track</code>s, which contain 0 or more Intervals.
 
 == Sce.Atf.Controls.Timelines.Direct2D ==
-This namespace defines a Timeline abstraction and control that uses Direct2D, with events, markers, tracks, and track groups. 
+This namespace defines a Timeline abstraction and control that uses Direct2D, with events, markers, tracks, and track groups.
+
+For an example of a timeline application, see [[ATF Timeline Editor Sample]] and [[Timeline Editor Programming Discussion]].
 
 '''D2dDefaultTimelineRenderer''': Default timeline renderer. This class is designed to be instantiated once per TimelineControl.
 
@@ -710,18 +718,18 @@ This namespace defines a Timeline abstraction and control that uses Direct2D, wi
 
 '''D2dScrubberManipulator''': Scrubber manipulator: a vertical bar that can slide left and right by grabbing the handle on the top.
 
-'''D2dSelectionManipulator''': A timeline manipulator for implementing the selection logic. This should probably be attached last to the TimelineControl<code>xxxxxxxxx</code>. The attachment is permanent, and there must be one TimelineControl<code>xxxxxxxxx</code> per ITimelineDocument<code>xxxxxxxxx</code>.
+'''D2dSelectionManipulator''': A timeline manipulator for implementing the selection logic. This should probably be attached last to the <code>TimelineControl</code>. The attachment is permanent, and there must be one <code>TimelineControl</code> per <code>ITimelineDocument</code>.
 
 '''D2dSnapManipulator''': A timeline manipulator intended to be used by other manipulators to allow for snapping selected objects to non-selected events and give a visual indication.
 
-'''D2dSplitManipulator''': A timeline manipulator for splitting intervals. When hovering the mouse over an interval, the user can press a modifier key (Alt by default) and the cursor changes to indicate where a split takes place. On the MouseDown<code>xxxxxxxxx</code> event, the interval is split.
+'''D2dSplitManipulator''': A timeline manipulator for splitting intervals. When hovering the mouse over an interval, the user can press a modifier key (Alt by default) and the cursor changes to indicate where a split takes place. On the <code>MouseDown</code> event, the interval is split.
 
 '''D2dTimelineControl''': Control to display a timeline. In a multiple document application, there is one of these per "tab" or document.
 
 '''D2dTimelineRenderer''': Abstract base class for timeline renderers. The class is designed to be instantiated once per TimelineControl.
 
 == Sce.Atf.Direct2D ==
-This namespace offers various drawing facilities using Direct2D.
+This namespace offers various drawing facilities using Direct2D. For an example of its use, see the [[ATF Using Direct2D Sample]].
 
 '''D2dBitmap''': Represents a bitmap that has been bound to a D2dGraphics object.
 
@@ -733,7 +741,7 @@ This namespace offers various drawing facilities using Direct2D.
 
 '''D2dFactory''': Represents a Direct2D factory. Creates Direct2D resources. Any resource created by this factory can be shared between D2dGraphics objects.
 
-'''D2dGraphics''': Represents an object that can receive drawing commands. Your application should create a D2dGraphics object once per control and hold onto it for the life of the control or until the D2dGraphics EndDraw()<code>xxxxxxxxx</code> method returns the D2DERR_RECREATE_TARGET<code>xxxxxxxxx</code> error. If you receive this error, recreate the D2dGraphics<code>xxxxxxxxx</code> (and any resources it created).
+'''D2dGraphics''': Represents an object that can receive drawing commands. Your application should create a D2dGraphics object once per control and hold onto it for the life of the control or until the D2dGraphics <code>EndDraw()</code> method returns the <code>D2DERR_RECREATE_TARGET</code> error. If you receive this error, recreate the <code>D2dGraphics</code> (and any resources it created).
 
 '''D2dHwndGraphics''': Renders drawing instructions to a control.
 
@@ -756,19 +764,20 @@ This namespace offers various drawing facilities using Direct2D.
 '''D2dUtil''': Direct2D utility static methods.
 
 == Sce.Atf.DirectWrite ==
+These classes work with Microsoft DirectWrite.
 
 '''TextEditor''': Text editing, selecting using DirectWrite.
 
 == Sce.Atf.Dom ==
 This namespace’s classes allow you to use the ATF Document Object Model (DOM) for application data. See [[DOM in a Nutshell]] for an overview of working with the DOM.
 
-'''AttributeInfo''': Metadata for attributes, which are DOM fields holding a primitive type or an array-of-primitive type. The primitive type is usually a .NET value type (such as int or float), but could also be a reference type in the case of Uris or references to DomNode<code>xxxxxxxxx</code>s.
+'''AttributeInfo''': Metadata for attributes, which are DOM fields holding a primitive type or an array-of-primitive type. The primitive type is usually a .NET value type (such as int or float), but could also be a reference type in the case of Uris or references to <code>DomNode</code>s.
 
 '''AttributePropertyDescriptor''': <code>PropertyDescriptor</code> for an attribute of a node.
 
-'''AttributeRule''': Abstract base class for a rule that constrains attribute values. A rule for a numeric value might constrain the value to a range, while a rule for a string value might constrain it to an enumeration. See the AttributeInfo.AddRule()<code>xxxxxxxxx</code> method.
+'''AttributeRule''': Abstract base class for a rule that constrains attribute values. A rule for a numeric value might constrain the value to a range, while a rule for a string value might constrain it to an enumeration. See the <code>AttributeInfo.AddRule()</code> method.
 
-'''AttributeType''': Class that describes the type of an attribute on a DOM node. Attributes can be primitive values, like int or float, or arrays of primitive values. Attributes are not always value types; they can be reference types in the case of Uris and references to DomNode<code>xxxxxxxxx</code>s.
+'''AttributeType''': Class that describes the type of an attribute on a DOM node. Attributes can be primitive values, like int or float, or arrays of primitive values. Attributes are not always value types; they can be reference types in the case of Uris and references to <code>DomNode</code>s.
 
 '''BindingAdapter''': DomNodeAdapter that adds support for data binding to adapters obtained through the <code>IAdaptable</code> interface.
 
@@ -776,15 +785,15 @@ This namespace’s classes allow you to use the ATF Document Object Model (DOM) 
 
 '''ChildAttributePropertyDescriptor''': <code>PropertyDescriptor</code> for an attribute of a child or descendant of a Node.
 
-'''ChildInfo''': Metadata for children, which are DOM fields holding a reference to another DomNode<code>xxxxxxxxx</code>.
+'''ChildInfo''': Metadata for children, which are DOM fields holding a reference to another <code>DomNode</code>.
 
-'''ChildPropertyDescriptor''': <code>PropertyDescriptor</code> for a child of a DomNode<code>xxxxxxxxx</code>.
+'''ChildPropertyDescriptor''': <code>PropertyDescriptor</code> for a child of a <code>DomNode</code>.
 
 '''ChildRule''': Abstract base class for a rule that constrains parent-child relationships. A rule might constrain the number or type of children.
 
-'''DataValidator''': Validator that checks DOM changes against attribute and child rules contained in metadata. Checks are only made within validations, which are signaled by IValidationContext<code>xxxxxxxxx</code>s within the DOM data. InvalidTransactionException<code>xxxxxxxxx</code>s are thrown, if necessary, in the Ended<code>xxxxxxxxx</code> event of the IValidationContext<code>xxxxxxxxx</code>.
+'''DataValidator''': Validator that checks DOM changes against attribute and child rules contained in metadata. Checks are only made within validations, which are signaled by <code>IValidationContext</code>s within the DOM data. <code>InvalidTransactionException</code>s are thrown, if necessary, in the <code>Ended</code> event of the <code>IValidationContext</code>.
 
-'''DependencyValidator''': Adapter that adds a dependency system to the DomNode<code>xxxxxxxxx</code>'s subtree and maintains constraints through transactions. The dependencies are updated at the end of every transaction that occurs in the DOM sub-tree, so are not part of transactions themselves.
+'''DependencyValidator''': Adapter that adds a dependency system to the <code>DomNode</code>'s subtree and maintains constraints through transactions. The dependencies are updated at the end of every transaction that occurs in the DOM sub-tree, so are not part of transactions themselves.
 
 '''DomDocument''': Adapts a DOM node to implement IDocument.
 
@@ -792,13 +801,13 @@ This namespace’s classes allow you to use the ATF Document Object Model (DOM) 
 
 '''DomNode''': Node in a DOM data tree. Fundamental class in the DOM.
 
-'''DomNodeAdapter''': Base class for DomNode<code>xxxxxxxxx</code> adapters, which allow DomNode<code>xxxxxxxxx</code>s to be dynamically cast to more convenient forms. Very important class in the DOM.
+'''DomNodeAdapter''': Base class for <code>DomNode</code> adapters, which allow <code>DomNode</code>s to be dynamically cast to more convenient forms. Very important class in the DOM.
 
-'''DomNodeListAdapter&lt;T>''': Wrapper that adapts a node child list to a list of <code>T</code> items. <code>T</code> is an adapted list item type that adapts a DomNode<code>xxxxxxxxx</code> or is a DomNode<code>xxxxxxxxx</code>. Should implement <code>IAdaptable</code>. Examples include DomNodeAdapter<code>xxxxxxxxx</code>, DomNode<code>xxxxxxxxx</code>, and <code>IAdapter</code>.
+'''DomNodeListAdapter&lt;T>''': Wrapper that adapts a node child list to a list of <code>T</code> items. <code>T</code> is an adapted list item type that adapts a <code>DomNode</code> or is a <code>DomNode</code>. Should implement <code>IAdaptable</code>. Examples include <code>DomNodeAdapter</code>, <code>DomNode</code>, and <code>IAdapter</code>.
 
-'''DomNodeSerializer''': A class to support passing DOM node graphs between applications. This class has methods to serialize the node graph to and from byte arrays and is Serializable<code>xxxxxxxxx</code> itself, so can be used as the data in an IDataObject<code>xxxxxxxxx</code>.
+'''DomNodeSerializer''': A class to support passing DOM node graphs between applications. This class has methods to serialize the node graph to and from byte arrays and is <code>Serializable</code> itself, so can be used as the data in an <code>IDataObject</code>.
 
-'''DomNodeType''': Defines a DOM type in a type hierarchy. Each derived type has only one base type. This is similar to XML complex types. Each type can define attributes (simple .NET types or arrays of those types), children, and extensions (typically adapters that implement <code>IAdaptable</code>). Each DomNode<code>xxxxxxxxx</code> is considered to be an instance of one immutable DomNodeType<code>xxxxxxxxx</code>.
+'''DomNodeType''': Defines a DOM type in a type hierarchy. Each derived type has only one base type. This is similar to XML complex types. Each type can define attributes (simple .NET types or arrays of those types), children, and extensions (typically adapters that implement <code>IAdaptable</code>). Each <code>DomNode</code> is considered to be an instance of one immutable <code>DomNodeType</code>.
 
 <nowiki>*</nowiki>'''DomRecorder''': Component to implement a DOM recorder, which records DOM events on the active context and displays them in a list. These log events can also be retrieved programmatically.
 
@@ -806,58 +815,57 @@ This namespace’s classes allow you to use the ATF Document Object Model (DOM) 
 
 '''DomXmlWriter''': Class to write DOM data defined by an XML schema.
 
-'''EditingContext''': An editing context is a history context with a selection, providing a basic self-contained editing context. There may be multiple EditingContext<code>xxxxxxxxx</code>s in a document.
+'''EditingContext''': An editing context is a history context with a selection, providing a basic self-contained editing context. There may be multiple <code>EditingContext</code>s in a document.
 
-'''ExtensionInfo''': Metadata for extensions, which can be any type. Use extensions to extend DOM data when it is in memory. Extensions that implement <code>IAdapter</code> can be retrieved through the <code>IAdaptable</code> interface of DomNode<code>xxxxxxxxx</code>.
+'''ExtensionInfo''': Metadata for extensions, which can be any type. Use extensions to extend DOM data when it is in memory. Extensions that implement <code>IAdapter</code> can be retrieved through the <code>IAdaptable</code> interface of <code>DomNode</code>.
 
-'''ExtensionInfo&lt;T>''': Metadata for extensions, which can be any type. Use extensions to extend DOM data when it is in memory. Extensions that implement <code>IAdapter</code> can be retrieved through the <code>IAdaptable</code> interface of DomNode<code>xxxxxxxxx</code>. <code>T</code> is the type of extension; type must have a default constructor.
+'''ExtensionInfo&lt;T>''': Metadata for extensions, which can be any type. Use extensions to extend DOM data when it is in memory. Extensions that implement <code>IAdapter</code> can be retrieved through the <code>IAdaptable</code> interface of <code>DomNode</code>. <code>T</code> is the type of extension; type must have a default constructor.
 
-'''FieldMetadata''': Metadata for a field (e.g., child element or attribute or extension) that is defined by a DomNodeType<code>xxxxxxxxx</code> and owned by a possibly separate DomNodeType<code>xxxxxxxxx</code> (if a DOM type exists that derives from the base DOM type that defines this field).
+'''FieldMetadata''': Metadata for a field (e.g., child element or attribute or extension) that is defined by a <code>DomNodeType</code> and owned by a possibly separate <code>DomNodeType</code> (if a DOM type exists that derives from the base DOM type that defines this field).
 
 '''HistoryContext''': Adds history to a TransactionContext. If the adapter can adapt the node to an ISelectionContext, the history includes selection changes.
 
 '''IdValidator''': Abstract base class for node id validators. This class collects nodes that have been added, removed, and renamed in the DOM subtree and passes them to derived class for handling.
 
-'''LockingValidator''': Validator that tracks locked data in the DOM. Checks are made only within validations, which are signaled by IValidationContext<code>xxxxxxxxx</code>s within the DOM data.
+'''LockingValidator''': Validator that tracks locked data in the DOM. Checks are made only within validations, which are signaled by <code>IValidationContext</code>s within the DOM data.
 
-'''MultipleHistoryContext''': Adapter that observes a DOM subtree and synchronizes multiple history contexts with an IDocument<code>xxxxxxxxx</code> adapter on the root node. The root DOM node must be adaptable to IDocument.
+'''MultipleHistoryContext''': Adapter that observes a DOM subtree and synchronizes multiple history contexts with an <code>IDocument</code> adapter on the root node. The root DOM node must be adaptable to IDocument.
 
-'''NamedMetadata''': Base class for metadata. DomNodeType<code>xxxxxxxxx</code>, AttributeInfo<code>xxxxxxxxx</code>, ChildInfo<code>xxxxxxxxx</code>, and ExtensionInfo<code>xxxxxxxxx</code> all derive from this type.
+'''NamedMetadata''': Base class for metadata. <code>DomNodeType</code>, <code>AttributeInfo</code>, <code>ChildInfo</code>, and <code>ExtensionInfo</code> all derive from this type.
 
-'''NodeTypePaletteItem''': Read-only data used to describe how a particular DomNodeType<code>xxxxxxxxx</code> should appear in a palette of items that the user can drag and drop into a document. For example, MyDomNodeType.SetTag( new NodeTypePaletteItem(...))<code>xxxxxxxxx</code>. IPaletteClient<code>xxxxxxxxx</code> implementors can call DomNodeType.GetTag()<code>xxxxxxxxx</code> to retrieve these NodeTypePaletteItem<code>xxxxxxxxx</code> objects.
+'''NodeTypePaletteItem''': Read-only data used to describe how a particular <code>DomNodeType</code> should appear in a palette of items that the user can drag and drop into a document. For example, <code>MyDomNodeType.SetTag( new NodeTypePaletteItem(...))</code>. <code>IPaletteClient</code> implementors can call <code>DomNodeType.GetTag()</code> to retrieve these <code>NodeTypePaletteItem</code> objects.
 
-'''ObservableDomNodeAdapter''': DomNodeAdapter<code>xxxxxxxxx</code> that facilitates observing property changes in DomNode<code>xxxxxxxxx</code> children.
+'''ObservableDomNodeAdapter''': <code>DomNodeAdapter</code> that facilitates observing property changes in <code>DomNode</code> children.
 
 '''Observer''': Abstract base class for DOM contexts, which track DOM nodes as they enter and exit the subtree rooted at the DOM node to which this adapter is bound.
 
 '''PropertyDescriptor''': Abstract base class for DOM <code>PropertyDescriptor</code>s.
 
-'''ReferenceValidator''': Validator that tracks references and reference holders to ensure integrity of references within the DOM data. Checks are only made within validations, which are signaled by IValidationContext<code>xxxxxxxxx</code>s in the DOM data. The adapter should be an extension to the DOM's root node. The validator does the following: 1. Tracks all DOM node references in the subtree. 2. Raises notifications if external DOM node references are added or removed. 3. After validating, raises notification events if referents have been removed, leaving dangling references.
+'''ReferenceValidator''': Validator that tracks references and reference holders to ensure integrity of references within the DOM data. Checks are only made within validations, which are signaled by <code>IValidationContext</code>s in the DOM data. The adapter should be an extension to the DOM's root node. The validator does the following: 1. Tracks all DOM node references in the subtree. 2. Raises notifications if external DOM node references are added or removed. 3. After validating, raises notification events if referents have been removed, leaving dangling references.
 
-'''SelectionContext''': Adapts a DOM node to an ISelectionContext<code>xxxxxxxxx</code>, using an AdaptableSelection<code>xxxxxxxxx</code>.
+'''SelectionContext''': Adapts a DOM node to an <code>ISelectionContext</code>, using an <code>AdaptableSelection</code>.
 
-'''Template''': Represents a type of template that appears in a special editor like the TemplateLister<code>xxxxxxxxx</code>. A template references a particular instance of data (the Target<code>xxxxxxxxx</code> property), while adding additional information about that reference (the Name<code>xxxxxxxxx</code> and Guid<code>xxxxxxxxx</code> properties).
+'''Template''': Represents a type of template that appears in a special editor like the <code>TemplateLister</code>. A template references a particular instance of data (the <code>Target</code> property), while adding additional information about that reference (the <code>Name</code> and <code>Guid</code> properties).
 
-<nowiki>*</nowiki>'''TemplateLister''': Editor that presents an ITemplatingContext<code>xxxxxxxxx</code> using a <code>TreeControl</code>.
+<nowiki>*</nowiki>'''TemplateLister''': Editor that presents an <code>ITemplatingContext</code> using a <code>TreeControl</code>.
 
 <nowiki>*</nowiki>'''TemplatingCommands''': Component to add "Add Template Folder" command to application.
 
-'''TemplatingContext''': Editing Context for templates library; this is the context that is bound to the TemplateLister<code>xxxxxxxxx</code> when a circuit document becomes the active context.
+'''TemplatingContext''': Editing Context for templates library; this is the context that is bound to the <code>TemplateLister</code> when a circuit document becomes the active context.
 
-'''TransactionContext''': Adapts a DOM node to an ITransactionContext<code>xxxxxxxxx</code>.
+'''TransactionContext''': Adapts a DOM node to an <code>ITransactionContext</code>.
 
 '''TransactionReporter''': Observes and collects the DOM changes in the attached DOM tree during transactions and then raises the final "cleaned-up" events after the transaction finishes.
 
 '''UniqueIdValidator''': Adapter that ensures that every DOM node in the subtree has a unique ID.
 
-'''Validator''': Abstract base class for validators that need to track all validation events in their sub-tree. Derived classes should throw InvalidTransactionException<code>xxxxxxxxx</code> if the DomNode<code>xxxxxxxxx</code> is considered invalid in the following methods: OnBeginning()<code>xxxxxxxxx</code>, OnEnding()<code>xxxxxxxxx</code>, and OnEnded()<code>xxxxxxxxx</code>. In these DOM-change notification methods, only do your validation logic if Validating is true, because otherwise your code might end up throwing InvalidTransactionException<code>xxxxxxxxx</code> during the transaction unrolling stage and the second InvalidTransactionException causes the application to crash. Throw InvalidOperationException<code>xxxxxxxxx</code> in OnNodeSet()<code>xxxxxxxxx</code> if necessary.
+'''Validator''': Abstract base class for validators that need to track all validation events in their sub-tree. Derived classes should throw <code>InvalidTransactionException</code> if the <code>DomNode</code> is considered invalid in the following methods: <code>OnBeginning()</code>, <code>OnEnding()</code>, and <code>OnEnded()</code>. In these DOM-change notification methods, only do your validation logic if Validating is true, because otherwise your code might end up throwing <code>InvalidTransactionException</code> during the transaction unrolling stage and the second InvalidTransactionException causes the application to crash. Throw <code>InvalidOperationException</code> in <code>OnNodeSet()</code> if necessary.
 
-'''XmlSchemaTypeCollection''': A collection of metadata (DomNodeType<code>xxxxxxxxx</code>, ChildInfo<code>xxxxxxxxx</code>, and AttributeInfo<code>xxxxxxxxx</code> objects) that is associated with a target namespace from an XML schema file.
+'''XmlSchemaTypeCollection''': A collection of metadata (<code>DomNodeType</code>, <code>ChildInfo</code>, and <code>AttributeInfo</code> objects) that is associated with a target namespace from an XML schema file.
 
-'''XmlSchemaTypeLoader''': XML schema loader that creates DomNodeType<code>xxxxxxxxx</code>s, parses annotations, and creates attribute rules.
+'''XmlSchemaTypeLoader''': XML schema loader that creates <code>DomNodeType</code>s, parses annotations, and creates attribute rules.
 
 == Sce.Atf.GraphicsApplications ==
-
 This namespace contains classes for performance monitoring.
 
 '''PerformanceTimers''': A utility class that uses a single system stop watch to time any number of distinct types of events, identified by a supplied name. Can prepare a simple report.
@@ -877,14 +885,14 @@ These classes handle view models for WPF.
 == Sce.Atf.Perforce ==
 This offers a service for Perforce source control and related classes.
 
-<nowiki>*</nowiki>'''PerforceService''': Component implementing ISourceControlService<code>xxxxxxxxx</code> using the Perforce Client API.
+<nowiki>*</nowiki>'''PerforceService''': Component implementing <code>ISourceControlService</code> using the Perforce Client API.
 
 == Sce.Atf.Rendering ==
 This namespace contains facilities for rendering 3D graphics and includes:
-* A Camera<code>xxxxxxxxx</code> class to define a standard viewing geometry.
-* Camera controllers, including a base Controller<code>xxxxxxxxx</code> class, as well as walk, fly, trackball (Maya-style) and arcball controller implementations.
+* A <code>Camera</code> class to define a standard viewing geometry.
+* Camera controllers, including a base <code>Controller</code> class, as well as walk, fly, trackball (Maya-style) and arcball controller implementations.
 * Texture management classes, including classes for loading and storing textures, built-in image loaders for MS Bitmap, DDS and Targa formats, as well as classes for creating DDS textures from other formats.
-* RenderState<code>xxxxxxxxx</code>, an extensible, platform-independent representation of GPU render state, and associated classes and interfaces for managing and rendering RenderState objects.
+* <code>RenderState</code>, an extensible, platform-independent representation of GPU render state, and associated classes and interfaces for managing and rendering RenderState objects.
 
 '''Camera''': Provides a centralized representation of the viewing transform.
 
@@ -894,11 +902,11 @@ This namespace contains facilities for rendering 3D graphics and includes:
 
 '''ControlScheme''': Provides a way of mapping the mouse and keyboard keys to a set of commands that are activated in a context-sensitive manner, such as controlling a camera or selecting objects in the Design View. This class is useful in cases where the use of the left mouse button, middle mouse button, shift key, CTRL key, etc., should be customizable for modifying the behavior of various logical commands.
 
-'''DomNodeUtil''': Utility functions for operating on the value of a DomNode<code>xxxxxxxxx</code>.
+'''DomNodeUtil''': Utility functions for operating on the value of a <code>DomNode</code>.
 
 '''MayaControlScheme''': Implements a camera control scheme, mapping certain mouse and keyboard events to camera commands, similar to Maya camera controls.
 
-'''RenderState''': Extensible platform-independent representation of a GPU render state. GPU state is represented by a combination of flags (RenderMode<code>xxxxxxxxx</code>) and values that accompany flags (TextureName<code>xxxxxxxxx</code>). A RenderState<code>xxxxxxxxx</code> is committed to the graphics device driver layer by way of the RenderStateGuardian.Commit()<code>xxxxxxxxx</code> method. RenderState<code>xxxxxxxxx</code>s can be composed from parents. This behavior is controlled via the InheritState<code>xxxxxxxxx</code> and OverrideChildState<code>xxxxxxxxx</code> flags.
+'''RenderState''': Extensible platform-independent representation of a GPU render state. GPU state is represented by a combination of flags (<code>RenderMode</code>) and values that accompany flags (<code>TextureName</code>). A <code>RenderState</code> is committed to the graphics device driver layer by way of the <code>RenderStateGuardian.Commit()</code> method. <code>RenderState</code>s can be composed from parents. This behavior is controlled via the <code>InheritState</code> and <code>OverrideChildState</code> flags.
 
 '''TextureInfo''': Holds data about a texture.
 
@@ -908,36 +916,36 @@ This namespace contains facilities for rendering 3D graphics and includes:
 
 == Sce.Atf.Rendering.Dom ==
 These classes render data that is typically stored in a DOM, such as rendering DOM data as a 3D Scene. This namespace includes:
-* Scene<code>xxxxxxxxx</code> and SceneNode<code>xxxxxxxxx</code> classes to represent the SceneGraph<code>xxxxxxxxx</code>.
-* DOM object interface classes to adapt DOM data for SceneGraph<code>xxxxxxxxx</code> building, rendering, and picking.
-* Utilities for building, rendering, and picking the SceneGraph<code>xxxxxxxxx</code>.
+* <code>Scene</code> and <code>SceneNode</code> classes to represent the <code>SceneGraph</code>.
+* DOM object interface classes to adapt DOM data for <code>SceneGraph</code> building, rendering, and picking.
+* Utilities for building, rendering, and picking the <code>SceneGraph</code>.
 * 3D Manipulator abstractions.
-* A DesignControl<code>xxxxxxxxx</code> class, derived from CanvasControl3D<code>xxxxxxxxx</code>, which can render and manipulate a 3D Scene.
+* A <code>DesignControl</code> class, derived from <code>CanvasControl3D</code>, which can render and manipulate a 3D Scene.
 * A mechanism for generating thumbnail bitmaps from scenes.
 
 For an example of usage, see the [[ATF Model Viewer Sample]].
 
-'''DesignControl''': Extends CanvasControl3D<code>xxxxxxxxx</code> to provide SceneGraph<code>xxxxxxxxx</code> rendering and picking.
+'''DesignControl''': Extends <code>CanvasControl3D</code> to provide <code>SceneGraph</code> rendering and picking.
 
-'''HitRecord''': Hit Record returned by IPickAction<code>xxxxxxxxx</code>, used to represent single-selection hits (by casting a ray) and multi-selection hits (by using a frustum). Used for geometry-based picking and by render-picking (OpenGL pick).
+'''HitRecord''': Hit Record returned by <code>IPickAction</code>, used to represent single-selection hits (by casting a ray) and multi-selection hits (by using a frustum). Used for geometry-based picking and by render-picking (OpenGL pick).
 
-'''PickAction''': Standard implementation of IPickAction<code>xxxxxxxxx</code>. Uses OpenGl rendering if necessary, to support "render picking" of objects, unless they implement IIntersectable<code>xxxxxxxxx</code>.
+'''PickAction''': Standard implementation of <code>IPickAction</code>. Uses OpenGl rendering if necessary, to support "render picking" of objects, unless they implement <code>IIntersectable</code>.
 
-'''RenderAction''': Standard implementation of IRenderAction<code>xxxxxxxxx</code>.
+'''RenderAction''': Standard implementation of <code>IRenderAction</code>.
 
-'''RenderObject''': Abstract base class for assets that can be rendered. For example, each node in an ATGI model has one of these interfaces attached. Multiple instances of a model in the Design View (a complex schema type derived from gameObjectType<code>xxxxxxxxx</code>) refer to the same RenderObject<code>xxxxxxxxx</code>. The RenderObject<code>xxxxxxxxx</code> is asked to build TraverseNode<code>xxxxxxxxx</code> objects (in the Traverse()<code>xxxxxxxxx</code> method) and the TraverseNode<code>xxxxxxxxx</code> objects are used to call back into the RenderObject<code>xxxxxxxxx</code>'s Dispatch<code>xxxxxxxxx</code>.
+'''RenderObject''': Abstract base class for assets that can be rendered. For example, each node in an ATGI model has one of these interfaces attached. Multiple instances of a model in the Design View (a complex schema type derived from <code>gameObjectType</code>) refer to the same <code>RenderObject</code>. The <code>RenderObject</code> is asked to build <code>TraverseNode</code> objects (in the <code>Traverse()</code> method) and the <code>TraverseNode</code> objects are used to call back into the <code>RenderObject</code>'s <code>Dispatch</code>.
 
 '''Scene''': SceneNode that holds the root of the Scene Graph.
 
-'''SceneGraphBuilder''': Class that can build a Scene Graph from a root source object, typically a DomNode<code>xxxxxxxxx</code>.
+'''SceneGraphBuilder''': Class that can build a Scene Graph from a root source object, typically a <code>DomNode</code>.
 
-'''SceneNode''': A node in the scene graph. SceneNode<code>xxxxxxxxx</code>s hold all of the render objects and constraints that are associated with a source object. SceneNode<code>xxxxxxxxx</code>s are arranged in a graph that determines which objects to render and in what traversal order.
+'''SceneNode''': A node in the scene graph. <code>SceneNode</code>s hold all of the render objects and constraints that are associated with a source object. <code>SceneNode</code>s are arranged in a graph that determines which objects to render and in what traversal order.
 
 '''TransformUtils''': 3D Transformation utilities.
 
 '''TranslatorControl''': Reusable 3D Translator control.
 
-'''TraverseNode''': Class for encapsulating the rendering state for each IRenderObject<code>xxxxxxxxx</code>. These objects are the nodes in the Traverse List. Each IRenderObject<code>xxxxxxxxx</code> is responsible for creating a TraverseNode<code>xxxxxxxxx</code> instance and adding it to the Traverse List if it wishes to be dispatched. This must be done in the IRenderObject.Traverse()<code>xxxxxxxxx</code> method.
+'''TraverseNode''': Class for encapsulating the rendering state for each <code>IRenderObject</code>. These objects are the nodes in the Traverse List. Each <code>IRenderObject</code> is responsible for creating a <code>TraverseNode</code> instance and adding it to the Traverse List if it wishes to be dispatched. This must be done in the <code>IRenderObject.Traverse()</code> method.
 
 '''TraverseSortUtils''': Helper functions for render state sorting.
 
@@ -948,7 +956,7 @@ These classes perform rendering using OpenGL.
 
 '''OpenGlCore''': Useful OpenGl Utilities and Extension manager.
 
-'''Panel3D''': A control for using OpenGL to do the painting. The constructor initializes OpenGL so that other tools that use OpenGL, like the Texture Manager, work even if BeginPaint()<code>xxxxxxxxx</code> has not been called. This allows Panel3D<code>xxxxxxxxx</code> to work in a tabbed interface like the FAST Editor.
+'''Panel3D''': A control for using OpenGL to do the painting. The constructor initializes OpenGL so that other tools that use OpenGL, like the Texture Manager, work even if <code>BeginPaint()</code> has not been called. This allows <code>Panel3D</code> to work in a tabbed interface like the FAST Editor.
 
 '''TextureManager''': Manages texture bindings in OpenGL and associates groups of textures with a user defined context.
 
@@ -1008,7 +1016,7 @@ This namespace contains WPF utilities.
 
 '''FreezableCursor''': Class for a cursor that is Freezable, i.e., has a modifiable state and a read-only (frozen) state.
 
-'''ImageUtil''': Image utilities and UIElement<code>xxxxxxxxx</code> extension methods.
+'''ImageUtil''': Image utilities and <code>UIElement</code> extension methods.
 
 '''MathUtil''': Mathematics utilities.
 
@@ -1021,7 +1029,7 @@ This namespace contains WPF utilities.
 '''VisualTreeExtensions''': Extension methods for visual trees.
 
 == Sce.Atf.Wpf.Applications ==
-This namespace provides a variety of utilities and components. It is the WPF analog to Sce.Atf.Applications<code>xxxxxxxxx</code>.
+This namespace provides a variety of utilities and components. It is the WPF analog to <code>Sce.Atf.Applications</code>.
 
 '''AtfApp ''': Base ATF WPF application class. Derive WPF applications from this class to avoid rewriting boilerplate code.
 
@@ -1035,17 +1043,17 @@ This namespace provides a variety of utilities and components. It is the WPF ana
 
 <nowiki>*</nowiki>'''ControlHostService''': Service to host content in the main dock panel. This is one of the key components that other components need.
 
-'''ControlHostServices''': Useful static/extension methods for IControlHostServices<code>xxxxxxxxx</code>.
+'''ControlHostServices''': Useful static/extension methods for <code>IControlHostServices</code>.
 
-'''ControlInfo''': Class that holds information about controls hosted by IControlHostService<code>xxxxxxxxx</code> implementations.
+'''ControlInfo''': Class that holds information about controls hosted by <code>IControlHostService</code> implementations.
 
 <nowiki>*</nowiki>'''ErrorDialogService''': Service that displays error messages to a user in an error dialog. The user can suppress error messages that aren't of interest.
 
-<nowiki>*</nowiki>'''FileDialogService''': Standard file dialog service, using ATF OpenFileDialog<code>xxxxxxxxx</code>, SaveFileDialog<code>xxxxxxxxx</code> and ConfirmationDialog<code>xxxxxxxxx</code> classes. Use this component to provide file dialogs for an application. An implementation of IFileDialogService<code>xxxxxxxxx</code> is required by StandardFileCommands<code>xxxxxxxxx</code> to implement an application's standard '''File''' menu commands, '''New''', '''Open''', '''Save''', '''Save As''', and '''Close'''.
+<nowiki>*</nowiki>'''FileDialogService''': Standard file dialog service, using ATF <code>OpenFileDialog</code>, <code>SaveFileDialog</code> and <code>ConfirmationDialog</code> classes. Use this component to provide file dialogs for an application. An implementation of <code>IFileDialogService</code> is required by <code>StandardFileCommands</code> to implement an application's standard '''File''' menu commands, '''New''', '''Open''', '''Save''', '''Save As''', and '''Close'''.
 
 <nowiki>*</nowiki>'''HelpCommands''': Provides main application help command and context specific context menu help commands.
 
-'''LayoutContexts''': Useful static/extension methods on ILayoutContext<code>xxxxxxxxx</code>.
+'''LayoutContexts''': Useful static/extension methods on <code>ILayoutContext</code>.
 
 '''MenuDef''': Menu definition.
 
@@ -1061,20 +1069,20 @@ This namespace provides a variety of utilities and components. It is the WPF ana
 
 <nowiki>*</nowiki>'''StatusService''': Service that provides a status user interface.
 
-<nowiki>*</nowiki>'''TargetService''': Standard component implementation of ITargetService<code>xxxxxxxxx</code>.
+<nowiki>*</nowiki>'''TargetService''': Standard component implementation of <code>ITargetService</code>.
 
 '''TcpIpTarget''': Class representing a TCP/IP target with observable properties.
 
 <nowiki>*</nowiki>'''ThumbnailService''': Service that manages the transformation of Resources into thumbnail images and file paths.
 
-<nowiki>*</nowiki>'''UnhandledExceptionService''': A service to catch all unhandled exceptions from the UI thread and present the user with the option of continuing the application so that work can be saved. See also Sce.Atf.CrashLogger<code>xxxxxxxxx</code> for non-GUI unhandled exception logging to a remote server. If both are used, put CrashLogger<code>xxxxxxxxx</code> in the <code>TypeCatalog</code> first.
+<nowiki>*</nowiki>'''UnhandledExceptionService''': A service to catch all unhandled exceptions from the UI thread and present the user with the option of continuing the application so that work can be saved. See also <code>Sce.Atf.CrashLogger</code> for non-GUI unhandled exception logging to a remote server. If both are used, put <code>CrashLogger</code> in the <code>TypeCatalog</code> first.
 
 <nowiki>*</nowiki>'''WindowLayoutServiceCommands''': Window layout service commands.
 
 '''WpfItemInfo''': Holds information on the appearance and behavior of an item in a list or tree control.
 
 == Sce.Atf.Wpf.Applications.WebServices ==
-These classes provide web services that enable ATF tools to communicate with SHIP over SOAP Web services to submit bugs and check for updated tool versions. Analagous to Sce.Atf.Applications.WebServices<code>xxxxxxxxx</code>.
+These classes provide web services that enable ATF tools to communicate with SHIP over SOAP Web services to submit bugs and check for updated tool versions. Analagous to <code>Sce.Atf.Applications.WebServices</code>.
 
 '''FeedbackForm''': Form for submitting bugs to the SourceForge bug tracker.
 
@@ -1083,28 +1091,27 @@ These classes provide web services that enable ATF tools to communicate with SHI
 <nowiki>*</nowiki>'''VersionUpdateService''': Component to update to latest version on SHIP.
 
 == Sce.Atf.Wpf.Behaviors ==
-
 These classes define WPF behaviors.
 
-'''AdaptableControl''': Adaptable control, which is a control with adapters (decorators). The adaptable control can be converted into any of its adapters using the ControlAs()<code>xxxxxxxxx</code> method.
+'''AdaptableControl''': Adaptable control, which is a control with adapters (decorators). The adaptable control can be converted into any of its adapters using the <code>ControlAs()</code> method.
 
-'''AtfTreeViewBehavior''': Behavior for TreeView<code>xxxxxxxxx</code> that works alongside the TreeViewModel<code>xxxxxxxxx</code> class to support multi-selection and 'bring into view' abilities.
+'''AtfTreeViewBehavior''': Behavior for <code>TreeView</code> that works alongside the <code>TreeViewModel</code> class to support multi-selection and 'bring into view' abilities.
 
-'''CommandBehavior''': Attached command behavior to hook routed events to ICommand<code>xxxxxxxxx</code>s in the view model.
+'''CommandBehavior''': Attached command behavior to hook routed events to <code>ICommand</code>s in the view model.
 
 '''DataObjectAdapter''': Adapter to convert WPF clipboard data to WinForms clipboard data.
 
 '''EditableTextBlockBehavior''': Editable text block behavior.
 
-'''GridViewSortBehavior''': GridView<code>xxxxxxxxx</code> sort behavior.
+'''GridViewSortBehavior''': <code>GridView</code> sort behavior.
 
 '''LastHitAwareBehavior''': Behavior for last item hit.
 
-'''SelectionBehaviorBase''': Base class for Selection Behaviors.  Can be used on Selector<code>xxxxxxxxx</code>s or TreeView<code>xxxxxxxxx</code>s.
+'''SelectionBehaviorBase''': Base class for Selection Behaviors.  Can be used on <code>Selector</code>s or <code>TreeView</code>s.
 
 '''ThemeStyleBehavior''': Attached Property which allows a style that uses BasedOn="" to be re-based when the application theme is dynamically changed.
 
-'''TwoWaySelectionBehavior''': Behavior to add two way selection binding support between an ISelectionContext<code>xxxxxxxxx</code> and a selector or multi-selector.
+'''TwoWaySelectionBehavior''': Behavior to add two way selection binding support between an <code>ISelectionContext</code> and a selector or multi-selector.
 
 '''ViewModelLocator''': Locates the ViewModel used.
 
@@ -1114,7 +1121,7 @@ These classes provide collections.
 '''PriorityQuadTree&lt;T>''': Class for a priority tree of rectangular objects, where <code>T</code> is the type of nodes in tree.
 
 == Sce.Atf.Wpf.Controls ==
-These classes provides various sorts of WPF controls.
+These classes provide various WPF controls.
 
 '''AboutDialog''': Interaction logic for for an about dialog.
 
@@ -1130,7 +1137,7 @@ These classes provides various sorts of WPF controls.
 
 '''FilePicker''': Implementation of a FilePicker dialog.
 
-'''FormattingTextBox''': A TextBox with a bindable StringFormat<code>xxxxxxxxx</code> property.
+'''FormattingTextBox''': A TextBox with a bindable <code>StringFormat</code> property.
 
 '''MainWindow''': Interaction logic for main windows.
 
@@ -1150,7 +1157,7 @@ These classes provides various sorts of WPF controls.
 
 '''TileView''': Class representing a tiled layout view.
 
-'''TreeListView''': Provides a TreeView<code>xxxxxxxxx</code> <code>ListView</code>.
+'''TreeListView''': Provides a <code>TreeView</code> <code>ListView</code>.
 
 '''TreeListViewItem''': Selectable item in a <code>TreeListView</code>.
 
@@ -1159,7 +1166,7 @@ These classes provides various sorts of WPF controls.
 '''WindowLayoutManageDialog''': Interaction logic for manage window layouts dialog.
 
 == Sce.Atf.Wpf.Controls.PropertyEditing ==
-Similarly to Sce.Atf.Controls.PropertyEditing<code>xxxxxxxxx</code>, these classes provide property editors, value editors, and associated classes for various kinds of data. For details on property editing, see [[Property Editing in ATF]].
+Similarly to <code>Sce.Atf.Controls.PropertyEditing</code>, these classes provide property editors, value editors, and associated classes for various kinds of data. For details on property editing, see [[Property Editing in ATF]].
 
 '''DependencyAttribute''': Dependency attribute for updating a node with dependencies on a property of other nodes.
 
@@ -1171,23 +1178,23 @@ Similarly to Sce.Atf.Controls.PropertyEditing<code>xxxxxxxxx</code>, these class
 
 '''FilePathValueEditor''': Custom property editor for editing file paths.
 
-'''FilePathValueEditorContext''': Editing context for the FilePathValueEditor<code>xxxxxxxxx</code>.
+'''FilePathValueEditorContext''': Editing context for the <code>FilePathValueEditor</code>.
 
 '''FolderPathValueEditor''': Data bound property editor that uses a template to edit a folder path.
 
-'''MultiLineTextValueEditor''': Class for editing a value with multi-line TextBox<code>xxxxxxxxx</code>.
+'''MultiLineTextValueEditor''': Class for editing a value with multi-line <code>TextBox</code>.
 
 '''NumberFormatAttribute''': Numeric format string attribute.
 
-'''PropertyGrid''': Grid of PropertyNode<code>xxxxxxxxx</code>s.
+'''PropertyGrid''': Grid of <code>PropertyNode</code>s.
 
-'''PropertyGridToolBar''': PropertyGrid<code>xxxxxxxxx</code> ToolBar<code>xxxxxxxxx</code>.
+'''PropertyGridToolBar''': <code>PropertyGrid</code> <code>ToolBar</code>.
 
 '''PropertyNode''': Encapsulates an object or collection of objects and a property common to them all.
 
 '''RangeSliderValueEditor''': Slider property editor with a range of allowable values.
 
-'''RangeSliderValueEditorContext''': Editing context for RangeSliderValueEditor<code>xxxxxxxxx</code>.
+'''RangeSliderValueEditorContext''': Editing context for <code>RangeSliderValueEditor</code>.
 
 '''SliderValueEditor''': Class for editing a value with a slider control.
 
@@ -1199,11 +1206,11 @@ Similarly to Sce.Atf.Controls.PropertyEditing<code>xxxxxxxxx</code>, these class
 
 '''StandardValuesEditor''': Property editor for an enumerable list of values.
 
-'''TransactionPropertyNode''': PropertyNode<code>xxxxxxxxx</code> where setting the property value is done as a transaction.
+'''TransactionPropertyNode''': <code>PropertyNode</code> where setting the property value is done as a transaction.
 
 '''ValueEditor''': Base class for editing a value with a control.
 
-'''ValueEditorUtil''': Utilities for ValueEditor<code>xxxxxxxxx</code>.
+'''ValueEditorUtil''': Utilities for <code>ValueEditor</code>.
 
 == Sce.Atf.Wpf.Docking ==
 This namespace's classes handle a dock.
@@ -1220,7 +1227,7 @@ This namespace's classes handle a dock.
 
 '''FloatingWindow ''': This window holds content when it is undocked.
 
-'''GridLayout''': Layout that lays its children horizontally or vertically separated with separators. Each child is DockedWindow<code>xxxxxxxxx</code>, or another GridLayout<code>xxxxxxxxx</code>.
+'''GridLayout''': Layout that lays its children horizontally or vertically separated with separators. Each child is <code>DockedWindow</code>, or another <code>GridLayout</code>.
 
 '''ResizablePopup''': Resizable popup that can be resized to one side, depending on which side it is docked to.
 
@@ -1231,7 +1238,7 @@ This namespace's classes handle a dock.
 == Sce.Atf.Wpf.Dom ==
 These classes provide WPF DOM support, which is minimal, because the DOM functions identically in WinForms and WPF, for the most part.
 
-'''DataContextAdapter&lt;Telement,Tdata>''': Utility class used to adapt FrameworkElement<code>xxxxxxxxx</code> DataContext<code>xxxxxxxxx</code> using ATF's <code>IAdaptable</code> pattern.
+'''DataContextAdapter&lt;Telement,Tdata>''': Utility class used to adapt <code>FrameworkElement</code> <code>DataContext</code> using ATF's <code>IAdaptable</code> pattern.
 
 '''DomRecorder''': Component to implement a DOM recorder, which records DOM events on the active context and displays them in a list. These logged events can also be retrieved programmatically.
 
@@ -1240,9 +1247,9 @@ These classes provide WPF DOM support, which is minimal, because the DOM functio
 == Sce.Atf.Wpf.Interop ==
 This offers a component for running legacy code in WPF applications.
 
-<nowiki>*</nowiki>'''ContextMenuService''': Creates context menus. This class adapts Sce.Atf.Wpf.Applications.IContextMenuService<code>xxxxxxxxx</code> to Sce.Atf.Applications.CommandService<code>xxxxxxxxx</code>. This class is mainly for legacy support. Expect WPF based applications to bind their context menus directly to static commands or commands on view model.
+<nowiki>*</nowiki>'''ContextMenuService''': Creates context menus. This class adapts <code>Sce.Atf.Wpf.Applications.IContextMenuService</code> to <code>Sce.Atf.Applications.CommandService</code>. This class is mainly for legacy support. Expect WPF based applications to bind their context menus directly to static commands or commands on view model.
 
-<nowiki>*</nowiki>'''ControlHostServiceAdapter''': Provides control host services. Class to adapt Sce.Atf.Wpf.Applications.IControlHostService<code>xxxxxxxxx</code> to Sce.Atf.Applications.IControlHostService<code>xxxxxxxxx</code>. This allows WinForms-based applications to be run in a WPF based application.
+<nowiki>*</nowiki>'''ControlHostServiceAdapter''': Provides control host services. Class to adapt <code>Sce.Atf.Wpf.Applications.IControlHostService</code> to <code>Sce.Atf.Applications.IControlHostService</code>. This allows WinForms-based applications to be run in a WPF based application.
 
 <nowiki>*</nowiki>'''DialogService''': Service to abstract display of parented WinForms dialog.
 
@@ -1250,9 +1257,9 @@ This offers a component for running legacy code in WPF applications.
 
 <nowiki>*</nowiki>'''MainWindowAdapter''': Service to manage lifetime and notifications for main window.
 
-'''StandardInteropParts''': Obtains a <code>TypeCatalog</code> of all this namespace’s components for ready inclusion in an AggregateCatalog<code>xxxxxxxxx</code> so that these components may easily be used.
+'''StandardInteropParts''': Obtains a <code>TypeCatalog</code> of all this namespace’s components for ready inclusion in an <code>AggregateCatalog</code> so that these components may easily be used.
 
-'''StatusServiceAdapter''': Service that manages a status display.  Class to adapt Sce.Atf.Wpf.Applications.IStatusService<code>xxxxxxxxx</code> to Sce.Atf.Applications.IStatusService<code>xxxxxxxxx</code>.  This allows WinForms-based applications to be run in a WPF based application.
+'''StatusServiceAdapter''': Service that manages a status display.  Class to adapt <code>Sce.Atf.Wpf.Applications.IStatusService</code> to <code>Sce.Atf.Applications.IStatusService</code>.  This allows WinForms-based applications to be run in a WPF based application.
 
 == Sce.Atf.Wpf.Markup ==
 These classes handle WPF markup extensions for XAML.
@@ -1269,7 +1276,7 @@ These classes handle WPF markup extensions for XAML.
 
 '''TransactionBinding''': Binding that adds validation rules to begin and end transactions.
 
-'''TransactionBindingCore''': Core class used in order to share functionality between TransactionMultiBinding<code>xxxxxxxxx</code> and TransactionBinding<code>xxxxxxxxx</code>.
+'''TransactionBindingCore''': Core class used in order to share functionality between <code>TransactionMultiBinding</code> and <code>TransactionBinding</code>.
 
 '''TransactionMultiBinding''': Multibinding that adds validation rules to begin and end transactions.
 
@@ -1278,7 +1285,7 @@ These classes handle WPF markup extensions for XAML.
 == Sce.Atf.Wpf.Models ==
 This namespace provides services to manage controls that use the Model-View-Controller (MVC) design pattern. With the MVC control framework, you attach data controls to an underlying data model (usually the DOM) through adaptor client classes that you define. The adaptor client exposes, filters, and presents the data model in a way that the control can understand. It includes event handlers for managing changes to the data from either direction. The MVC control framework eliminates a lot of the repetitive and tedious work of data binding, as well as reducing dependencies on specific GUI controls.
 
-'''AdaptableViewModelCollection&lt;T,U>''':  Wraps an <code>IObservableCollection</code> of one type to implement <code>IObservableCollection</code> of another type, where <code>T</code> is a class and <code>U</code> is a new class. This adapter class can be used to simulate interface covariance, where an <code>IObservableCollection</code> of Type1<code>xxxxxxxxx</code> can be made to implement an <code>IObservableCollection</code> of Type2<code>xxxxxxxxx</code>, as long as Type1<code>xxxxxxxxx</code> implements or can be adapted to Type2<code>xxxxxxxxx</code>.  This class differs from AdaptableObservableCollection<code>xxxxxxxxx</code> in that it always creates a complete new set of adapters for the underlying collection using the IAdapterCreator<code>xxxxxxxxx</code> passed in to the constructor.  This feature is useful for WPF MVVM situations where a collection must be adapted to a new collection of unique view models rather than shared view models.
+'''AdaptableViewModelCollection&lt;T,U>''':  Wraps an <code>IObservableCollection</code> of one type to implement <code>IObservableCollection</code> of another type, where <code>T</code> is a class and <code>U</code> is a new class. This adapter class can be used to simulate interface covariance, where an <code>IObservableCollection</code> of <code>Type1</code> can be made to implement an <code>IObservableCollection</code> of <code>Type2</code>, as long as <code>Type1</code> implements or can be adapted to <code>Type2</code>.  This class differs from <code>AdaptableObservableCollection</code> in that it always creates a complete new set of adapters for the underlying collection using the <code>IAdapterCreator</code> passed in to the constructor.  This feature is useful for WPF MVVM situations where a collection must be adapted to a new collection of unique view models rather than shared view models.
 
 '''DialogViewModelBase''': Base class for dialog view models. Implements commands and logic for OK/Cancel and validation.
 
@@ -1286,11 +1293,11 @@ This namespace provides services to manage controls that use the Model-View-Cont
 
 '''MenuModel''': Menu View Model. Used for sub menus and as a base class for root menus.
 
-'''Node''': View model for a node in TreeViewModel<code>xxxxxxxxx</code>.
+'''Node''': View model for a node in <code>TreeViewModel</code>.
 
-'''NodeTypePaletteItem''': Read-only data used to describe how a particular DomNodeType<code>xxxxxxxxx</code> should appear in a palette of items that the user can drag and drop into a document.
+'''NodeTypePaletteItem''': Read-only data used to describe how a particular <code>DomNodeType</code> should appear in a palette of items that the user can drag and drop into a document.
 
-'''NotifyPropertyChangedBase''': Base class for all view models. Implements INotifyPropertyChanged<code>xxxxxxxxx</code> for binding.
+'''NotifyPropertyChangedBase''': Base class for all view models. Implements <code>INotifyPropertyChanged</code> for binding.
 
 '''OutputItemVm''': View model for items in an output window.
 
@@ -1300,7 +1307,7 @@ This namespace provides services to manage controls that use the Model-View-Cont
 
 '''PaletteItem''': Item on a palette.
 
-'''StandardViewModels''': Obtains a <code>TypeCatalog</code> of all the Sce.Atf.Wpf.Models<code>xxxxxxxxx</code> namespace's extensions (plus Sce.Atf.Wpf.ViewModelRepository<code>xxxxxxxxx</code>) for ready inclusion in an AggregateCatalog<code>xxxxxxxxx</code> so that these extensions may be used easily.
+'''StandardViewModels''': Obtains a <code>TypeCatalog</code> of all the <code>Sce.Atf.Wpf.Models</code> namespace's extensions (plus <code>Sce.Atf.Wpf.ViewModelRepository</code>) for ready inclusion in an <code>AggregateCatalog</code> so that these extensions may be used easily.
 
 <nowiki>*</nowiki>'''StatusBarViewModel''': View model used for status bar.
 
@@ -1310,7 +1317,7 @@ This namespace provides services to manage controls that use the Model-View-Cont
 
 <nowiki>*</nowiki>'''ToolBarViewModel''': View model for an application's tool bars.
 
-'''TreeViewModel''': View model for a TreeView<code>xxxxxxxxx</code>.
+'''TreeViewModel''': View model for a <code>TreeView</code>.
 
 == Sce.Atf.Wpf.Skins ==
 These classes handle application skinning.
@@ -1326,11 +1333,11 @@ This namespace provides classes that perform various type conversions, typically
 
 '''BoolVisibilityConverter''': Value converter that sets an item's visibility based on its Boolean value.
 
-'''BrushToColorConverter''': Converts a Brush to a Color.
+'''BrushToColorConverter''': Converts a <code>Brush</code> to a <code>Color</code>.
 
-'''ColorToBrushConverter''': Converts a Color to a SolidColorBrush<code>xxxxxxxxx</code>.
+'''ColorToBrushConverter''': Converts a Color to a <code>SolidColorBrush</code>.
 
-'''DisplayStringConverter''': Converter used on any type, overriding the standard behavior of ToString()<code>xxxxxxxxx</code> for enumeration values.
+'''DisplayStringConverter''': Converter used on any type, overriding the standard behavior of <code>ToString()</code> for enumeration values.
 
 '''EnumDescriptionConverter''': Converter for an enumeration to a description.
 
@@ -1338,13 +1345,13 @@ This namespace provides classes that perform various type conversions, typically
 
 '''EnumValuesConverter''': Converter for enumeration value to array of values of constants.
 
-'''InputGestureTextConverter''': Converts InputGestureCollection<code>xxxxxxxxx</code> to a single KeyGesture<code>xxxxxxxxx</code> string by taking first available KeyGesture<code>xxxxxxxxx</code>.
+'''InputGestureTextConverter''': Converts <code>InputGestureCollection</code> to a single <code>KeyGesture</code> string by taking first available <code>KeyGesture</code>.
 
 '''InterfaceTemplateSelector''': WPF does not provide automatic data template selection based on interfaces (only based on concrete types). This is due to problems with multiple inheritance of interfaces. This selector ignores these problems by searching for a data template for each interface implemented on a type until one is found and then stopping.
 
 '''IntToBoolConverter''': Converter for int to Boolean.
 
-'''IntToVisibilityConverter''': Converts an int to a Visibility<code>xxxxxxxxx</code> value.
+'''IntToVisibilityConverter''': Converts an int to a <code>Visibility</code> value.
 
 '''IsAssignableFromConverter''': Converter for whether type passed as parameter is assignable from type of value.
 
@@ -1362,12 +1369,12 @@ This namespace provides classes that perform various type conversions, typically
 
 '''SimpleAdaptingValueConverter''': Value converter to convert one-way to an adapted type using <code>IAdaptable</code>.
 
-'''TimeSpanFormatConverter''': Converter for TimeSpan<code>xxxxxxxxx</code> to another format.
+'''TimeSpanFormatConverter''': Converter for <code>TimeSpan</code> to another format.
 
-'''TimeSpanToVisibilityConverter''': Converter for TimeSpan<code>xxxxxxxxx</code> to Visibility<code>xxxxxxxxx</code>.
+'''TimeSpanToVisibilityConverter''': Converter for <code>TimeSpan</code> to <code>Visibility</code>.
 
 '''ToDoubleConverter''': Allows conversion from int, long, byte, double, and float, to double.
 
 '''TypeConverter''': General converter from one type to another.
 
-'''VisibilityToBoolConverter''': Converts a Visibility<code>xxxxxxxxx</code> value to a Boolean.
+'''VisibilityToBoolConverter''': Converts a <code>Visibility</code> value to a Boolean.
