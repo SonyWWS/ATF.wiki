@@ -31,7 +31,7 @@ ATF のドキュメントの多くがウィキベースです。次のものが�
 | <a href="../tree/master/Docs/Atf-GettingStarted.pdf">Getting Started with ATF</a> 
 | 3.7 
 | 2014/1/28 
-| 廃止されました。最新版は、ウィキの [ATF ご使用の前に|ATF Getting Started_j]を参照してください。ATF の最も重要なコンポーネントの紹介と説明 
+| 廃止されました。最新版は、ウィキの [[ATF ご使用の前に|ATF Getting Started_j]]を参照してください。ATF の最も重要なコンポーネントの紹介と説明 
 |-
 | <a href="files/ATF Tech Talk.pptx">ATF Tech Talk PowerPoint</a> 
 |  
