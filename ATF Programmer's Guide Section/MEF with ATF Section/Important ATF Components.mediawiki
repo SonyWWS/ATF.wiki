@@ -4,6 +4,8 @@ This section describes ATF components that provide capabilities needed by many a
 
 You can also create your own components that perform similar functions and export the same types as these components. You can write the component from scratch, or derive from an existing component, as described in [[Creating MEF Components#wiki-Deriving_from_Components|Deriving from Components]].
 
+For a list of various representative and useful ATF classes, listed by namespace, see [[Class Survey]]. This list includes many of the components listed here.
+
 == ATF Components ==
 
 These components are all in the <code>Sce.Atf.Applications</code> namespace, unless otherwise noted.
