@@ -1,70 +1,69 @@
-﻿<a href="ATF Gallery"><img src="images/view_in_en.gif"/></a>
-
-== ATF ギャラリー ==
+<a href="ATF Gallery"><img src="/images/view_in_en.gif"/></a>
 
 画像をフルサイズで表示するには、画像を右クリックし、[新しいタブで画像を開く] (Chrome) または [画像だけを表示] (Firefox) をクリックします。[[ATF Adoption_j|導入状況]]も参照してください。
 
 {|
 ! style="text-align:left;"| 画像 
-! 説明
+!  説明 
 |-
-| [[/images/NaughtyDog_charter-gompa-gate01.jpg|width=432px]] <br/>Charter レベルエディタ
-| Naughty Dog 社の Charter レベルエディタでは、ATF 1 が使用されています。
+| [[/images/NaughtyDog_charter-gompa-gate01.jpg|width=432px]] <br/>Charter レベルエディター  
+| Naughty Dog 社の<br>Charter レベルエディター<br>では、ATF 1 が使用され<br>ています。
 |-
-| [[/images/NaughtyDog_Surfer.png|width=432px]]  <br/>Surfer シェーダーエディター 
-| Naughty Dog 社のシェーダーエディターでは ATF 2 が使用されています。
+| [[/images/NaughtyDog_Surfer.png|width=432px]] <br/>Surfer シェーダーエディター
+| Naughty Dog 社の<br>シェーダーエディター<br>ではATF 2 が使用されて<br>います。
 |-
-| [[/images/Guerrilla_CoreTextEditor.png|width=432px]]  <br/>CoreText Editor 
-| CoreText Editor は、Guerrilla Games 社が開発した映像シーケンスエディタです。 ATF 3 を使用しています。
+| [[/images/Guerrilla_CoreTextEditor.png|width=432px]] <br/>CoreText Editor
+| CoreText Editor は、<br>Guerrilla Games 社が<br>開発したシネマティク<br>スシーケンスエディター<br>です。ATF 3 を使用して<br>います。
 |-
-| [[/images/SantaMonicaStudios_CreatureEditor.jpg|width=432px]]  <br/>Creature Editor 
-| Creature Editor は、Santa Monica Studio が開発したアニメーションのブレンドツールです。 ATF 3 を使って書かれています。
+| [[/images/SantaMonicaStudios_CreatureEditor.jpg|width=432px]] <br/>Creature Editor
+| Creature Editor は、<br>Santa Monica Studio が<br>開発したアニメーションの<br>ブレンドツールです。<br> ATF 3 を使って書か<br>れています。
 |-
-| [[/images/LBP_PSP_2.png|width=432px]]  <br/>リトルビッグプラネット PSP&reg; Level Editor 
-| リトルビッグプラネット PSP&reg; Level Editor は Cambridge Studio によって開発されました。 ATF 2 の Level Editor を使って書かれています。
+| [[/images/LBP_PSP_2.png|width=432px]] <br/>リトルビッグプラネット PSP&reg; Level Editor
+| リトルビッグプラネット<br>PSP&reg; Level Editor は、<br>Cambridge Studioに<br>よって開発されました。<br> ATF 2 の Level Editor<br>を使って書か<br>れています。
 |-
-| [[/images/Home_Repertoire_2.jpg|width=432px]]  <br/>Repertoire 
-| Repertoire は、Home チームの Ryan Wallace さんが開発したアニメーションロジックエディタです (ステートマシンに類似)。 このツールは ATF 3 を使って書かれています。
+| [[/images/Home_Repertoire_2.jpg|width=432px]] <br/>Repertoire
+| Repertoire は、Home<br>チームの Ryan Wallace<br>さんが開発したアニメー<br>ションロジックエディター<br>です (ステートマシンに<br>類似)。ATF 3 を使って<br>書かれています。
 |-
-| [[/images/ATG_Sulpha.png|width=432px]]  <br/>Sulpha 
-| Sulpha Tool は、Advanced Technology Group (ATG) の Daniel Radford さんが開発したもので、サウンドデザイナーはこれを使用してサウンドエフェクトを視覚化および編集できます。 このツールは ATF 3 を使って書かれ、Windows&reg; Presentation Foundation (WPF) に対応するように修正されています。
+| [[/images/ATG_Sulpha.png|width=432px]] <br/>Sulpha
+| Sulpha Tool は、<br>Advanced Technology<br>Group (ATG) の<br>Daniel Radford<br>さんが開発したもので、<br>サウンドデザイナーは<br>これを使用してサウンド<br>エフェクトを視覚化およ<br>び編集できます。この<br>ツールは ATF 3 を<br>使って書かれ、<br>Windows&reg; Presentation<br>Foundation (WPF) に<br>対応するように修正され<br>ています。
 |-
-| [[/images/TNT_GAW.png|width=432px]]  <br/>Game Audio Workstation 
-| Game Audio Workstation (GAW) は、SCREAM デスクトップアプリケーションに代わるものですが、SCREAM ランタイムとの互換性は維持するように設計されています。 ATF 3 と Windows&reg; Presentation Foundation (WPF) を使用しています。 TNT Audio Group によって開発されました。
+| [[/images/TNT_GAW.png|width=432px]] <br/>Game Audio Workstation
+| Game Audio<br>Workstation (GAW) は、<br>SCREAM デスクトップ<br>アプリケーションに代わ<br>るものですが、<br>SCREAM ランタイムと<br>の互換性は維持するよ<br>うに設計されています。<br> ATF 3 と Windows&reg;<br>Presentation Foundation<br>(WPF) を使用しています。<br> TNT Audio Group に<br>よって開発されました。
 |-
-| [[/images/MetricsViewer.png|width=432px]]  <br/>Metrics Viewer 
-| Metrics Viewer は、TNT Game Tech Group が開発したもので、これを使用してターゲットプラットフォーム上で実行している大量なメトリックデータのストリームをリアルタイムで表示し、解析できます。 ATF 3 を使って作成されました。
+| [[/images/MetricsViewer.png|width=432px]] <br/>Metrics Viewer
+| Metrics Viewer は、<br>TNT Game Tech<br>Group が開発したもの<br>で、これを<br>使用してターゲット<br>プラットフォーム上で実行<br>している大量なメトリック<br>データのストリームを<br>リアルタイムで表示し、<br>解析できます。ATF 3 を<br>使って作成されました。
 |-
-| [[/images/ScreamTool7.png|width=432px]]  <br/>SCREAM Tool 
-| SCREAM Tool は、SCEA TNT Audio Group が開発したもので、サウンドデザイナーはこれを使用して複数のサウンドとエフェクトを含む、SCREAM ランタイムコンポーネント用のサウンドバンクを作成および編集できます。
+| [[/images/ScreamTool7.png|width=432px]] <br/>SCREAM Tool
+| SCREAM Tool は、<br>SCEA TNT Audio<br>Group が開発したもの<br>で、サウンドデザイナー<br>はこれを使用して複数<br>のサウンドとエフェクト<br>を含む、SCREAM ラン<br>タイムコンポーネント<br>用のサウンドバンクを<br>作成および編集でき<br>ます。
 |-
-| [[/images/AlchscreenShot_1.jpg|width=432px]]  <br/>Alchemy 
-| Alchemy は映像オーサリングツールです。NBA チームはこれを使って、NBA 「The Life」機能を開発しました。 Alchemy を使って、リアルタイムにレンダリングされるストーリーシーンを再生するためのイベントとアクションのシーケンスを作成します。
+| [[/images/AlchscreenShot_1.jpg|width=432px]] <br/>Alchemy
+| Alchemy はシネマティ<br>クスオーサリングツール<br>です。NBA チームは<br>これを使って、>NBA<br>「The Life」機能を開発<br>しました。Alchemy を<br>使って、リアルタイム<br>にレンダリングされる<br>ストーリーシーンを再生<br>するためのイベントと<br>アクションのシーケンス<br>を作成します。
 |-
-| [[/images/StateMachineEditor.png|width=432px]]  <br/>StateMachine Editor 
-| StateMachine は、TNT GameTech Team によって開発されました。 階層構造 (および並列) のステートマシンの作成、編集、実行を支援するように設計された汎用コンポーネントの一式です。 これらのマシンは、一般的なステートマシン型ゲーム用途に使用できます。ゲームエンティティ AI/振る舞いが一例として提供されています。
+| [[/images/StateMachineEditor.png|width=432px]] <br/>StateMachine Editor
+| StateMachine は、<br>TNT GameTech<br>Team によって開発<br>されました。階層構造<br>(および並列) のステート<br>マシンの作成、編集、実<br>行を支援するように設計<br>された汎用コンポーネン<br>トの一式です。これら<br>のマシンは、一般的な<br>ステートマシン型ゲーム<br>用途に使用できます。<br>ゲームエンティティ AI/<br>振る舞いが一例として<br>提供されています。
 |-
-| [[/images/bend_debugger_snap.jpg|width=432px]]  <br/>Bend Debugger 
-| この視覚的なスクリプト作成ツールは、構文ハイライト、関数折りたたみなどの ATF テキストエディタの標準機能を使用して、開発とデバッグの機能を提供します。
+|[[/images/bend_debugger_snap.jpg|width=432px]] <br/>Bend Debugger
+| この視覚的なスクリプト<br>作成ツールは、構文ハ<br>イライト、関数折りたた<br>みなどのATF テキスト<br>エディターの標準機能<br>を使用して、開発と<br>デバッグの機能を提供<br>します。
 |-
-| [[/images/nexus.jpg|width=432px]]  <br/>Nexus 
-| Nexus は、キャラクターアニメーション用有限ステートマシンを作成するためのツールの一式を提供します。 このツールセットにより、ブレンドされたキーフレームアニメーションで構成されたアニメーションのステートマシン (FSM) を定義し、編集しながらアニメーションをライブ表示できます。  Nexus 編集ツールは、ATF に基づいており、Circuit コンポーネントを広く利用しています。
+| [[/images/nexus.jpg|width=432px]] <br/>Nexus
+| Nexus は、キャラクター<br>アニメーション用有限ス<br>テートマシンを作成する<br>ためのツールの一式<br>を提供します。このツー<br>ルセットにより、ブレンド<br>されたキーフレームア<br>ニメーションで構成<br>されたアニメーションの<br>ステートマシン (FSM)<br>を定義し、編集しながら<br>アニメーションをライブ<br>表示できます。Nexus<br>編集ツールは、ATF に<br>基づいており、Circuit<br>コンポーネントを広く<br>利用しています。
 |-
-| [[/images/SLEDshot2_big.jpg|width=432px]]  <br/>SCEA LUA Editor/Debugger (SLED)
-| SCEA LUA Editor/Debugger (SLED) は、SCEA Lua Toolkit の一部です。  SLED は、SCEA Tools & Technology の Platform Group が開発したもので、構文チェック、折りたたみ可能な関数など、完全な編集機能を提供します。  LUA スクリプトのサポートに加え、SLED はほかの言語をサポートするためのプラグインアーキテクチャも提供します。
+| [[/images/SLEDshot2_big.jpg|width=432px]] <br/>SCEA LUA Editor/Debugger (SLED)
+| SCEA LUA Editor/<br>Debugger (SLED) は、<br>SCEA Lua Toolkit の<br>一部です。SLED は、<br>SCEA Tools &<br>Technology の Platform<br>Group が開発した<br>もので、構文チェック、<br>折りたたみ可能な関数<br>など、完全な編集機能を<br>提供します。LUA<br>スクリプトのサポートに<br>加え、SLED はほかの<br>言語をサポートする<br>ためのプラグイン<br>アーキテクチャも提供<br>します。
 |-
-| [[/images/Home_SceneEditor_1.png|width=432px]]  <br/>Home Scene Editor 
-| Home Scene Editor は、ATF Level Editor に基づいたレベルエディタです。
+| [[/images/Home_SceneEditor_1.png|width=432px]] <br/>Home Scene Editor
+| Home Scene Editor は、<br>ATF Level Editor を<br>基盤にしたレベルエディ<br>ターです。
 |-
-| [[/images/ATF3LevelEditor.png|width=432px]]  <br/>ATF 3 Level Editor 
-| ATF 3 Level Editor は ATF チームが開発した、比較的豊富な機能を備えたサンプルアプリケーションです。 ATF 2 Level Editor の後継となります。 ATF 2 Level Editor は、Bend Studio やNaughty Dog 社 など多くのスタジオで、カスタムツールのベースとして使用されてきました。
+| [[/images/ATF3LevelEditor.png|width=432px]] <br/>LevelEditor
+| LevelEditor は、ゲーム<br>レベルの作成および<br>編集のための強力な<br>ツールで、レンダ<br>リングはネイティブの<br>C++ および DirectX 11<br>を使用して、独立した<br>プロセスで処理されて<br>います。GUI シェルは<br>ATF を基盤としており、<br>C#<br>です。歴代バージョ<br>ンが、Naughty Dog 社<br>(『The Last of Us』<br>およびアンチャーテッド<br>フランチャイズ)や、<br>Bend Studio<br>(『アンチャーテッド<br>-地図なき冒険の<br>始まり-』) など多くの<br>スタジオで、カスタム<br>ツールのベースとして<br>使用されてきました。
 |-
-| [[/images/ColladaAnimation_1.png|width=432px]]  <br/>Collada Animation Editor 
-| U.S. R&D の Collada Animation ビューワとエディタツールは ATF 2 を使用しています。
+| [[/images/ColladaAnimation_1.png|width=432px]] <br/>Collada Animation Editor
+| U.S. R&D の Collada<br>Animation ビューワと<br>エディターツールは<br>ATF 2 を使用していま<br>す。
 |-
-| [[/images/WholeLevel.jpg|width=432px]]  <br/>Zipper Interactive 社の Atlas Level Editor 
-| Zipper Interactive 社の ATF 3 ベースの Level Editor は開発中であり、2010 年 11 月時点ではまだ制作に使用されていません。
+| [[/images/WholeLevel.jpg|width=432px]] <br/>Zipper Interactive 社の Atlas Level Editor
+| Zipper Interactive 社の<br>ATF 3 ベースのレベル<br>エディターは開発中で<br>あり、2010 年 11 月の<br>時点ではまだ制作に<br>使用されていません。
 |-
-| [[/images/ResWatch_memory-map.png|width=432px]] <br/>TNT Platform の ResWatch 
-| TNT Platform のリソース監視ツール。 ATF 2.5 を使用しています。
+| [[/images/ResWatch_memory-map.png|width=432px]] <br/>ResWatch
+| TNT Platform の<br>リソース監視ツール。<br> ATF 2.5 を使用していま<br>す。
 |}
+
