@@ -1,12 +1,16 @@
-﻿<a href="ATF Requirements & Dependencies"><img src="images/view_in_en.gif"/></a>
+<a href="ATF Requirements & Dependencies"><img src="images/view_in_en.gif"/></a>
 
 === システム要件 ===
-* Direct2D を使用する回路、FSM、ステートチャート、およびタイムラインの各エディターは Windows&reg; 7 または Windows&reg; 8。その他のサンプルアプリケーションは Windows&reg; XP 対応。
-* Microsoft Visual Studio 2010
-* OpenGL&reg; 2.0 (3D アプリケーション用)
+
+* Direct2D を使用する回路、FSM、ステートチャート、およびタイムラインの各エディターサンプルには、Windows&reg; 7 または Windows&reg; 8 が必要。その他のサンプルアプリケーションは Windows&reg; XP 対応。詳しい情報や、ほかのサンプルを見るには[[ATF Code Samples_j|コードサンプル]]を参照してください。
+* ATF ソリューションファイルおよびプロジェクトファイルのコンパイルには、Microsoft Visual Studio 2010 以降が必要。
+* 3D アプリケーションには OpenGL&reg; 2.0 が必要。
 
 === 依存コンポーネント ===
-Visual Studio 2010 には Microsoft .NET 4.0 Framework が必要です。
 
-その他すべての依存コンポーネントは ATF パッケージに含まれています。   
+* ATF アプリケーションおよび Visual Studio の実行には、Microsoft .NET 4.0 Framework 以降が必要です。[http://www.microsoft.com/ja-jp/download/details.aspx?id=17851 こちら]からダウンロードできます。
+
+* ローカルネットワークでのブロードキャスティングサービス、Live Connect を使用するには、Bonjour がインストールされている必要があります。Bonjour は、iTunes などの製品とともにインストールされます。ソニー内では、インストーラーである Bonjour64.msi (64 ビット版 Windows 用) および Bonjour.msi (32 ビット版 Windows 用) は、非公開の ATF ディレクトリ、<code>\NoDistro\ThirdParty\Wws.LiveConnect</code> にあります。
+
+* その他すべての依存コンポーネントは ATF に含まれています。サードパティが必要なものは、ATF 配布の <code>ThirdParty</code> ディレクトリに含まれています。
 
