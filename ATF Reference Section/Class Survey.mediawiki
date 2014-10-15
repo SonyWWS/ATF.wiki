@@ -1,25 +1,25 @@
-Because ATF is a very large framework, this survey concentrates on some of the more representative and useful classes. Some classes are variations of each other, and this survey may only show one of these variations. Listed classes are only a fraction of the ones available.
+Because ATF is a very large framework, this survey concentrates on some of the more representative and useful classes. Some classes are variations of each other, and this survey may only show a few of the variants. Listed classes are only a fraction of the ones available.
 
-Each section describes a namespace followed by some of its key classes. The class information given here is also available through Intellisense in Visual Studio when you hold the mouse over the class name in a source file.
+Each section describes a namespace followed by some of its key classes. The class information given here is also available through Intellisense in Visual Studio when you hold the mouse over a class name in a source file.
 
 Classes marked with an asterisk (<nowiki>*</nowiki>) are MEF components, as described in [[MEF with ATF]]. For more information on useful components, see [[Important ATF Components]].
 
-For detailed information about these classes, download the <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a>. These descriptions mention a lot of interfaces, and you can get information on them in the API Reference.
+For detailed information about these classes, download the <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a>. The class descriptions here mention a lot of interfaces, and you can get information on them in the API Reference.
 
 == Sce.Atf ==
-This namespace provides a variety of utilities and MEF components.
+This namespace provides a variety of general purpose utilities and MEF components.
 
 '''ActiveCollection&lt;T>''': Collection representing active items. Maintains an <code>ActiveItem</code> and enumerates items in least-recently-active order. Provides change notification and views filtered by item type. <code>T</code> is the <code>Type</code> of the item in the collection and must be a reference type.
 
-<nowiki>*</nowiki>'''AtfUsageLogger''': Sends usage information to an ATF logging server, including the full computer name, user name, and operating system info. The purpose of logging this information is to help the ATF team know who is using the ATF and on what kind of hardware.
+<nowiki>*</nowiki>'''AtfUsageLogger''': Sends usage information to an ATF logging server, including the full computer name, user name, and operating system info. The purpose of logging this information is to help the ATF team know who is using ATF and on what kind of hardware.
 
-'''ChartUtil''': Chart helper class to draw grids, scales and coordinate axes.
+'''ChartUtil''': Chart helper class to draw grids, scales, and coordinate axes.
 
-'''CollectionAdapter&lt;T, U>''': This class wraps an <code>ICollection</code> of one type to implement <code>ICollection</code> of another type. The type Parameters are <code>T</code>, the underlying list type, and <code>U</code>, the adapted list type.
+'''CollectionAdapter&lt;T, U>''': This class wraps an <code>ICollection</code> of one type to implement <code>ICollection</code> on another type. The type Parameters are <code>T</code>, the underlying list type, and <code>U</code>, the adapted list type.
 
 '''ColorUtil''': Static class with useful <code>Color</code> struct utilities.
 
-<nowiki>*</nowiki>'''CrashLogger''': A service to log unhandled exceptions (crashes) to a remote server. Note: If used with <code>UnhandledExceptionService</code>, put this first in the <code>TypeCatalog</code>, because otherwise <code>UnhandledExceptionService</code> may prevent <code>CrashLogger</code> from receiving events, but <code>CrashLogger</code> does not prevent <code>UnhandledExceptionService</code> from receiving events.
+<nowiki>*</nowiki>'''CrashLogger''': A service to log unhandled exceptions (crashes) to a remote server.
 
 '''CustomFileDialog''': Base class for custom <code>SaveFileDialog</code> and <code>OpenFileDialog</code>.
 
@@ -27,11 +27,11 @@ This namespace provides a variety of utilities and MEF components.
 
 '''CustomSaveFileDialog''': This class behaves the same as the <code>System.Windows.Forms.SaveFileDialog</code> class, but allows a custom control to be added to the bottom of the dialog (via the <code>UserControl</code> property).
 
-'''DependencySystem&lt;T>''': Contains a dependency relation between objects. Dependencies can be invalidated, and a list of invalidated dependents can be retrieved to be updated by the client.
+'''DependencySystem&lt;T>''': Contains a dependency relation between objects, where <code>T</code> is the type of object with dependencies. Dependencies can be invalidated, and a list of invalidated dependents can be retrieved to be updated by the client.
 
 '''DirectoryUtil''': Directory utilities to enumerate files.
 
-'''DragDataHelper''': Provides extended functionality for the <code>IDataObject</code> interface during drag and drop actions.
+'''DragDataHelper''': Provide extended functionality for the <code>IDataObject</code> interface during drag and drop actions.
 
 '''DragDropExtender''':  Extend drag and drop functionality, allowing the attachment of an image and description.
 
@@ -39,7 +39,7 @@ This namespace provides a variety of utilities and MEF components.
 
 '''EnumUtil''': Utilities for working with enum types.
 
-'''FileMoveService''': Class that provides atomic file copy, move, and delete operations, that is, operations either complete successfully or the file system is rolled back to its initial state.
+'''FileMoveService''': Class that provides atomic file copy, move, and delete operations: operations either complete successfully or the file system is rolled back to its initial state.
 
 '''Gdi32''': Gdi32 <code>PInvoke</code> wrappers.
 
@@ -55,13 +55,13 @@ This namespace provides a variety of utilities and MEF components.
 
 '''ItemSelectedEventArgs&lt;T>''': Event arguments for "Item selected" events. <code>T</code> is the item type.
 
-'''KeysUtil''': Defines utility methods for <code>WfKeys</code> (Windows key codes and modifiers).
+'''KeysUtil''': Utility methods for <code>WfKeys</code> (Windows key codes and modifiers).
 
 '''LinqQueryPredicate''': Base class for creating search query predicates using Linq expressions.
 
 '''ListAdapter&lt;T, U>''': This class wraps an <code>IList</code> of one type to implement <code>IList</code> of another type. <code>T</code> is the underlying list type; <code>U</code> is the adapted list type.
 
-<nowiki>*</nowiki>'''LiveConnectService''': This service exposes WWS LiveConnect, which provides a way to communicate between applications that are on the same subnet using automated discovery and zero-configuration. Bonjour must be installed first. (Bonjour64.msi is installed for 64-bit Windows operating systems and Bonjour.msi is installed for 32-bit Windows operating systems.)
+<nowiki>*</nowiki>'''LiveConnectService''': This service exposes WWS LiveConnect, which provides a way to communicate between applications that are on the same subnet, using automated discovery and zero-configuration. Bonjour must be installed first.
 
 '''MathUtil''': Mathematics utilities to perform atypical operations, such as testing approximate equality, clamping and snapping.
 
@@ -73,17 +73,17 @@ This namespace provides a variety of utilities and MEF components.
 
 '''Pair&lt;T1,T2>''': Standard Pair struct.
 
-'''Path&lt;T>''': Class to represent a path in a tree or graph. Path supports a limited form of <code>IList</code>, not allowing add, remove, insert, or clear. <code>T</code> is a node item.
+'''Path&lt;T>''': Class to represent a path in a tree or graph. Supports a limited form of <code>IList</code>, not allowing add, remove, insert, or clear. <code>T</code> is a node item.
 
-'''PathUtil''': Path utilities.
+'''PathUtil''': File path utilities.
 
 '''Resources''': Standard embedded resources, such as images.
 
 <nowiki>*</nowiki>'''ResourceService''': Default <code>IResourceService</code> implementation. Contains currently loaded resources and can load and unload resources. Imports all available <code>IResourceResolver</code> MEF components.
 
-'''ResourceUtil''': Utilities for working with resources, such as Images, Icons and Cursors.
+'''ResourceUtil''': Utilities for working with resources, such as Images, Icons, and Cursors.
 
-'''Selection&lt;T>''': Collection representing a selection. Maintains a <code>LastSelected</code> item and enumerates items in least-recently-selected order. Provides change notification and views filtered by item type. Uses simple casting to convert to other types. <code>T</code> is a selection item.
+'''Selection&lt;T>''': Collection representing a selection. Maintains a <code>LastSelected</code> item and enumerates items in least-recently-selected order. Provides change notification and views filtered by item type. Uses simple casting to convert to other types. <code>T</code> is type of selected items.
 
 '''ServerLogger''': A service to log text messages to a remote server. By default, the application name and version number are retrieved from the entry assembly, and logged messages are sent to an ATF server available to all of Sony's World Wide Studios.
 
@@ -106,13 +106,13 @@ This namespace contains classes that specialize in adapting objects to other typ
 
 '''AdaptableActiveCollection&lt;T>''': Collection representing active items. Maintains an <code>ActiveItem</code> and enumerates items in least-recently-active order. Provides change notification and views filtered by item type. Uses adaptation on items implementing <code>IAdaptable</code> to convert them to other types.
 
-'''AdaptableCollection&lt;T, U>''': This class wraps an <code>ICollection</code> of one type to implement <code>ICollection</code> of another type. <code>T</code> is the underlying list type and <code>U</code> is the adapted list type.
+'''AdaptableCollection&lt;T, U>''': This class wraps an <code>ICollection</code> of one type to implement <code>ICollection</code> of another type. <code>T</code> is the underlying list type, and <code>U</code> is the adapted list type.
 
-'''AdaptableList&lt;T, U>''': This class wraps an <code>IList</code> of one type to implement <code>IList</code> of another type. <code>T</code> is the underlying list type and <code>U</code> is the adapted list type.
+'''AdaptableList&lt;T, U>''': This class wraps an <code>IList</code> of one type to implement <code>IList</code> of another type. <code>T</code> is the underlying list type, and <code>U</code> is the adapted list type.
 
-'''AdaptablePath&lt;T>''': Class to represent a path in a tree or graph with the capability of adapting the last element of the path (the <code>Last</code> property) to a requested type.
+'''AdaptablePath&lt;T>''': Class to represent a path in a tree or graph with the capability of adapting the last element of the path (the <code>Last</code> property) to a requested type. <code>T</code> is the type of items in the path.
 
-'''AdaptableSelection&lt;T>''': Collection representing a selection. Maintains a <code>LastSelected</code> item and enumerates items in least-recently-selected order. Provides change notification and views filtered by item type. Uses adaptation to convert to other types.
+'''AdaptableSelection&lt;T>''': Collection representing a selection. Maintains a <code>LastSelected</code> item and enumerates items in least-recently-selected order. Provides change notification and views filtered by item type. Uses adaptation to convert to other types. <code>T</code> is the type of items in the selection.
 
 '''Adapter''': Class that wraps an object to extend its adaptability.
 
@@ -123,17 +123,17 @@ This namespace contains classes that specialize in adapting objects to other typ
 '''BindingAdapterObject ''': Generates <code>PropertyDescriptor</code>s based on adapting the adaptee to all possible types and returning descriptors for each adapter.
 
 == Sce.Atf.Applications ==
-These classes offer a variety of basic application services, including many MEF components you can easily incorporate into applications. For more on ATF application basics, see [[ATF Application Basics and Services]].
+These classes offer a variety of services needed for applications, including many MEF components you can easily incorporate into applications. For more on ATF application basics, see [[ATF Application Basics and Services]].
 
 '''ApplicationUtil''': Application utilities to reduce duplicate client code and to implement common patterns of using the interfaces in <code>Sce.Atf.Applications</code>.
 
-<nowiki>*</nowiki>'''AtfScriptVariables''': Exposes common ATF services as script variables, so that the given <code>ScriptingService</code> can easily use these ATF services.
+<nowiki>*</nowiki>'''AtfScriptVariables''': Exposes common ATF services as script variables, so that the given <code>ScriptingService</code> can easily use these ATF services. For more information, see [[General ATF Scripting Support#wiki-AtfScriptVariables_Component|AtfScriptVariables Component]].
 
 <nowiki>*</nowiki>'''AutoDocumentService''': Service that auto-loads a document at application start up.
 
-<nowiki>*</nowiki>'''AutomationService''': Service that provides facilities to run an automated script using the .NET remoting service.
+<nowiki>*</nowiki>'''AutomationService''': Service that provides facilities to run an automated script using the .NET remoting service. To learn more, see [[General ATF Scripting Support#wiki-AutomationService_Component|AutomationService Component]].
 
-<nowiki>*</nowiki>'''BasicPythonService''': Basic Python service that provides the Python scripting engine and imports many common .NET and ATF types into the Python namespace. Consider using <code>ScriptConsole</code> and <code>AtfScriptVariables</code> as additional MEF components.
+<nowiki>*</nowiki>'''BasicPythonService''': Basic Python service that provides the Python scripting engine and imports many common .NET and ATF types into the Python namespace. Consider using <code>ScriptConsole</code> and <code>AtfScriptVariables</code> as additional MEF components. For more information, see [[General ATF Scripting Support#wiki-BasicPythonService_Component|BasicPythonService Component]].
 
 '''Command''': Abstract base class for Commands, which encapsulate some undoable/redoable action.
 
@@ -217,7 +217,7 @@ These classes offer a variety of basic application services, including many MEF 
 
 <nowiki>*</nowiki>'''PrototypeLister''': Editor that presents an <code>IPrototypingContext</code> using a <code>TreeControl</code>.
 
-<nowiki>*</nowiki>'''PythonService''': Python service that provides a dockable command console for entering Python commands and imports many common .NET and ATF types into the Python namespace. If no command console is needed, then use <code>BasicPythonService</code>.
+<nowiki>*</nowiki>'''PythonService''': Python service that provides a dockable command console for entering Python commands and imports many common .NET and ATF types into the Python namespace. If no command console is needed, then use <code>BasicPythonService</code>. For more information, see [[General ATF Scripting Support#wiki-PythonService_Component|PythonService Component]].
 
 <nowiki>*</nowiki>'''RecentDocumentCommands''': Service that provides menu commands to load recent documents.
 
@@ -295,7 +295,7 @@ These classes offer a variety of basic application services, including many MEF 
 
 '''TreeListViewEditor''': Combines a <code>TreeListViewAdapter</code> with right click context menu editing.
 
-<nowiki>*</nowiki>'''UnhandledExceptionService''': A service to catch all unhandled exceptions from the user interface thread and present the user with the option of continuing the application so that work can be saved. See also the <code>CrashLogger</code> component for non-GUI unhandled exception logging to a remote server. Note: If both are used, put <code>CrashLogger</code> in the MEF <code>TypeCatalog</code> first.
+<nowiki>*</nowiki>'''UnhandledExceptionService''': A service to catch all unhandled exceptions from the user interface thread and present the user with the option of continuing the application so that work can be saved. See also the <code>CrashLogger</code> component for non-GUI unhandled exception logging to a remote server.
 
 '''WebHelp''': Simple class that launches a webpage when the user presses F1 on a particular <code>Control</code> (or otherwise causes the <code>HelpRequested</code> event to be raised).
 
@@ -809,7 +809,7 @@ This namespace’s classes allow you to use the ATF Document Object Model (DOM) 
 
 '''DomNodeType''': Defines a DOM type in a type hierarchy. Each derived type has only one base type. This is similar to XML complex types. Each type can define attributes (simple .NET types or arrays of those types), children, and extensions (typically adapters that implement <code>IAdaptable</code>). Each <code>DomNode</code> is considered to be an instance of one immutable <code>DomNodeType</code>.
 
-<nowiki>*</nowiki>'''DomRecorder''': Component to implement a DOM recorder, which records DOM events on the active context and displays them in a list. These log events can also be retrieved programmatically.
+<nowiki>*</nowiki>'''DomRecorder''': Component to implement a DOM recorder, which records DOM events on the active context and displays them in a list. These log events can also be retrieved programmatically. To learn more, see [[Using the DomRecorder Component]].
 
 '''DomXmlReader''': Class to read DOM data defined by an XML schema.
 
@@ -1075,7 +1075,7 @@ This namespace provides a variety of utilities and components. It is the WPF ana
 
 <nowiki>*</nowiki>'''ThumbnailService''': Service that manages the transformation of Resources into thumbnail images and file paths.
 
-<nowiki>*</nowiki>'''UnhandledExceptionService''': A service to catch all unhandled exceptions from the UI thread and present the user with the option of continuing the application so that work can be saved. See also <code>Sce.Atf.CrashLogger</code> for non-GUI unhandled exception logging to a remote server. If both are used, put <code>CrashLogger</code> in the <code>TypeCatalog</code> first.
+<nowiki>*</nowiki>'''UnhandledExceptionService''': A service to catch all unhandled exceptions from the UI thread and present the user with the option of continuing the application so that work can be saved. See also <code>Sce.Atf.CrashLogger</code> for non-GUI unhandled exception logging to a remote server. 
 
 <nowiki>*</nowiki>'''WindowLayoutServiceCommands''': Window layout service commands.
 
