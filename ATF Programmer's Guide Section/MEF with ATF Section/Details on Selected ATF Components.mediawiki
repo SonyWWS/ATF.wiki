@@ -6,7 +6,7 @@ HistoryLister creates a window with a list of actions in the history stack which
 
 [[/images/HistoryLister.jpg]]
 
-A description of each action is listed. The last action that is undoable is highlighted. Undoing and redoing actions moves the highlight.
+A description of each action is listed. The last action that is undoable is highlighted. Undoing and redoing actions moves the highlight. This component is used in several samples, including [[ATF Circuit Editor Sample]], [[ATF Circuit Editor Sample]], and [[ATF Timeline Editor Sample]].
 
 == SkinService Component ==
 
