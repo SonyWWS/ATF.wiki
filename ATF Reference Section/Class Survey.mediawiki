@@ -151,7 +151,7 @@ These classes offer a variety of services needed for applications, including man
 
 '''ControlInfo''': Class that holds information about controls hosted by <code>IControlHostService</code> implementations. For more details, see [[ControlInfo and ControlDef Classes#wiki-ControlInfo_Class|ControlInfo Class]].
 
-<nowiki>*</nowiki>'''DefaultTabCommands''': Component that provides the default commands related to document tab controls, such as those that appear in the context menu when right-clicking on a tab. For more information on components that provide commands, see [[Using Standard Command Components]].
+<nowiki>*</nowiki>'''DefaultTabCommands''': Component that provides the default commands related to document tab controls, such as those that appear in the context menu when right-clicking on a tab. For more information on this and other components that provide commands, see [[Using Standard Command Components]].
 
 '''Dialogs''': Provides static methods to abstract the display of parented dialogs. These methods can be used in place of calling <code>form.ShowDialog(parentForm)</code> by components that need to operate in both WinForms and WPF applications.
 
@@ -193,29 +193,27 @@ These classes offer a variety of services needed for applications, including man
 
 '''ListViewAdapter''': Adapter that adapts a <code>System.Windows.Forms.ListView</code> control to an <code>IListView</code>.
 
-'''ListViewEditor''': Base class for list editors. It is not abstract, so it can be used as a generic list editor.
+'''ListViewEditor''': Base class for list editors. It is not abstract, so it can be used as a generic list editor. For more details, see [[Property Editor Components#wiki-ListViewEditor_Component|ListViewEditor Component]].
 
-'''MainForm''': Application main form, with optional <code>ToolStrip</code> container. Persists form size, state, and <code>ToolStrip</code> state.
-
-'''MainFormTitleService''': Service that updates the main Form's title to reflect the current document and its state.
+'''MainForm''': Application main form, with optional <code>ToolStrip</code> container. Persists form size, state, and <code>ToolStrip</code> state. For a discussion of using <code>MainForm</code>, see [[WinForms Application]].
 
 <nowiki>*</nowiki>'''MainWindowTitleService''': Service that updates the main Form's title to reflect the current document and its state.
 
-'''MenuInfo''': Container for menu information.
+'''MenuInfo''': Container for menu information. For details, see [[Registering Menus and Commands#wiki-WinForms_Menus|WinForms Menus]].
 
-<nowiki>*</nowiki>'''OutputService''': Service that displays text output to the user in a <code>RichTextBox</code>. If this type is added to a MEF catalog, then the <code>Outputs</code> component should probably be added as well.
+<nowiki>*</nowiki>'''OutputService''': Service that displays text output to the user in a <code>RichTextBox</code>. If this type is added to a MEF catalog, then the <code>Outputs</code> component should probably be added as well. This component is used in several samples, including [[ATF Circuit Editor Sample]], [[ATF Code Editor Sample]], and [[ATF Timeline Editor Sample]].
 
-<nowiki>*</nowiki>'''PaletteService''': Class to manage the global palette of objects that can be dragged onto other controls.
+<nowiki>*</nowiki>'''PaletteService''': Class to manage the global palette of objects that can be dragged onto other controls. For a discussion of using a palette, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]].
 
 <nowiki>*</nowiki>'''PerformanceMonitor''': Service that displays the rendering performance of the currently active control. Clients can customize how the target control is measured or even monitor the performance of other objects entirely.
 
 <nowiki>*</nowiki>'''ProjectLister''': Editor providing a hierarchical tree control, listing the contents of a loaded document.
 
-<nowiki>*</nowiki>'''PropertyEditingCommands''': Component to provide property editing commands that can be used inside <code>PropertyGrid</code>-like controls. Currently, it defines context-menu only commands to reset the current property and all properties.
+<nowiki>*</nowiki>'''PropertyEditingCommands''': Component to provide property editing commands that can be used inside <code>PropertyGrid</code>-like controls. Currently, it defines context-menu only commands to reset the current property and all properties. For more details, see [[Property Editor Components#wiki-PropertyEditingCommands_Component|PropertyEditingCommands Component]].
 
 <nowiki>*</nowiki>'''PropertyEditor''': Component to edit DOM object values and attributes using the <code>PropertyGrid</code>. To learn more, see [[Property Editor Components#wiki-PropertyEditor_Component|PropertyEditor Component]].
 
-<nowiki>*</nowiki>'''PrototypeLister''': Editor that presents an <code>IPrototypingContext</code> using a <code>TreeControl</code>.
+<nowiki>*</nowiki>'''PrototypeLister''': Editor that presents an <code>IPrototypingContext</code> using a <code>TreeControl</code>. This component is used in several samples, including [[ATF Circuit Editor Sample]], [[ATF FSM Editor Sample]], and [[ATF State Chart Editor Sample]].
 
 <nowiki>*</nowiki>'''PythonService''': Python service that provides a dockable command console for entering Python commands and imports many common .NET and ATF types into the Python namespace. If no command console is needed, then use <code>BasicPythonService</code>. For more information, see [[General ATF Scripting Support#wiki-PythonService_Component|PythonService Component]].
 
@@ -227,27 +225,27 @@ These classes offer a variety of services needed for applications, including man
 
 <nowiki>*</nowiki>'''ResourceLister''': Graphical user interface component for browsing and organizing resource folders and resources (e.g. models, images, etc.) Similarly to Windows Explorer, this editor contains a folder tree and a contents view area. The contents view can be switched between details and thumbnails view.
 
-<nowiki>*</nowiki>'''ScriptConsole''': Python service that provides a dockable command console for entering Python commands and imports many common .NET and ATF types into the Python namespace.
+<nowiki>*</nowiki>'''ScriptConsole''': Python service that provides a dockable command console for entering Python commands and imports many common .NET and ATF types into the Python namespace. For more information, see [[General ATF Scripting Support#wiki-ScriptConsole_Component|ScriptConsole Component]].
 
-'''ScriptingService''': An abstract base class for services (e.g., MEF components) that can expose C# objects to a scripting language.
+'''ScriptingService''': An abstract base class for services (e.g., MEF components) that can expose C# objects to a scripting language. For additional information, see [[General ATF Scripting Support#wiki-ScriptingService_Class|ScriptingService Class]].
 
 '''SearchTextBox''': Graphical user interface for specifying a search on any data set wrapped within a class that implements <code>IQueryableContext</code>.
 
 '''SearchToolStrip''': Graphical user interface for specifying a search on any data set wrapped within a class that implements <code>IQueryableContext</code>.
 
-'''SelectionContexts''': Useful methods for operating on <code>ISelectionContext</code>.
+'''SelectionContexts''': Useful methods for operating on an <code>ISelectionContext</code>.
 
-<nowiki>*</nowiki>'''SettingsService''': Service that manages user editable settings (preferences) and application settings persistence.
+<nowiki>*</nowiki>'''SettingsService''': Service that manages user editable settings (preferences) and application settings persistence. For more details, see [[SettingsService Component]].
 
-<nowiki>*</nowiki>'''SingleInstanceService''': Enforces the single-instance constraint on a graphical user interface application.
+<nowiki>*</nowiki>'''SingleInstanceService''': Enforces the single-instance constraint on a graphical user interface application. This component is used in the [[ATF State Chart Editor Sample]].
 
-'''SkinEditor ''': Editor for skins.
+'''SkinEditor''': Editor for skins. For more information on skins in ATF, see [[PageName#wiki-SkinService_Component|SkinService Component]].
 
-<nowiki>*</nowiki>'''SkinService''': Service that allows for easy customization of an application’s appearance by using inheritable properties that can be applied at run-time and loaded from <nowiki>*</nowiki>.skn (XML format) files. Skin files can affect any public property of any control in an application.
+<nowiki>*</nowiki>'''SkinService''': Service that allows for easy customization of an application’s appearance by using inheritable properties that can be applied at run-time and loaded from <nowiki>*</nowiki>.skn (XML format) files. Skin files can affect any public property of any control in an application. For more information, see [[PageName#wiki-SkinService_Component|SkinService Component]].
 
 <nowiki>*</nowiki>'''SourceControlCommands''': Component that implements source control commands.
 
-'''SourceControlService''': Abstract base class for source control service.
+'''SourceControlService''': Abstract base class for source control service. For an example of its usage, see the [[ATF Code Editor Sample]].
 
 '''StandardCommand''': Standard menu/toolbar commands enumeration.
 
@@ -257,29 +255,29 @@ These classes offer a variety of services needed for applications, including man
 
 '''StandardDockAreas''': Standard docking areas enumeration, which determine where controls can be docked.
 
-<nowiki>*</nowiki>'''StandardEditCommands''': Implements the standard Edit menu's Cut, Copy, Paste and Delete commands.
+<nowiki>*</nowiki>'''StandardEditCommands''': Implements the standard Edit menu's Cut, Copy, Paste and Delete commands. For more details, see [[StandardEditCommands and Instancing]].
 
-<nowiki>*</nowiki>'''StandardEditHistoryCommands''': Implements the standard '''Edit/Undo''' and '''Edit/Redo''' commands.
+<nowiki>*</nowiki>'''StandardEditHistoryCommands''': Implements the standard '''Edit/Undo''' and '''Edit/Redo''' commands. For more information on this and other components that provide commands, see [[Using Standard Command Components]].
 
-<nowiki>*</nowiki>'''StandardFileCommands''': Component that adds standard file commands: '''File/New''', '''File/Open''', '''File/Save''', '''File/SaveAs''', '''File/Save All''', and '''File/Close'''. This component requires an IFileDialogService for file dialogs; ATF provides a default implementation, <code>FileDialogService</code>. Use this, customize it or provide your own implementation.
+<nowiki>*</nowiki>'''StandardFileCommands''': Component that adds standard file commands: '''File/New''', '''File/Open''', '''File/Save''', '''File/SaveAs''', '''File/Save All''', and '''File/Close'''. This component requires an IFileDialogService for file dialogs; ATF provides a default implementation, <code>FileDialogService</code>. Use this, customize it, or provide your own implementation. For additional information, see [[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]].
 
-<nowiki>*</nowiki>'''StandardFileExitCommand''': Component that adds the '''File/Exit''' command that closes the application's main form.
+<nowiki>*</nowiki>'''StandardFileExitCommand''': Component that adds the '''File/Exit''' command that closes the application's main form. For more information on this and other components that provide commands, see [[Using Standard Command Components]].
 
-<nowiki>*</nowiki>'''StandardLayoutCommands''': Component that provides standard layout commands, like align left, or make widths equal. The component tries to work using the active context and requires both the <code>ISelectionContext</code> and <code>ILayoutContext</code> interfaces to be implemented on it. Further, it examines the selected items to see if the layout context can set their x, y, width and height. Any commands that can be done on the selection are enabled in the graphical user interface. All commands are also available programmatically through public methods.
+<nowiki>*</nowiki>'''StandardLayoutCommands''': Component that provides standard layout commands, like align left, or make widths equal. The component tries to work using the active context and requires both the <code>ISelectionContext</code> and <code>ILayoutContext</code> interfaces to be implemented on it. Further, it examines the selected items to see if the layout context can set their x, y, width, and height. Any commands that can be done on the selection are enabled in the graphical user interface. All commands are also available programmatically through public methods. For more information on this and other components that provide commands, see [[Using Standard Command Components]].
 
-<nowiki>*</nowiki>'''StandardLockCommands''': Implements standard Lock and Unlock commands on contexts implementing the <code>ILockingContext</code> interface.
+<nowiki>*</nowiki>'''StandardLockCommands''': Implements standard Lock and Unlock commands on contexts implementing the <code>ILockingContext</code> interface. For more information on this and other components that provide commands, see [[Using Standard Command Components]].
 
 '''StandardMenu''': Standard application menus.
 
-<nowiki>*</nowiki>'''StandardPrintCommands''': Standard printing commands: '''File/Print''', '''File/PageSetup''', and '''File/PrintPreview'''.
+<nowiki>*</nowiki>'''StandardPrintCommands''': Standard printing commands: '''File/Print''', '''File/PageSetup''', and '''File/PrintPreview'''. For more information on this and other components that provide commands, see [[Using Standard Command Components]].
 
-<nowiki>*</nowiki>'''StandardSelectionCommands''': Class that implements the standard selection commands.
+<nowiki>*</nowiki>'''StandardSelectionCommands''': Class that implements the standard selection commands. For more information on this and other components that provide commands, see [[Using Standard Command Components]].
 
-<nowiki>*</nowiki>'''StandardShowCommands''': Class that implements the standard '''Show''' menu commands: '''Show Selected''', '''Hide Selected''', '''Show Last Hidden''', '''Show All''', and '''Isolate'''.
+<nowiki>*</nowiki>'''StandardShowCommands''': Class that implements the standard '''Show''' menu commands: '''Show Selected''', '''Hide Selected''', '''Show Last Hidden''', '''Show All''', and '''Isolate'''. For more information on this and other components that provide commands, see [[Using Standard Command Components]].
 
-<nowiki>*</nowiki>'''StandardViewCommands''': Class that implements the standard viewing commands on contexts implementing the <code>IViewingContext</code> interface.
+<nowiki>*</nowiki>'''StandardViewCommands''': Class that implements the standard viewing commands on contexts implementing the <code>IViewingContext</code> interface. For more information on this and other components that provide commands, see [[Using Standard Command Components]].
 
-<nowiki>*</nowiki>'''StatusService''': Service that provides a status user interface.
+<nowiki>*</nowiki>'''StatusService''': Service that provides a status user interface. For a discussion, see [[StatusService Component]].
 
 <nowiki>*</nowiki>'''TabbedControlSelector''': Component that enables the user to switch control focus using the Ctrl+Tab keyboard command, similar to Visual Studio, Windows, or any tabbed internet browser application.
 
@@ -287,23 +285,23 @@ These classes offer a variety of services needed for applications, including man
 
 '''ToolStripAutoFitTextBox''': A <code>ToolStripTextBox</code> that automatically changes its preferred width to display as much text as possible without going into the overflow menu. The available space is divided evenly among all <code>ToolStripTextBox</code> objects that are children of the owning <code>ToolStrip</code>.
 
-'''TreeControlAdapter''': Class to adapt a <code>TreeControl</code> to a data context that implements <code>ITreeView</code>. These optional interfaces may also be used: 1. <code>IItemView</code> is used to determine the item's label, icon, small icon, whether it's checked, and so on. 2. <code>IObservableContext</code> is used to keep the <code>TreeControl</code> nodes in sync with data. 3. <code>IValidationContext</code> is used to defer updates until data becomes stable. This allows more efficient updates of the <code>TreeControl</code> and saves <code>IObservableContext</code> implementations the trouble of calculating indices for <code>ItemInserted</code> and <code>ItemRemoved</code> events.
+'''TreeControlAdapter''': Class to adapt a <code>TreeControl</code> to a data context that implements <code>ITreeView</code>. These optional interfaces may also be used: 1. <code>IItemView</code> is used to determine the item's label, icon, small icon, whether it's checked, and so on. 2. <code>IObservableContext</code> is used to keep the <code>TreeControl</code> nodes in sync with data. 3. <code>IValidationContext</code> is used to defer updates until data becomes stable. This allows more efficient updates of the <code>TreeControl</code> and saves <code>IObservableContext</code> implementations the trouble of calculating indices for <code>ItemInserted</code> and <code>ItemRemoved</code> events. The [[ATF DOM Tree Editor Sample]] uses this class.
 
-'''TreeControlEditor''': Base class for tree editors. It is not abstract, so it can be used as a generic tree editor. Uses contexts that implement <code>IHierarchicalInsertionContext</code> and <code>IInstancingContext</code>.
+'''TreeControlEditor''': Base class for tree editors. It is not abstract, so it can be used as a generic tree editor. Uses contexts that implement <code>IHierarchicalInsertionContext</code> and <code>IInstancingContext</code>. For information on this and other ATF custom controls, see [[ATF Custom Controls]].
 
-'''TreeListViewAdapter''': Wraps a <code>TreeListView</code> and allows user to supply data to the <code>TreeListView</code> through the <code>ITreeListView</code> interface and <code>View</code> property of the <code>TreeListViewAdapter</code>.
+'''TreeListViewAdapter''': Wraps a <code>TreeListView</code> and allows user to supply data to the <code>TreeListView</code> through the <code>ITreeListView</code> interface and <code>View</code> property of the <code>TreeListViewAdapter</code>. For a discussion, see [[Tree List Editor Programming Discussion#wiki-TreeListViewAdapter_Class|TreeListViewAdapter Class]].
 
-'''TreeListViewEditor''': Combines a <code>TreeListViewAdapter</code> with right click context menu editing.
+'''TreeListViewEditor''': Combines a <code>TreeListViewAdapter</code> with right click context menu editing. For a discussion of using this class, see [[Tree List Editor Programming Discussion]].
 
-<nowiki>*</nowiki>'''UnhandledExceptionService''': A service to catch all unhandled exceptions from the user interface thread and present the user with the option of continuing the application so that work can be saved. See also the <code>CrashLogger</code> component for non-GUI unhandled exception logging to a remote server.
+<nowiki>*</nowiki>'''UnhandledExceptionService''': A service to catch all unhandled exceptions from the user interface thread and present the user with the option of continuing the application so that work can be saved. See also the <code>CrashLogger</code> component for non-GUI unhandled exception logging to a remote server. Many of the [[ATF Code Samples]] use this service.
 
 '''WebHelp''': Simple class that launches a webpage when the user presses F1 on a particular <code>Control</code> (or otherwise causes the <code>HelpRequested</code> event to be raised).
 
 <nowiki>*</nowiki>'''WebHelpCommands''': Commands for offering web-based help, so that a specific web page is opened if the user presses F1. See <code>WebHelp</code> class for offering context-sensitive help.
 
-<nowiki>*</nowiki>'''WindowLayoutService''': Window layout service.
+<nowiki>*</nowiki>'''WindowLayoutService''': Window layout service. Several of the samples use this, including 
 
-<nowiki>*</nowiki>'''WindowLayoutServiceCommands''': Window layout service commands. Provides menu options and GUIs for managing and using layouts.
+<nowiki>*</nowiki>'''WindowLayoutServiceCommands''': Window layout service commands. Provides menu options and GUIs for managing and using layouts. This component is used in several samples, including [[ATF Circuit Editor Sample]], [[ATF Code Editor Sample]], and [[ATF Tree List Editor Sample]].
 
 == Sce.Atf.Applications.Controls ==
 The classes here work with performance monitors and the tool strip.
@@ -311,13 +309,13 @@ The classes here work with performance monitors and the tool strip.
 '''ToolStripEx''': This class enables "click through" to <code>System.Windows.Forms.ToolStrip</code>. See How to enable "click through" for .NET 2.0 <code>ToolStrip</code> and <code>MenuStrip</code> for more information.
 
 == Sce.Atf.Applications.NetworkTargetServices ==
-This namespace provides the capability to discover, add, configure and select targets, which are network endpoints, such as TCP/IP addresses, PS3 DevKits, PS4 DevKits, or Vita DevKits. 
+This namespace provides the capability to discover, add, configure, and select targets, which are network endpoints, such as TCP/IP addresses, PS3 DevKits, PS4 DevKits, or Vita DevKits. For an example of using some of these classes, see the [[ATF Target Manager Sample]] and [[Target Manager Programming Discussion]].
 
-<nowiki>*</nowiki>'''Deci4pTargetProvider''': Provides information about development devices available via Deci4p.
+<nowiki>*</nowiki>'''Deci4pTargetProvider''': Provides information about development devices available for Deci4p.
 
-<nowiki>*</nowiki>'''Ps3TargetProvider''': Provides information about development devices (targets) available for PS3.
+<nowiki>*</nowiki>'''Ps3TargetProvider''': Provides information about development devices (targets) available for PS3&trade;.
 
-<nowiki>*</nowiki>'''Ps4TargetProvider''': Provides information about development devices (targets) available for PS4.
+<nowiki>*</nowiki>'''Ps4TargetProvider''': Provides information about development devices (targets) available for PS4&trade;.
 
 '''Target''': Represents a named network endpoint.
 
@@ -325,7 +323,7 @@ This namespace provides the capability to discover, add, configure and select ta
 
 '''TargetDialog''': Dialog to add/edit a target.
 
-<nowiki>*</nowiki>'''TargetEnumerationService''': Service that queries and enumerates target objects. It consumes target providers created by the application. Each provider is responsible for discovering and reporting targets of a specific type and their parameters. The service combines all the targets’ information into a heterogeneous list view for displaying and editing.
+<nowiki>*</nowiki>'''TargetEnumerationService''': Service that queries and enumerates target objects. It consumes target providers created by the application. Each provider is responsible for discovering and reporting targets of a specific type and their parameters. The service combines all the targets' information into a heterogeneous list view for displaying and editing.
 
 '''TargetInfo''': Base class to describe target information. It contains parameters that define a target.
 
@@ -365,7 +363,7 @@ This namespace supports ATGI asset description files. Assets are external conten
 
 '''Mesh''': ATGI Mesh.
 
-'''Node''': Implementation of INode. Corresponds to <code>nodeType</code> in <code>atgi.xsd</code>.
+'''Node''': Implementation of <code>INode</code>. Corresponds to <code>nodeType</code> in <code>atgi.xsd</code>.
 
 '''NodeProperties''': DOM object interface to expose ATGI node properties.
 
@@ -398,7 +396,7 @@ This provides a component to resolve COLLADA resources.
 
 '''Schema''': COLLADA Schema.
 
-'''SubMesh''': COLLADA subMesh.
+'''SubMesh''': COLLADA submesh.
 
 '''Tools''': COLLADA static tools.
 
@@ -432,6 +430,8 @@ This namespace contains many basic controls not provided in standard .NET Window
 
 One of the more elaborate controls in this namespace is <code>CanvasControl</code>, which implements a 2D panning and zooming window on a finite size canvas. <code>CanvasControl</code> also implements auto-scrolling, a multiselection drag rectangle, and framing objects in the view. The <code>GraphControl</code> class is similar to <code>CanvasControl</code>, but operates over a logically infinite canvas.
 
+Many of these controls are used to edit property values. For more information, see [[Value Editors and Value Editing Controls]].
+
 For a discussion of controls, see [[Controls in ATF]].
 
 '''AboutDialog''': A "Help About..." dialog, with Sony Logo and assembly list.
@@ -446,7 +446,7 @@ For a discussion of controls, see [[Controls in ATF]].
 
 '''CustomizeKeyboardDialog''': Dialog to edit and assign shortcuts to the registered commands.
 
-'''DataBoundListView''': Extends Window’s <code>ListView</code> with data binding and cell editing capablities.
+'''DataBoundListView''': Extends Window's <code>ListView</code> with data binding and cell editing capablities.
 
 '''ErrorDialog''': Dialog to display error messages to user; used by the <code>ErrorDialogService</code> component.
 
@@ -472,9 +472,9 @@ For a discussion of controls, see [[Controls in ATF]].
 
 '''TreeItemRenderer''': Renders the items of a tree control and provides derived classes an opportunity to customize the appearance of the items in the tree control. Is responsible for rendering such things as the label, check box, and expander. However, the <code>TreeControl</code> decides the positions.
 
-'''TreeListView''': Partial implementation of the <code>TreeListView</code> class.
+'''TreeListView''': Provides a tree ListView.
 
-'''WindowLayoutManageDialog''': Manage layouts dialog.
+'''WindowLayoutManageDialog''': Manage layouts dialog. Used by <code>WindowLayoutServiceCommands</code> component.
 
 '''WindowLayoutNewDialog''': New window layout dialog.
 
@@ -1055,7 +1055,7 @@ This namespace provides a variety of utilities and components. It is the WPF ana
 
 '''LayoutContexts''': Useful static/extension methods on <code>ILayoutContext</code>.
 
-'''MenuDef''': Menu definition.
+'''MenuDef''': Menu definition. For details, see [[Registering Menus and Commands#wiki-WPF_Menus|WPF Menus]].
 
 <nowiki>*</nowiki>'''OutputService''': Service that displays text output to user.
 
