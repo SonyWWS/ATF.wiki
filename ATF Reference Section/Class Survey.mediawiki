@@ -141,17 +141,17 @@ These classes offer a variety of services needed for applications, including man
 
 '''CommandInfo''': Menu/Toolbar command information. Is used either directly or indirectly with <code>ICommandService</code> to provide configuration information about how a command is presented to the user. Includes menu text, toolbar icons, shortcut keys, and visibility flags.
 
-<nowiki>*</nowiki>'''CommandService''': Service to handle commands in menus and toolbars, adding a status bar at the bottom of the main form.
+<nowiki>*</nowiki>'''CommandService''': Service to handle commands in menus and toolbars, adding a status bar at the bottom of the main form. To learn more, see [[Using Commands in ATF#wiki-Registering_Commands|Registering Commands]].
 
 <nowiki>*</nowiki>'''ContentTypeService''': Service that provides a mapping from a URI extension to a content type string.
 
-<nowiki>*</nowiki>'''ContextRegistry''': Component that tracks application contexts; contexts correspond to user views of data.
+<nowiki>*</nowiki>'''ContextRegistry''': Component that tracks application contexts; contexts correspond to user views of data. For more information, see [[Context Registry]]. To learn about more, see [[ATF Contexts]].
 
-<nowiki>*</nowiki>'''ControlHostService''': Service to host controls and documents. It provides a docking control in which to hold controls, such as toolbars, menus, and docking. Note: This class is for internal use, and should not be instantiated or accessed directly by clients.
+<nowiki>*</nowiki>'''ControlHostService''': Service to host controls and documents. It provides a docking control in which to hold controls, such as toolbars, menus, and docking. Note: This class is for internal use, and should not be instantiated or accessed directly by clients. For a discussion, see [[ControlHostService Component]].
 
-'''ControlInfo''': Class that holds information about controls hosted by <code>IControlHostService</code> implementations.
+'''ControlInfo''': Class that holds information about controls hosted by <code>IControlHostService</code> implementations. For more details, see [[ControlInfo and ControlDef Classes#wiki-ControlInfo_Class|ControlInfo Class]].
 
-<nowiki>*</nowiki>'''DefaultTabCommands''': Component that provides the default commands related to document tab controls, such as those that appear in the context menu when right-clicking on a tab.
+<nowiki>*</nowiki>'''DefaultTabCommands''': Component that provides the default commands related to document tab controls, such as those that appear in the context menu when right-clicking on a tab. For more information on components that provide commands, see [[Using Standard Command Components]].
 
 '''Dialogs''': Provides static methods to abstract the display of parented dialogs. These methods can be used in place of calling <code>form.ShowDialog(parentForm)</code> by components that need to operate in both WinForms and WPF applications.
 
@@ -159,9 +159,9 @@ These classes offer a variety of services needed for applications, including man
 
 '''DocumentClientInfo''': Class to hold document editor information.
 
-<nowiki>*</nowiki>'''DocumentRegistry''': Component that tracks documents.
+<nowiki>*</nowiki>'''DocumentRegistry''': Component that tracks documents. For a further discussion, see [[Document Registry and Services]].
 
-<nowiki>*</nowiki>'''DomNodePropertySearchService''': Allow the search/replace UI for the currently active context to be displayed in a control host client.
+<nowiki>*</nowiki>'''DomNodePropertySearchService''': Allow the search/replace UI for the currently active context to be displayed in a control host client. For a discussion of how this class is used in the [[ATF Simple DOM Editor Sample]], see [[Simple DOM Editor Programming Discussion#wiki-DomNodePropertySearchService_Component|DomNodePropertySearchService Component]].
 
 <nowiki>*</nowiki>'''ErrorDialogService''': Service that displays error messages to a user in an error dialog. The user can suppress error messages that aren't of interest.
 
@@ -175,21 +175,21 @@ These classes offer a variety of services needed for applications, including man
 
 '''FormNcRenderer''': Renders non-client area of the form.
 
-'''FunctionalTestBase''': Base testing facilities.
+'''FunctionalTestBase''': Base testing facilities. For a further discussion, see [[ATF Test Code#wiki-FunctionalTestBase_Class|FunctionalTestBase Class]].
 
-<nowiki>*</nowiki>'''GridPropertyEditor''': Component to edit DOM object values and attributes using the <code>GridControl</code>.
+<nowiki>*</nowiki>'''GridPropertyEditor''': Component to edit DOM object values and attributes using the <code>GridControl</code>. To learn more, see [[Property Editor Components#wiki-GridPropertyEditor_Component|GridPropertyEditor Component]].
 
 <nowiki>*</nowiki>'''HelpAboutCommand''': Adds the '''Help/About''' command, which displays a dialog box to display a description of the application (specified by a derived class) plus the ATF version number.
 
-<nowiki>*</nowiki>'''HistoryLister''': Provides visual representation of undo commands.
+<nowiki>*</nowiki>'''HistoryLister''': Provides visual representation of undo commands. For more information, see [[Details on Selected ATF Components#wiki-HistoryLister_Component|HistoryLister Component]].
 
 <nowiki>*</nowiki>'''ImageThumbnailResolver''': Thumbnail resolver for image resources.
 
 '''ItemInfo''': Holds information on the appearance and behavior of an item in a list or tree control.
 
-<nowiki>*</nowiki>'''LayerLister''': Editor that presents an <code>ILayeringContext</code> using a <code>TreeControl</code>.
+<nowiki>*</nowiki>'''LayerLister''': Editor that presents an <code>ILayeringContext</code> using a <code>TreeControl</code>. This component is used in several samples, including [[ATF Circuit Editor Sample]].
 
-<nowiki>*</nowiki>'''LemurOscService''': Provides Open Sound Control support that is compatible with the Lemur iPad app, made by the Liine company.
+<nowiki>*</nowiki>'''LemurOscService''': Provides Open Sound Control support that is compatible with the Lemur iPad app, made by the Liine company. For details, see [[OSC Support#wiki-LemurOscService_Component|LemurOscService Component]].
 
 '''ListViewAdapter''': Adapter that adapts a <code>System.Windows.Forms.ListView</code> control to an <code>IListView</code>.
 
@@ -213,7 +213,7 @@ These classes offer a variety of services needed for applications, including man
 
 <nowiki>*</nowiki>'''PropertyEditingCommands''': Component to provide property editing commands that can be used inside <code>PropertyGrid</code>-like controls. Currently, it defines context-menu only commands to reset the current property and all properties.
 
-<nowiki>*</nowiki>'''PropertyEditor''': Component to edit DOM object values and attributes using the <code>PropertyGrid</code>.
+<nowiki>*</nowiki>'''PropertyEditor''': Component to edit DOM object values and attributes using the <code>PropertyGrid</code>. To learn more, see [[Property Editor Components#wiki-PropertyEditor_Component|PropertyEditor Component]].
 
 <nowiki>*</nowiki>'''PrototypeLister''': Editor that presents an <code>IPrototypingContext</code> using a <code>TreeControl</code>.
 
@@ -1037,15 +1037,15 @@ This namespace provides a variety of utilities and components. It is the WPF ana
 
 '''CommandDef''': Command definition.
 
-<nowiki>*</nowiki>'''CommandService''': Service that handles commands in menus and toolbars. This is one of the key components that other components need.
+<nowiki>*</nowiki>'''CommandService''': Service that handles commands in menus and toolbars. This is one of the key components that other components need. To learn more, see [[Using Commands in ATF#wiki-Registering_Commands|Registering Commands]].
 
-'''ControlDef''': Control definition class.
+'''ControlDef''': Control definition class. For more details, see [[ControlInfo and ControlDef Classes#wiki-ControlDef_Class|ControlDef Class]].
 
 <nowiki>*</nowiki>'''ControlHostService''': Service to host content in the main dock panel. This is one of the key components that other components need.
 
 '''ControlHostServices''': Useful static/extension methods for <code>IControlHostServices</code>.
 
-'''ControlInfo''': Class that holds information about controls hosted by <code>IControlHostService</code> implementations.
+'''ControlInfo''': Class that holds information about controls hosted by <code>IControlHostService</code> implementations. For more details, see [[ControlInfo and ControlDef Classes#wiki-ControlInfo_Class|ControlInfo Class]].
 
 <nowiki>*</nowiki>'''ErrorDialogService''': Service that displays error messages to a user in an error dialog. The user can suppress error messages that aren't of interest.
 
