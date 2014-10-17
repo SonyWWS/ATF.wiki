@@ -479,43 +479,43 @@ For a discussion of controls, see [[Controls in ATF]].
 '''WindowLayoutNewDialog''': New window layout dialog.
 
 == Sce.Atf.Controls.Adaptable ==
-This namespace adds adapters for various controls. For a discussion of adaptation, see [[Adaptation in ATF]].
+This namespace contains adapters for various controls. For a discussion of adaptation, see [[Adaptation in ATF]]. Control adapters give you an easy way to add abilities to certain controls without changing the control at all. For a discussion, see [[Control Adapters]].
 
-'''AdaptableControl''': Adaptable control, a control with adapters (decorators). The adaptable control can be converted into any of its adapters using the <code>IAdaptable.As()</code> method.
+'''AdaptableControl''': Adaptable control, a control with adapters (decorators). The adaptable control can be converted into any of its adapters using the <code>IAdaptable.As()</code> method. For more details, see [[Control Adapters#wiki-AdaptableControl_Class|AdaptableControl Class]].
 
 '''CanvasAdapter''': Basic implementation of a canvas adapter, which defines the canvas bounds and visible window size.
 
-'''ControlAdapter''': Base class for control adapters.
+'''ControlAdapter''': Base class for control adapters. For additional information, see [[Control Adapters#wiki-ControlAdapter_Class|ControlAdapter Class]].
 
-<nowiki>*</nowiki>'''DiagramTheme''': Diagram theme, which determines how elements in diagrams are rendered and picked.
+'''D2dAdaptableControl''': A control with adapters (decorators); the adaptable control can be converted into any of its adapters using the <code>IAdaptable.As()</code> method. Derives from <code>AdaptableControl</code> and is more often used. For more details, see [[Control Adapters#wiki-AdaptableControl_Class|AdaptableControl Class]].
 
-'''D2dAdaptableControl''': A control with adapters (decorators); the adaptable control can be converted into any of its adapters using the <code>IAdaptable.As()</code> method.
+'''D2dAnnotationAdapter''': Adapter that allows <code>AdaptableControl</code> to display and edit diagram annotations (comments). For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
-'''D2dAnnotationAdapter''': Adapter that allows <code>AdaptableControl</code> to display and edit diagram annotations (comments).
+'''D2dGridAdapter''': Adapter to draw a grid on the diagram and to perform layout constraints using that grid. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
-'''D2dGridAdapter''': Adapter to draw a grid on the diagram and to perform layout constraints using that grid.
+<nowiki>*</nowiki>'''DiagramTheme''': Diagram theme, which determines how elements in diagrams are rendered and picked. This component is used in several samples, including [[ATF Circuit Editor Sample]], [[ATF Fsm Editor Sample]], and [[ATF State Chart Editor Sample]].
 
-'''DragDropAdapter''': Adapter to add drag and drop support to an adapted control.
+'''DragDropAdapter''': Adapter to add drag and drop support to an adapted control. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
-'''DraggingControlAdapter''': Abstract base class for control adapters that drag. It tracks the mouse and handles the logic of determining when a drag has moved enough to be considered a drag.
+'''DraggingControlAdapter''': Abstract base class for control adapters that drag. It tracks the mouse and handles the logic of determining when a drag has moved enough to be considered a drag. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
-'''HoverAdapter''': Adapter that uses an <code>IPickingAdapter</code> and a timer to generate events when the user hovers over diagram items.
+'''HoverAdapter''': Adapter that uses an <code>IPickingAdapter</code> and a timer to generate events when the user hovers over diagram items. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
-'''MouseLayoutManipulator''': Control adapter to add a layout adorner to complex states.
+'''MouseLayoutManipulator''': Control adapter to add a layout adorner to complex states. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
-'''MouseTransformManipulator''': Control adapter that converts mouse drags into translations and scales of the canvas using an <code>ITransformAdapter</code>.
+'''MouseTransformManipulator''': Control adapter that converts mouse drags into translations and scales of the canvas using an <code>ITransformAdapter</code>. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
-'''MouseWheelManipulator''': Control adapter that converts mouse wheel rotation into scales using an <code>ITransformAdapter</code>.
+'''MouseWheelManipulator''': Control adapter that converts mouse wheel rotation into scales using an <code>ITransformAdapter</code>. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
-'''RectangleDragSelector''': Adapter that allows user to drag-select rectangular regions on the adapted control to modify the selection.
+'''RectangleDragSelector''': Adapter that allows user to drag-select rectangular regions on the adapted control to modify the selection. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
-'''ScrollbarAdapter ''': Adapter that adds horizontal and vertical scrollbars to the adapted control.
+'''ScrollbarAdapter ''': Adapter that adds horizontal and vertical scrollbars to the adapted control. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
-'''SelectionAdapter''': Adapter that adds mouse click and drag selection to <code>AdaptableControl</code>. The context must be convertible to <code>ISelectionContext</code>.
+'''SelectionAdapter''': Adapter that adds mouse click and drag selection to <code>AdaptableControl</code>. The context must be convertible to <code>ISelectionContext</code>. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
-'''TransformAdapter''': Adapter that defines a transform for the adapted control consisting of a scale followed by a translation. Implements <code>ITransformAdapter</code>. This transform affects how the canvas is viewed. Other adapters use this class.
+'''TransformAdapter''': Adapter that defines a transform for the adapted control consisting of a scale followed by a translation. Implements <code>ITransformAdapter</code>. This transform affects how the canvas is viewed. Other control adapters use this class. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
-'''ViewingAdapter''': Adapter that defines a viewing context on the adapted control. Requires an <code>ITransformAdapter</code>.
+'''ViewingAdapter''': Adapter that defines a viewing context on the adapted control. Requires an <code>ITransformAdapter</code>. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
 == Sce.Atf.Controls.Adaptable.Graphs ==
 This namespace’s classes adapt graph controls. Many adapt <code>DomNode</code>s.
@@ -532,43 +532,43 @@ For a discussion of graphs and circuits, see [[Graphs in ATF]]. For circuits in 
 
 '''D2dCircuitRenderer&lt;TElement, TWire, TPin>''': Graph renderer that draws graph nodes as circuit elements and edges as wires. Elements have 0 or more output pins where wires originate, and 0 or more input pins where wires end. Output pins are on the right, and input pins are on the left side of elements.
 
-'''D2dDigraphRenderer&lt;TNode, TEdge>''': Standard directed graph renderer that renders nodes as disks and edges as lines or arcs. For this graph renderer, edge routes are integer indices, indicating which line or arc to draw for the edge. This allows multiple edges between a pair of states to be distinguished.
+'''D2dDigraphRenderer&lt;TNode, TEdge>''': Standard directed graph renderer that renders nodes as disks and edges as lines or arcs. For this graph renderer, edge routes are integer indices, indicating which line or arc to draw for the edge. This allows multiple edges between a pair of states to be distinguished. The [[ATF Fsm Editor Sample]] uses this class.
 
-'''D2dGraphAdapter&lt;TNode, TEdge, TEdgeRoute>''': Control adapter to reference and render a graph diagram. It also provides hit testing with the <code>Pick()</code> method and viewing support with the <code>Frame()</code> and <code>EnsureVisible()</code> methods.
+'''D2dGraphAdapter&lt;TNode, TEdge, TEdgeRoute>''': Control adapter to reference and render a graph diagram. It also provides hit testing with the <code>Pick()</code> method and viewing support with the <code>Frame()</code> and <code>EnsureVisible()</code> methods. Used in [[ATF Circuit Editor Sample]], [[ATF Fsm Editor Sample]], and [[ATF State Chart Editor Sample]].
 
-'''D2dGraphEdgeEditAdapter&lt;TNode, TEdge, TEdgeRoute>''': Adapter that adds graph edge dragging capabilities to an adapted control with a graph adapter. TNode is the Node type and must implement <code>IGraphNode</code>. <code>TEdge</code> is the edge type and must implement <code>IGraphEdge</code>. <code>TEdgeRoute</code> is the edge route type and must implement <code>IEdgeRoute</code>.
+'''D2dGraphEdgeEditAdapter&lt;TNode, TEdge, TEdgeRoute>''': Adapter that adds graph edge dragging capabilities to an adapted control with a graph adapter. TNode is the Node type and must implement <code>IGraphNode</code>. <code>TEdge</code> is the edge type and must implement <code>IGraphEdge</code>. <code>TEdgeRoute</code> is the edge route type and must implement <code>IEdgeRoute</code>. Used in [[ATF Circuit Editor Sample]], [[ATF Fsm Editor Sample]], and [[ATF State Chart Editor Sample]].
 
-'''D2dGraphNodeEditAdapter&lt;TNode, TEdge, TEdgeRoute>''': Adapter that adds graph node dragging capabilities to an adapted control with a graph adapter. TNode is the Node type and must implement <code>IGraphNode</code>. <code>TEdge</code> is the edge type and must implement <code>IGraphEdge</code>. <code>TEdgeRoute</code> is the edge route type and must implement <code>IEdgeRoute</code>.
+'''D2dGraphNodeEditAdapter&lt;TNode, TEdge, TEdgeRoute>''': Adapter that adds graph node dragging capabilities to an adapted control with a graph adapter. TNode is the Node type and must implement <code>IGraphNode</code>. <code>TEdge</code> is the edge type and must implement <code>IGraphEdge</code>. <code>TEdgeRoute</code> is the edge route type and must implement <code>IEdgeRoute</code>. Used in [[ATF Circuit Editor Sample]], [[ATF Fsm Editor Sample]], and [[ATF State Chart Editor Sample]].
 
 '''D2dGraphRenderer&lt;TNode, TEdge, TEdgeRoute>''': Abstract base class for graph renderers, which render and hit-test a graph. <code>TNode</code> is the Node type and must implement <code>IGraphNode</code>. <code>TEdge</code> is the edge type and must implement <code>IGraphEdge</code>. <code>TEdgeRoute</code> is the edge route type and must implement <code>IEdgeRoute</code>.
 
-'''D2dStatechartRenderer&lt;TNode, TEdge>''': Class to handle rendering and hit testing in state charts.
+'''D2dStatechartRenderer&lt;TNode, TEdge>''': Class to handle rendering and hit testing in state charts. Used in [[ATF State Chart Editor Sample]].
 
-'''D2dSubCircuitRenderer&lt;TElement, TWire, TPin>''': Subgraph renderer that draws subnodes as circuit elements, and subedges as wires. Also draws virtual representations of group pins for editing.
+'''D2dSubCircuitRenderer&lt;TElement, TWire, TPin>''': Subgraph renderer that draws subnodes as circuit elements, and subedges as wires. Also draws virtual representations of group pins for editing. Used in [[ATF Circuit Editor Sample]].
 
-'''D2dSubgraphAdapter&lt;TNode,TEdge,TEdgeRoute>''': Control adapter to reference and render a subgraph diagram. Also provides hit testing with the <code>Pick()</code> method, and viewing support with the <code>Frame()</code> and <code>EnsureVisible()</code> methods.
+'''D2dSubgraphAdapter&lt;TNode,TEdge,TEdgeRoute>''': Control adapter to reference and render a subgraph diagram. Also provides hit testing with the <code>Pick()</code> method, and viewing support with the <code>Frame()</code> and <code>EnsureVisible()</code> methods. Used in [[ATF Circuit Editor Sample]].
 
-'''Element''': Adapts <code>DomNode</code> to circuit element, which is the base circuit element with pins.
+'''Element''': Adapts <code>DomNode</code> to circuit element, which is the base circuit element with pins. Used in [[ATF Circuit Editor Sample]].
 
-'''GraphHitRecord<TNode, TEdge, TEdgeRoute>''': Hit record specifying the node, edge, and in/out edge routes from graph picking operation.
+'''GraphHitRecord<TNode, TEdge, TEdgeRoute>''': Hit record specifying the node, edge, and in/out edge routes from graph picking operation. Used in [[ATF Circuit Editor Sample]].
 
 '''GraphRenderer&lt;TNode, TEdge, TEdgeRoute>''': Abstract base class for graph renderers, which render and hit-test a graph.
 
-'''Group''': Adapts <code>DomNode</code> to group in a circuit.
+'''Group''': Adapts <code>DomNode</code> to group in a circuit. Used in [[ATF Circuit Editor Sample]].
 
-<nowiki>*</nowiki>'''GroupingCommands''': Component that defines circuit-specific commands for group and ungroup. Grouping takes modules and the connections between them and turns those into a single element that is equivalent.
+<nowiki>*</nowiki>'''GroupingCommands''': Component that defines circuit-specific commands for group and ungroup. Grouping takes modules and the connections between them and turns those into a single element that is equivalent. Used in [[ATF Circuit Editor Sample]].
 
-'''GroupPin''': Adapter for a pin on a group module, with extra information needed to associate the pin on the group with the internal module where it was connected before grouping.  A group pin is a pin on a grouped sub-circuit; it extends the information of a pin to preserve the internal pin/module which is connected to the outside circuit.
+'''GroupPin''': Adapter for a pin on a group module, with extra information needed to associate the pin on the group with the internal module where it was connected before grouping.  A group pin is a pin on a grouped sub-circuit; it extends the information of a pin to preserve the internal pin/module which is connected to the outside circuit. Used in [[ATF Circuit Editor Sample]].
 
 '''LayerFolder ''': Adapts <code>DomNode</code> to a layer folder. A layer folder allows a hierarchy of layers to be defined.
 
-<nowiki>*</nowiki>'''LayeringCommands''': Component to add "Add Layer" command to application.
+<nowiki>*</nowiki>'''LayeringCommands''': Component to add "Add Layer" command to application. Used in [[ATF Circuit Editor Sample]].
 
-'''Pin''': Adapts <code>DomNode</code> to a pin in a circuit; used in mastering and as a base class for <code>GroupPin</code>.
+'''Pin''': Adapts <code>DomNode</code> to a pin in a circuit; used in mastering and as a base class for <code>GroupPin</code>. Used in [[ATF Circuit Editor Sample]].
 
 '''Prototype''': Adapts <code>DomNode</code> to a circuit prototype, which contains modules and connections that can be instanced in a circuit.
 
-'''Wire''': Adapts <code>DomNode</code> to connection in a circuit.
+'''Wire''': Adapts <code>DomNode</code> to connection in a circuit. Used in [[ATF Circuit Editor Sample]].
 
 == Sce.Atf.Controls.ColorEditing ==
 These classes allow color editing.
@@ -584,9 +584,9 @@ This namespace provides curve editing facilities, including a component. For mor
 
 '''CurveCanvas''': Offers methods for drawing and picking curves.
 
-'''CurveEditingControl''': Container control for <code>CurveControl</code>.
+'''CurveEditingControl''': Container control for <code>CurveControl</code>. Used in [[ATF DOM Tree Editor Sample]]. Used by <code>CurveEditor</code> component.
 
-<nowiki>*</nowiki>'''CurveEditor''': Component to edit curves using the <code>CurveEditorControl</code>.
+<nowiki>*</nowiki>'''CurveEditor''': Component to edit curves using the <code>CurveEditorControl</code>. Used in the [[ATF DOM Tree Editor Sample]].
 
 CurveRenderer''': Class used by <code>CurveControl</code> for picking and rendering.
 
@@ -597,7 +597,9 @@ CurveRenderer''': Class used by <code>CurveControl</code> for picking and render
 '''LinearCurveEvaluator''': Curve evaluator methods for linear curves.
 
 == Sce.Atf.Controls.PropertyEditing ==
-These classes provide property editors, value editors, and associated classes for various kinds of data. For details on property editing, see [[Property Editing in ATF]].
+These classes provide value editors, value editing controls, converters, and associated classes to edit data properties. Value editing controls can be embedded in property editors, such as the <code>PropertyEditor</code> and <code>GridPropertyEditor</code> components.
+
+To learn about property editing, see [[Property Editing in ATF]]. In particular, for information about value editors, see [[Value Editors]]. [[Value Editors and Value Editing Controls]] shows the UI for value editing controls, and tells which value editors and samples use them. For a discussion of how value converters convert values between value editors and value controls, see [[Value Converters]].
 
 '''ArrayEditor''': Property editor that allows editing the size, order, and values of an array whose elements are numeric.
 
@@ -609,15 +611,15 @@ These classes provide property editors, value editors, and associated classes fo
 
 '''BoundedIntEditor''': Property editor that supplies <code>IntInputControl</code> instances for embedding in complex property editing controls. These display a slider and textbox in the GUI.
 
-'''BoundPropertyDescriptor''': A specialization of <code>System.ComponentModel.PropertyDescriptor</code> that is bound to a specific property of an object or type. If the property's setter is private, the <code>BoundPropertyDescriptor</code>'s <code>IsReadOnly</code> property is true.
+'''BoundPropertyDescriptor''': A specialization of <code>System.ComponentModel.PropertyDescriptor</code> that is bound to a specific property of an object or type.
 
-'''CollectionEditingControl''': Collection editing control.
+'''CollectionEditingControl''': Collection editing control used by <code>CollectionEditor</code>.
 
 '''CollectionEditor''': Editor that provides collection editing controls.
 
 '''ColorEditor''': <code>UITypeEditor</code> class for editing colors.
 
-'''ColorPickerEditor''': <code>UITypeEditor</code> class for editing colors.
+'''ColorPickerEditor''': <code>UITypeEditor</code> class for editing colors. 
 
 '''DateTimeEditor''': <code>UITypeEditor</code> class for editing date and time values. The default <code>TypeConverter</code> works if the date is stored in the DOM as a <code>DateTime</code> (if it is specified as <code>xs:dateTime</code> in the schema). Other representations (string, integer number of seconds since some starting date, etc.) require a custom <code>TypeConverter</code> specified in the schema annotation.
 
@@ -627,13 +629,13 @@ These classes provide property editors, value editors, and associated classes fo
 
 '''FileUriEditor''': <code>UITypeEditor</code> class for editing file paths stored as strings or URIs.
 
-'''GridControl''': Wrapper Control for the spreadsheet-style <code>GridView</code> control, combining it with a toolbar. Use this as a replacement for the .NET <code>System.Windows.Forms.DataGridView</code>.
+'''GridControl''': Wrapper Control for the spreadsheet-style <code>GridView</code> control, combining it with a toolbar. Use this as a replacement for the .NET <code>System.Windows.Forms.DataGridView</code>. Used by the <code>GridPropertyEditor</code> component.
 
-'''GridView''': Spreadsheet-like control for displaying properties of many objects simultaneously. Only the properties that are in common with all the selected objects are displayed.
+'''GridView''': Spreadsheet-like control for displaying properties of many objects simultaneously. Only the properties that are in common with all the selected objects are displayed. Used by <code>GridControl</code>.
 
 '''IntColorConverter''': <code>TypeConverter</code> for use with <code>ColorEditor</code>; converts color stored in DOM as an ARGB int to/from <code>Color</code> or string types.
 
-'''LongEnumEditor''': Property editor that supplies an autocomplete <code>ComboBox</code> to facilitate editing long enum-like attributes and values. The enum list can be updated programmatically. It is recommended that you use the <code>EnumConverter</code> as the <code>TypeConverter</code> for this editor's property to support display names. A <code>LongEnumEditor</code> is created for each <code>PropertyDescriptor</code> for each selection change. <code>PropertyDescriptor</code>s are shared between property editors, like <code>GridView</code> and <code>PropertyGridView</code>.
+'''LongEnumEditor''': Property editor that supplies an autocomplete <code>ComboBox</code> to facilitate editing long enum-like attributes and values. The enum list can be updated programmatically. It is recommended that you use the <code>EnumConverter</code> as the <code>TypeConverter</code> for this editor's property to support display names. A <code>LongEnumEditor</code> is created for each <code>PropertyDescriptor</code> for each selection change.
 
 '''NestedCollectionEditor''': Nested collections editor.
 
@@ -657,7 +659,7 @@ These classes provide property editors, value editors, and associated classes fo
 
 '''PropertyView''': Base class for complex property editing controls, providing formats, fonts, data binding, persistent settings, and category/property information.
 
-'''UniformArrayEditor&lt;T>''': Property editor that supplies <code>NumericTextBox</code> controls for embedding in complex property editing controls. This class couples 1. an <code>EditingControlContext</code> that considers the property as an array (of arbitrary length) of identical numeric values of type <code>T</code> and 2. the control that displays to the user a single value of type T. <code>T</code> is the numeric type of each array element that is to be edited as a single property. All .NET numeric types are supported, although the scaling factor in <code>NumericEditor</code> is not applied to integer types. See <code>Sce.Controls.NumericTextBox</code> for the list.
+'''UniformArrayEditor&lt;T>''': Property editor that supplies <code>NumericTextBox</code> controls for embedding in complex property editing controls. This class couples 1. an <code>EditingControlContext</code> that considers the property as an array (of arbitrary length) of identical numeric values of type <code>T</code> and 2. the control that displays to the user a single value of type <code>T</code>. <code>T</code> is the numeric type of each array element that is to be edited as a single property.
 
 '''UniformFloatArrayConverter''': Type converter that can convert a uniform <code>float[]</code> to and from a string of the form "c". This is useful for uniform scale vectors, for example.
 
