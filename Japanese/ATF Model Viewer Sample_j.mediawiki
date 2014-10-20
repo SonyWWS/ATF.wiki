@@ -8,7 +8,7 @@ ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用�
 
 == ModelViewer が示す ATF の機能 ==
 
-* アプリケーションをまとめる MEF (Managed Extensibility Framework) の使用。
+* MEF (Managed Extensibility Framework) を使用したアプリケーションのまとめ。
 * <code>CommandService</code>、<code>SettingsService</code>、および <code>ControlHostService</code> を含むアプリケーションシェルフレームワークの使用。
 * <code>FileDialogService</code>、<code>RecentDocumentCommands</code>、および <code>StandardFileExitCommand</code> などのコンポーネントを使用したファイル処理。
 * リソースリゾルバーを使用した、モデルファイルの読み込み。
@@ -21,14 +21,14 @@ ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用�
 
 サンプルを実行するには、<code>ATF\Samples\ModelViewer\bin\Release</code> にある <code>ModelViewer.exe</code> をダブルクリックします。
 
-空のキャンバスが開いたイアログが表示されます。 そのキャンバスにモデルファイルを開くことができます。
+空のキャンバスが開いたイアログが表示されます。そのキャンバスにモデルファイルを開くことができます。
 
 [[/images/ModelViewer_j.png]]
 
 === メニューオプション ===
 
 * [ファイル]
-** [3D&nbsp;Model&nbspを開く]: 3D モデルファイルを開きます。
+** [3D&nbsp;Model&nbsp;を開く]: 3D モデルファイルを開きます。
 ** [最近使用したファイル]: 最近使用したファイルを開くサブメニュー。
 ** [終了]: ModelViewer を終了します。
 * [編集]
@@ -36,15 +36,15 @@ ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用�
 ** [設定を読み込み/保存]:  [Load&nbsp;or&nbsp;Save&nbsp;Settings] ウィンドウを使用して、現在の ModelViewer の設定を保存するか、またはファイルからアプリケーション設定を読み込みます。
 ** [基本設定]:  コマンドアイコンのサイズなど、アプリケーションの詳細を設定します。
 * [表示]
-** [Fit]: モデルオブジェクトがウィンドウ内に表示されるようにします。 キーボードショートカットは  F キー。
+** [Fit]: モデルオブジェクトがウィンドウ内に表示されるようにします。キーボードショートカットは  F キー。
 ** [Smooth]: 完全にレンダリングされたモデルを表示します。
 ** [Wireframe]: モデルのワイヤーフレームを表示します。
 ** [Outlined]: 完全にレンダリングされたモデルをワイヤーフレーム付きで表示します。
-** [Textured]: モデルのテクスチャの表示、非表示を切り替えます。 キーボードショートカットは  T キー。
-** [Lighting]: モデルのシェーディングの表示、非表示を切り替えます。 キーボードショートカットは  L キー。
-** [BackFace]: モデル後面のレンダリングの有無を切り替えます。 キーボードショートカットは  B キー。
-** [CycleRenderModes]: Smooth、Wireframe、Outlined の各モードを繰り返します。 キーボードショートカットはスペースキー。
-* [ウィンドウ]
+** [Textured]: モデルのテクスチャの表示、非表示を切り替えます。キーボードショートカットは  T キー。
+** [Lighting]: モデルのシェーディングの表示、非表示を切り替えます。キーボードショートカットは  L キー。
+** [BackFace]: モデル後面のレンダリングの有無を切り替えます。キーボードショートカットは  B キー。
+** [CycleRenderModes]: Smooth、Wireframe、Outlined の各モードを繰り返します。キーボードショートカットはスペースキー。
+* [Window] (ウィンドウ)
 ** [左右に並べて表示]: ウィンドウを左右に並べて表示します。このサンプルでは何もしません。
 ** [上下に並べて表示]: ウィンドウを上下に並べて表示します。このサンプルでは何もしません
 ** [重ねて表示]: ウィンドウを左右に重ねて表示します。このサンプルでは何もしません
@@ -63,11 +63,11 @@ ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用�
 * [Smooth&nbsp;shading&nbsp;with&nbsp;wireframe&nbsp;outline]: メニュー [表示] > [Outlined] に相当します。
 * [Textured&nbsp;rendering]: メニュー [表示] > [Textured] に相当します。
 * [Lighting]: メニュー [表示] > [Lighting] に相当します。
-* [Render&nbsp;backFaces]: メニュー [表示] > [BackFace] に相当します。 このモードはワイヤーフレームモードの場合にのみ、視認可能です。
+* [Render&nbsp;backFaces]: メニュー [表示] > [BackFace] に相当します。このモードはワイヤーフレームモードの場合にのみ、視認可能です。
 
 == ModelViewer の使用法 ==
 
-ATGI (拡張子 <code>.atgi</code>) もしくは Collada (<code>.dae</code>) のモデルファイルを開くと、[3D View] タブにファイルが表示されます。 一度に表示されるモデルは 1 つです。
+ATGI (拡張子 <code>.atgi</code>) もしくは Collada (<code>.dae</code>) のモデルファイルを開くと、[3D View] タブにファイルが表示されます。一度に表示されるモデルは 1 つです。
 
 ツールバーボタン、メニューアイテム、またはキーボードショートカットを使用してレンダリングの方法を変更します。
 
@@ -85,16 +85,18 @@ ATGI (拡張子 <code>.atgi</code>) もしくは Collada (<code>.dae</code>) の
 * [Lighting]: キーボードショートカットは  L キー。
 * [BackFace]: キーボードショートカットは  B キー。
 
-マウスホイールを回すと、オブジェクトをズームします。 メニューの [表示] > [Fit] を選択するか F キーを押すと、ズームが元に戻りウィンドウにモデル全体が最大表示されます。
+マウスホイールを回すと、オブジェクトをズームします。メニューの [表示] > [Fit] を選択するか F キーを押すと、ズームが元に戻りウィンドウにモデル全体が最大表示されます。
 
 == ModelViewer のモジュール ==
 
 モジュールには次のような機能があります。
 
-* Program.cs: <code>Main()</code> 関数を含みます。 ATF コンポーネントおよび内部コンポーネントが使用した MEF <code>TypeCatalog</code> リストを作成します。
+* Program.cs: <code>Main()</code> 関数を含みます。このプログラムが、使用されている ATF クラスおよび内部コンポーネントをリストした MEF <code>TypeCatalog</code> を作成します。
 * ModelDocument.cs: モデルファイルのドキュメント用の <code>ModelDocument</code> クラスを定義します。
 * ModelViewer.cs: <code>ModelDocument</code> のドキュメントクライアントである <code>ModelViewer</code> コンポーネントを指定します。
 * RenderView.cs: モデルドキュメントから 3D シーンを表示するための <code>DesignControl</code> コントロールを登録する <code>RenderView</code> コンポーネント。
 * RenderCommands.cs: <code>RenderCommands</code> コンポーネントは、レンダリングモードを変更する <code>RenderView</code> コンポーネント関連のユーザーコマンドを提供します。
 * RenderPrimitives.cs: OpenGL&reg; を使用してモデルをレンダリングする <code>RenderPrimitives</code> クラス DOM アダプター。
 * RenderTransform.cs: オブジェクトがモデル内の適切な位置に表示されるよう、レンダリングを適切にトランスフォームする <code>RenderTransform</code> クラス DOM アダプター。
+
+== このセクションのトピック一覧 ==

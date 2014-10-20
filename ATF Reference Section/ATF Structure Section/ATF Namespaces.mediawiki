@@ -4,6 +4,8 @@ Each namespace has an emphasis, although this is not rigid. Key namespaces are d
 
 Some namespaces, such as <code>Sce.Atf</code> and <code>Sce.Atf.Applications</code>, are in more than one assembly. Others, such as <code>Sce.Atf.Wpf</code>, are in a single assembly (<code>Atf.Gui.Wpf</code>).
 
+For a survey of representative and useful ATF classes, grouped by namespace, see [[Class Survey]].
+
 * *<code>Sce.Atf</code>: Provide a variety of components, utilities, and interfaces. For example, it contains general purpose file dialogs, loggers, file utilities, GDI utilities, Windows&reg; interoperability functions, LINQ (Language Integrated Query) classes, and math utilities. It contains major interfaces, such as <code>IDocument</code>, <code>IInitializable</code>, and the context interfaces <code>IValidationContext</code>, <code>IObservableContext</code>, <code>ITransactionContext</code>, and <code>ILockingContext</code>.
 * *<code>Sce.Atf.Adaptation</code>: Classes that specialize in adapting objects to other types. It contains the interfaces <code>IAdaptable</code> and the key extension methods <code>As<T>()</code> and <code>Cast<T>()</code>. The Adaptation framework resides in this and the <code>Sce.Atf.Controls.Adaptable</code> namespace, so these namespaces provide adaptation support in ATF.
 * *<code>Sce.Atf.Applications</code>: This is the key namespace. Many key ATF components and interfaces reside here. This namespace provides a great variety of services, including many MEF components you can easily incorporate into applications.

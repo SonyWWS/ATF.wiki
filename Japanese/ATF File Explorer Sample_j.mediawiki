@@ -2,36 +2,36 @@
 
 == 説明 ==
 
-FileExplorer は、ユーザのファイル階層とファイルを表示するサンプルビューワです。
-
-このサンプルの内容は、[[File Explorer Programming Discussion]] を参照してください。
+FileExplorer は、ユーザーのファイル階層とファイルを表示するサンプルビューワです。サンプルのプログラム方法に関する詳細は、[[File Explorer Programming Discussion]] をご覧ください。
 
 == FileExplorer が示す ATF の機能 ==
 
 * Managed Extensibility Framework (MEF) を使用した、アプリケーションのまとめとファイル表示の展開。
 * CommandService、SettingsService、および StatusService を含むアプリケーションシェルフレームワークの使用。FileExplorer は、ControlHostService を使用しません。
-* TreeControl、TreeControlAdapter、および ITreeView と IItemView インタフェースを使用して、ファイルフォルダのツリー構造を表示する。
-* ListView、ListViewAdapter、および IListView と IItemView インタフェースを使用して、選択したファイルフォルダにあるファイルを一覧表示する。
+* TreeControl、TreeControlAdapter、および ITreeView と IItemView インターフェイスを使用して、ファイルフォルダーのツリー構造を表示する。
+* ListView、ListViewAdapter、および IListView と IItemView インターフェイスを使用して、選択したファイルフォルダーにあるファイルを一覧表示する。
 * UserFeedbackService を使用したバグ報告。
-* VersionUpdateService を使用して、アプリケーションの SHIP の最新バージョンへのアップグレードをテストする。 これはテストのみで、FileExplorer の新しいバージョンは SHIP には存在しません。
+* VersionUpdateService を使用して、アプリケーションの SHIP の最新バージョンへのアップグレードをテストする。これはテストのみで、FileExplorer の新しいバージョンは SHIP には存在しません。
 
 == FileExplorer の実行 ==
 
 # ATF\Samples\FileExplorer\bin\Release にある FileExplorer.exe をダブルクリックします。
-# Explorer に似たウィンドウが表示され、ユーザのファイル階層とファイルが表示されます。また、バージョンアップデート機能をテストする [Update] ダイアログボックスが表示されます。
-# [No] をクリックしてください。
+# Explorer に似たウィンドウが表示され、ユーザーのファイル階層とファイルが表示されます。また、バージョンアップデート機能をテストする [アップデート] ダイアログボックスが表示されます。
+# [いいえ] をクリックしてください。
 
 == メニューオプション ==
 
-* [File]: [Exit] をクリックすると、FileExplorer が終了します。
-* [Edit]
-** [Keyboard Shortcuts] (キーボードショートカット): [Customize Keyboard Shortcuts] ウィンドウを使用して、キーボードショートカットを設定します。
-** [Load or Save Settings] (設定の読み込み/保存): [Load and Save Settings] ウィンドウを使用して、現在の FileExplorer の設定を保存するか、またはファイルからアプリケーション設定を読み込みます。
-** [Preferences] (設定): 起動時にアップデートのチェックを行うかどうか (デフォルトは [True]) などのアプリケーションの設定をします。
-* [Help]
-** [Send Feedback]: [Send Feedback] ウィンドウを使用して、バグを SHIP に報告します。
-** [Check for update]: FileExplorer のアップデートをチェックするために使用します。
+* [ファイル]: [終了] をクリックすると、FileExplorer が終了します。
+* [編集]
+** [キーボードショートカット]: [キーボードショートカットをカスタマイズ] ウィンドウを使用して、キーボードショートカットを設定します。
+** [設定を読み込み/保存]: 現在の設定を保存するか、またはファイルからアプリケーション設定を読み込みます。
+** [基本設定]: 起動時にアップデートの有無を確認するかどうか (デフォルトは [True]) などのアプリケーションの設定をします。
+* [ヘルプ]
+** [フィードバックを送信]: [フィードバックを送信] ウィンドウを使用して、バグを SHIP に報告します。
+** [アップデートを確認]: FileExplorer のアップデートの有無を確認します。
 
 == FileExplorer の使用法 ==
 
-フォルダ名の隣にある「+」または「-」記号をクリックして、ファイル階層を展開または折りたたみます。 
+フォルダー名の隣にある「+」または「-」記号をクリックして、ファイル階層を展開または折りたたみます。
+
+== このセクションのトピック一覧 ==

@@ -12,6 +12,8 @@ If an application uses a data model for its application data based on the ATF Do
 
 ATF provides several kinds of classes to handle property editing: a selection property editing context, property descriptors, value editors, value editing controls, value converters, and property editors. Although these classes integrate well with the ATF DOM, they can be useful for property editing even if the application does not use the ATF DOM.
 
+Value editor classes names typically end in "Editor", value editing control classes in "Control", and value converter classes in "Converter".
+
 == Selection Property Editing Context ==
 
 The default context for property editors is <code>SelectionPropertyEditingContext</code>, which is constructed when property editors are created. The <code>SelectionPropertyEditingContext</code> class supports property editing on any <code>ISelectionContext</code>, which provides properties and methods to get the selected items, last selected item, and so forth. This interface also provides events for selection changes. For details, see [[Selection Property Editing Context]].
