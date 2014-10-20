@@ -1,6 +1,6 @@
 ATF is a software framework for developing applications that are especially useful to game developers.
 
-The key areas to understand in ATF are ''Managed Extensibility Framework'' (MEF) components, the ''Document Object Model'' (DOM), ''adaptation'', and ''contexts''.
+The key frameworks to understand in ATF are ''Managed Extensibility Framework'' (MEF) components, the ''Document Object Model'' (DOM), ''adaptation'', and ''contexts''. These frameworks are described briefly here, and can also get an overview of these areas at [[Core ATF Frameworks]].
 
 Many ATF classes are constructed as Microsoft MEF components, and this allows incorporating them into an application very easily&mdash;you can add a component to your application with one line of code! These components offer capabilities common to many applications, such as adding a File menu with its standard commands, providing standard file dialogs, or adding a palette of objects to a UI, so you don't have to develop these pieces again. To learn more, see [[MEF with ATF]]. For a list of useful components, see [[Important ATF Components]].
 
