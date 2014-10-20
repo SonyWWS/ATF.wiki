@@ -5,6 +5,7 @@
 * [[Home]]
 * [[ATF Getting Started|Getting Started]]
 * [[ATF Features & Benefits|Features & Benefits]]
+* [[ATF Requirements & Dependencies|Requirements & Dependencies]]
 * [[ATF Gallery|Gallery]]
 * [[ATF Technology and Sample App Matrix|Technology and Samples Matrix]]
 * [[ATF Adoption|Adoption]]
@@ -12,13 +13,12 @@
 
 === Learning ===
 
-* [[ATF Requirements & Dependencies|Requirements & Dependencies]]
 * [[ATF Videos|Videos]]
 * [[ATF Tutorials|Tutorials]]
 * [[ATF Programmer's Guide|Programmer's Guide]]
 * [[ATF Reference|Reference]]
 * [[ATF Code Samples|Code Samples]]
-* [[ATF Documentation|Downloadable PDF Documentation]]
+* [[ATF Documentation|PDF Documentation]]
 * [[Roadmap|Release Notes]]
 
 ----
