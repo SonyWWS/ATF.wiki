@@ -10,6 +10,7 @@
 * [[ATF Technology and Sample App Matrix|Technology and Samples Matrix]]
 * [[ATF Adoption|Adoption]]
 * [https://github.com/SonyWWS/LevelEditor/wiki/LevelEditor-Open-Source-Press-Release News]
+* [[Roadmap|Release Notes]]
 
 === Learning ===
 
@@ -19,7 +20,6 @@
 * [[ATF Reference|Reference]]
 * [[ATF Code Samples|Code Samples]]
 * [[ATF Documentation|Documentation Files]]
-* [[Roadmap|Release Notes]]
 
 ----
 &copy; Copyright 2014, Sony Computer Entertainment America LLC
