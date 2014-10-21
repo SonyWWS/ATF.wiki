@@ -67,7 +67,11 @@ To get more information on these command components and others that add commands
 These components' code also demonstrates how to add commands to an application.
 
 For a full discussion on using commands, see [[Commands in ATF]].
-  
+
+== Managed Extensibility Framework (MEF) ==
+
+ATF uses Microsoft's Managed Extensibility Framework to create ''components'' that you can easily add to your applications. To learn more, see [[MEF with ATF]]. For a list of useful components, see [[Important ATF Components]].
+
 == Adaptation Framework ==
 
 The ''Adaptation Framework'' converts objects to other types. ''Adaptation'' is the process of allowing an object of one type to behave like another type. This means the object can use the API of another type: its methods, properties, and events&mdash;with its own data. You can think of adaptation as dynamic casting. 
