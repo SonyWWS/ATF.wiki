@@ -24,7 +24,7 @@ Find out what ATF offers in building applications to help you create games.
 * [[ATF Gallery|Views of ATF]]: Gallery of applications people have built from ATF.
 * [[ATF Adoption]]: Teams that have used ATF and their projects.
 
-=== ATF Basic Frameworks ===
+=== ATF Basics ===
 [[/images/bluefade.png]]<br/>
 
 This section describes the frameworks and elements underlying ATF, discussing common components, classes, and interfaces.
