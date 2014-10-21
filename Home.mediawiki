@@ -7,15 +7,15 @@ The LittleBigPlanet Level Editor shown here was developed by Cambridge Studio us
 
 To see what ATF has to offer, look at [[ATF Getting Started#wiki-Is_ATF_for_You|Is ATF for You]]. You'll find high level overviews of ATF in a video, feature descriptions, and the essence of ATF. This section is part of [[ATF Getting Started]], where you can find all sorts of useful links:
 * How to install ATF
-* Basic ATF Frameworks
+* ATF Basics
 * Samples and Tutorials
 * Next Steps
 
 Some other useful information sources about ATF:
 
 * [[ATF Programmer's Guide]]: A guide to programming with ATF.
-* [[ATF Documentation]]: PDF documentation files.
-* [[ATF Code Samples]]: A description of our sample projects.
+* [[ATF Documentation]]: Documentation files.
+* [[ATF Code Samples]]: A description of ATF sample projects.
 * [[ATF Technology and Sample App Matrix]]: List of key technologies and the sample applications that demonstrate them.
 * [[ATF Reference]]: Reference material, such as a glossary and API Reference.
 
