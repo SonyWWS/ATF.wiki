@@ -1,21 +1,21 @@
 ﻿[[Home_j|日本語で表示]][[images/flag_jp.png]]
 
-The Authoring Tools Framework (ATF) is a collection of C#/.NET components for building game development tools on Windows&reg;. ATF has been used as the basis for sound modeling and audio bank tools, level editors, character animation blending tools, scripting language debuggers and timeline/sequence tools.
+The Authoring Tools Framework (ATF) is a collection of C#/.NET components for building game development tools on Windows&reg;. ATF has been used as the basis for sound modeling and audio bank tools, level editors, character animation blending tools, scripting language debuggers and timeline/sequence tools. For example, see this open source [https://github.com/SonyWWS/LevelEditor level editor] built with ATF. 
 
 [[images/LBP_PSP_2.png]]
 The LittleBigPlanet Level Editor shown here was developed by Cambridge Studio using ATF. For other applications like this, see the [[ATF Gallery]] and [[ATF Adoption|list of ATF adopters]].
 
 To see what ATF has to offer, look at [[ATF Getting Started#wiki-Is_ATF_for_You|Is ATF for You]]. You'll find high level overviews of ATF in a video, feature descriptions, and the essence of ATF. This section is part of [[ATF Getting Started]], where you can find all sorts of useful links:
-* How to install ATF
-* ATF Basics
-* Samples and Tutorials
-* Next Steps
+* [[ATF Getting Started#wiki-Obtaining_ATF|How to install and build ATF]]
+* [[ATF Getting Started#wiki-ATF_Basics|ATF Basics]]
+* [[ATF Getting Started#wiki-Samples_and_Tutorials|Samples and Tutorials]]
+* [[ATF Getting Started#wiki-Next_Steps|Next Steps]]
 
-Some other useful information sources about ATF:
+Some other useful information sources for ATF:
 
 * [[ATF Programmer's Guide]]: A guide to programming with ATF.
-* [[ATF Documentation]]: Documentation files.
+* [[ATF Documentation]]: Documentation files, such as the ''ATF API Reference''.
 * [[ATF Code Samples]]: A description of ATF sample projects.
 * [[ATF Technology and Sample App Matrix]]: List of key technologies and the sample applications that demonstrate them.
-* [[ATF Reference]]: Reference material, such as a glossary and API Reference.
+* [[ATF Reference]]: Reference material, such as a glossary and a survey of ATF classes.
 
