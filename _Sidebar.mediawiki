@@ -18,7 +18,7 @@
 * [[ATF Programmer's Guide|Programmer's Guide]]
 * [[ATF Reference|Reference]]
 * [[ATF Code Samples|Code Samples]]
-* [[ATF Documentation|PDF Documentation]]
+* [[ATF Documentation|Documentation Files]]
 * [[Roadmap|Release Notes]]
 
 ----
