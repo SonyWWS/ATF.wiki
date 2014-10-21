@@ -22,6 +22,7 @@ Find out what ATF offers in building applications to help you create games.
 * <a href="../tree/master/Docs/ATF Qt Comparison.pdf">ATF Qt Comparison</a>: Tells why ATF is a better choice than Qt for developing game tools.
 * [[Important ATF Components]]: ATF Components that provide capabilities you can easily add to your application.
 * [[ATF Gallery|Views of ATF]]: Gallery of applications people have built from ATF.
+* [https://github.com/SonyWWS/LevelEditor LevelEditor]: This open source level editor is built with ATF.
 * [[ATF Adoption]]: Teams that have used ATF and their projects.
 
 === ATF Basics ===
