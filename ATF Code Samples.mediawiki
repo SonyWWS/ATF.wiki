@@ -1,10 +1,13 @@
 <a href="ATF Code Samples_j"><img src="images/view_in_jp.gif"/></a>
 
-The following sample applications are shipped with the ATF in the ATF\Samples directory. The sample applications show how to use ATF components to build applications with particular elements and functionality. To try them, open and build one of the Visual Studio solutions in \Samples. The sample applications' .exe's are placed in each sample application's bin folder.
+The following sample applications are shipped with the ATF in the <code>ATF\Samples</code> folder. These sample applications show how to use ATF components to build applications with particular elements and functionality. To try them, open and build one of the Visual Studio solutions in <code>ATF\Samples</code>. The sample applications' executables are placed in each sample application's <code>bin</code> folder.
 
 The sample applications build on each other, from the simplest functionality of File Explorer's file hierarchy display to the more complex Diagram Editor, which combines several sample applications to show how multiple applications can share one application shell.
 
-Click each sample's link to view its documentation. Also, it may be helpful to [[ATF Technology and Sample App Matrix|view a chart]] showing which key technologies are in which sample applications.
+Click each sample's link to view a description. Also, it may be helpful to view the [[ATF Technology and Sample App Matrix|Technology and Samples Matrix]], showing where key technologies are used in sample applications.
+
+For information about how the samples are programmed, see [[ATF Code Samples Discussions]].
+
 {|
 ! style="text-align:left;"| Code Sample 
 ! Purpose 
