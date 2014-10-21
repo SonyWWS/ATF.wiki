@@ -28,20 +28,15 @@ These downloadable documents cover more focused topics. They are also available 
 | 15Aug14
 | ATF API Reference (CHM)
 |-
-| <a href="../tree/master/Docs/Atf-GettingStarted.pdf">Getting Started with ATF</a> 
-| 3.7 
-| 28Jan14 
-| Obsolete. See [[ATF Getting Started]] instead. Provides an introduction and a description of the most important components of the Authoring Tools Framework 
-|-
 | <a href="files/ATF Tech Talk.pptx">ATF Tech Talk PowerPoint</a> 
 |  
 | 14May13 
 | A presentation that provides an introduction to Authoring Tools Framework 
 |-
-| <a href="../tree/master/Docs/ATF_DOM-Programmer_Guide.pdf">ATF Programmer’s Guide: Document Object Model (DOM)</a> <br/><a href="files/ATF3_Programmers_Guide_DOM_j.pdf">Japanese version</a> 
+| <a href="../tree/master/Docs/ATF_DOM-Programmer_Guide.pdf">ATF Programmer’s Guide: Document Object Model (DOM)</a>
 | 3.7 
 | 28Jan14 
-| A comprehensive guide to the ATF Document Object Model (DOM). Also available in <a href="files/ATF3_Programmers_Guide_DOM_j.pdf">Japanese</a>.
+| A comprehensive guide to the ATF Document Object Model (DOM); read [[DOM in a Nutshell]] before this. Also available in <a href="files/ATF3_Programmers_Guide_DOM_j.pdf">Japanese</a>.
 |-
 | <a href="../tree/master/Docs/Atf-CurveEditor-User_Prog_Guide.pdf">ATF Curve Editor User and Programming Guide</a>
 | 3.7 
