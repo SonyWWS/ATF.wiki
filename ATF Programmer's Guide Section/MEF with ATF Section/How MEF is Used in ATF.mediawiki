@@ -223,7 +223,8 @@ ATF often provides a variety of Export attributes on a class, one for each impor
 <code>[Import]</code> is often used, and it only rarely specifies a type, as in the <code>EditLabelCommand</code> component:
 
 ```cs
-[Import(typeof(Sce.Atf.Applications.IContextRegistry))]
+[Import(typeof(ICommandService))]
+private Sce.Atf.Applications.ICommandService m_commandService = null;
 ```
 
 Nearly all imports apply to fields and constructors, and to a few properties. Imports are mainly used to connect components to each other. For more information, see [[Using ATF Components]].
@@ -240,7 +241,16 @@ For an example of getting a component from an import, see [[SettingsService Comp
 
 === ImportingConstructor ===
 
-Note that during composition, the parameter-less constructor is used by default to instantiate the component. To make the composition engine use a different constructor, mark it with the <code>ImportingConstructor]</code> attribute. ATF often uses this attribute.
+Note that during composition, the parameter-less constructor is used by default to instantiate the component. To make the composition engine use a different constructor, mark it with the <code>[ImportingConstructor]</code> attribute. ATF often uses this attribute, as in this sample component:
+
+```cs
+[ImportingConstructor]
+public Editor(
+    IContextRegistry contextRegistry,
+    IDocumentRegistry documentRegistry,
+    TreeLister treeLister,
+    SchemaLoader schemaLoader)
+```
 
 Note also that all the constructor parameters for the constructor decorated with <code>[ImportingConstructor]</code> are in effect decorated as <code>[Import]</code>.
 

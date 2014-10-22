@@ -3,7 +3,7 @@
 === Requirements ===
 
 * You must have Windows&reg; 7 or Windows&reg; 8 for the circuit, FSM, statechart, and timeline editor samples, because they use Direct2D. Windows&reg; XP is supported for all other sample applications. For a description of these and other samples, see [[ATF Code Samples]].
-* Microsoft Visual Studio 2010 or later is required to compile ATF solution and project files.
+* Microsoft Visual Studio 2010 or later is required to compile ATF solution and project files. The Visual Studio project files are configured to use .NET Framework 4.0. ATF uses C# 4.0 language features like optional parameters and generic types with covariance (<code>out</code> keyword) and contravariance (<code>in</code> keyword).
 * OpenGL&reg; 2.0 is needed for 3D applications.
 
 === Dependencies ===

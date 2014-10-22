@@ -1,10 +1,12 @@
 __TOC__
 
-This section describes ATF components that provide capabilities needed by many applications, such as common menus and menu items. Each of these components is used in at least one ATF sample, and some components, such as <code>ControlHostService</code>, are used in nearly all samples.
+This section describes ATF components that provide capabilities needed by many applications, such as common menus and menu items. Each of these components is used in at least one ATF sample. Some components, such as <code>ControlHostService</code> and other components described in [[Core ATF Frameworks#wiki-Application_Shell_Framework|Application Shell Framework]], are fundamental and would be used in nearly all applications.
 
 You can also create your own components that perform similar functions and export the same types as these components. You can write the component from scratch, or derive from an existing component, as described in [[Creating MEF Components#wiki-Deriving_from_Components|Deriving from Components]].
 
 For a list of various representative and useful ATF classes, listed by namespace, see [[Class Survey]]. This list includes many of the components listed here.
+
+[[Core ATF Frameworks]] also lists components that are commonly used in ATF applications.
 
 == ATF Components ==
 
