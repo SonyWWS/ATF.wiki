@@ -1,0 +1,17 @@
+Here are some suggested steps for creating an application from an existing ATF application. The rest of this section follows these steps in developing the application.
+
+# Pick the sample that most closely matches your new application’s features. Look at the ATF Code Samples and their descriptions and the ATF Technology and Sample App Matrix on the ATF wiki to help you pick the most suitable sample.
+# Copy the sample project and the Samples.sln file. Open the solution and eliminate the projects you don’t need. Make any other changes you need, such as fixing up references to the \Framework projects.
+# Determine which components you want to use. Add or remove components to or from the MEF TypeCatalog in Program.cs. For information on MEF, see “Managed Extensibility Framework (MEF)”.
+# Remove code you don’t need by removing files from the solution or code in files. You can also do this later.
+# Add code from other samples that you want for your application. You can also do this later.
+# If you are going to use a DOM for your application data, edit the schema file, if there is one. Consider what types of data your application needs and change the schema to incorporate these types. For DOM information, see ”Document Object Model (DOM) Framework” and the ATF Programmer’s Guide: Document Object Model (DOM).
+# Build the application, making needed changes until it builds.
+# Try to run the application, fixing problems until it runs.
+# Add code from other samples. Remove code you don’t need. 
+# Repeat steps 7 to 9 until the application builds and runs again.
+# Test whatever features the application currently has and get these working.
+# Add the application’s unique features, using the appropriate ATF classes and components, starting with the most important features. For a guide on where to look for which ATF classes and components to use, see the “ATF structure“ chapter, the “Functional Areas” of Table 3 in particular. 
+# The best way to add some features may entail creating components of your own. Look at the samples’ examples of components, such as those described in “Components in Samples”. You may want to copy some of these components and adapt them to your application. Connect other code into your new component, as needed.
+# Make the added features work.
+# Continue development and debugging in steps 12 to 14 until all the application’s features work.
