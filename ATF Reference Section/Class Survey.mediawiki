@@ -4,7 +4,7 @@ Each section describes a namespace followed by some of its key classes. The clas
 
 Classes marked with an asterisk (<nowiki>*</nowiki>) are MEF components, as described in [[MEF with ATF]]. For more information on useful components, see [[Important ATF Components]].
 
-For detailed information about these classes, download the <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a>. The class descriptions here mention a lot of interfaces, and you can get information on them in the API Reference.
+For detailed information about these classes, download the <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a>. The class descriptions here mention a lot of interfaces, and you can get information on them in the API Reference. Many of the interfaces are also described in the [[ATF Programmer's Guide]]. For an overview of ATF namespaces, see [[ATF Namespaces]].
 
 == Sce.Atf ==
 This namespace provides a variety of general purpose utilities and MEF components. For example, it contains general purpose file dialogs, loggers, file utilities, GDI utilities, Windows&reg; interoperability functions, LINQ (Language Integrated Query) classes, and mathematics utilities.
