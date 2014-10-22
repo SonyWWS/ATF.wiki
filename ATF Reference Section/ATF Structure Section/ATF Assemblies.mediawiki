@@ -9,6 +9,7 @@ ATF is divided into the following assemblies:
 * <code>Atf.Gui.Wpf</code>: WPF application support.
 * <code>Atf.IronPython</code>: Python services.
 * <code>Atf.Perforce</code>: Perforce services.
+* <code>Atf.Subversion</code>: Subversion services.
 * <code>Atf.SyntaxEditorControl</code>: syntax editor controls
 
 These assemblies vary considerably in their number of constituent classes. The largest are <code>Atf.Core</code>, <code>Atf.Gui</code>, <code>Atf.Gui.WinForms</code>, and <code>Atf.Gui.Wpf</code>.
