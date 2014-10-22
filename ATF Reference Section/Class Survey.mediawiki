@@ -7,7 +7,7 @@ Classes marked with an asterisk (<nowiki>*</nowiki>) are MEF components, as desc
 For detailed information about these classes, download the <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a>. The class descriptions here mention a lot of interfaces, and you can get information on them in the API Reference.
 
 == Sce.Atf ==
-This namespace provides a variety of general purpose utilities and MEF components.
+This namespace provides a variety of general purpose utilities and MEF components. For example, it contains general purpose file dialogs, loggers, file utilities, GDI utilities, Windows&reg; interoperability functions, LINQ (Language Integrated Query) classes, and mathematics utilities.
 
 '''ActiveCollection&lt;T>''': Collection representing active items. Maintains an <code>ActiveItem</code> and enumerates items in least-recently-active order. Provides change notification and views filtered by item type. <code>T</code> is the <code>Type</code> of the item in the collection and must be a reference type.
 
@@ -102,7 +102,7 @@ This namespace provides a variety of general purpose utilities and MEF component
 '''WinFormsUtil''': Windows Forms utilities.
 
 == Sce.Atf.Adaptation ==
-This namespace contains classes that specialize in adapting objects to other types. For more information on adaptation, see [[Adaptation in ATF]].
+This namespace contains classes that specialize in adapting objects to other types. It contains the interfaces <code>IAdaptable</code> and the key extension methods <code>As<T>()</code> and <code>Cast<T>()</code>. For more information on adaptation, see [[Adaptation in ATF]].
 
 '''AdaptableActiveCollection&lt;T>''': Collection representing active items. Maintains an <code>ActiveItem</code> and enumerates items in least-recently-active order. Provides change notification and views filtered by item type. Uses adaptation on items implementing <code>IAdaptable</code> to convert them to other types.
 
@@ -426,7 +426,7 @@ Classes for working with various kinds of collections.
 '''SortedObservableCollection&lt;T>''': Utility class for a sorted observable collection. <code>T</code> is the type of items in the collection.
 
 == Sce.Atf.Controls ==
-This namespace contains many basic controls not provided in standard .NET Windows Forms, including controls for editing numbers and file paths, a label control for hovering, "About" and "Confirmation" dialogs, and an Error display form.
+This namespace contains many basic controls not provided in standard .NET Windows Forms, including controls for editing numbers and file paths, a label control for hovering, "About" and "Confirmation" dialogs, and an Error display form. For information about using controls, see [[Controls in ATF]].
 
 One of the more elaborate controls in this namespace is <code>CanvasControl</code>, which implements a 2D panning and zooming window on a finite size canvas. <code>CanvasControl</code> also implements auto-scrolling, a multiselection drag rectangle, and framing objects in the view. The <code>GraphControl</code> class is similar to <code>CanvasControl</code>, but operates over a logically infinite canvas.
 
@@ -520,7 +520,7 @@ For a discussion of adaptation, see [[Adaptation in ATF]]. Control adapters give
 '''ViewingAdapter''': Adapter that defines a viewing context on the adapted control. Requires an <code>ITransformAdapter</code>. For a list of control adapters, see [[Control Adapters#wiki-Control_Adapter_Descriptions|Control Adapter Descriptions]].
 
 == Sce.Atf.Controls.Adaptable.Graphs ==
-This namespace’s classes adapt graph controls. Many adapt <code>DomNode</code>s.
+This namespace’s classes adapt graph-related controls. Many adapt <code>DomNode</code>s.
 
 For a discussion of graphs and circuits, see [[Graphs in ATF]]. For circuits in particular, see the [[ATF Circuit Editor Sample]] and [[Circuit Editor Programming Discussion]].
 
@@ -673,7 +673,7 @@ This contains classes for a syntax editor. For an example of its usage, see the 
 '''SyntaxEditorControl''': Encapsulates the Actipro <code>SyntaxEditor</code> control, implementing <code>ISyntaxEditorControl</code>.
 
 == Sce.Atf.Controls.Timelines ==
-This namespace defines a Timeline abstraction and control, with <code>Event</code>s, <code>Marker</code>s, <code>Track</code>s, and <code>Track Group</code>s. Note that several of the classes in this namespace have been replaced by classes in <code>Sce.Atf.Controls.Timelines.Direct2D</code>.
+This namespace defines a Timeline abstraction and control that are UI-platform-agnostic, with <code>Event</code>s, <code>Marker</code>s, <code>Track</code>s, and <code>Track Group</code>s. Note that several of the classes in this namespace have been replaced by classes in <code>Sce.Atf.Controls.Timelines.Direct2D</code>.
 
 For an example of a timeline application, see [[ATF Timeline Editor Sample]] and [[Timeline Editor Programming Discussion]].
 
@@ -710,7 +710,7 @@ For an example of a timeline application, see [[ATF Timeline Editor Sample]] and
 '''ITrack''': Interface for <code>Track</code>s, which contain 0 or more <code>Interval</code>s.
 
 == Sce.Atf.Controls.Timelines.Direct2D ==
-This namespace defines a Timeline abstraction and control that uses Direct2D, with events, markers, tracks, and track groups.
+This namespace defines classes for working with timeline elements, including a renderer, control, and manipulators, that are dependent on the Windows&reg; Forms UI platform and use Direct2D to render timeline objects.
 
 For an example of a timeline application, see [[ATF Timeline Editor Sample]] and [[Timeline Editor Programming Discussion]].
 
