@@ -1,4 +1,5 @@
 [[Creating an Application from an ATF Sample]]
+* [[Steps for Creating an Application Based on an Existing Sample]]: Suggested steps for building on an existing sample.
 * [[Choose ATF Sample to Base Application On]]: Pick a sample that most closely matches your new application's features.
 * [[Copy ATF Sample and Run It]]: Copy the indicated folders and files in ATF to start your application development.
 * [[Start Customizing Your Application Software]]: Begin the process of transforming the sample into your application.
