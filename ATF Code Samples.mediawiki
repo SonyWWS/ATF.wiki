@@ -1,6 +1,9 @@
 <a href="ATF Code Samples_j"><img src="images/view_in_jp.gif"/></a>
 
-The following sample applications are shipped with the ATF in the <code>ATF\Samples</code> folder. These sample applications show how to use ATF components to build applications with particular elements and functionality. To try them, open and build one of the Visual Studio solutions in <code>ATF\Samples</code>. The sample applications' executables are placed in each sample application's <code>bin</code> folder.
+The following sample applications are shipped with the ATF in the <code>ATF\Samples</code> folder. These sample applications show how to use ATF components to build applications with particular elements and functionality. To try them, open and build one of the Visual Studio solutions: 
+* <code>\Samples\Samples.sln</code>: includes all of the samples and ATF framework.
+* <code>\Test\Everything.sln</code>: includes ATF 3 and ATF 2 framework and samples, unit tests, functional tests, and development tools. (ATF 2 is not on GitHub.)
+Each sample has its own project in the solution. The [[ATF Win Forms App Sample|Win Forms App]] and [[ATF Wpf App Sample|Wpf App]] samples are under the <code>WinGui</code> folder in Visual Studios '''Solution Explorer''' and share common code. The sample applications' executables are placed in each sample application's <code>bin</code> folder.
 
 The sample applications build on each other, from the simplest functionality of File Explorer's file hierarchy display to the more complex Diagram Editor, which combines several sample applications to show how multiple applications can share one application shell.
 
