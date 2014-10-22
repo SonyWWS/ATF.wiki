@@ -1,14 +1,14 @@
 __TOC__
 
+Components are a fine way to add capabilities to your applications, taking advantage of the modularity that MEF components offer. Many of the ATF samples create components that perform special functions, as seen in [[Important ATF Components#wiki-ATF_Samples_Components|ATF Samples Components]].
 
-Components are a fine way to add capabilities to your applications, taking advantage of the modularity that MEF components offer. In some cases, adding a component is the easiest or only way to interface with an existing ATF component. For instance, if your application uses the ATF <code>StandardFileCommands</code> component, you need to provide code that exports the <code>IDocumentClient</code> interface. The most straightforward way to do this is to follow the example of the ATF samples and create a component that implements and exports <code>IDocumentClient</code>.
+In some cases, adding a component is the easiest or only way to interface with an existing ATF component. For instance, if your application uses the ATF <code>StandardFileCommands</code> component, you need to provide code that exports the <code>IDocumentClient</code> interface. The most straightforward way to do this is to follow the example of the ATF samples and create a component that implements and exports <code>IDocumentClient</code>. The [[ATF DOM Tree Editor Sample]] imports <code>StandardFileCommands</code> and creates an <code>Editor</code> component that implements <code>IDocumentClient</code>.
 
 This section describes what you need to provide in a component that works with ATF. You can also look at code for some of the many components in ATF and the ATF samples. For some key components in ATF, see [[Important ATF Components]].
 
-
 == Class Requirements ==
 
-Your component is a C# class that is decorated appropriately for MEF.
+Your component is a C# class that is decorated  with attributes so that components can discover each other.
 
 For instance, here's the class declaration for <code>StandardFileCommands</code>:
 
