@@ -30,13 +30,13 @@ Here are the decorators for the <code>StandardFileCommands</code> class:
 public class StandardFileCommands : IDocumentService, ICommandClient, IInitializable
 ```
 
-Note that there are several <code>[[Export(typeof(xxx))]]</code> attributes. ATF components often provide a variety of export attributes on a component, one for each important interface that the component implements, and sometimes for whatever base classes there might be, too. This is a good model to follow. Try to anticipate how client code might use the component, so provide more exports than your own code imports.
+Note that there are several <code>[Export(typeof(xxx))]</code> attributes. ATF components often provide a variety of export attributes on a component, one for each important interface that the component implements, and sometimes for whatever base classes there might be, too. This is a good model to follow. Try to anticipate how client code might use the component, so provide more exports than your own code imports.
 
 Exports fall in several categories:
 
-* Implemented Interfaces (<code>[[Export(typeof(IDocumentService))]]</code>). You may want to export whatever important interfaces the component implements.
-* Base classes (<code>[[Export(typeof(StandardFileCommands))]]</code>). This includes the class itself and perhaps others.
-* <code>IInitializable</code> (<code>[[Export(typeof(IInitializable))]]</code>). Export this if the component needs initialization. For more details, see [[Creating MEF Components#wiki-Component_Initialization|Component Initialization]]
+* Implemented Interfaces (<code>[Export(typeof(IDocumentService))]</code>). You may want to export whatever important interfaces the component implements.
+* Base classes (<code>[Export(typeof(StandardFileCommands))]</code>). This includes the class itself and perhaps others.
+* <code>IInitializable</code> (<code>[Export(typeof(IInitializable))]</code>). Export this if the component needs initialization. For more details, see [[Creating MEF Components#wiki-Component_Initialization|Component Initialization]]
 
 Your class must have at least one export.
 
@@ -77,11 +77,11 @@ public StandardFileCommands(
     IFileDialogService fileDialogService)
 ```
 
-Recall that using <code>[[ImportingConstructor]]</code> imports each constructor parameter. Create the appropriate fields for the imported parameters' values.
+Recall that using <code>[ImportingConstructor]</code> imports each constructor parameter. Create the appropriate fields for the imported parameters' values. For more on this constructor, see [[How MEF is Used in ATF#wiki-ImportingConstructor|ImportingConstructor]].
 
 You can also import directly into a field if it is not a constructor parameter.
 
-Be sure to use <code>[[ImportMany]]</code> on some kind of collection variable if you can import several instances of something, such as an <code>IDocumentClient</code> interface, one for each document client the application supports.
+Be sure to use <code>[ImportMany]</code> on some kind of collection variable if you can import several instances of something, such as an <code>IDocumentClient</code> interface, one for each document client the application supports.
 
 
 == Deriving from Components ==
