@@ -14,4 +14,14 @@ You do need to know the basics of MEF to understand how ATF employs it. To learn
 * For Microsoft's reference, see [http://msdn.microsoft.com/en-us/library/dd460648 Managed Extensibility Framework] on the MSDN Web site.
 * For the MEF API Reference, see the [http://msdn.microsoft.com/en-us/library/system.componentmodel.composition System.ComponentModel.Composition namespace] on MSDN.
 
+== MEF Advantages ==
+
+ATF uses MEF because its plugin architecture offers many advantages:
+
+* MEF provides a nice way to enable interdependent application components to discover each other at runtime.
+* MEF supports many scenarios, supports lazy loading, and has good support for circular dependencies.
+* MEF is non-intrusive: it does not require that you implement an interface or derive from a base class.
+* It is easy to port to MEF.
+* MEF is standard with the release of .NET 4.0 and later.
+
 == Topics in this section ==
