@@ -6,7 +6,7 @@ After reading [[ATF Getting Started]], follow these steps to learn more about AT
 Study the topics in the [[ATF Programmer's Guide]] to learn the basics of programming with ATF. You probably need to read some of this guide to understand the [[ATF Code Samples Discussions]].
 
 === Samples ===
-Build samples that interest you and run them, as described in [[Installing and Building ATF]]. Try out [[Creating an Application from an ATF Sample]]. For a deeper look, read about the samples' programming in [[ATF Code Samples Discussions]]. 
+Look at the [[ATF Code Samples]] and their [[ATF Technology and Sample App Matrix|technologies used]]. Build samples that interest you and run them, as described in [[Installing and Building ATF]]. Try out [[Creating an Application from an ATF Sample]]. For a deeper look, read about the samples' programming in [[ATF Code Samples Discussions]].
 
 Examine the sample's source, starting with the <code>Program.cs</code> file. In the <code>Main()</code> function, note how components are added to the MEF <code>TypeCatalog</code>. Take a look at some of the components' code. Read code of interest in the samples, especially if it does something similar to what you want to do with ATF.
 
