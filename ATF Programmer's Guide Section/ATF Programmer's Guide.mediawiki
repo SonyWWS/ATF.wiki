@@ -38,12 +38,6 @@ Using the DOM simplifies a lot of development. Some important concepts, such as 
 
 * [[DOM in a Nutshell]]: What you need to know to use the ATF Document Object Model (DOM), which is a framework for managing application data as a tree of nodes that can be adapted to other objects, edited, monitored, and stored persistently.
 
-=== Development Process ===
-[[/images/bluefade.png]]<br/>
-These ATF features aid development and debugging.
-
-* [[Development, Debugging, and Testing]]: Discusses techniques for developing, debugging, and testing applications developed using ATF.
-
 === Samples ===
 [[/images/bluefade.png]]<br/>
 ATF's samples demonstrate its features. 
@@ -52,6 +46,12 @@ ATF's samples demonstrate its features.
 * [[ATF Technology and Sample App Matrix|Samples Matrix]]: Shows how samples illustrate various technologies and ATF features.
 * [[Creating an Application from an ATF Sample]]: How to adapt a sample to a new application.
 * [[ATF Code Samples Discussions]]: Discusses the samples' programming.
+
+=== Development Process ===
+[[/images/bluefade.png]]<br/>
+These ATF features aid development and debugging.
+
+* [[Development, Debugging, and Testing]]: Discusses techniques for developing, debugging, and testing applications developed using ATF.
 
 === Specialized Topics ===
 [[/images/bluefade.png]]<br/>
