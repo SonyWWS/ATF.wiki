@@ -14,8 +14,10 @@
 
 === Learning ===
 
+* [[How to Use the Documentation|Using the Documentation]]
 * [[ATF Videos|Videos]]
 * [[ATF Tutorials|Tutorials]]
+* [[How To]]
 * [[ATF Programmer's Guide|Programmer's Guide]]
 * [[ATF Reference|Reference]]
 * [[ATF Code Samples|Code Samples]]
