@@ -1,4 +1,4 @@
-== Authoring Tools Framework (ATF) オーサリングツールフレームワーク ==
+﻿== Authoring Tools Framework (ATF) オーサリングツールフレームワーク ==
 === 説明 ===
 
 * [[Home_j|ATF ホーム]]
@@ -15,7 +15,7 @@
 * [[ATF Code Samples_j|コードサンプル]]
 * [[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]
 * [[ATF Gallery_j|ギャラリー]]
-* [[Videos_j|動画]]
+* [[ATF Videos_j|動画]]
 
 ----
 &copy; Copyright 2014, Sony Computer Entertainment America LLC
