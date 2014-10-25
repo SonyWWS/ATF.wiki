@@ -16,7 +16,7 @@ These teams, and possibly others not listed, are currently using or have used AT
 | Scream Tool (ATF 3), Surfer shader editor (ATF 2), Charter level editor (ATF 1) 
 |-
 | [[images/RedStarIcon.jpg]] 
-| Santa Monica Studios 
+| Santa Monica Studio 
 | Animation blending tool named Creature Editor and Metrics viewer 
 |-
 | [[images/RedStarIcon.jpg]][[images/GreenStarIcon.jpg]] 
