@@ -1,0 +1,18 @@
+Here are some tips for getting the most out of the documentation and finding what you need.
+
+== Searching the Documentation ==
+
+The ATF wiki is fully searchable. Simply enter "ATF ''search topic''" in your favorite search engine to find what you're looking for. 
+
+Of course, you can also search on individual pages. There are several lengthy pages that you might want to search for terms:
+
+* [[ ATF Glossary]]: Glossary defining ATF technical terms.
+* [[Class Survey]]: List of various representative and useful ATF classes, listed by namespace.
+* [[ Important ATF Components]]: Describes ATF components that provide capabilities needed by many applications, such as common menus and menu items.
+
+You can also download and  search the <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a>, which is a CHM file.
+
+== Useful Resources ==
+
+* [[ATF Getting Started]]: Start here!
+* [[ATF Reference]]: Links to the API Reference, glossary, and other references.
