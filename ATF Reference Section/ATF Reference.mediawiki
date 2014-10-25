@@ -1,5 +1,6 @@
 * [[ATF Structure]]: Structure of ATF, guiding you to find what you need to develop specific items in ATF.
 * [[ATF Glossary]]: Glossary defining ATF technical terms and utilities.
 * [[Important ATF Components]]: Describes ATF components that provide capabilities needed by many applications, such as common menus and menu items.
+* [[Index of Classes and Interfaces]]: List of all classes and interfaces referenced in the documentation.
 * [[Class Survey]]: A survey of representative and useful ATF classes, listed by namespace.
 * <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a>: Link to the ATF API Reference, which is a CHM file. Much of the information in the API Reference is available as tooltips in Visual Studio when you mouse over API elements in source files.
