@@ -1,4 +1,7 @@
-﻿== Authoring Tools Framework (ATF) オーサリングツールフレームワーク ==
+﻿[[images/ATFIcon.png]]
+
+== オーサリングツールフレームワーク ==
+
 === 説明 ===
 
 * [[Home_j|ATF ホーム]]
