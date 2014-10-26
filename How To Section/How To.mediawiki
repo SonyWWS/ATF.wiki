@@ -8,22 +8,38 @@ For a list of all classes and interfaces referenced in the documentation, see [[
 [[How To#wiki-A|A]] [[How To#wiki-B|B]] [[How To#wiki-C|C]] [[How To#wiki-D|D]] [[How To#wiki-E|E]] [[How To#wiki-F|F]] [[How To#wiki-G|G]] [[How To#wiki-H|H]] [[How To#wiki-I|I]] [[How To#wiki-J|J]] [[How To#wiki-K|K]] [[How To#wiki-L|L]] [[How To#wiki-M|M]] [[How To#wiki-N|N]] [[How To#wiki-O|O]] [[How To#wiki-P|P]] [[How To#wiki-Q|Q]] [[How To#wiki-R|R]] [[How To#wiki-S|S]] [[How To#wiki-T|T]] [[How To#wiki-U|U]] [[How To#wiki-V|V]] [[How To#wiki-W|W]] [[How To#wiki-X|X]] [[How To#wiki-Y|Y]] [[How To#wiki-Z|Z]]
 
 == A ==
-ATF: [[Installing and Building ATF|build]], [[Installing and Building ATF|install]], [[Steps to Learn ATF|learn in general]], [[ATF Tutorials|learn from tutorials]]
+ATF: [[Installing and Building ATF|build]], [[Installing and Building ATF|install]], [[Steps to Learn ATF|learn in general]], [[ATF Tutorials|learn from tutorials]]<br/>
 
 == B ==
-[[Installing and Building ATF|build ATF]]
+[[Installing and Building ATF|build ATF]]<br/>
 
 == C ==
-components: [[Creating MEF Components|create]], [[Important ATF Components|learn key components]], [[Using ATF Components|use]]
+commands: [[Registering Menus and Commands|register]], [[Document Handling Components#wiki-StandardFileCommands_Component|add file commands]]<br/>
+components: [[Creating MEF Components|create]], [[Important ATF Components|learn key components]], [[Using ATF Components|use]]<br/>
+[[Creating an Application from an ATF Sample|create an Application from an ATF Sample]]<br/>
+controls: [[Adaptable Controls|adapt]], [[Creating Control Clients|create control client]], [[ATF Control Groups|group]], [[Registering Controls|register]], [[Using Controls in ATF|use]], [[Using WinForms Controls in WPF|use WinForms controls in WPF]]<br/>
 
 == D ==
-documentation: [[How to Use the Documentation|use]]
+dialogs: [[ATF Custom Dialogs#wiki-Using_Dialogs|display]]<br/>
+documentation: [[How to Use the Documentation|use]]<br/>
+documents: [[Documents in ATF|handle]]<br/>
 
 == G ==
-[[ATF Getting Started|Get started]]
+[[ATF Getting Started|get started]]<br/>
 
 == I ==
-[[Installing and Building ATF|install ATF]]
+[[Installing and Building ATF|install ATF]]<br/>
+
+== M ==
+menus: [[Registering Menus and Commands|register]]<br/>
+
+== P ==
+preferences: [[SettingsService Component|saving]]<br/>
 
 == S ==
-samples: [[ATF Code Samples Discussions|understand programming]]
+samples: [[ATF Code Samples Discussions|understand programming]]<br/>
+status messages: [[StatusService Component|display]]<br/>
+
+== W ==
+WinForms application: [[WinForms Application|create]]<br/>
+WPF Application: [[WPF Application|create]]<br/>
