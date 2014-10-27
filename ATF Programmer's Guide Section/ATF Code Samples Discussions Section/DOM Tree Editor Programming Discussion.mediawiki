@@ -257,7 +257,7 @@ UISchema.UIType.Type.Define(new ExtensionInfo<Document>());
 For general information about creating documents, see [[Implementing a Document and Its Client]]. More specifically, the [[ATF Simple DOM Editor Sample]] handles documents much the same as this sample. For details, see [[Simple DOM Editor Programming Discussion#wiki-Document_Handling|Document Handling]] in [[Simple DOM Editor Programming Discussion]].
 
 
-== Tree Handling: TreeLister and TreeView ==
+== Tree Handling with TreeLister and TreeView ==
 
 The editing window holding the current document displays its contents as a tree using the <code>TreeLister</code> component, which derives from <code>TreeControlEditor</code>, the base class for tree editors. Only one document can be open at a time.
 
