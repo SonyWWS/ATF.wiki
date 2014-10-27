@@ -85,5 +85,3 @@ public string GetLastMessage()
 Note that the event handler <code>s_liveConnectService_MessageReceived()</code> filters the messages, eliminating those not originating on this computer, so that the test isn't accidentally broken by other network activity.
 
 The [[ATF Timeline Editor Sample]] uses <code>LiveConnectService</code> in its <code>TimelineEditor</code> component to send and receive messages in a very similar way to <code>AutomationService</code>.
-
-== Topics in this section ==
