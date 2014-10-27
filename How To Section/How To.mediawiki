@@ -1,45 +1,63 @@
 __NOTOC__
 
-Learn how to do many useful things with ATF.
-
-For a list of all classes and interfaces referenced in the documentation, see [[Index of Classes and Interfaces]].
-
+Learn how to do things with ATF.
 
 [[How To#wiki-A|A]] [[How To#wiki-B|B]] [[How To#wiki-C|C]] [[How To#wiki-D|D]] [[How To#wiki-E|E]] [[How To#wiki-F|F]] [[How To#wiki-G|G]] [[How To#wiki-H|H]] [[How To#wiki-I|I]] [[How To#wiki-J|J]] [[How To#wiki-K|K]] [[How To#wiki-L|L]] [[How To#wiki-M|M]] [[How To#wiki-N|N]] [[How To#wiki-O|O]] [[How To#wiki-P|P]] [[How To#wiki-Q|Q]] [[How To#wiki-R|R]] [[How To#wiki-S|S]] [[How To#wiki-T|T]] [[How To#wiki-U|U]] [[How To#wiki-V|V]] [[How To#wiki-W|W]] [[How To#wiki-X|X]] [[How To#wiki-Y|Y]] [[How To#wiki-Z|Z]]
 
 == A ==
+adaptation: [[Adapting to All Available Interfaces|use]]<br/>
 ATF: [[Installing and Building ATF|build]], [[Installing and Building ATF|install]], [[Steps to Learn ATF|learn in general]], [[ATF Tutorials|learn from tutorials]]<br/>
 
 == B ==
 [[Installing and Building ATF|build ATF]]<br/>
 
 == C ==
-commands: [[Registering Menus and Commands|register]], [[Document Handling Components#wiki-StandardFileCommands_Component|add file commands]]<br/>
-components: [[Creating MEF Components|create]], [[Important ATF Components|learn key components]], [[Using ATF Components|use]]<br/>
-[[Creating an Application from an ATF Sample|create an Application from an ATF Sample]]<br/>
-controls: [[Adaptable Controls|adapt]], [[Creating Control Clients|create control client]], [[ATF Control Groups|group]], [[Registering Controls|register]], [[Using Controls in ATF|use]], [[Using WinForms Controls in WPF|use WinForms controls in WPF]]<br/>
+circuit editor: [[Circuit Editor Programming Discussion|create]]<br/>
+commands: [[Document Handling Components#wiki-StandardFileCommands_Component|add file commands]], [[Creating Command Clients|create command clients]], [[Registering Menus and Commands|register]], [[Using Commands in ATF|use]], [[Using Standard Command Components|use command components]], [[Using WinForms Commands in WPF|use WinForms commands in WPF]]<br/>
+components: [[Creating MEF Components|create]], [[Finding ATF Components|find]], [[Initializing Components|initialize]], [[Important ATF Components|learn key components]], [[Using ATF Components|use]]<br/>
+controls: [[Adaptable Controls|adapt]], [[Creating Control Clients|create control clients]], [[ATF Control Groups|group]], [[Registering Controls|register]], [[Using Controls in ATF|use]], [[Using WinForms Controls in WPF|use WinForms controls in WPF]]<br/>
+context menus: [[Using Context Menus|use]]<br/>
+contexts: [[Implementing a Context Interface|create]], [[Context Registry|use Context Registry]]<br/>
+[[Creating an Application from an ATF Sample|create an application from an ATF Sample]]<br/>
 
 == D ==
+debugging: [[DOM Debugging|DOM]], [[Visual Studio Debugger Display Attributes and Other Features|Visual Studio]]<br/>
 dialogs: [[ATF Custom Dialogs#wiki-Using_Dialogs|display]]<br/>
 documentation: [[How to Use the Documentation|use]]<br/>
-documents: [[Documents in ATF|handle]]<br/>
+documents: [[Documents in ATF|use in ATF]]<br/>
+document object model (DOM): [[It All Starts With Data|create data model]], [[It All Starts With Data|create schema]], [[DOM Debugging|debug]], [[DOM Use in Simple DOM Editor|use]], [[Using DomExplorer|use DomExplorer]], [[Using the DomRecorder Component|use DomRecorder]], [[DomNodes and DOM Metadata Classes#wiki-DomNodeType_and_Other_Metadata_Classes|use DOM metadata]], [[Using DOM Metadata for Palettes and Other Items|use DOM Metadata for palette]], [[DomNodes and DOM Metadata Classes#wiki-DomNode_Class|use DOM nodes]], [[It All Starts With Data#wiki-Using_an_XML_Schema_for_Data_Definitions|use XML schema]]<br/>
+[[Drag and Drop and Instancing|drag and drop items]]<br/>
 
 == G ==
-[[ATF Getting Started|get started]]<br/>
+[[ATF Getting Started|get started with ATF]]<br/>
+graph: [[Graph Data Model|use graph data]], [[Graphs in ATF|use graphs in ATF]]<br/>
 
 == I ==
 [[Installing and Building ATF|install ATF]]<br/>
+instancing: [[Drag and Drop and Instancing|use with drag and drop]], [[Implementing Instancing|use]], [[StandardEditCommands and Instancing|use with editing]]<br/>
+
+== L ==
+LiveConnect: [[LiveConnectService Component#wiki-LiveConnectService_Usage_Examples|use]]<br/>
 
 == M ==
-menus: [[Registering Menus and Commands|register]]<br/>
+Managed Extensibility Framework (MEF): [[How MEF is Used in ATF#wiki-MEF_Composition|compose parts]], [[How MEF is Used in ATF#wiki-Creating_a_Catalog|create type catalog]], [[Initializing Components|initialize components]], [[How MEF is Used in ATF#wiki-MEF_Attributes|use attributes]], [[How MEF is Used in ATF|use with ATF]], also see ''components''<br/>
+menus: [[Registering Menus and Commands|register]], [[Using Context Menus|use context menus]]<br/>
 
 == P ==
-preferences: [[SettingsService Component|saving]]<br/>
+palette: [[Using DOM Metadata for Palettes and Other Items|use DOM metadata for palette]]<br/>
+preferences: [[SettingsService Component|save]]<br/>
+property editing: [[Property Descriptors|create property descriptors]], [[Implementing a Property Editor|create property editor]], [[Using Properties in ATF|edit properties]], [[DOM Persistence|persist application data]], [[Property Editor Components|use property editor components]], [[Selection Property Editing Context|use selection]], [[Value Converters|use value converters]], [[Value Editors and Value Editing Controls|use value editing controls]], [[Value Editors|use value editors]]<br/>
+Python: [[Scripting Applications with Python|use Python to script applications]], [[Writing Python Scripts for ATF Applications|use Python to test applications]]<br/>
 
 == S ==
 samples: [[ATF Code Samples Discussions|understand programming]]<br/>
+scripting: [[General ATF Scripting Support|use]], [[Scripting Applications with Python|use Python]]<br/>
+settings: [[SettingsService Component|save]]<br/>
 status messages: [[StatusService Component|display]]<br/>
+
+== T ==
+testing: [[Writing Python Scripts for ATF Applications|use Python scripts]], [[ATF Test Code|use text code]]<br/>
 
 == W ==
 WinForms application: [[WinForms Application|create]]<br/>
-WPF Application: [[WPF Application|create]]<br/>
+WPF application: [[WPF Application|create]]<br/>
