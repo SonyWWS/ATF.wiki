@@ -1,3 +1,5 @@
+<a href="High Level View of ATF_j"><img src="images/view_in_jp.gif"/></a>
+
 ATF is a software framework for developing applications that are especially useful to game developers.
 
 The key frameworks to understand in ATF are ''Managed Extensibility Framework'' (MEF), ''Document Object Model'' (DOM), ''adaptation'', and ''contexts''. These frameworks are described briefly here, and you can also get an overview of these areas at [[Core ATF Frameworks]].
