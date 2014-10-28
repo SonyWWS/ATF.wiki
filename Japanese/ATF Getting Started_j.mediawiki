@@ -1,49 +1,59 @@
-﻿<a href="ATF Getting Started"><img src="images/view_in_en.gif"/></a>
+== ご使用の前に== <a href="ATF Getting Started"><img src="images/view_in_en.gif"/></a>
 
-== はじめに ==
-Authoring Tools Framework (ATF) は、Windows&reg; マシン上でゲーム開発ツールを作成するための C#/.NET コンポーネントの集まりです。ATF は、サウンドモデリングとオーディオバンクのツール、レベルエディター、キャラクターアニメーションのブレンドツール、スクリプト言語デバッガ、タイムライン/シーケンスツールのベースとして使用されてきました。[[ATF Adoption_j|導入状況|]]および[[ATF Gallery_j|スクリーンショットギャラリー]]を参照してください。ほかの情報は次のとおりです。
-* [[ATF Programmer's Guide|ウィキベースのプログラマーズガイド]]
-* [[ATF Documentation_j|PDF 形式のドキュメント]]
-* [[ATF Code Samples_j|サンプルプロジェクトの説明]]
-* [[ATF Technology and Sample App Matrix_j|主要なテクノロジーと、その例を示すサンプルアプリケーションの一覧表]]
+__TOC__
 
-== ATF のダウンロード ==
+=== ATF の入手 ===
+[[/images/bluefade.png]]<br/>
 
-=== GitHub ===
-ATF は GitHub 上で公開されているオープンソースプロジェクトです。最新の公開リリースが、[https://github.com/SonyWWS/ATF ATF GitHub リポジトリ]に含まれています。
+ATF のダウンロード、ビルドに必要な情報を以下に示します。
 
-=== ZIP ファイルのダウンロード ===
-SCE の内部ポータル「SHIP」へのアクセスが可能な場合は、過去から現在までのバージョンを [http://content.ship.scea.com/share/page/site/AuthoringToolsFramework_ATFSVNTrunkBuilds/documentlibrary ZIP ファイル]の形式で入手可能です。
+* [[ATF Requirements & Dependencies_j|ATF のシステム要件と依存コンポーネント]]: ATF の要件。
+* [[Installing and Building ATF_j|ATF のインストールおよびビルド]]: ATF のインストールおよびビルド方法を説明。
+* [[Roadmap_j|ロードマップ]]: 最近リリースされたバージョンの ATF のリリースノートおよび、各バージョンに関する重要事項。
 
-=== パッケージマネージャーを使用 ===
-SCE の内部ポータル「SHIP」へのアクセスが可能な場合は、アップデートの取得にはパッケージマネージャーを使用すると便利です。依存関係を考慮しながら複数の WWS SDK コンポーネントを同時にアップデートします。
-# [http://svn3.ship.scea.com/svn/wws_sdk_packages_full/wwspm.exe パッケージマネージャー]をダウンロードします。
-# <code>wwspm.exe</code> ファイルを WWS SDK フォルダーのルートに配置します。
-# WWS SDK ルートフォルダーから次のコマンドを実行します。
+=== ATF の機能および用途の紹介 ===
+[[/images/bluefade.png]]<br/>
 
-<code>> wwspm install wws_atf</code>
+開発者のゲーム作成を支援するために、ATF がアプリケーション構築に提供する内容を以下のリンクから参照してください。
 
-インストール済みの ATF をアップデートする場合は、次のコマンドを実行します。
+* [https://www.youtube.com/watch?v=IkuuRzomm6Y ATF の概要] (動画): ATF の活用方法を動画で紹介。その他の動画は [[ATF Videos]] (英語) を参照してください。
+* [[ATF Features & Benefits_j|ATF の機能と利点]]: ATF の多くの機能および利点の概要。
+* [[High Level View of ATF_j|ATF 概略の紹介]]: ATF の全体像を要約して紹介。
+* <a href="../tree/master/Docs/ATF Qt Comparison.pdf">ATF Qt Comparison</a> (英語): ゲームツールの開発において ATF が Qt より優れている理由を解説。
+* [[Important ATF Components]] (英語): アプリケーションに簡単に追加できる機能を提供する ATF コンポーネント。
+* [[ATF Gallery_j|ATF ギャラリー]]: これまでに ATF から構築されたアプリケーションのギャラリー。
+* [[ATF Adoption_j|ATF 導入状況]]: ATF を導入済みのチームおよびプロジェクトを紹介。
 
-<code>> wwspm update wws_atf</code>
+=== ATF の基本フレームワーク ===
+[[/images/bluefade.png]]<br/>
 
-== ディレクトリの内容 ==
+共通のコンポーネント、クラス、およびインターフェースについて記述し、ATF の基礎となるフレームワークおよび要素について説明します。
 
-ATF リリースパッケージには、以下のサブディレクトリが含まれます。
+* [[Core ATF Frameworks_j|中核的な ATF フレームワーク]]: ATF の基幹となるフレームワークの説明。
+* [[ATF Structure]] (英語): ATF の構造。ATF で特定のアイテムの開発に必要となるものを案内。
 
-* DevTools:  セットアップ、移植、ATF プロジェクトの管理に役立つツール。
-* Docs:  プログラマのドキュメントやリファレンス資料を含む [[ATF Documentation|ATF ドキュメント]]。
-* Framework:  アプリケーション作成のための、C# で書かれ再利用可能な .NET コンポーネント。このコードの変更は避けてください。
-* Samples:   ATF の多様な面とその機能を示すサンプルアプリケーションのコード。サンプルアプリケーションからはじめてそれを修正することを推奨します。
-* Test:  ユニットテストと Everything.sln。ATF 配布に含まれるすべてのソースコードを参照するソリューションファイルです。
-* ThirdParty:  ATF で使用できるようにライセンスを受けているコンパイル済みの管理 DLL と非管理 DLL。
+=== アプリケーション構築における ATF コンポーネントの活用 ===
+[[/images/bluefade.png]]<br/>
 
-== ATF のビルド ==
+Microsoft 社の MEF (Managed Extensibility Framework) では、既存の ATF コンポーネントの使用や、アプリケーションで簡単に使える新しいコンポーネントの作成が可能です。 中核となる ATF フレームワークはコンポーネントをベースとしています。標準コンポーネントがニーズを満たさない場合には、これらのコンポーネントを変更したり、独自のコンポーネントとすべて取り替えたりすることができます。
 
-ATF ソースは、Visual Studio のソリューションファイルとプロジェクトファイルのセットで構成されています。主要なソリューションファイルは、以下のとおりです。
-* \Samples\Samples.sln -- ATF 3 のサンプルとフレームワークをすべて含む。
-* \Test\Everything.sln -- ATF 3 と ATF 2 のフレームワークとサンプル、およびユニットテストと開発ツールを含む。
+* [[MEF with ATF]] (英語): MEF の紹介。 既存の ATF コンポーネントの使用および、独自のコンポーネントの作成の方法。 特に [[Important ATF Components]] (英語) には、アプリケーションに機能をすばやく追加できる、さまざまな ATF コンポーネントの説明があります。
 
-== ATF コミュニティへの参加 == 
+=== サンプルおよびチュートリアル ===
+[[/images/bluefade.png]]<br/>
+数多くの ATF 機能を実演する ATF のサンプルを示します。 チュートリアルは、ATF ベースのアプリケーションの作成方法を説明します。
 
-質問、機能要望、問題報告は、[https://github.com/SonyWWS/ATF/issues GitHub 課題トラッカー]でどうぞ。SCE の内部ポータル「SHIP」へのアクセスが可能な場合は、[http://forums.ship.scea.com/jive/forum.jspa?forumID=844 SHIP の ATF フォーラム]も利用できます。
+* [[ATF Code Samples_j|コードサンプル]]: ATF コードサンプルの一般的な説明。
+* [[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]: サンプルが実演する、多数のテクノロジーおよび ATF の機能の対照表。
+* [[ATF Tutorials]] (英語): アプリケーション作成の手順。
+* [[ATF Code Samples Discussions]] (英語): サンプルのプログラミングについて説明します。 詳細を掘り下げた説明があるため、必要に応じて [[ATF Programmer's Guide]] (英語) を参照してください。
+
+=== 検索 ===
+[[/images/bluefade.png]]<br/>
+ATF ウィキは検索可能です。 任意の検索エンジンに「ATF 検索トピック」を入力して検索してください。
+
+=== ATF の習得 ===
+[[/images/bluefade.png]]<br/>
+ATF への理解を深めるには、次のリンクを参照してください。
+
+* [[Steps to Learn ATF_j|ATF の習得手順]]

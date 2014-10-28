@@ -17,7 +17,7 @@ Graph support requires the ATF DOM, and this application defines its data model 
 
 Much of the function of Circuit Editor comes from the DOM adapters defined for most of the application data types. ATF provides a particularly rich set of DOM adapters for circuit graphs, and Circuit Editor needs to do very little in some cases to derive from these classes.
 
-The <code>Editor</code> class handles circuit editing and is the document client for circuit documents. This client looks very similar to the document client for the [[ATF Simple DOM Editor Sample]]. <code>Editor</code> is also the control host client for a <code>D2dAdaptableControl</code> control. Circuits are displayed using the <code>D2dAdaptableControl</code>, employing Direct2D for GPU-accelerated rendering. A set of control adapters is created for each <code>D2dAdaptableControl</code> that perform many functions, including rendering, view changes, and selection.
+The <code>Editor</code> class handles circuit editing and is the document client for circuit documents. This client looks very similar to the document client for the [[ATF Simple DOM Editor Sample]]. <code>Editor</code> is also the control host client for a <code>D2dAdaptableControl</code> control. Circuits are displayed using the <code>D2dAdaptableControl</code>, employing Direct2D for GPU-accelerated rendering. A set of control adapters is created for each <code>D2dAdaptableControl</code> that performs many functions, including rendering, view changes, and selection.
 
 The <code>CircuitEditingContext</code> is the editing context for containers, such as circuits and groups. Other contexts handle layering and prototypes.
 
@@ -70,7 +70,7 @@ For more information about <code>IGraph</code> and other graph interfaces, see [
 
 == Circuit Editor Data Model ==
 
-Circuit Editor defines its data model with an XML Schema in the <code>Circuit.xsd</code> type definition file. The DomGen tool is used to generate a <code>Schema</code> class containing metadata classes for the types, as in many of the samples, like [[ATF Simple DOM Editor Sample]]. Circuit Editor also defines a ?<code>SchemaLoader</code> class that uses these metadata classes in a variety of ways, to define DOM adapters, for instance. For general information about data modeling in graphs, see [[Graph Data Model]].
+Circuit Editor defines its data model with an XML Schema in the <code>Circuit.xsd</code> type definition file. The DomGen tool is used to generate a <code>Schema</code> class containing metadata classes for the types, as in many of the samples, like [[ATF Simple DOM Editor Sample]]. Circuit Editor also defines a <code>SchemaLoader</code> class that uses these metadata classes in a variety of ways, to define DOM adapters, for instance. For general information about data modeling in graphs, see [[Graph Data Model]].
 
 === Main Types ===
 

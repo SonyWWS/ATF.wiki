@@ -6,7 +6,7 @@ Besides rendering model data, this sample illustrates handling documents, comman
 
 == Programming Overview ==
 
-The page briefly touches on ATGI and Collada, providing references for each. While largely routine, the MEF initialization for Model Viewer uses the Component Model API to get an exported component.
+This topic only briefly touches on ATGI and Collada. While largely routine, the MEF initialization for Model Viewer uses the Component Model API to get an exported component.
 
 Although Model Viewer does not edit data, it makes use of the ATGI and Collada data models expressed in their XML Schema. It uses the <code>AtgiResolver</code> and <code>ColladaResolver</code> components, which implement <code>IResourceResolver</code> to both load the schema files and to load model files, creating <code>DomNode</code> trees from their data.
 

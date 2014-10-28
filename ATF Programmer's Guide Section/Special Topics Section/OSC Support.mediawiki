@@ -308,5 +308,3 @@ To create a button in Lemur that can execute commands in the ATF OSC-enabled app
 # Set the trigger condition to be when the value goes from 0 to positive. This prevents the command from being executed twice on each button click.
 
 [[/images/Creating Command Buttons in Lemur.png|thumbnail,border=1]]
-
-== Topics in this section ==
