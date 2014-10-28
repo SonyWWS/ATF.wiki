@@ -5,9 +5,9 @@ Learn how to do things with ATF.
 [[How To#wiki-A|A]] [[How To#wiki-B|B]] [[How To#wiki-C|C]] [[How To#wiki-D|D]] [[How To#wiki-E|E]] [[How To#wiki-F|F]] [[How To#wiki-G|G]] [[How To#wiki-H|H]] [[How To#wiki-I|I]] [[How To#wiki-J|J]] [[How To#wiki-K|K]] [[How To#wiki-L|L]] [[How To#wiki-M|M]] [[How To#wiki-N|N]] [[How To#wiki-O|O]] [[How To#wiki-P|P]] [[How To#wiki-Q|Q]] [[How To#wiki-R|R]] [[How To#wiki-S|S]] [[How To#wiki-T|T]] [[How To#wiki-U|U]] [[How To#wiki-V|V]] [[How To#wiki-W|W]] [[How To#wiki-X|X]] [[How To#wiki-Y|Y]] [[How To#wiki-Z|Z]]
 
 == A ==
-adaptation
+Adaptation
 * [[Adapting to All Available Interfaces|Adaptation example showing how to use adaptation to adapt to available interfaces.]]
-application
+Application
 * [[Simple DOM Editor Programming Discussion#wiki-Application_Initialization|Initialize an application.]]
 ATF
 * [[Installing and Building ATF#wiki-Building_ATF|Build ATF.]]
@@ -16,11 +16,11 @@ ATF
 * [[ATF Tutorials|Learn ATF from tutorials.]]
 
 == B ==
-building
-[[Installing and Building ATF#wiki-Building_ATF|Build ATF.]]
+Building
+* [[Installing and Building ATF#wiki-Building_ATF|Build ATF.]]
 
 == C ==
-circuits
+Circuits
 * [[Circuit Editor Programming Discussion#wiki-Context_Classes|Create contexts for circuit editor.]]
 * [[Circuit Editor Programming Discussion#wiki-Circuit_Editor_Data_Model|Create data model for circuit editor.]]
 * [[Circuit Editor Programming Discussion#wiki-Circuit_Documents|Create circuit editor document.]]
@@ -33,209 +33,207 @@ circuits
 * [[Circuit Editor Programming Discussion#wiki-PrintableDocument_Class|Print circuit.]]
 * [[Circuit Editor Programming Discussion#wiki-CircuitValidator_Class|Validate circuit.]]
 * [[Circuit Editor Programming Discussion#wiki-Graphs_and_Circuits|Use graph interfaces adapted to circuit.]]
-code editor
+Code editor
 * [[Code Editor Programming Discussion|Create code editor application using third party software.]]
-commands
+Commands
 * [[Document Handling Components#wiki-StandardFileCommands_Component|Add file commands to application.]]
 * [[Creating Command Clients|Create command clients.]]
 * [[Registering Menus and Commands|Register commands.]]
-* [[Using Commands in ATF|Use commands.]]
+* [[Using Commands in ATF|Use commands in an application.]]
 * [[Using Standard Command Components|Use command components.]]
 * [[Using WinForms Commands in WPF|Use WinForms commands in WPF.]]
-components
+Components
 * [[Creating MEF Components|Create components.]]
 * [[Finding ATF Components|Find components.]]
 * [[Initializing Components|Initialize components.]]
 * [[Important ATF Components|Learn key components.]]
 * [[Using ATF Components|Use components in applications.]]
-controls
+Controls
 * [[Adaptable Controls|Adapt controls (without inheritance) to perform various functions.]]
 * [[Creating Control Clients|Create control clients.]]
-* [[ATF Control Groups|Group controls.]]
+* [[ATF Control Groups|Group controls together.]]
 * [[Registering Controls|Register controls.]]
-* [[Using Controls in ATF|Use controls in applictions.]]
+* [[Using Controls in ATF|Use controls in applications.]]
 * [[Using WinForms Controls in WPF|Use WinForms controls in WPF.]]
-context menus
+Context menus
 * [[Using Context Menus|Use context menus in applications.]]
-contexts
+Contexts
 * [[Implementing a Context Interface|Create contexts using interfaces.]]
 * [[Simple DOM Editor Programming Discussion#wiki-Working_With_Contexts|Use contexts in an application.]]
 * [[Context Registry|Use Context Registry to track contexts.]]
-create application from ATF Sample
+Create application from ATF Sample
 * [[Creating an Application from an ATF Sample|Create an application from an ATF Sample.]]
 
 == D ==
-data model
+Data model
 * [[Simple DOM Editor Programming Discussion#wiki-Data_Model|Define with XML schema.]]
 * [[Simple DOM No XML Editor Programming Discussion#wiki-Defining_Data_Model_Without_an_XML_Schema|Define without XML schema.]]
-debugging
+Debugging
 * [[DOM Debugging|Debug DOM.]]
 * [[Visual Studio Debugger Display Attributes and Other Features|Debug ATF applications with Visual Studio using attributes.]]
-dialogs
-* [[ATF Custom Dialogs#wiki-Using_Dialogs|Display.]]
-documentation
-* [[How to Use the Documentation|Use.]]
-documents
-* [[Simple DOM Editor Programming Discussion#wiki-Document_Handling|Handle.]]
-* [[Documents in ATF|Use in ATF.]]
-document object model (DOM)
-* [[It All Starts With Data|Create data model.]]
-* [[It All Starts With Data|Create schema.]]
-* [[DOM Debugging|debug.]]
-* [[Simple DOM Editor Programming Discussion#wiki-Node_Searching|search DOM nodes.]]
-* [[DOM Use in Simple DOM Editor|Use.]]
+Dialogs
+* [[ATF Custom Dialogs#wiki-Using_Dialogs|Display dialogs.]]
+Documentation
+* [[How to Use the Documentation|Learn tips for using documentation.]]
+Documents
+* [[Simple DOM Editor Programming Discussion#wiki-Document_Handling|Example of handling documents in applications.]]
+* [[Documents in ATF|Use documents in ATF applications.]]
+Document object model (DOM)
+* [[It All Starts With Data|Create data model in the DOM.]]
+* [[It All Starts With Data#wiki-Using_an_XML_Schema_for_Data_Definitions|Create schema for application data.]]
+* [[DOM Debugging|Debug DOM.]]
+* [[Simple DOM Editor Programming Discussion#wiki-Node_Searching|Search DOM nodes.]]
+* [[DOM Use in Simple DOM Editor|Use DOM in an application.]]
 * [[Using Dom Programming Discussion#wiki-DOM_Adapters_in_Using_Dom|Use DOM adapters.]]
-* [[Using DomExplorer|Use DomExplorer.]]
-* [[Using the DomRecorder Component|Use DomRecorder.]]
+* [[Using DomExplorer|Use DomExplorer to examine DOM data.]]
+* [[Using the DomRecorder Component|Use DomRecorder to capture DOM events.]]
 * [[DomNodes and DOM Metadata Classes#wiki-DomNodeType_and_Other_Metadata_Classes|Use DOM metadata.]]
-* [[Using DOM Metadata for Palettes and Other Items|Use DOM Metadata for palette.]]
+* [[Using DOM Metadata for Palettes and Other Items|Use DOM Metadata for a palette.]]
 * [[DomNodes and DOM Metadata Classes#wiki-DomNode_Class|Use DOM nodes.]]
-* [[It All Starts With Data#wiki-Using_an_XML_Schema_for_Data_Definitions|Use XML schema.]]
+* [[It All Starts With Data#wiki-Using_an_XML_Schema_for_Data_Definitions|Use XML schema to specify types in application data.]]
 DOM adapters
-* [[DOM Adapters|learn about.]]
-* [[Using Dom Programming Discussion#wiki-DOM_Adapters_in_Using_Dom|Use.]]
-drag and drop
-* [[Drag and Drop and Instancing|drag and drop items.]]
+* [[DOM Adapters|Learn about DOM adapters.]]
+* [[Using Dom Programming Discussion#wiki-DOM_Adapters_in_Using_Dom|Use DOM adapters in an application.]]
+Drag and drop
+* [[Drag and Drop and Instancing|Drag and drop items.]]
 
 == E ==
-editor
-* [[Creating an Editor Application|Create.]]
-* [[Simple DOM Editor Programming Discussion|Create DOM editor.]]
-* [[Simple DOM Editor Programming Discussion#wiki-Editors|Use editor classes.]]
+Editors
+* [[Creating an Editor Application|Create an editor application.]]
+* [[Simple DOM Editor Programming Discussion|Create a DOM editor.]]
+* [[Simple DOM Editor Programming Discussion#wiki-Editors|Use editor classes in an application.]]
 
 == G ==
-get started
-* [[ATF Getting Started|get started with ATF.]]
-graph
+Get started
+* [[ATF Getting Started|Get started with ATF.]]
+Graph
 * [[Circuit Editor Programming Discussion|Create circuit graph editor.]]
 * [[FSM Editor Programming Discussion|Create finite state machine graph editor.]]
-* [[Diagram Editor Programming Discussion|Create general graph editor.]]
+* [[Diagram Editor Programming Discussion|Create a general graph editor.]]
 * [[State Chart Editor Programming Discussion|Create statechart graph editor.]]
-* [[Graph Data Model|Use graph data.]]
-* [[Graphs in ATF|Use graphs in ATF.]]
-graphic model
-* [[Model Viewer Programming Discussion#wiki-Model_Data_Handling|Handle data.]]
-* [[Model Viewer Programming Discussion#wiki-Document_Handling|Handle document.]]
-* [[Model Viewer Programming Discussion#wiki-Rendering_Components|render.]]
-* [[Model Viewer Programming Discussion#wiki-Rendering_DOM_Adapters|render with DOM adapter.]]
-* [[Model Viewer Programming Discussion|view.]]
+* [[Graphs in ATF|Use graphs in ATF applications.]]
+* [[Graph Data Model|Use XML schema for graph data.]]
+Graphic model
+* [[Model Viewer Programming Discussion#wiki-Model_Data_Handling|Handle graphic model data.]]
+* [[Model Viewer Programming Discussion#wiki-Document_Handling|Handle graphic model document.]]
+* [[Model Viewer Programming Discussion#wiki-Rendering_Components|Render graphic model.]]
+* [[Model Viewer Programming Discussion#wiki-Rendering_DOM_Adapters|Render graphic model with DOM adapter.]]
+* [[Model Viewer Programming Discussion|View graphic model.]]
 
 == I ==
-install
+Install
 * [[Installing and Building ATF#wiki-Downloading_ATF|Install ATF.]]
-instancing
-* [[Drag and Drop and Instancing|Use with drag and drop.]]
-* [[Implementing Instancing|Use.]]
-* [[StandardEditCommands and Instancing|Use with editing.]]
+Instancing
+* [[Drag and Drop and Instancing|Use instancing with drag and drop.]]
+* [[Implementing Instancing|Use instancing in applications.]]
+* [[StandardEditCommands and Instancing|Use instancing with editing commands.]]
 
 == L ==
 LiveConnect
-* [[LiveConnectService Component#wiki-LiveConnectService_Usage_Examples|Use.]]
+* [[LiveConnectService Component#wiki-LiveConnectService_Usage_Examples|Use LiveConnect.]]
 
 == M ==
 Managed Extensibility Framework (MEF)
-* [[How MEF is Used in ATF#wiki-MEF_Composition|compose parts.]]
-* [[How MEF is Used in ATF#wiki-Creating_a_Catalog|Create type catalog.]]
-* [[Initializing Components|initialize components.]]
-* [[How MEF is Used in ATF#wiki-MEF_Attributes|Use attributes.]]
-* [[How MEF is Used in ATF|Use with ATF.]]
-* also see ''components''
-menus
-* [[Registering Menus and Commands|register.]]
+* [[How MEF is Used in ATF#wiki-MEF_Composition|Compose MEF parts.]]
+* [[How MEF is Used in ATF#wiki-Creating_a_Catalog|Create MEF type catalog.]]
+* [[Initializing Components|Initialize MEF components.]]
+* [[How MEF is Used in ATF#wiki-MEF_Attributes|Use MEF attributes.]]
+* [[How MEF is Used in ATF|Use MEF in ATF applications.]]
+* Also see ''components''.
+Menus
+* [[Registering Menus and Commands|Register menus.]]
 * [[Using Context Menus|Use context menus.]]
 
 == P ==
-palette
-* [[Using DOM Metadata for Palettes and Other Items|Use DOM metadata for palette.]]
-* [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Use palette.]]
-persisting data
-* [[DOM Persistence|with XML.]]
-* [[Simple DOM No XML Editor Programming Discussion#wiki-Persisting_Data|without XML.]]
-preferences
-* [[SettingsService Component|save.]]
-property descriptor
-* [[DOM Tree Editor Programming Discussion#wiki-Specifying_Property_Descriptors|specify for property attributes.]]
-* [[DOM Property Editor Programming Discussion#wiki-Defining_Property_Descriptors_for_Attributes|Use for property attributes.]]
-property editing
-* [[Property Descriptors|Create property descriptors.]]
+Palette
+* [[Using DOM Metadata for Palettes and Other Items|Use DOM metadata for a palette.]]
+* [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Use a palette.]]
+persisting application data
+* [[DOM Persistence|Persist application data with XML.]]
+* [[Simple DOM No XML Editor Programming Discussion#wiki-Persisting_Data|Persist application data without XML.]]
+Preferences
+* [[SettingsService Component|Save application preferences.]]
+Property descriptor
+* [[DOM Tree Editor Programming Discussion#wiki-Specifying_Property_Descriptors|Specify property descriptors for property attributes.]]
+* [[DOM Property Editor Programming Discussion#wiki-Defining_Property_Descriptors_for_Attributes|Use property descriptors for property attributes.]]
+Property editing
+* [[Property Descriptors|Create property descriptors for property editing.]]
 * [[Implementing a Property Editor|Create property editor.]]
-* [[Using Properties in ATF|edit properties.]]
-* [[DOM Persistence|persist application data.]]
-* [[Property Editor Components|Use property editor components.]]
-* [[Selection Property Editing Context|Use selection.]]
-* [[Value Converters|Use value converters.]]
-* [[Value Editors and Value Editing Controls|Use value editing controls.]]
-* [[Value Editors|Use value editors.]]
+* [[Using Properties in ATF|Edit properties using ATF facilities.]]
+* [[Property Editor Components|Use property editor components for sets of properties.]]
+* [[Selection Property Editing Context|Use selection with property editing.]]
+* [[Value Converters|Use value converters to convert property data.]]
+* [[Value Editors and Value Editing Controls|Use value editing controls for displaying and editing properties.]]
+* [[Value Editors|Use value editors to edit property values.]]
 Python
 * [[Scripting Applications with Python|Use Python to script applications.]]
 * [[Writing Python Scripts for ATF Applications|Use Python to test applications.]]
 
 == S ==
-samples
-* [[ATF Code Samples Discussions|understand programming.]]
-scripting
-* [[General ATF Scripting Support|Use.]]
-* [[Scripting Applications with Python|Use Python.]]
-search
-* [[Simple DOM Editor Programming Discussion#wiki-Node_Searching|DOM nodes.]]
-settings
-* [[SettingsService Component|save.]]
-statechart
-* [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_Contexts|Create contexts.]]
-* [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_Data_Model|Create data model.]]
-* [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_Documents|Create document.]]
-* [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_DOM_Adapters|Create DOM adapters.]]
-* [[State Chart Editor Programming Discussion#wiki-PrintableDocument_Class|Print.]]
-* [[State Chart Editor Programming Discussion#wiki-Validating_StateCharts|Validate.]]
-* [[State Chart Editor Programming Discussion#wiki-Statecharts_and_Graphs|Use interfaces.]]
-state machine
-* [[FSM Editor Programming Discussion|Create editor.]]
-* [[Fsm Editor Programming Discussion#wiki-FSM_Editor_Data_Model|Create data model.]]
-* [[Fsm Editor Programming Discussion#wiki-FSM_Editor_DOM_Adapters|Create DOM adapters.]]
-* [[Fsm Editor Programming Discussion#wiki-FSM_Editor_Contexts|Use contexts.]]
-* [[Fsm Editor Programming Discussion#wiki-FSM_Editor_Documents|Use editor classes.]]
-* [[Fsm Editor Programming Discussion#wiki-Statecharts_and_Graphs|Use interfaces.]]
+Samples
+* [[ATF Code Samples Discussions|Understand samples' programming.]]
+Scripting
+* [[General ATF Scripting Support|Use scripts in applications.]]
+* [[Scripting Applications with Python|Use Python scripts in applications.]]
+Search
+* [[Simple DOM Editor Programming Discussion#wiki-Node_Searching|Search DOM nodes.]]
+Settings
+* [[SettingsService Component|Save application settings.]]
+Statechart
+* [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_Contexts|Create statechart contexts.]]
+* [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_Data_Model|Create statechart data model.]]
+* [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_Documents|Create statechart document.]]
+* [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_DOM_Adapters|Create DOM adapters for statecharts.]]
+* [[State Chart Editor Programming Discussion#wiki-PrintableDocument_Class|Print statecharts.]]
+* [[State Chart Editor Programming Discussion#wiki-Validating_StateCharts|Validate statecharts.]]
+* [[State Chart Editor Programming Discussion#wiki-Statecharts_and_Graphs|Use interfaces for statechart graphs.]]
+State machine
+* [[FSM Editor Programming Discussion|Create state machine editor.]]
+* [[Fsm Editor Programming Discussion#wiki-FSM_Editor_Data_Model|Create state machine data model.]]
+* [[Fsm Editor Programming Discussion#wiki-FSM_Editor_DOM_Adapters|Create state machine DOM adapters.]]
+* [[Fsm Editor Programming Discussion#wiki-FSM_Editor_Contexts|Use state machine contexts.]]
+* [[Fsm Editor Programming Discussion#wiki-FSM_Editor_Documents|Use state machine editor classes.]]
+* [[Fsm Editor Programming Discussion#wiki-Graphs_and_State_Machines|Use interfaces for state machine graphs.]]
 * [[Fsm Editor Programming Discussion#wiki-Palette_Operations|Use palette.]]
-* [[Fsm Editor Programming Discussion#wiki-Validating_State_Machines|Validate.]]
-status messages
-* [[StatusService Component|Display.]]
+* [[Fsm Editor Programming Discussion#wiki-Validating_State_Machines|Validate state machine.]]
+Status messages
+* [[StatusService Component|Display status messages.]]
 
 == T ==
-targets
-* [[Target Manager Programming Discussion#wiki-Target_Consumer_Classes|consume.]]
-* [[Target Manager Programming Discussion|edit.]]
-* [[Target Manager Programming Discussion#wiki-Target_Provider_Classes|provide.]]
-* [[Target Manager Programming Discussion#wiki-TargetCommands_Component|provide commands.]]
-testing
-* [[Writing Python Scripts for ATF Applications|Use Python scripts.]]
+Targets
+* [[Target Manager Programming Discussion#wiki-Target_Consumer_Classes|Consume targets.]]
+* [[Target Manager Programming Discussion|Manage targets.]]
+* [[Target Manager Programming Discussion#wiki-Target_Provider_Classes|Provide targets.]]
+* [[Target Manager Programming Discussion#wiki-TargetCommands_Component|Provide target commands.]]
+Testing
+* [[Writing Python Scripts for ATF Applications|Use Python scripts for testing.]]
 * [[ATF Test Code|Use test code.]]
-third party software
-* [[Code Editor Programming Discussion|interface with.]]
-timelines
-* [[Timeline Editor Programming Discussion#wiki-TimelineContext_Class|Create contexts.]]
-* [[Timeline Editor Programming Discussion#wiki-Timeline_Editor_Data_Model|Create data model.]]
-* [[Timeline Editor Programming Discussion#wiki-Timeline_Document_Creation_and_Editing|Create document.]]
-* [[Timeline Editor Programming Discussion#wiki-Timeline_Editor_DOM_Adapters|Create DOM adapters.]]
-* [[Timeline Editor Programming Discussion#wiki-TimelineCommands_Component|Create edit commands.]]
-* [[Timeline Editor Programming Discussion#wiki-Timeline_Document_and_Control|Display.]]
-* [[Timeline Editor Programming Discussion#wiki-PrintableDocument_Class|Print.]]
-* [[Timeline Editor Programming Discussion#wiki-Validating_Timelines|Validate.]]
-* [[Timeline Editor Programming Discussion#wiki-XML_Schema_Annotations|Use XML schema annotations.]]
-tree
+Third party software
+* [[Code Editor Programming Discussion|Interface with third party software.]]
+Timelines
+* [[Timeline Editor Programming Discussion#wiki-TimelineContext_Class|Create timeline contexts.]]
+* [[Timeline Editor Programming Discussion#wiki-Timeline_Editor_Data_Model|Create timeline data model.]]
+* [[Timeline Editor Programming Discussion#wiki-Timeline_Document_Creation_and_Editing|Create timeline document.]]
+* [[Timeline Editor Programming Discussion#wiki-Timeline_Editor_DOM_Adapters|Create timeline DOM adapters.]]
+* [[Timeline Editor Programming Discussion#wiki-TimelineCommands_Component|Create timeline edit commands.]]
+* [[Timeline Editor Programming Discussion#wiki-Timeline_Document_and_Control|Display timelines.]]
+* [[Timeline Editor Programming Discussion#wiki-Validating_Timelines|Validate timelines.]]
+* [[Timeline Editor Programming Discussion#wiki-XML_Schema_Annotations|Use XML schema annotations in timeline XML schema.]]
+Tree
 * [[DOM Tree Editor Programming Discussion#wiki-Tree_Handling_with_TreeLister_and_TreeView|Create tree component for DOM data.]]
 * [[Tree List Editor Programming Discussion#wiki-CommonEditor_Component|Create tree component for random data.]]
 * [[DOM Tree Editor Programming Discussion|Display DOM data in tree.]]
 * [[File Explorer Programming Discussion|Display files in tree.]]
 * [[Tree List Editor Programming Discussion|Display random data in tree.]]
-* [[DOM Tree Editor Programming Discussion#wiki-Tree_Handling_with_TreeLister_and_TreeView|view data in tree.]]
+* [[DOM Tree Editor Programming Discussion#wiki-Tree_Handling_with_TreeLister_and_TreeView|View data in tree.]]
 
 == W ==
 WinForms application
-* [[WinForms Application|Create.]]
+* [[WinForms Application|Create WinForms application.]]
 WPF application
-* [[WPF Application|Create.]]
+* [[WPF Application|Create WPF application.]]
 
 == X ==
 XML schema
-* [[Simple DOM Editor Programming Discussion#wiki-Data_Model|Define data model.]]
-* [[Timeline Editor Programming Discussion#wiki-XML_Schema_Annotations|Define data model with annotations.]]
+* [[Simple DOM Editor Programming Discussion#wiki-Data_Model|Define data model with XML schema.]]
+* [[Timeline Editor Programming Discussion#wiki-XML_Schema_Annotations|Define data model with annotations in XML schema.]]
