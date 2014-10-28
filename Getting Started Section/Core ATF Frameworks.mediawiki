@@ -1,3 +1,5 @@
+<a href="Core ATF Frameworks_j"><img src="/images/view_in_jp.gif"/></a>
+
 These frameworks are the building blocks for ATF applications. They provide their capabilities by defining interfaces&mdash;and classes and components that implement them. This section tells you the key interfaces and classes in each framework. Many of these classes are [[MEF with ATF|Managed Extensibility Framework (MEF)]] components.
 
 You can modify or replace these classes to suit your own purposes, but you may want to keep classes general enough so that you can use them in more than one application.
