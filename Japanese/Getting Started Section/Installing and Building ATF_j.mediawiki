@@ -1,68 +1,68 @@
-== ATF �̃C���X�g�[������уr���h == 
-<a href="lInstalling and Building ATF"><img src="images/view_in_en.gif"/></a> 
+== ATF のインストールおよびビルド == 
+<a href="Installing and Building ATF"><img src="images/view_in_en.gif"/></a> 
 __TOC__ 
-���̃g�s�b�N�ł� ATF �̃C���X�g�[������уr���h�̕��@�������܂��B
+このトピックでは ATF のインストールおよびビルドの方法を示します。
 
-== ATF �̃_�E�����[�h ==
+== ATF のダウンロード ==
 
-ATF ���_�E�����[�h����ɂ͂������̕��@������܂��B
+ATF をダウンロードするにはいくつかの方法があります。
 
 === GitHub ===
 
-ATF �� GitHub ��Ō��J����Ă���I�[�v���\�[�X�v���W�F�N�g�ł��B �ŐV�̌��J�����[�X�́A[https://github.com/SonyWWS/ATF|ATF GitHub ���|�W�g��]�ɂ���܂��B �v���W�F�N�g���f�X�N�g�b�v�ɃN���[�����邩�A�������͂��� ATF GitHub �y�[�W���� ZIP �t�@�C�����_�E�����[�h���܂��B
+ATF は GitHub 上で公開されているオープンソースプロジェクトです。 最新の公開リリースは、[https://github.com/SonyWWS/ATF|ATF GitHub リポジトリ]にあります。 プロジェクトをデスクトップにクローンするか、もしくはこの ATF GitHub ページから ZIP ファイルをダウンロードします。
 
-=== ZIP �t�@�C�� ===
+=== ZIP ファイル ===
 
-�\�j�[�̏]�ƈ��� SCE �̓����|�[�^���uSHIP�v�ւ̃A�N�Z�X���\�ȏꍇ�́A�ߋ����猻�݂܂ł� ATF �o�[�W������ [http://content.ship.scea.com/share/page/site/AuthoringToolsFramework_ATFSVNTrunkBuilds/documentlibrary ZIP �t�@�C��]�`���œ���\�ł��B
+ソニーの従業員で SCE の内部ポータル「SHIP」へのアクセスが可能な場合は、過去から現在までの ATF バージョンを [http://content.ship.scea.com/share/page/site/AuthoringToolsFramework_ATFSVNTrunkBuilds/documentlibrary ZIP ファイル]形式で入手可能です。
 
-=== �p�b�P�[�W�}�l�[�W���[ ===
+=== パッケージマネージャー ===
 
-SCE �̓����|�[�^���uSHIP�v�ւ̃A�N�Z�X���\�ȃ\�j�[�̏]�ƈ��́A�A�b�v�f�[�g�̎擾�ɂ̓p�b�P�[�W�}�l�[�W���[���g�p����ƕ֗��ł��B�ˑ��֌W���l�����Ȃ��畡���� WWS SDK �R���|�[�l���g�𓯎��ɃA�b�v�f�[�g���܂��B
+SCE の内部ポータル「SHIP」へのアクセスが可能なソニーの従業員は、アップデートの取得にはパッケージマネージャーを使用すると便利です。依存関係を考慮しながら複数の WWS SDK コンポーネントを同時にアップデートします。
 
-# [http://svn3.ship.scea.com/svn/wws_sdk_packages_full/wwspm.exe �p�b�P�[�W�}�l�[�W���[]���_�E�����[�h���܂��B
-# <code>wwspm.exe</code> �t�@�C���� WWS SDK �t�H���_�[�̃��[�g�ɔz�u���܂��B
-# Windows �R�}���h�v�����v�g�ŁAWWS SDK ���[�g�t�H���_�[�Ƃ��Ďg�p����t�H���_�[���玟�̃R�}���h�����s���܂��B
+# [http://svn3.ship.scea.com/svn/wws_sdk_packages_full/wwspm.exe パッケージマネージャー]をダウンロードします。
+# <code>wwspm.exe</code> ファイルを WWS SDK フォルダーのルートに配置します。
+# Windows コマンドプロンプトで、WWS SDK ルートフォルダーとして使用するフォルダーから次のコマンドを実行します。
 
 <code> >wwspm install wws_atf</code>
 
-�C���X�g�[���ς݂� ATF ���A�b�v�f�[�g����ꍇ�́A���̃R�}���h�����s���܂��B
+インストール済みの ATF をアップデートする場合は、次のコマンドを実行します。
 
 <code> >wwspm update wws_atf</code>
 
-�V���� ATF ���C���X�g�[�����邩�ǂ������₳��܂��B �uy�v����͂��ă��^�[���L�[�������܂��B �p�b�P�[�W�}�l�[�W���[�� ATF �R���|�[�l���g�����o���A�C���X�g�[����i�߂邩�ǂ������₳��܂��B �uy�v����͂��ă��^�[���L�[�������AATF ���C���X�g�[�����܂��B ATF ����� ATF ���g�p����e�R���|�[�l���g�̃o�[�W�����ԍ��́A�C���X�g�[�����ɕ\������܂��B
+新しい ATF をインストールするかどうか質問されます。 「y」を入力してリターンキーを押します。 パッケージマネージャーが ATF コンポーネントを検出し、インストールを進めるかどうか質問されます。 「y」を入力してリターンキーを押し、ATF をインストールします。 ATF および ATF が使用する各コンポーネントのバージョン番号は、インストール中に表示されます。
 
-== ATF �t�H���_�[�̓��e ==
+== ATF フォルダーの内容 ==
 
-ATF �̓�����@�Ɋւ�炸�A�����[�X�p�b�P�[�W�ɂ͈ȉ��̃t�H���_�[���܂܂�܂��B
+ATF の入手方法に関わらず、リリースパッケージには以下のフォルダーが含まれます。
 
-* <code>DevTools</code>: �Z�b�g�A�b�v�A�ڐA�AATF �v���W�F�N�g�̊Ǘ��ɖ𗧂c�[���B
-* <code>DevTools</code>: �v���O���}�̃h�L�������g�⃊�t�@�����X�������܂� [[ATF Documentation_j|ATF �h�L�������g]]�B �E�B�L�`���̃h�L�������g�͊܂܂�܂���B
-* <code>Framework</code>: Visual Studio �v���W�F�N�g�ɑΉ�����t�H���_�ɂ��� ATF C# �\�[�X�B ���̃R�[�h�̕ύX�͔����Ă��������B
-* <code>Samples</code>: ATF �̑��l�ȓ����Ƃ��̋@�\����������A�T���v���A�v���P�[�V�����̃R�[�h�B ���ׂĂ� <code>.sln</code> ����� <code>.csproj</code> �t�@�C���ɉ����A���S�ȃ\�[�X���܂܂�܂��B ���ׂẴT���v���̏ڍׂ́A[[ATF Code Samples_j|ATF �R�[�h�T���v��]]���Q�Ƃ��Ă��������B [[Creating an Application from an ATF Sample]] (�p��) �ɋL�q����Ă���悤�ɁA�n�߂ɃT���v���A�v���P�[�V�������g���A�ҏW���Ă݂邱�Ƃ������߂��܂��B 
-* <code>Test</code>: ���j�b�g�e�X�g����сAATF �z�z�Ɋ܂܂�邷�ׂẴ\�[�X�R�[�h���Q�Ƃ���\�����[�V�����t�@�C���ł��� <code>Everything.sln</code>�B
-* <code>ThirdParty</code>: ATF �Ŏg�p�ł��郉�C�Z���X���󂯂Ă���A�T�[�h�p�[�e�B�̃\�t�g�E�F�A�p�̏�񂨂�сA�R���p�C���ς݂̊Ǘ� DLL �Ɣ�Ǘ� DLL�B
+* <code>DevTools</code>: セットアップ、移植、ATF プロジェクトの管理に役立つツール。
+* <code>DevTools</code>: プログラマのドキュメントやリファレンス資料を含む [[ATF Documentation_j|ATF ドキュメント]]。 ウィキ形式のドキュメントは含まれません。
+* <code>Framework</code>: Visual Studio プロジェクトに対応するフォルダにある ATF C# ソース。 このコードの変更は避けてください。
+* <code>Samples</code>: ATF の多様な特徴とその機能を実演する、サンプルアプリケーションのコード。 すべての <code>.sln</code> および <code>.csproj</code> ファイルに加え、完全なソースが含まれます。 すべてのサンプルの詳細は、[[ATF Code Samples_j|ATF コードサンプル]]を参照してください。 [[Creating an Application from an ATF Sample]] (英語) に記述されているように、始めにサンプルアプリケーションを使い、編集してみることをお勧めします。 
+* <code>Test</code>: ユニットテストおよび、ATF 配布に含まれるすべてのソースコードを参照するソリューションファイルである <code>Everything.sln</code>。
+* <code>ThirdParty</code>: ATF で使用できるライセンスを受けている、サードパーティのソフトウェア用の情報および、コンパイル済みの管理 DLL と非管理 DLL。
 
-== ATF �̃r���h ==
+== ATF のビルド ==
 
-ATF �\�[�X�́AVisual Studio �̃\�����[�V�����t�@�C���ƃv���W�F�N�g�t�@�C���̃Z�b�g�ō\������Ă��܂��B ��v�ȃ\�����[�V�����t�@�C���́A�ȉ��̂Ƃ���ł��B
+ATF ソースは、Visual Studio のソリューションファイルとプロジェクトファイルのセットで構成されています。 主要なソリューションファイルは、以下のとおりです。
 
-* <code>\Samples\Samples.sln</code>: ���ׂĂ� ATF 3 �̃T���v���ƃt���[�����[�N���܂݂܂��B ATF �̃T���v���A�v���P�[�V�������g���ɂ́A���̃\�����[�V�������J���ăr���h���܂��B
-* <code>\Test\Everything.sln</code>: ATF 3 �� ATF 2 �̃t���[�����[�N�ƃT���v���A���j�b�g�e�X�g�A�@�\�e�X�g�A����ъJ���c�[�����܂݂܂��B (ATF 2 �� GitHub ��Ō��J����Ă��܂���B) ���ׂẴT���v���A�v���P�[�V�����A�J���c�[���A����у��j�b�g�e�X�g���r���h����ɂ́A���̃\�����[�V�������J���ăr���h���܂��B
+* <code>\Samples\Samples.sln</code>: すべての ATF 3 のサンプルとフレームワークを含みます。 ATF のサンプルアプリケーションを使うには、このソリューションを開いてビルドします。
+* <code>\Test\Everything.sln</code>: ATF 3 と ATF 2 のフレームワークとサンプル、ユニットテスト、機能テスト、および開発ツールを含みます。 (ATF 2 は GitHub 上で公開されていません。) すべてのサンプルアプリケーション、開発ツール、およびユニットテストをビルドするには、このソリューションを開いてビルドします。
 
-�ǂ���̃\�����[�V�������AATF ����т��ׂẴT���v�����r���h���܂��B �T���v���A�v���P�[�V�����̎��s�t�@�C���́A<code>\bin</code> �t�H���_�[�ɂ���܂��B
+どちらのソリューションも、ATF およびすべてのサンプルをビルドします。 サンプルアプリケーションの実行ファイルは、<code>\bin</code> フォルダーにあります。
 
-=== �v���W�F�N�g�̌x�� ===
+=== プロジェクトの警告 ===
 
-ATF �ɂ� C# �R���p�C���̌x���͊܂߂Ă��܂��񂪁AVisual Studio �� 2 �� ATF �v���W�F�N�g���J���ƃv���W�F�N�g�̌x�����\�������ꍇ������܂��B ��肪�N����\���͒Ⴂ�ł����A�ȉ��Ɍx�����N���闝�R��������܂��B
+ATF には C# コンパイラの警告は含めていませんが、Visual Studio で 2 つの ATF プロジェクトを開くとプロジェクトの警告が表示される場合があります。 問題が起きる可能性は低いですが、以下に警告が起きる理由を説明します。
 
 ==== Atf.Core ====
 
-���̃v���W�F�N�g�ł́A�v���Z�b�T�̃A�[�L�e�N�`���� <code>Wws.LiveConnect.dll</code> �̕s��v�ɂ��N���肦��A���s���G���[�Ɋւ���x��������܂��B ���� DLL �͎��ۂ͏o�̓f�B���N�g���ɃR�s�[����Ȃ����߁A�x���͌��ł��B �Ȃ��A�R�s�[�̓��[�J���� false �ɐݒ肳��Ă��܂��B TimelineEditor �Ȃǂ̃A�v���P�[�V�����̃v���W�F�N�g�́A<code>Wws.LiveConnect.dll</code> �̐������o�[�W���� (x86 �܂��� x64) ���Q�Ƃ���K�v������܂��B �����̃T���v���A�v���P�[�V�����́A�^�[�Q�b�g�v���Z�b�T�̃A�[�L�e�N�`���Ɋ�Â��A������ DLL �������t���ŎQ�Ƃ�����@��Ꭶ���܂��B ATF �̍���̃����[�X�ł́AAnyCPU ���^�[�Q�b�g�Ƃ���V���� <code>Wws.LiveConnectdll</code> �����p�\�ɂȂ�A�x�����o�Ȃ��Ȃ�\��ł��B
+このプロジェクトでは、プロセッサのアーキテクチャと <code>Wws.LiveConnect.dll</code> の不一致により起こりえる、実行時エラーに関する警告があります。 この DLL は実際は出力ディレクトリにコピーされないため、警告は誤りです。 なお、コピーはローカルで false に設定されています。 TimelineEditor などのアプリケーションのプロジェクトは、<code>Wws.LiveConnect.dll</code> の正しいバージョン (x86 または x64) を参照する必要があります。 これらのサンプルアプリケーションは、ターゲットプロセッサのアーキテクチャに基づき、正しい DLL を条件付きで参照する方法を例示します。 ATF の今後のリリースでは、AnyCPU をターゲットとする新しい <code>Wws.LiveConnectdll</code> が利用可能になり、警告が出なくなる予定です。
 
 ==== Atf.Gui.OpenGL ====
 
-���̃v���W�F�N�g�ł́A�v���Z�b�T�̃A�[�L�e�N�`���� <code>DDSUtils.dll</code> �̕s��v�ɂ��N���肦��A���s���G���[�Ɋւ���x��������܂��B �ȑO����A����̉摜�t�@�C�����J���ۂɂ��� NVIDIA ���[�e�B���e�B���g�p����ꍇ�ɂ́Ax86 �̃v���Z�b�T�̃A�[�L�e�N�`�����^�[�Q�b�g�ɂ���K�v������܂����B �\�j�[���̐V�����N���C�A���g�́AWWS SDK �Ɋ܂܂��V���� LevelEditor �R���|�[�l���g����ADirect3D �̃l�C�e�B�u C++ �����_�����O���g�p���Ă��������B
+このプロジェクトでは、プロセッサのアーキテクチャと <code>DDSUtils.dll</code> の不一致により起こりえる、実行時エラーに関する警告があります。 以前から、特定の画像ファイルを開く際にこの NVIDIA ユーティリティを使用する場合には、x86 のプロセッサのアーキテクチャをターゲットにする必要がありました。 ソニー内の新しいクライアントは、WWS SDK に含まれる新しい LevelEditor コンポーネントから、Direct3D のネイティブ C++ レンダリングを使用してください。
 
 ==== Atf.Perforce ====
 
-���̃v���W�F�N�g�ł́A�t�@�C�� <code>p4bridge.dll</code> �Ƀ����N�ł��Ȃ����ƂɊւ���x�����N���܂��B <code>p4bridge.dll</code> �ւ� 2 �̏����t�������N������܂����A�����̃����N�������ɃA�N�e�B�u�ɂȂ邱�Ƃ͕s�\�ł��邽�߁A���̌x���͖����ł��B 1 �̏����t�����N�� 32 �r�b�g�̃R���p�C���p�A���� 1 �̃����N�� 64 �r�b�g�p�ł��B
+このプロジェクトでは、ファイル <code>p4bridge.dll</code> にリンクできないことに関する警告が起きます。 <code>p4bridge.dll</code> への 2 つの条件付きリンクがありますが、両方のリンクが同時にアクティブになることは不可能であるため、この警告は無効です。 1 つの条件付リンクは 32 ビットのコンパイル用、もう 1 つのリンクは 64 ビット用です。
