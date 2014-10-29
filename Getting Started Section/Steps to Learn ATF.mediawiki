@@ -1,3 +1,5 @@
+<a href="Steps to Learn ATF_j"><img src="images/view_in_jp.gif"/></a>
+
 __TOC__
 
 After reading [[ATF Getting Started]], follow these steps to learn more about ATF. These steps are in a suggested order; you may find it useful to go through them differently, going forward and backward as needed to get the information you need to proceed further.
