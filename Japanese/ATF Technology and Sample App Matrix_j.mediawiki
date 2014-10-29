@@ -21,7 +21,7 @@
 ! [[ATF Wpf App Sample|Wpf App]]
 |-
 | [[MEF with ATF|MEF]]
-| [[images/GreenCheckmarkIcon.jpg]] 
+| [[/images/GreenCheckmarkIcon.jpg]] 
 | [[images/GreenCheckmarkIcon.jpg]] 
 | [[images/GreenCheckmarkIcon.jpg]] 
 | [[images/GreenCheckmarkIcon.jpg]] 
