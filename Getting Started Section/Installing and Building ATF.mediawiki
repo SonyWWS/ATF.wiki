@@ -1,3 +1,5 @@
+<a href="Installing and Building ATF_j"><img src="images/view_in_jp.gif"/></a>
+
 This topic helps you install and build ATF.
 
 == Downloading ATF ==
