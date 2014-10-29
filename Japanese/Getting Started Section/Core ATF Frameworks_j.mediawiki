@@ -1,184 +1,184 @@
-== ���j�I�� ATF �t���[�����[�N == 
+== 中核的な ATF フレームワーク == 
 <a href="Core ATF Frameworks"><img src="images/view_in_en.gif"/></a>
 __TOC__ 
 
-���j�I�� ATF �t���[�����[�N�́AATF �A�v���P�[�V�������\�����鑶�݂ł��B �ʏ�A�C���^�[�t�F�C�X������������N���X��R���|�[�l���g�ƂƂ��ɃC���^�[�t�F�C�X���`���邱�Ƃɂ��A�����̃t���[�����[�N�͋@�\��񋟂��܂��B ���̃Z�N�V�����ł́A�t���[�����[�N�̎�v�ȃC���^�[�t�F�C�X����уN���X�ɂ��Đ������܂��B ��{�N���X�̑����� MEF �R���|�[�l���g�ł��B
+中核的な ATF フレームワークは、ATF アプリケーションを構成する存在です。 通常、インターフェイスを実装をするクラスやコンポーネントとともにインターフェイスを定義することにより、これらのフレームワークは機能を提供します。 このセクションでは、フレームワークの主要なインターフェイスおよびクラスについて説明します。 基本クラスの多くは MEF コンポーネントです。
 
-�����̃N���X�͖ړI�ɉ����ĕύX��u�����ł��܂����A�ق��̃A�v���P�[�V�����ł��g�p�ł���悤�ɏ\���Ȕėp�����c���Ă����ƕ֗��ł��B 
+これらのクラスは目的に応じて変更や置換ができますが、ほかのアプリケーションでも使用できるように十分な汎用性を残しておくと便利です。 
 
-�����ŋL�q�����قƂ�ǂ̃N���X�� <code>Sce.Atf.Applications</code> ���O��Ԃɂ���܂��B ��v�Ȗ��O��Ԃ̐����́A[[ATF Namespaces]] (�p��) ���Q�Ƃ��Ă��������B
+ここで記述されるほとんどのクラスは <code>Sce.Atf.Applications</code> 名前空間にあります。 主要な名前空間の説明は、[[ATF Namespaces]] (英語) を参照してください。
 
-�e�Z�N�V�����ɂ́A���ڂ������̂��� [[ATF Programmer's Guide]] (�p��) �̊Y���Z�N�V��������̈��p���L�ڂ���Ă��܂��B
+各セクションには、より詳しい情報のある [[ATF Programmer's Guide]] (英語) の該当セクションからの引用が記載されています。
 
-== �A�v���P�[�V�����V�F���t���[�����[�N ==
+== アプリケーションシェルフレームワーク ==
 
-�A�v���P�[�V�����V�F���t���[�����[�N�͎��̂悤�ȁA���j�ƂȂ�A�v���P�[�V�����T�[�r�X�ƁAGUI �̂���A�v���P�[�V�����ɕK�v�ȃC���^�[�t�F�C�X�ō\������܂��B
+アプリケーションシェルフレームワークは次のような、中核となるアプリケーションサービスと、GUI のあるアプリケーションに必要なインターフェイスで構成されます。
 
-* <code>ControlHostService</code>: ���j���[��c�[���o�[�Ȃǂ́A�R���g���[����ێ�����h�b�L���O��񋟂��܂��B �C���^�[�t�F�C�X�� <code>IControlHostService</code> �ł��B ���̃h�b�L���O�R���g���[�����g�p����ƁA�h�b�N��ŃE�B���h�E���ړ��ł���悤�ɂȂ�܂��B�܂��A���݂̃E�B���h�E�\���͕ۑ��ł��܂��B �ڍׂ́A[[ControlHostService Component]] (�p��) ���Q�Ƃ��Ă��������B
-* <code>CommandService</code>: ���ݗ��p�\�ȃA�v���P�[�V�����R�}���h�����j���[�ƃc�[���o�[�ɕ\�����A�L�[�{�[�h�V���[�g�J�b�g��񋟂��܂��B �C���^�[�t�F�C�X�� <code>ICommandService</code> �ł��B �ڍׂ́A[[CommandService Component]] (�p��) ���Q�Ƃ��Ă��������B
-* <code>StatusService</code>: �X�e�[�^�X�o�[�����C���t�H�[���̉����ɒǉ����܂��B �C���^�[�t�F�C�X�� <code>IStatusService</code> �ł��B �ڍׂ́A[[StatusService Component]] (�p��) ���Q�Ƃ��Ă��������B
-* <code>SettingsService</code>: ���[�U�[���ҏW�\�Ȑݒ� (�ڍאݒ�) ����сA�����̃A�v���P�[�V�����ݒ�̉i�������Ǘ����܂��B �C���^�[�t�F�C�X�� <code>ISettingsService</code> �ł��B �ڍׂ́A[[SettingsService Component]] (�p��) ���Q�Ƃ��Ă��������B
+* <code>ControlHostService</code>: メニューやツールバーなどの、コントロールを保持するドッキングを提供します。 インターフェイスは <code>IControlHostService</code> です。 このドッキングコントロールを使用すると、ドック上でウィンドウが移動できるようになります。また、現在のウィンドウ構成は保存できます。 詳細は、[[ControlHostService Component]] (英語) を参照してください。
+* <code>CommandService</code>: 現在利用可能なアプリケーションコマンドをメニューとツールバーに表示し、キーボードショートカットを提供します。 インターフェイスは <code>ICommandService</code> です。 詳細は、[[CommandService Component]] (英語) を参照してください。
+* <code>StatusService</code>: ステータスバーをメインフォームの下部に追加します。 インターフェイスは <code>IStatusService</code> です。 詳細は、[[StatusService Component]] (英語) を参照してください。
+* <code>SettingsService</code>: ユーザーが編集可能な設定 (詳細設定) および、これらのアプリケーション設定の永続性を管理します。 インターフェイスは <code>ISettingsService</code> です。 詳細は、[[SettingsService Component]] (英語) を参照してください。
 
-�����̃T�[�r�X�͂��ׂăR���|�[�l���g�̂��߁A�\������K�v�͂���܂���B �R���|�[�l���g���g�����Ƃɂ��A��ʓI�ȋ@�\��Ǝ��ɊJ������J�͂��₳���ɍς݂܂��B
+これらのサービスはすべてコンポーネントのため、構成する必要はありません。 コンポーネントを使うことにより、一般的な機能を独自に開発する労力を費やさずに済みます。
 
-�ق��� ATF �R���|�[�l���g���A�v���P�[�V�����ɒǉ����āA�P��C���X�^���X�̃A�v���P�[�V���� (<code>SingleInstanceService</code>)�A��������O����̕��A (<code>UnhandledExceptionService</code>)�A���[�U�[�t�B�[�h�o�b�N (<code>UnhandledExceptionService</code>)�A����ю����o�[�W�����A�b�v�f�[�g (<code>VersionUpdateService</code>) �������ł��܂��B �����̃R���|�[�l���g�͂��ׂēƗ����Ă���A�ȗ���u�����\�ł��B 
+ほかの ATF コンポーネントをアプリケーションに追加して、単一インスタンスのアプリケーション (<code>SingleInstanceService</code>)、未処理例外からの復帰 (<code>UnhandledExceptionService</code>)、ユーザーフィードバック (<code>UnhandledExceptionService</code>)、および自動バージョンアップデート (<code>VersionUpdateService</code>) を実装できます。 これらのコンポーネントはすべて独立しており、省略や置換が可能です。 
 
-�J�X�^�����̈��Ƃ��āA<code>System.Windows.Forms.ToolStripContainer</code> ��ǉ����āA���[�U�[�����ɃR�}���h�c�[���o�[��\�����邱�Ƃ��\�ł��B
+カスタム化の一例として、<code>System.Windows.Forms.ToolStripContainer</code> を追加して、ユーザー向けにコマンドツールバーを表示することが可能です。
 
-�A�v���P�[�V�����V�F���t���[�����[�N�́AWindows Presentation Foundation (WPF) �̃A�v���P�[�V�����ł��g�p�\�ł��B WinForms �� WPF �̗����̃R���|�[�l���g����уC���^�[�t�F�C�X�̃o�[�W����������܂��B <code>SettingsService</code> �� GUI �Ƃ̂��Ƃ�����Ȃ����߁AWinForms �� WPF �̗����Ɏg�����Ƃ��ł��܂��B
+アプリケーションシェルフレームワークは、Windows Presentation Foundation (WPF) のアプリケーションでも使用可能です。 WinForms と WPF の両方のコンポーネントおよびインターフェイスのバージョンがあります。 <code>SettingsService</code> は GUI とのやりとりをしないため、WinForms と WPF の両方に使うことができます。
  
-�A�v���P�[�V�����V�F���t���[�����[�N�̏ڍׂ́A[[ATF Application Basics and Services]] (�p��) ���Q�Ƃ��Ă��������B
+アプリケーションシェルフレームワークの詳細は、[[ATF Application Basics and Services]] (英語) を参照してください。
 
-== �h�L�������g�t���[�����[�N ==
+== ドキュメントフレームワーク ==
 
-�h�L�������g�Ƃ́A�A�v���P�[�V�������J���A���[�U�[�����炩�̕��@�ŕҏW�ł���t�@�C���̂��Ƃł��B �h�L�������g�ɂ́A�����Ȃ��̃e�L�X�g����A���x���G�f�B�^�[�ō쐬�����V�[���̃O���t�B�b�N�܂ŁA���܂��܂ȓ��e������܂��B
+ドキュメントとは、アプリケーションが開き、ユーザーが何らかの方法で編集できるファイルのことです。 ドキュメントには、書式なしのテキストから、レベルエディターで作成したシーンのグラフィックまで、さまざまな内容があります。
 
-�h�L�������g�t���[�����[�N�ɂ��A���[�U�[����ƒ��̃h�L�������g��A�A�N�e�B�u�ȃh�L�������g���A�A�v���P�[�V�����̃R���|�[�l���g�ŒǐՂł��܂��B �A�v���P�[�V�����h�L�������g�Ƃ̍�Ɨp�́A�C���^�[�t�F�C�X�ƃR���|�[�l���g���܂܂�Ă��܂��B
+ドキュメントフレームワークにより、ユーザーが作業中のドキュメントや、アクティブなドキュメントを、アプリケーションのコンポーネントで追跡できます。 アプリケーションドキュメントとの作業用の、インターフェイスとコンポーネントが含まれています。
 
-�C���^�[�t�F�C�X���ȉ��Ɏ����܂��B
-* <code>IDocument</code>: �ǂݍ��ݐ�p�v���p�e�B����у_�[�e�B�v���p�e�B��񋟂���A�A�v���P�[�V�����h�L�������g�̃C���^�[�t�F�C�X�B <code>Sce.Atf</code> ���O��Ԃɂ���܂��B �ڍׂ́A[[What is a Document in ATF#wiki-IDocument_Interface|IDocument Interface]] (�p��) ���Q�Ƃ��Ă��������B
-* <code>IDocumentService</code>: Open (�J��)�AClose (����)�ASave (�ۑ�)�ASave As (���O��t���ĕۑ�) �Ȃǂ̃h�L�������g�T�[�r�X��񋟂��܂��B�܂��A�h�L�������g�̃^�C�g���̗L���𔻒f���܂��B �R���|�[�l���g�͒ʒm�ɂ��A���[�U�[�̃h�L�������g�ւ̍�Ɠ��e��ǐՉ\�ł��B �h�L�������g���Ǘ�����A�v���P�[�V�����͂�������A<code>IDocumentService</code> ���g�p���܂��B �ڍׂ́A[[Document Registry and Services#wiki-IDocumentService_Interface|IDocumentService Interface]] (�p��) ���Q�Ƃ��Ă��������B
-* <code>IDocumentRegistry</code>: �h�L�������g���W�X�g���ւ̃C���^�[�t�F�C�X�ł��B �h�L�������g���W�X�g���̓h�L�������g���i�[���A�h�L�������g���ǉ��܂��͍폜���ꂽ���ɒʒm���܂��B�܂��A�Ō�ɃA�N�e�B�u�ɂȂ����h�L�������g����сA�J���Ă���h�L�������g�̃R���e�L�X�g�̒ǐՂ�A�h�L�������g�̎�ނɂ��t�B���^�����O���s���܂��B �ڍׂ́A[[Document Registry and Services#wiki-IDocumentRegistry_Interface_and_DocumentRegistry_Component|IDocumentRegistry Interface and DocumentRegistry Component]] (�p��) ���Q�Ƃ��Ă��������B
-* <code>IDocumentClient</code>: �h�L�������g���J���A����A�J���Ă���h�L�������g�̕\�����s���܂��B ���̃N���C�A���g�͎��ۂ̃h�L�������g�f�[�^����ƂɎg�p���邽�߁A�A�v���P�[�V�����͓ǂݍ��݂܂��͏������݉\�ȃh�L�������g�̎�ނ��ƂɁA�h�L�������g�N���C�A���g����������K�v������܂��B �ڍׂ́A[[What is a Document in ATF#wiki-IDocumentClient_Interface|IDocumentClient Interface]] (�p��) ���Q�Ƃ��Ă��������B
+インターフェイスを以下に示します。
+* <code>IDocument</code>: 読み込み専用プロパティおよびダーティプロパティを提供する、アプリケーションドキュメントのインターフェイス。 <code>Sce.Atf</code> 名前空間にあります。 詳細は、[[What is a Document in ATF#wiki-IDocument_Interface|IDocument Interface]] (英語) を参照してください。
+* <code>IDocumentService</code>: Open (開く)、Close (閉じる)、Save (保存)、Save As (名前を付けて保存) などのドキュメントサービスを提供します。また、ドキュメントのタイトルの有無を判断します。 コンポーネントは通知により、ユーザーのドキュメントへの作業内容を追跡可能です。 ドキュメントを管理するアプリケーションはいずれも、<code>IDocumentService</code> を使用します。 詳細は、[[Document Registry and Services#wiki-IDocumentService_Interface|IDocumentService Interface]] (英語) を参照してください。
+* <code>IDocumentRegistry</code>: ドキュメントレジストリへのインターフェイスです。 ドキュメントレジストリはドキュメントを格納し、ドキュメントが追加または削除された時に通知します。また、最後にアクティブになったドキュメントおよび、開いているドキュメントのコンテキストの追跡や、ドキュメントの種類によるフィルタリングを行います。 詳細は、[[Document Registry and Services#wiki-IDocumentRegistry_Interface_and_DocumentRegistry_Component|IDocumentRegistry Interface and DocumentRegistry Component]] (英語) を参照してください。
+* <code>IDocumentClient</code>: ドキュメントを開く、閉じる、開いているドキュメントの表示を行います。 このクライアントは実際のドキュメントデータを作業に使用するため、アプリケーションは読み込みまたは書き込み可能なドキュメントの種類ごとに、ドキュメントクライアントを実装する必要があります。 詳細は、[[What is a Document in ATF#wiki-IDocumentClient_Interface|IDocumentClient Interface]] (英語) を参照してください。
 
-�h�L�������g�t���[�����[�N�̃R���|�[�l���g (�T�[�r�X) ���ȉ��Ɏ����܂��B
-* <code>StandardFileCommands</code>: �h�L�������g���W�X�g����ύX���� File (�t�@�C��) ���j���[�R�}���h���������܂��B �R�}���h�́A[New] (�V�K�쐬)�A[Open] (�J��)�A[Save] (�ۑ�)�A[SaveAs] (���O��t���ĕۑ�)�A[Save All] (���ׂĕۑ�)�A����� [Close] (����) �ł��B [New] (�V�K�쐬) �R�}���h�� [Open] (�J��) �R�}���h�́A�A�v���P�[�V������ IDocumentClient �R���|�[�l���g���Ƃɍ쐬����܂��B �ڍׂ́A[[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]] (�p��) ���Q�Ƃ��Ă��������B
-* <code>AutoDocumentService</code>: �O�̃A�v���P�[�V�����Z�b�V��������h�L�������g���J�����A�������̓A�v���P�[�V�����J�n���ɋ�̃h�L�������g���쐬���܂��B �ڍׂ́A[[Document Handling Components#wiki-AutoDocumentService_Component|AutoDocumentService Component]] (�p��) ���Q�Ƃ��Ă��������B
-* <code>RecentDocumentCommands</code>: �ŋߊJ�����h�L�������g���A�A�v���P�[�V������ [File] (�t�@�C��) > [Recent Documents] (�ŋߎg�p�����h�L�������g) �T�u���j���[�ɒǉ����܂��B
-* <code>DocumentRegistry</code>: �A�v���P�[�V�������ŊJ���Ă���h�L�������g��ǐՂ��܂��B �A�N�e�B�u�ȃh�L�������g��A�w�肳�ꂽ��ނ̍Ō�ɃA�N�e�B�u�ɂȂ����h�L�������g���擾�ł��܂��B �ڍׂ́A[[Document Registry and Services]] (�p��) ����� [[Document Handling Components#wiki-DocumentRegistry_Component|DocumentRegistry Component]] (�p��) ���Q�Ƃ��Ă��������B
-* <code>MainWindowTitleService</code>: ���݂̃h�L�������g����т��̏�� (�ύX�̗L���Ȃ�) ���A���C���_�C�A���O�̃^�C�g���ɔ��f���čX�V���܂��B �ڍׂ́A[[Document Handling Components#wiki-MainWindowTitleService_Component|MainWindowTitleService Component]] (�p��) ���Q�Ƃ��Ă��������B
+ドキュメントフレームワークのコンポーネント (サービス) を以下に示します。
+* <code>StandardFileCommands</code>: ドキュメントレジストリを変更する File (ファイル) メニューコマンドを実装します。 コマンドは、[New] (新規作成)、[Open] (開く)、[Save] (保存)、[SaveAs] (名前を付けて保存)、[Save All] (すべて保存)、および [Close] (閉じる) です。 [New] (新規作成) コマンドと [Open] (開く) コマンドは、アプリケーションの IDocumentClient コンポーネントごとに作成されます。 詳細は、[[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]] (英語) を参照してください。
+* <code>AutoDocumentService</code>: 前のアプリケーションセッションからドキュメントを開くか、もしくはアプリケーション開始時に空のドキュメントを作成します。 詳細は、[[Document Handling Components#wiki-AutoDocumentService_Component|AutoDocumentService Component]] (英語) を参照してください。
+* <code>RecentDocumentCommands</code>: 最近開いたドキュメントを、アプリケーションの [File] (ファイル) > [Recent Documents] (最近使用したドキュメント) サブメニューに追加します。
+* <code>DocumentRegistry</code>: アプリケーション内で開いているドキュメントを追跡します。 アクティブなドキュメントや、指定された種類の最後にアクティブになったドキュメントを取得できます。 詳細は、[[Document Registry and Services]] (英語) および [[Document Handling Components#wiki-DocumentRegistry_Component|DocumentRegistry Component]] (英語) を参照してください。
+* <code>MainWindowTitleService</code>: 現在のドキュメントおよびその状態 (変更の有無など) を、メインダイアログのタイトルに反映して更新します。 詳細は、[[Document Handling Components#wiki-MainWindowTitleService_Component|MainWindowTitleService Component]] (英語) を参照してください。
 
-�h�L�������g�Ɋւ���ڍא����́A[[Documents in ATF]] (�p��) ���Q�Ƃ��Ă��������B
+ドキュメントに関する詳細説明は、[[Documents in ATF]] (英語) を参照してください。
 
-== �R�}���h ==
+== コマンド ==
 
-�A�v���P�[�V�����͒ʏ�A���j���[�A�{�^������сA���̑��̃R���g���[���ɁA�J�X�^���R�}���h��ǉ�����K�v������܂��B 
+アプリケーションは通常、メニュー、ボタンおよび、その他のコントロールに、カスタムコマンドを追加する必要があります。 
 
-<code>CommandService</code> �R���|�[�l���g (�������͗ގ�����J�X�^���R���|�[�l���g) �́A���j���[����уc�[���o�[�̃R�}���h����������T�[�r�X�ł��B <code>CommandService</code> �́A�R�}���h�̓o�^����ѓo�^�����A�R���e�L�X�g���j���[�̕\���A�L�[�{�[�h�V���[�g�J�b�g�̏������s�����\�b�h���܂� <code>ICommandService</code> �C���^�[�t�F�C�X���������܂��B <code>CommandService</code> �̏ڍׂ́A[[Registering Menus and Commands]] (�p��) ���Q�Ƃ��Ă��������B
+<code>CommandService</code> コンポーネント (もしくは類似するカスタムコンポーネント) は、メニューおよびツールバーのコマンドを処理するサービスです。 <code>CommandService</code> は、コマンドの登録および登録解除、コンテキストメニューの表示、キーボードショートカットの処理を行うメソッドを含む <code>ICommandService</code> インターフェイスを実装します。 <code>CommandService</code> の詳細は、[[Registering Menus and Commands]] (英語) を参照してください。
 
-<code>CommandInfo</code> �N���X�́A���[�U�[�C���^�[�t�F�C�X������уL�[�{�[�h�V���[�g�J�b�g�Ȃǂ́A�R�}���h�Ɋւ������񋟂��܂��B ���̃N���X�́A[File] (�t�@�C��) �� [Edit] (�ҏW) �̃��j���[�A�C�e���R�}���h�Ȃǂ́A��ʓI�ȃR�}���h�̏����ݒ肵�܂��B �ڍׂ́A[[CommandInfo and CommandDef Classes#wiki-CommandInfo_Class|CommandInfo Class]] (�p��) ���Q�Ƃ��Ă��������B
+<code>CommandInfo</code> クラスは、ユーザーインターフェイス名およびキーボードショートカットなどの、コマンドに関する情報を提供します。 このクラスは、[File] (ファイル) や [Edit] (編集) のメニューアイテムコマンドなどの、一般的なコマンドの情報も設定します。 詳細は、[[CommandInfo and CommandDef Classes#wiki-CommandInfo_Class|CommandInfo Class]] (英語) を参照してください。
 
-<code>ICommandClient</code> �́A���[�U�[���R�}���h�̃��j���[�A�C�e�����c�[���X�g���b�v�̃A�C�R�����N���b�N����ƁA<code>CommandService</code> ���R�}���h�R�[�h���R�[���o�b�N����悤�Ɏ�������C���^�[�t�F�C�X�ł��B <code>ICommandClient</code> ���R�}���h�����s�\���ǂ����𔻒f���܂��B �ڍׂ́A[[Creating Command Clients]] (�p��) ���Q�Ƃ��Ă��������B
+<code>ICommandClient</code> は、ユーザーがコマンドのメニューアイテムかツールストリップのアイコンをクリックすると、<code>CommandService</code> がコマンドコードをコールバックするように実装するインターフェイスです。 <code>ICommandClient</code> もコマンドが実行可能かどうかを判断します。 詳細は、[[Creating Command Clients]] (英語) を参照してください。
 
-ATF �R���|�[�l���g�ɂ́A�A�v���P�[�V�����ɃR�}���h�̃Z�b�g��ǉ�������̂�����������܂��B
-* <code>StandardFileCommands</code>: �W���� [File] (�t�@�C��) ���j���[�̃R�}���h�ł���A[Save] (�ۑ�)�A[SaveAs] (���O��t���ĕۑ�)�A[Save All] (���ׂĕۑ�)�A����� [Close] (����) ��ǉ����܂��B �ڍׂ́A[[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]] (�p��) ���Q�Ƃ��Ă��������B
-* <code>StandardSelectionCommands</code>: �W���̑I���R�}���h�ł���A[Select All] (���ׂđI��)�A[Deselect All] (���ׂđI������)�A����� [Invert Selection] (�I����؂�ւ�) ��ǉ����܂��B
-* <code>StandardShowCommands</code>: �W���� [Show] (�\��) ���j���[�̃R�}���h�ł���A[Show Selected] (�I�����ڂ̕\��)�A[Show Last Hidden] (���O�ɉB�������ڂ�\��)�A[Show All] (���ׂĕ\��)�A����� [Isolate] (�I��I�\��) ��ǉ����܂��B
-* <code>PropertyEditingCommands</code>: �v���p�e�B�O���b�h�Ȃǂ̃v���p�e�B�G�f�B�^�[�̃R���g���[���Ŏg�p�ł���A�v���p�e�B�ҏW�R�}���h��񋟂��܂��B
+ATF コンポーネントには、アプリケーションにコマンドのセットを追加するものがいくつかあります。
+* <code>StandardFileCommands</code>: 標準の [File] (ファイル) メニューのコマンドである、[Save] (保存)、[SaveAs] (名前を付けて保存)、[Save All] (すべて保存)、および [Close] (閉じる) を追加します。 詳細は、[[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]] (英語) を参照してください。
+* <code>StandardSelectionCommands</code>: 標準の選択コマンドである、[Select All] (すべて選択)、[Deselect All] (すべて選択解除)、および [Invert Selection] (選択を切り替え) を追加します。
+* <code>StandardShowCommands</code>: 標準の [Show] (表示) メニューのコマンドである、[Show Selected] (選択項目の表示)、[Show Last Hidden] (直前に隠した項目を表示)、[Show All] (すべて表示)、および [Isolate] (選択的表示) を追加します。
+* <code>PropertyEditingCommands</code>: プロパティグリッドなどのプロパティエディターのコントロールで使用できる、プロパティ編集コマンドを提供します。
 
-��L�̃R�}���h�R���|�[�l���g��A�R�}���h��ǉ�����R���|�[�l���g�̏ڍׂ́A[[Using Standard Command Components]] (�p��) ���Q�Ƃ��Ă��������B
+上記のコマンドコンポーネントや、コマンドを追加するコンポーネントの詳細は、[[Using Standard Command Components]] (英語) を参照してください。
 
-�����̃R���|�[�l���g�̃R�[�h���A�A�v���P�[�V�����ɃR�}���h��ǉ�������@�������܂��B
+これらのコンポーネントのコードも、アプリケーションにコマンドを追加する方法を示します。
 
-�R�}���h�̎g�p�Ɋւ���ڍא����́A[[Commands in ATF]] (�p��) ���Q�Ƃ��Ă��������B
+コマンドの使用に関する詳細説明は、[[Commands in ATF]] (英語) を参照してください。
   
-== �K���t���[�����[�N ==
+== 適応フレームワーク ==
 
-�K���t���[�����[�N�́A�I�u�W�F�N�g��ʂ̌^�ɕϊ����܂��B �u�K���v�Ƃ́A����^�̃I�u�W�F�N�g���A�ʂ̌^�̃I�u�W�F�N�g�̂悤�ɐU�镑�����Ƃ��\�ɂ���v���Z�X�ł��B �܂�A�I�u�W�F�N�g�͓Ǝ��̃f�[�^�ŁA�ʂ̌^�� API �̃��\�b�h�A�v���p�e�B����сA�C�x���g���g�p�ł���悤�ɂȂ�܂��B �K�����A���I�Ȍ^�ϊ��ƍl���邱�Ƃ��ł��܂��B 
+適応フレームワークは、オブジェクトを別の型に変換します。 「適応」とは、ある型のオブジェクトを、別の型のオブジェクトのように振る舞うことを可能にするプロセスです。 つまり、オブジェクトは独自のデータで、別の型の API のメソッド、プロパティおよび、イベントを使用できるようになります。 適応を、動的な型変換と考えることもできます。 
 
-�I�u�W�F�N�g <code>A</code> �� <code>T</code> �^�ɕϊ�����K�����s���A�_�v�^�[�́A<code>A</code> �̂��ׂĂ̐U�镑���ƃf�[�^�����I�u�W�F�N�g�ŁA���� <code>T</code> �^�̃I�u�W�F�N�g�̂悤�ɐU�����܂��B ���̏ꍇ�A<code>A</code> �̓A�_�v�^�[�̓K���Ώۂł��B �I�u�W�F�N�g�����g�̃A�_�v�^�[�ɂȂ邱�Ƃ�����܂��B 
+オブジェクト <code>A</code> を <code>T</code> 型に変換する適応を行うアダプターは、<code>A</code> のすべての振る舞いとデータを持つオブジェクトで、かつ <code>T</code> 型のオブジェクトのように振舞います。 この場合、<code>A</code> はアダプターの適応対象です。 オブジェクトが自身のアダプターになることもあります。 
 
-�A�_�v�^�[�� <code>IAdapter</code> �C���^�[�t�F�C�X���������܂��B �K���Ώۂ́A�w�肳�ꂽ�^�̃A�_�v�^�[���擾���� <code>IAdaptable</code> �C���^�[�t�F�C�X���������܂��B ��L�₻�̑��̓K���C���^�[�t�F�C�X�̏ڍׂ́A[[General Adaptation Interfaces]] (�p��) ���Q�Ƃ��Ă��������B
+アダプターは <code>IAdapter</code> インターフェイスを実装します。 適応対象は、指定された型のアダプターを取得する <code>IAdaptable</code> インターフェイスを実装します。 上記やその他の適応インターフェイスの詳細は、[[General Adaptation Interfaces]] (英語) を参照してください。
 
-<code>D2dAdaptableControl</code> �N���X�́A�R���g���[���A�_�v�^�[�̂����{�R���g���[����\���܂��B �K�����ꂽ�R���g���[���́A��H�R���g���[���Ȃǂ̂ق��̃R���g���[�����V�~�����[�g�ł��܂��B <code>D2dAdaptableControl</code> �̗��_�����Ɏ����܂��B
-* �����̃R���g���[���ɃA�_�v�^�[�������A�V�����U�镑����ǉ����邱�Ƃ��\�ł��B �p�����g�p�����A�R���g���[���̊O������@�\��ǉ��ł��܂��B �܂��A���x���ҏW�Ȃǂ̐V�����@�\���A�_�v�^�[�Ɏ������邱�Ƃ��\�ł��B
-* �A�_�v�^�[��ǉ����邾���ŐV�@�\�������邱�Ƃ��\�ł��B�W���R���g���[���N���X����h������K�v�͂���܂���B ����ɂ��A<code>CanvasControl</code>�A<code>GraphControl</code>�A<code>CircuitControl</code>�A<code>StatechartControl</code>�A<code>TimelineControl</code>�A<code>CurveControl</code>�A<code>TreeControl</code>�A<code>PropertyGrid</code> �Ȃǂ̕W���R���g���[�����ȒP�ɋ����ł��܂��B
+<code>D2dAdaptableControl</code> クラスは、コントロールアダプターのある基本コントロールを表します。 適応されたコントロールは、回路コントロールなどのほかのコントロールをシミュレートできます。 <code>D2dAdaptableControl</code> の利点を次に示します。
+* これらのコントロールにアダプターを加え、新しい振る舞いを追加することが可能です。 継承を使用せず、コントロールの外部から機能を追加できます。 また、ラベル編集などの新しい機能をアダプターに実装することも可能です。
+* アダプターを追加するだけで新機能を加えることが可能です。標準コントロールクラスから派生する必要はありません。 これにより、<code>CanvasControl</code>、<code>GraphControl</code>、<code>CircuitControl</code>、<code>StatechartControl</code>、<code>TimelineControl</code>、<code>CurveControl</code>、<code>TreeControl</code>、<code>PropertyGrid</code> などの標準コントロールを簡単に強化できます。
 
-�K���\�ȃR���g���[������сA�R���g���[���A�_�v�^�[�Ɋւ���ڍׂ́A[[Control Adapters]] (�p��) ���Q�Ƃ��Ă��������B
+適応可能なコントロールおよび、コントロールアダプターに関する詳細は、[[Control Adapters]] (英語) を参照してください。
 
-�K���t���[�����[�N�̃C���^�[�t�F�C�X�ƃR���g���[���́A���O��� <code>Sce.Atf.Adaptation</code> ����� <code>Sce.Atf.Controls.Adaptable</code> �ɂ���܂��B
+適応フレームワークのインターフェイスとコントロールは、名前空間 <code>Sce.Atf.Adaptation</code> および <code>Sce.Atf.Controls.Adaptable</code> にあります。
 
-�ڍׂ́A[[Adaptation in ATF]] (�p��) ���Q�Ƃ��Ă��������B
+詳細は、[[Adaptation in ATF]] (英語) を参照してください。
 
-== �C���X�^���X���t���[�����[�N ==
+== インスタンス化フレームワーク ==
 
-�C���X�^���X���t���[�����[�N�́A�R�s�[�A�}���A�폜�Ȃǂ́A�ҏW�\�ȃI�u�W�F�N�g�C���X�^���X�ƘA�g���܂��B �C���X�^���X���t���[�����[�N�ɂ��y�[�W�ւ̃e�L�X�g���́A�N���b�v�{�[�h����̓\��t���A�L�����o�X��ւ̉�H�v�f�̃h���b�v�Ȃǂ́A�I�u�W�F�N�g�̑}�����\�ł��B �܂��A�I�u�W�F�N�g�̃R�s�[��N���[���̍쐬�A�Ȃ�тɃC���X�^���X�̍폜���ł��܂��B
+インスタンス化フレームワークは、コピー、挿入、削除などの、編集可能なオブジェクトインスタンスと連携します。 インスタンス化フレームワークによりページへのテキスト入力、クリップボードからの貼り付け、キャンバス上への回路要素のドロップなどの、オブジェクトの挿入が可能です。 また、オブジェクトのコピーやクローンの作成、ならびにインスタンスの削除もできます。
 
-�C���X�^���X���t���[�����[�N�̎�v�ȃC���^�[�t�F�C�X�� <code>IInstancingContext</code> �ł��B ���\�b�h�� <code>CanCopy()</code> ����� <code>Copy()</code>�A<code>CanInsert()</code> ����� <code>Insert()</code>�A<code>CanDelete()</code> ����� <code>Delete()</code> ��񋟂��܂��B <code>IInstancingContext</code> �� <code>System.Windows.Forms.IDataObject</code> �C���^�[�t�F�C�X���g�p���� Windows �̃N���b�v�{�[�h�Ɠ������AATF �A�v���P�[�V�����Ƃق��̃A�v���P�[�V�����ԂŃf�[�^�̃G�N�X�|�[�g�ƃC���|�[�g�̗������\�ɂ��܂��B �I�u�W�F�N�g�̕ҏW���\�ȏꍇ�́A�R���e�L�X�g�ł��̃C���^�[�t�F�C�X���������܂��B �ڂ����́A[[IInstancingContext and IHierarchicalInsertionContext Interfaces]] (�p��) ���Q�Ƃ��Ă��������B
+インスタンス化フレームワークの主要なインターフェイスは <code>IInstancingContext</code> です。 メソッドの <code>CanCopy()</code> および <code>Copy()</code>、<code>CanInsert()</code> および <code>Insert()</code>、<code>CanDelete()</code> および <code>Delete()</code> を提供します。 <code>IInstancingContext</code> は <code>System.Windows.Forms.IDataObject</code> インターフェイスを使用して Windows のクリップボードと統合し、ATF アプリケーションとほかのアプリケーション間でデータのエクスポートとインポートの両方を可能にします。 オブジェクトの編集が可能な場合は、コンテキストでこのインターフェイスを実装します。 詳しくは、[[IInstancingContext and IHierarchicalInsertionContext Interfaces]] (英語) を参照してください。
 
-ATF �͈ȉ��̕����ŃC���X�^���X���t���[�����[�N���g�p���܂��B
-* <code>StandardEditCommands</code> �� <code>IInstancingContext</code> ���g�p���āA�R�s�[�A�؂���A�\��t���A�폜�̑�����������܂��B �ڍׂ́A[[StandardEditCommands and Instancing]] (�p��) ���Q�Ƃ��Ă��������B
-* �h���b�O�A���h�h���b�v����ł́A�C���X�^���X���t���[�����[�N���g�p���ăI�u�W�F�N�g���R���e�L�X�g�ɑ}�����܂��B �܂��A<code>IDataObject</code> �C���^�[�t�F�C�X���h���b�O�A���h�h���b�v����Ɏg�p����܂��B
-* �O���[�v���R�}���h�Ȃǂ̊e��R�}���h�ł��C���X�^���X���t���[�����[�N���g�p���āA�O���[�v�̂��ׂẴI�u�W�F�N�g���폜������A�O���[�v�ɃI�u�W�F�N�g��}�������肵�܂��B
+ATF は以下の部分でインスタンス化フレームワークを使用します。
+* <code>StandardEditCommands</code> は <code>IInstancingContext</code> を使用して、コピー、切り取り、貼り付け、削除の操作を実装します。 詳細は、[[StandardEditCommands and Instancing]] (英語) を参照してください。
+* ドラッグアンドドロップ操作では、インスタンス化フレームワークを使用してオブジェクトをコンテキストに挿入します。 また、<code>IDataObject</code> インターフェイスもドラッグアンドドロップ操作に使用されます。
+* グループ化コマンドなどの各種コマンドでもインスタンス化フレームワークを使用して、グループのすべてのオブジェクトを削除したり、グループにオブジェクトを挿入したりします。
 
-�C���X�^���X���t���[�����[�N�̃R���|�[�l���g <code>StandardEditCommands</code> ���A�A�N�e�B�u�ȃR���e�L�X�g�Ȃǂ̃R���e�L�X�g���ɃA�N�Z�X���邽�߂ɁA�R���e�L�X�g�t���[�����[�N���Q�Ƃ��܂��B <code>StandardEditCommands</code> �́A�A�N�e�B�u�ȃR���e�L�X�g�� <code>IInstancingContext</code> �C���^�[�t�F�C�X���������邩�ǂ����𔻒f���܂��B <code>StandardEditCommands</code> �́A��������s���� <code>IInstancingContext</code> �C���^�[�t�F�[�X����сA���p�\�ȏꍇ�ɂ� <code>ITransactionContext</code> �C���^�[�t�F�C�X���g�p���āA[Edit] (�ҏW) ���j���[�R�}���h�� [Cut] (�؂���)�A[Copy] (�R�s�[)�A[Paste] (�\��t��)�A����� [Delete] (�폜) ��񋟂��܂��B <code>ITransactionContext</code> ���g�p����ƁA�R�}���h���g�����U�N�V�����Ƃ��Ď��s������A���ɖ߂�����A��蒼�����肷�邱�Ƃ��\�ł��B
+インスタンス化フレームワークのコンポーネント <code>StandardEditCommands</code> も、アクティブなコンテキストなどのコンテキスト情報にアクセスするために、コンテキストフレームワークを参照します。 <code>StandardEditCommands</code> は、アクティブなコンテキストが <code>IInstancingContext</code> インターフェイスを実装するかどうかを判断します。 <code>StandardEditCommands</code> は、操作を実行する <code>IInstancingContext</code> インターフェースおよび、利用可能な場合には <code>ITransactionContext</code> インターフェイスを使用して、[Edit] (編集) メニューコマンドの [Cut] (切り取り)、[Copy] (コピー)、[Paste] (貼り付け)、および [Delete] (削除) を提供します。 <code>ITransactionContext</code> を使用すると、コマンドをトランザクションとして実行したり、元に戻したり、やり直したりすることが可能です。
 
-�C���X�^���X���̏ڍׂ́A[[Instancing In ATF]] (�p��) ���Q�Ƃ��Ă��������B
+インスタンス化の詳細は、[[Instancing In ATF]] (英語) を参照してください。
 
-== �R���e�L�X�g�t���[�����[�N == 
+== コンテキストフレームワーク == 
 
-�R���e�L�X�g�t���[�����[�N�́A�A�v���P�[�V�����R���e�L�X�g��ǐՂ��A�A�v���P�[�V�����R���e�L�X�g�ւ̍�Ƃ��s���܂��B
+コンテキストフレームワークは、アプリケーションコンテキストを追跡し、アプリケーションコンテキストへの作業を行います。
 
-�R���e�L�X�g�Ƃ́A�����𑶍݂������͔����Ɋւ���������܂��͑��֏����̂��Ƃł��B �R���e�L�X�g�ɂ͂����̃A�v���P�[�V�����f�[�^�̘_���r���[������A���[�U�[���\����A�ҏW�Ɏg�p���܂��B ATF �ɂ͑��l�ȃR���e�L�X�g������A���܂��܂ȋ@�\�ɑΉ����܂��B �R���e�L�X�g�ɂ͍����ėp��������A�قȂ��ނ̃f�[�^�̍�ƂɎg�p����܂��B �ڍׂ́A[[What is a Context]] (�p��) ���Q�Ƃ��Ă��������B
+コンテキストとは、何かを存在もしくは発生に関する環境条件または相関条件のことです。 コンテキストにはある種のアプリケーションデータの論理ビューがあり、ユーザーが表示や、編集に使用します。 ATF には多様なコンテキストがあり、さまざまな機能に対応します。 コンテキストには高い汎用性があり、異なる種類のデータの作業に使用されます。 詳細は、[[What is a Context]] (英語) を参照してください。
 
-�A�v���P�[�V�����R���|�[�l���g���������I�u�W�F�N�g�ɐ�������������s����ɂ́A���[�U�[�̍�Ɠ��e��ǐՂ���R���e�L�X�g��񂪕K�v�ł��B �A�v���P�[�V�����R���|�[�l���g�̓R���e�L�X�g�t���[�����[�N���g�p���āA���݃V�X�e�����ɂ���h�L�������g�̒ǐՁA�p�X���ύX���ꂽ���ǂ����̊m�F�A�^�u�̍X�V (��A�N�e�B�u����A�N�e�B�u��ԂւȂ�)�A�Ō�Ɏ��s�����R�}���h�̎������A���ݑI�𒆂̃I�u�W�F�N�g�̒ǐՂȂǂ��s�����Ƃ��ł��܂��B
+アプリケーションコンポーネントが正しいオブジェクトに正しい操作を実行するには、ユーザーの作業内容を追跡するコンテキスト情報が必要です。 アプリケーションコンポーネントはコンテキストフレームワークを使用して、現在システム内にあるドキュメントの追跡、パスが変更されたかどうかの確認、タブの更新 (非アクティブからアクティブ状態へなど)、最後に実行したコマンドの取り消し、現在選択中のオブジェクトの追跡などを行うことができます。
 
-�R���e�L�X�g���W�X�g���́A�A�v���P�[�V�������̃A�N�e�B�u�R���e�L�X�g��ǐՂ��܂��B ATF �� <code>ContextRegistry</code> �R���|�[�l���g�́A�R���e�L�X�g���W�X�g���ɃA�N�Z�X���� <code>IContextRegistry</code> �C���^�[�t�F�C�X���������܂��B <code>IContextRegistry</code> �̓A�N�e�B�u�ŊJ���Ă���R���e�L�X�g��ێ����A�A�N�e�B�u�ȃR���e�L�X�g�������͍Ō�ɃA�N�e�B�u�ɂȂ����R���e�L�X�g�̎擾���\�ɂ��܂��B <code>IContextRegistry</code> �ɂ́A�R���e�L�X�g�̕ύX��ǐՂ���C�x���g������܂��B <code>IContextRegistry</code> �ɂ��A�A�v���P�[�V�����ɂ�郆�[�U�[�̍�Ƃ���сA���݃A�N�e�B�u�Ȃ��̂̒ǐՂ��e�ՂɂȂ�܂��B ���Ƃ��΁A�R�}���h�� <code>IContextRegistry</code> ���g�p���ăR�}���h�����s�\���ǂ������m�F�ł��܂��B �ڍׂ́A[[Context Registry]] (�p��) ���Q�Ƃ��Ă��������B
+コンテキストレジストリは、アプリケーション内のアクティブコンテキストを追跡します。 ATF の <code>ContextRegistry</code> コンポーネントは、コンテキストレジストリにアクセスする <code>IContextRegistry</code> インターフェイスを実装します。 <code>IContextRegistry</code> はアクティブで開いているコンテキストを保持し、アクティブなコンテキストもしくは最後にアクティブになったコンテキストの取得を可能にします。 <code>IContextRegistry</code> には、コンテキストの変更を追跡するイベントもあります。 <code>IContextRegistry</code> により、アプリケーションによるユーザーの作業および、現在アクティブなものの追跡が容易になります。 たとえば、コマンドは <code>IContextRegistry</code> を使用してコマンドが実行可能かどうかを確認できます。 詳細は、[[Context Registry]] (英語) を参照してください。
 
-�e�R���e�L�X�g�̃^�C�v�ɂ́A���s�\�ȓ��e�������C���^�[�t�F�C�X���֘A�t�����Ă��܂��B �R���e�L�X�g�C���^�[�t�F�C�X�́A���݂̑I���̎擾��f�[�^�̕ύX�����̔���Ȃǂ́A�A�v���P�[�V�����̈�ʓI�ȃ^�X�N�����s����悤�ɐ݌v����Ă��܂��B �e�ՂɎ������\�Ȑ݌v�ŁA�^�X�N���ƂɌŗL�ł��B
+各コンテキストのタイプには、実行可能な内容を示すインターフェイスが関連付けられています。 コンテキストインターフェイスは、現在の選択の取得やデータの変更時期の判定などの、アプリケーションの一般的なタスクを実行するように設計されています。 容易に実装が可能な設計で、タスクごとに固有です。
 
-��v�ȃR���e�L�X�g�C���^�[�t�F�C�X�́A�ȉ��̂Ƃ���ł��B
-* <code>IHistoryContext</code>: �h�L�������g���Ō�ɕۑ����ꂽ��̕ύX���e��ǐՂ��A���ɖ߂�/��蒼���̃R�}���h�������\�ɂ��܂��B
-* <code>IInstancingContext</code>: �A�C�e���̃R�s�[�A�}���A�폜�ȂǁA�I�u�W�F�N�g���C���X�^���X���ł���R���e�L�X�g�̃C���^�[�t�F�C�X�ł��B �C���X�^���X���̏ڍׂ́A[[Core ATF Frameworks#wiki-Instancing_Framework|Instancing Framework]] (�p��) ���Q�Ƃ��Ă��������B
-* <code>ILayoutContext</code>: �A�C�e���̔z�u��T�C�Y�ύX�ɑΉ�����R���e�L�X�g�̃C���^�[�t�F�C�X�ł��B �A�C�e���̋��E�ƂȂ�l�p�`���擾�A�ݒ肵�A�ݒ�\�ȃA�C�e���̋��E�𔻒f���郁�\�b�h���܂݂܂��B
-* <code>ILockingContext</code>: �I�u�W�F�N�g�̕ύX��폜��s�ɂ���A�I�u�W�F�N�g�ւ̃��b�N�̗L���𔻒f���܂��B
-* <code>IObservableContext</code>: ���X�g��c���[�f�[�^�̃I�u�U�[�o�[�ɂ��ύX��ǐՂ��A�f�[�^�Ƃ̓�����ۂҏW�\�ȃr���[�������\�ɂ��܂��B
-* <code>IPropertyEditingContext</code>: �v���p�e�B�ҏW�R���|�[�l���g���v���p�e�B����уv���p�e�B�̂���A�C�e�����擾���A�v���p�e�B�ҏW�R���g���[�����I�u�W�F�N�g�ƃv���p�e�B��\���ł���悤�ɂ��܂��B
-* <code>ISelectionContext</code>: �R���e�L�X�g�ɂ�����d�v�ȑI����e�𒊏o���܂��B �I����̃I�u�W�F�N�g�̎擾�A�I���̐ݒ肨��сA�O��̑I���̎擾���s�����\�b�h��񋟂��܂��B
-* <code>ITransactionContext</code>: �f�[�^�̃g�����U�N�V�����̎�����A�G�f�B�^�[�f�U�C���̊ȑf���ɕ֗��ȃC���^�[�t�F�C�X�ł��B �ŏI�����̎��s�O�Ȃ�΂��ł��g�����U�N�V�������L�����Z���ł���悤�ɂ��܂��B 
-* <code>IValidationContext</code>: ���[�U�[���_���R�}���h���J�n����яI���������ɁA�C�x���g���X�i�[�����؂����s�ł���悤�ɁA�R���e�L�X�g���}�[�L���O�̃C�x���g��񋟂��܂��B
-* <code>IViewingContext</code>: �A�C�e�����\���\�ȃR���e�L�X�g�Ɏg�p���܂��B ���݂̃r���[�ŁA�I�u�W�F�N�g���\������Ă��邩�A�������͕\���\���ǂ����A�t���[���t�����A�������̓t���[���\���ǂ��������\�b�h���m�F���܂��B
+主要なコンテキストインターフェイスは、以下のとおりです。
+* <code>IHistoryContext</code>: ドキュメントが最後に保存された後の変更内容を追跡し、元に戻す/やり直しのコマンドを実装可能にします。
+* <code>IInstancingContext</code>: アイテムのコピー、挿入、削除など、オブジェクトをインスタンス化できるコンテキストのインターフェイスです。 インスタンス化の詳細は、[[Core ATF Frameworks#wiki-Instancing_Framework|Instancing Framework]] (英語) を参照してください。
+* <code>ILayoutContext</code>: アイテムの配置やサイズ変更に対応するコンテキストのインターフェイスです。 アイテムの境界となる四角形を取得、設定し、設定可能なアイテムの境界を判断するメソッドを含みます。
+* <code>ILockingContext</code>: オブジェクトの変更や削除を不可にする、オブジェクトへのロックの有無を判断します。
+* <code>IObservableContext</code>: リストやツリーデータのオブザーバーによる変更を追跡し、データとの同期を保つ編集可能なビューを実装可能にします。
+* <code>IPropertyEditingContext</code>: プロパティ編集コンポーネントがプロパティおよびプロパティのあるアイテムを取得し、プロパティ編集コントロールがオブジェクトとプロパティを表示できるようにします。
+* <code>ISelectionContext</code>: コンテキストにおける重要な選択内容を抽出します。 選択内のオブジェクトの取得、選択の設定および、前回の選択の取得を行うメソッドを提供します。
+* <code>ITransactionContext</code>: データのトランザクションの実装や、エディターデザインの簡素化に便利なインターフェイスです。 最終処理の実行前ならばいつでもトランザクションをキャンセルできるようにします。 
+* <code>IValidationContext</code>: ユーザーが論理コマンドを開始および終了した時に、イベントリスナーが検証を実行できるように、コンテキストがマーキングのイベントを提供します。
+* <code>IViewingContext</code>: アイテムが表示可能なコンテキストに使用します。 現在のビューで、オブジェクトが表示されているか、もしくは表示可能かどうか、フレーム付きか、もしくはフレーム可能かどうかをメソッドが確認します。
 
-��L�̃C���^�[�t�F�C�X�̏ڍׂ���юg�p�ӏ��́A[[Context Interfaces]] (�p��) ���Q�Ƃ��Ă��������B
+上記のインターフェイスの詳細および使用箇所は、[[Context Interfaces]] (英語) を参照してください。
 
-<code>ContextRegistry</code>�A<code>IContextRegistry</code> ����сA�����ŋL�q�����قƂ�ǂ̃R���e�L�X�g�C���^�[�t�F�C�X�́A<code>Sce.Atf.Applications</code> ���O��Ԃɂ���܂��B <code>ILockingContext</code>�A<code>IObservableContext</code>�A<code>ITransactionContext</code> ����сA<code>IValidationContext</code> �� <code>Sce.Atf</code> ���O��Ԃɂ���܂��B
+<code>ContextRegistry</code>、<code>IContextRegistry</code> および、ここで記述したほとんどのコンテキストインターフェイスは、<code>Sce.Atf.Applications</code> 名前空間にあります。 <code>ILockingContext</code>、<code>IObservableContext</code>、<code>ITransactionContext</code> および、<code>IValidationContext</code> は <code>Sce.Atf</code> 名前空間にあります。
 
-�R���e�L�X�g�̏ڍׂ́A[[ATF Contexts]] (�p��) ���Q�Ƃ��Ă��������B
+コンテキストの詳細は、[[ATF Contexts]] (英語) を参照してください。
 
-== �v���p�e�B�ҏW�t���[�����[�N==
+== プロパティ編集フレームワーク==
 
-�v���p�e�B�ҏW�t���[�����[�N�́A�R���g���[�����g�p���ăv���p�e�B��ҏW���܂��B �v���p�e�B�l�G�f�B�^�[�́A�e�v���p�e�B�̃f�[�^�^�ɉ������l�̕ҏW�R���g���[����񋟂��܂��B ATF �ɂ́A���܂��܂Ȍ^�̃v���p�e�B�l�G�f�B�^�[����сA�l�̕ҏW�R���g���[��������܂��B �v���p�e�B�ҏW�̊T�v�́A[[Using Properties in ATF]] (�p��) ���Q�Ƃ��Ă��������B
+プロパティ編集フレームワークは、コントロールを使用してプロパティを編集します。 プロパティ値エディターは、各プロパティのデータ型に応じた値の編集コントロールを提供します。 ATF には、さまざまな型のプロパティ値エディターおよび、値の編集コントロールがあります。 プロパティ編集の概要は、[[Using Properties in ATF]] (英語) を参照してください。
 
-�v���p�e�B�G�f�B�^�[�́A�I�����ꂽ���̂̃v���p�e�B��\�����邽�߁A���݂̃R���e�L�X�g�Ɉˑ����܂��B �����I�����ꂽ���̂�����A���̃A�N�e�B�u�ȃR���e�L�X�g���v���p�e�B�ҏW��������ꍇ�ɂ̂݁A�v���p�e�B�G�f�B�^�[���g�p�ł��܂��B ATF �̓R���e�L�X�g���g�p���āA�ǂ̃v���p�e�B�G�f�B�^�[���K�؂��𔻒f���܂��B
+プロパティエディターは、選択されたもののプロパティを表示するため、現在のコンテキストに依存します。 何か選択されたものがあり、そのアクティブなコンテキストがプロパティ編集を許可する場合にのみ、プロパティエディターを使用できます。 ATF はコンテキストを使用して、どのプロパティエディターが適切かを判断します。
 
-�R���e�L�X�g���v���p�e�B�ҏW�������Ă���ꍇ�A�v���p�e�B�ҏW�t���[�����[�N�Ŏ��̂����ꂩ�̃C���^�[�t�F�C�X���������܂��B
-* <code>IPropertyEditingContext</code>: �v���p�e�B���R���g���[���ŕҏW�ł���R���e�L�X�g�̃C���^�[�t�F�C�X�ł��B
-* <code>ISelectionContext</code>: ���݂̑I�����擾���A�I�����ύX���ꂽ�ꍇ�ɒʒm����A�I��p�R���e�L�X�g�̃C���^�[�t�F�C�X�ł��B ([[Core ATF Frameworks_j#wiki-�R���e�L�X�g�t���[�����[�N|�R���e�L�X�g�t���[�����[�N]] ���Q�Ƃ��Ă��������B)
-��L�̃R���e�L�X�g�̏ڍׂ́A[[Selection Property Editing Context]] (�p��) ���Q�Ƃ��Ă��������B
+コンテキストがプロパティ編集を許可している場合、プロパティ編集フレームワークで次のいずれかのインターフェイスを実装します。
+* <code>IPropertyEditingContext</code>: プロパティをコントロールで編集できるコンテキストのインターフェイスです。
+* <code>ISelectionContext</code>: 現在の選択を取得し、選択が変更された場合に通知する、選択用コンテキストのインターフェイスです。 ([[Core ATF Frameworks_j#wiki-コンテキストフレームワーク|コンテキストフレームワーク]] も参照してください。)
+上記のコンテキストの詳細は、[[Selection Property Editing Context]] (英語) を参照してください。
 
-���ɁA�v���p�e�B��ҏW���邽�߂́A�v���p�e�B�ҏW�t���[�����[�N�̃R���|�[�l���g�������܂��B
-* <code>PropertyEditor</code>: 2 �̗�����ҏW�R���g���[���ł��� ATF �� <code>PropertyGrid</code> ���g�p���āA�I�u�W�F�N�g�̒l�Ƒ�����ҏW���܂��B ���̃R���|�[�l���g���g�p����ƁA�I�����ꂽ 1 �݂̂̃A�C�e���̃v���p�e�B���{���ł��܂��B
-* <code>GridPropertyEditor</code>: �X�v���b�h�V�[�g�^�C�v�̕ҏW�R���g���[���ł��� ATF �� <code>GridControl</code> ���g�p���āA�I�u�W�F�N�g�̒l�Ƒ�����ҏW���܂��B ���̃R���|�[�l���g���g�p����ƁA�I�����ꂽ���ׂẴA�C�e���̃v���p�e�B���{���ł��܂��B
-* <code>PropertyEditingCommands</code>: <code>PropertyGrid</code> �Ȃǂ̃v���p�e�B�G�f�B�^�[�̃R���g���[�����Ŏg�p�ł���R���e�L�X�g���j���[�ɁA[Reset All] (���ׂă��Z�b�g) �� [Reset Current] (���݂̃v���p�e�B��������Z�b�g) �Ȃǂ́A�v���p�e�B�ҏW�R�}���h��񋟂��܂�
-��L�̃R���|�[�l���g�̏ڍׂ́A[[Property Editor Components]] (�p��) ���Q�Ƃ��Ă��������B
+次に、プロパティを編集するための、プロパティ編集フレームワークのコンポーネントを示します。
+* <code>PropertyEditor</code>: 2 つの列を持つ編集コントロールである ATF の <code>PropertyGrid</code> を使用して、オブジェクトの値と属性を編集します。 このコンポーネントを使用すると、選択された 1 つのみのアイテムのプロパティを閲覧できます。
+* <code>GridPropertyEditor</code>: スプレッドシートタイプの編集コントロールである ATF の <code>GridControl</code> を使用して、オブジェクトの値と属性を編集します。 このコンポーネントを使用すると、選択されたすべてのアイテムのプロパティを閲覧できます。
+* <code>PropertyEditingCommands</code>: <code>PropertyGrid</code> などのプロパティエディターのコントロール内で使用できるコンテキストメニューに、[Reset All] (すべてリセット) や [Reset Current] (現在のプロパティ操作をリセット) などの、プロパティ編集コマンドを提供します
+上記のコンポーネントの詳細は、[[Property Editor Components]] (英語) を参照してください。
 
-�v���p�e�B�ҏW�t���[�����[�N�̃R���|�[�l���g�́A���݂̃R���e�L�X�g���擾���� <code>IContextRegistry</code> �C���^�[�t�F�C�X���g�p���āA�R���e�L�X�g�t���[�����[�N�ɃA�N�Z�X���܂��B
+プロパティ編集フレームワークのコンポーネントは、現在のコンテキストを取得する <code>IContextRegistry</code> インターフェイスを使用して、コンテキストフレームワークにアクセスします。
 
-�v���p�e�B�ҏW�̏ڍא����́A[[Property Editing in ATF]] (�p��) ���Q�Ƃ��Ă��������B
+プロパティ編集の詳細説明は、[[Property Editing in ATF]] (英語) を参照してください。
 
-== �h�L�������g�I�u�W�F�N�g���f�� (DOM) �t���[�����[�N == 
+== ドキュメントオブジェクトモデル (DOM) フレームワーク == 
 
-�h�L�������g�I�u�W�F�N�g���f�� (DOM) �t���[�����[�N�́A��ʂ̃A�v���P�[�V�����������̓Q�[���̃f�[�^�̓ǂݍ��݁A�i�[�A���؁A�ύX���e�̊Ǘ����A�v���P�[�V�����R�[�h����Ɨ�������Ԃōs���A���͂ŏ_��Ɗg�����̂���d�g�݂�񋟂��܂��B ATF �ł̓A�v���P�[�V�����ɂ�� DOM �̎g�p�͕K�{�ł͂���܂��񂪁A�A�v���P�[�V�����f�[�^�̕\���ɂ͍œK�ȕ��@�ł��B
+ドキュメントオブジェクトモデル (DOM) フレームワークは、大量のアプリケーションもしくはゲームのデータの読み込み、格納、検証、変更内容の管理をアプリケーションコードから独立した状態で行う、強力で柔軟性と拡張性のある仕組みを提供します。 ATF ではアプリケーションによる DOM の使用は必須ではありませんが、アプリケーションデータの表現には最適な方法です。
 
-�A�v���P�[�V�����f�[�^�� DOM �m�[�h (<code>DomNode</code> �N���X) �̃c���[�Ɋi�[����܂��B�e DOM �m�[�h�́A��������юq DOM �m�[�h�������܂��B DOM �m�[�h�����ɂ́A�����A������A�������͂����̔z��Ȃǂ́A�v���~�e�B�u�ȃf�[�^�̌^���i�[����܂��B ����� DOM �m�[�h�ɂ��鑮������юq�m�[�h�́ADOM �m�[�h�̌^�Ɉˑ����܂��B DOM �m�[�h�̌^�͒ʏ� XML �X�L�[�}��` (XSD) ����Œ�`����܂����A�ق��̌���ł���`�\�ł��B <code>DomNode</code> �̏ڍׂ́A[[DomNodes and DOM Metadata Classes]] (�p��) ���Q�Ƃ��Ă��������B
+アプリケーションデータは DOM ノード (<code>DomNode</code> クラス) のツリーに格納されます。各 DOM ノードは、属性および子 DOM ノードを持ちます。 DOM ノード属性には、整数、文字列、もしくはそれらの配列などの、プリミティブなデータの型が格納されます。 特定の DOM ノードにある属性および子ノードは、DOM ノードの型に依存します。 DOM ノードの型は通常 XML スキーマ定義 (XSD) 言語で定義されますが、ほかの言語でも定義可能です。 <code>DomNode</code> の詳細は、[[DomNodes and DOM Metadata Classes]] (英語) を参照してください。
 
-ATF DOM �͏]���� XML DOM �̎����Ƃ͈قȂ�A�h�L�������g�f�[�^���v���~�e�B�u�^�̒l��z��ɕϊ����܂��B���̂��߁A�傫�ȎO�p�`���b�V���Ȃǂ̃f�[�^��\������̂ɍœK�ł��B �܂��A�A�v���P�[�V�����̃f�[�^�� XML �h�L�������g�Ƃ��Ċi�[�ł���ꍇ�AATF �̑Ή����� DOM ����уX�L�[�}/XML �̎g�p�͔��ɗL�p�ł��B
+ATF DOM は従来の XML DOM の実装とは異なり、ドキュメントデータをプリミティブ型の値や配列に変換します。そのため、大きな三角形メッシュなどのデータを表現するのに最適です。 また、アプリケーションのデータが XML ドキュメントとして格納できる場合、ATF の対応する DOM およびスキーマ/XML の使用は非常に有用です。
 
-DOM �A�[�L�e�N�`���� DOM �m�[�h�A�_�v�^�[ (���́uDOM �A�_�v�^�[�v) �̊T�O���܂݂܂��BDOM �A�_�v�^�[�͓K�����g�� C# API �� DOM �f�[�^�p�ɒ�`���܂��B����ɂ��A�R�[�h����Q�[���ƃA�v���P�[�V�����̃f�[�^��؂藣�����Ƃ��ł��܂��B �ڍׂ́A[[DOM Adapters]] (�p��) ���Q�Ƃ��Ă��������B
+DOM アーキテクチャは DOM ノードアダプター (略称「DOM アダプター」) の概念も含みます。DOM アダプターは適応を使い C# API を DOM データ用に定義します。これにより、コードからゲームとアプリケーションのデータを切り離すことができます。 詳細は、[[DOM Adapters]] (英語) を参照してください。
 
-ATF DOM �̗��_���ȉ��Ɏ����܂��B
-* �}�l�[�W�f�[�^�X�g�A�̐݌v���V���v���ł��B
-* �ʒm�C�x���g�� DOM �m�[�h���Ƃɂ���ADOM �f�[�^�̓K�����ȒP�ŋ��͂ł��B
-* ��ӂȖ��O�t���A�Q�ƒǐՁA�g�����U�N�V���������A����і��O�������s���A�I�v�V������ DOM �m�[�h�A�_�v�^�[������܂��B
-* DOM �A�_�v�^�[���A�f�[�^�̎g�p���@���� DOM �m�[�h���̃f�[�^�X�g���[�W��؂藣���܂��B
+ATF DOM の利点を以下に示します。
+* マネージデータストアの設計がシンプルです。
+* 通知イベントが DOM ノードごとにあり、DOM データの適応が簡単で強力です。
+* 一意な名前付け、参照追跡、トランザクション実装、および名前検索を行う、オプションの DOM ノードアダプターがあります。
+* DOM アダプターが、データの使用方法から DOM ノード内のデータストレージを切り離します。
 
-<code>Sce.Atf.Dom</code> ���O��Ԃ� ATF �h�L�������g�I�u�W�F�N�g���f�� (DOM) ���`���܂��B ���̖��O��Ԃ̃N���X�ɂ͎��̋@�\���܂܂�܂��B
-* �A�v���P�[�V�����̃f�[�^�^���`���� XML �X�L�[�}�̌^��`�t�@�C�����A�ǂݍ��݁A�o�^���܂��B
-* �X�L�[�}���^�f�[�^�I�u�W�F�N�g���g�p���āADOM �f�[�^�^���`���܂��B
-* ���ۂ̃A�v���P�[�V�����f�[�^���܂� DOM �I�u�W�F�N�g�̏W�܂��A���|�W�g�����쐬�A�Ǘ����܂��B
-* XML �������͒�`���ꂽ�t�H�[�}�b�g�� DOM �f�[�^��ǂݍ��݁A�i�[���܂��B ATF DOM �� XML �f�[�^�̊i�[����ю擾�ɑ΂���A�g�ݍ��݃T�|�[�g������܂��B
-* DOM �A�_�v�^�[�������A�o�^���A��{�� DOM �m�[�h�I�u�W�F�N�g�ɓ��I�I�u�W�F�N�g API ���쐬���܂��B
-* �X�L�[�}�� DOM ���߂��`�A�Ǘ����A�f�[�^�^�ɃJ�X�^���̃v���p�e�B�������͒ǉ����������܂��B ���Ƃ��΁A�f�[�^�^�̕ҏW�������̓����_�[�v���L�V�̎w��Ɏg�p����R���g���[�����������߂�ǉ��ł��܂��B
-* ���[�U�[�A�N�V�����Ȃǂ̓��͂Ɋ�Â��ďo�̓f�[�^�̃Z�b�g���X�V����悤�ɁADOM �f�[�^�ɐ����ǉ����܂����B ���Ƃ��΁A3D �I�u�W�F�N�g���g��k���������͉�]����邽�тɁA�ϊ��ꗗ�\���X�V���܂��B
+<code>Sce.Atf.Dom</code> 名前空間が ATF ドキュメントオブジェクトモデル (DOM) を定義します。 この名前空間のクラスには次の機能が含まれます。
+* アプリケーションのデータ型を定義する XML スキーマの型定義ファイルを、読み込み、登録します。
+* スキーマメタデータオブジェクトを使用して、DOM データ型を定義します。
+* 実際のアプリケーションデータを含む DOM オブジェクトの集まりや、リポジトリを作成、管理します。
+* XML もしくは定義されたフォーマットで DOM データを読み込み、格納します。 ATF DOM は XML データの格納および取得に対する、組み込みサポートがあります。
+* DOM アダプターを実装、登録し、基本の DOM ノードオブジェクトに動的オブジェクト API を作成します。
+* スキーマで DOM 注釈を定義、管理し、データ型にカスタムのプロパティもしくは追加情報を加えます。 たとえば、データ型の編集もしくはレンダープロキシの指定に使用するコントロールを示す注釈を追加できます。
+* ユーザーアクションなどの入力に基づいて出力データのセットを更新するように、DOM データに制約を追加しました。 たとえば、3D オブジェクトが拡大縮小もしくは回転されるたびに、変換一覧表を更新します。
 
-DOM �̏Љ�́A[[DOM in a Nutshell]] (�p��) ���Q�Ƃ��Ă��������B �ڍׂ́A[[ATF Documentation_j ATF �h�L�������g]]����wATF �v���O���}�[�Y�K�C�h: �h�L�������g�I�u�W�F�N�g���f�� (DOM)�x���_�E�����[�h���Ă��������B�Ȃ��A�p��ł̕�����񂪐V�����ꍇ������܂��̂ŁA�����ӂ��������B
+DOM の紹介は、[[DOM in a Nutshell]] (英語) を参照してください。 詳細は、[[ATF Documentation_j|ドキュメント]]から『ATF プログラマーズガイド: ドキュメントオブジェクトモデル (DOM)』をダウンロードしてください。なお、英語版の方が情報が新しい場合がありますので、ご注意ください。
