@@ -1,2 +1,3 @@
 Instancing is working with object instances that can be copied, inserted, or deleted. The <code>IInstancingContext</code> interface provides editing methods for instances, which can be used in any kind of editing application.
 
+== Topics in this Section ==
