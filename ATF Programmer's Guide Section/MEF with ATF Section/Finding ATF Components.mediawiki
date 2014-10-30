@@ -1,12 +1,24 @@
-This section discusses how to find existing ATF components that fulfill your application's needs. If a component does not precisely fit, you can modify it.
+This section discusses how to find existing ATF components that fulfill your application's needs. If a component does not precisely fit your needs, you can modify it.
 
-You can start by looking at [[Important ATF Components]].
+== Finding Components in Documentation ==
 
-You can also look at [[ATF Code Samples]] for samples that have capabilities in common with your application to see what components they have implemented. For example, several samples implement a <code>PaletteClient</code> that populates a palette with types, a common application task. [[Important ATF Components#wiki-ATF_Samples_Components|ATF Samples Components]] also lists some useful sample components.
+You can start by looking at [[Important ATF Components]] that describes the key ATF components. You can search for text on that page. 
 
-== Finding Components in ATF ==
+You might also find [[Class Survey]] useful, because it lists many representative and useful ATF classes, including components, by namespace.
 
-Every ATF component exports at least one type, so you can find all ATF components by searching for "[Export(typeof(" in Visual Studio. Performing this search on the ATF source in the <code>Frameworks</code> folder yields over 300 items like this:
+You can download <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a> and search this Reference for key terms. It is also organized by namespace.
+
+== Finding Components in Samples ==
+
+[[Important ATF Components#wiki-ATF_Samples_Components|ATF Samples Components]] lists useful components in the samples.
+
+Look at [[ATF Code Samples]] for samples that have capabilities in common with your application to see what components they have implemented or import. For example, several samples implement a <code>PaletteClient</code> that populates a palette with types, a common application task. For the samples that use components (most of them), the MEF type catalog in the <code>Main()</code> function in <code>Program.cs</code> lists all the components the sample imports.
+
+For details on samples' programming, see [[ATF Code Samples Discussions]].
+
+== Finding Components in ATF Source ==
+
+Every ATF component exports at least one type, so you can find all ATF components by searching for <code>[Export(typeof(</code> in Visual Studio. Performing this search on the ATF source in the <code>Frameworks</code> folder yields over 300 items like this:
 
 ```csharp
 C:\SonyDev\SVN\wws_sdk_trunk\components\wws_atf\Framework\Atf.Atgi\AtgiResolver.cs(18):    [Export(typeof(AtgiResolver))]
@@ -18,4 +30,4 @@ C:\SonyDev\SVN\wws_sdk_trunk\components\wws_atf\Framework\Atf.Core\ConsoleOutput
 
 This list provides some information about the component: its file location and the type it exports. The file location gives you the component name and what general category it falls in. You can now search this list for terms related to the capability you are looking for. For instance, you could search for "file", "curve", "label", or "property".
 
-== Topics in this section ==
+== Topics in this Section ==
