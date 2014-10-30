@@ -2,7 +2,7 @@ Here are some tips for getting the most out of the documentation and finding wha
 
 == Navigation ==
 
-The sidebar links to the documentation's major topic areas. The ''About'' section provides more general information about ATF, such as [[ATF Features & Benefits]] and [[ATF Requirements & Dependencies]]. The ''Learning'' section takes you to the in depth topics, such as [[How To]] and [[ATF Programmer's Guide]]. At the top of the sidebar, the '''Pages''' button drops down a list of pages in the ATF wiki that you can expand to see the entire list.
+The sidebar links to the documentation's major topic areas. The '''About''' section provides more general information about ATF, such as [[ATF Features & Benefits]] and [[ATF Requirements & Dependencies]]. The '''Learning''' section takes you to the in depth topics, such as [[How To]] and [[ATF Programmer's Guide]]. At the top of the sidebar, the '''Pages''' button drops down a list of pages in the ATF wiki that you can expand to see the entire list.
 
 Pages in the [[ATF Programmer's Guide]] have a ''Topics in this Section'' footer that links to all the other pages in that section.
 
