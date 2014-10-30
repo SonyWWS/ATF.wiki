@@ -14,7 +14,8 @@
 
 === Learning ===
 
-* [[How to Use the Documentation|Using the Documentation]]
+* [[How to Use the Documentation#wiki-Searching_the_Documentation|Searching Documentation]]
+* [[How to Use the Documentation|Using Documentation]]
 * [[ATF Videos|Videos]]
 * [[ATF Tutorials|Tutorials]]
 * [[How To]]
