@@ -6,4 +6,4 @@ The [[ATF Timeline Editor Sample]] in the figure features two different property
 
 [[/images/TimeLineEditorSample.jpg]]
 
-This section covers the following topics.
+== Topics in this Section ==
