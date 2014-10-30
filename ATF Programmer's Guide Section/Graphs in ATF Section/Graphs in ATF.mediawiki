@@ -1,1 +1,3 @@
-A ''graph'' is a set of nodes with connecting edges. Graph editing applications are demonstrated in the [[ATF Circuit Editor Sample]], [[ATF Fsm Editor Sample]], and [[ATF State Chart Editor Sample]].
+A ''graph'' is a set of nodes with connecting edges. Graph editing applications are demonstrated in the [[ATF Circuit Editor Sample]], [[ATF Fsm Editor Sample]], and [[ATF State Chart Editor Sample]]. The [[ATF Diagram Editor Sample]] edits all the graphs the others do, but has very little code of its own, using components from the other graph editors.
+
+== Topics in this Section ==
