@@ -1,1 +1,3 @@
-ATF provides services for application contexts with interfaces and classes.
+ATF provides services for application contexts with interfaces and classes. This section explains what contexts are and how to use them in applications.
+
+== Topics in this Section ==
