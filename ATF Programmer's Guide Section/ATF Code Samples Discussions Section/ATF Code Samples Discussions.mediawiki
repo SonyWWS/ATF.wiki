@@ -20,4 +20,6 @@ These samples' complexity varies greatly. Here's a suggested order for studying 
 * State Chart Editor
 * Circuit Editor
 
-These topics discuss in some detail how the samples' programming uses ATF. To understand them, you may need to study some sections of the [[ATF Programmer's Guide]].
+These topics discuss in some detail how the samples' programming uses ATF. To understand them (especially the more complex samples), you may need to study some sections of the [[ATF Programmer's Guide]].
+
+== Topics in this Section ==
