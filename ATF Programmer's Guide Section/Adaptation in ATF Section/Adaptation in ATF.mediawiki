@@ -2,3 +2,4 @@
 
 Adaptation allows an object of one type to behave like an object of another type. Adaptation is one of the most useful features of ATF and is fundamental to the ATF DOM.
 
+== Topics in this Section ==
