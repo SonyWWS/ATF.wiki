@@ -1,4 +1,4 @@
-[[images/ATFIcon.png]]
+[[/images/ATFIcon.png]]
 
 === 説明 ===
 
