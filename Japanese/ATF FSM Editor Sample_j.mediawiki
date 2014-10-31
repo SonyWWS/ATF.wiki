@@ -18,7 +18,7 @@ FsmEditor は、有限ステートマシン (FSM) のサンプルエディター
 # ATF\Samples\FsmEditor\bin\Release にある FsmEditor.exe をダブルクリックします。
 # [FSM&nbsp;Editor] ウィンドウが表示されます。
 
-[[/images/FsmEditor.png]]
+[[/images/FsmEditor_j.png]]
 
 FsmEditor には以下のペインがあります。
 * [パレット] ([FSM]): FSM のパーツパレットで、[State] と [Comment] があります。
