@@ -1,5 +1,9 @@
 ﻿[[Home_j|日本語で表示]][[images/flag_jp.png]]
 
+[[images/ATFIcon.png]]
+New to ATF? [[ATF Getting Started|Get started with ATF]]
+<br/>[[images/bluefade.png]]
+
 The Authoring Tools Framework (ATF) is a collection of C#/.NET components for building game development tools on Windows&reg;. ATF has been used as the basis for sound modeling and audio bank tools, level editors, character animation blending tools, scripting language debuggers and timeline/sequence tools. For example, see this open source [https://github.com/SonyWWS/LevelEditor level editor] built with ATF. 
 
 The LittleBigPlanet Level Editor shown here was developed by Cambridge Studio using ATF. For other applications like this, see the [[ATF Gallery]] and [[ATF Adoption|list of ATF adopters]].
