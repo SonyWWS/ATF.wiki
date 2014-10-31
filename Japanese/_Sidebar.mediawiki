@@ -9,7 +9,7 @@
 * [[ATF Gallery_j|ギャラリー]]
 * [[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]
 * [[ATF Adoption_j|導入状況]]
-* [https://github.com/SonyWWS/LevelEditor/wiki/LevelEditor-Open-Source-Press-Release News]
+* [https://github.com/SonyWWS/LevelEditor/wiki/LevelEditor-Open-Source-Press-Release ニュース] (英語)
 * [[Roadmap_j|リリースノート]]
 
 === 学習用資料 ===
