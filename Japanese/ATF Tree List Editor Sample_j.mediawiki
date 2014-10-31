@@ -19,7 +19,7 @@ TreeListEditor はさまざまなツリーリストの使用法を示すサン�
 # ATF\Samples\TreeListEditor\bin\Release にある TreeListEditor.exe をダブルクリックします。
 # 全種類のリストのタブを含むダイアログが表示されます。
 
-[[/images/TreeListEditor.png]]
+[[/images/TreeListEditor_j.png]]
 
 == メニューオプション ==
 
