@@ -5,14 +5,14 @@
 * [[ATF DOM Property Editor Sample_j|DOM Property Editor]]: 広範な種類のプロパティ編集コントロールおよびプロパティ記述子を備えたプロパティ編集の使用例を示します。
 * [[ATF File Explorer Sample_j|File Explorer]]: ディスクの内容を表示する、WindowsR Explorer に似た単純なアプリケーションを作成する方法を示します。
 * [[ATF FSM Editor Sample_j|FSM Editor]]: 有限ステートマシンエディターです。
-* [[ModelViewer|ATF Model Viewer Sample_j]]: ATF の ATGI ファイルローダーと Collada ファイルローダーの使用法および、OpenGLR によるレンダリングの使用法を示します。 
+* [[ATF Model Viewer Sample_j|Model Viewer]]: ATF の ATGI ファイルローダーと Collada ファイルローダーの使用法および、OpenGLR によるレンダリングの使用法を示します。 
 * [[ATF Simple DOM Editor Sample_j|Simple DOM Editor]]: データモデルの定義などの、ドキュメントオブジェクトモデル (DOM) の使用例を示します。
 * [[ATF Simple DOM No XML Editor Sample_j|Simple DOM No XML Editor]]: SimpleDOMEditor サンプルにとてもよく似ていますが、XMLを使用しません。
-* [[StateChartEditor|ATF State Chart Editor Sample_j]]: ステートチャートのエディターです。
+* [[ATF State Chart Editor Sample_j|State Chart Editor]]: ステートチャートのエディターです。
 * [[ATF Target Manager Sample_j|Target Manager]]: ターゲットを検出、追加、構成、および選択するための TargetEnumerationService の使用方法を示します。ターゲットは、TCP/IP アドレス、PS3? 開発ツール、または PlayStationRVita 開発ツールなどのネットワークエンドポイントです。
 * [[ATF Timeline Editor Sample_j|Timeline Editor]]: 比較的機能豊富で、そのコンポーネントは製品用ツールに使用されています。
 * [[ATF Tree List Editor Sample_j|Tree List Editor]]: 選択されたフォルダーの下層フォルダーおよびファイルを表示する階層構造リストなど、さまざまな種類のツリー構造リストの作成およびエントリー追加の方法を示しています。
-* [[UsingDirect2D|ATF Using Direct2D Sample_j]]: Direct2D および Direct2D をサポートする ATF クラスの使用方法を示すサンプルアプリケーションです。
+* [[ATF Using Direct2D Sample_j|Using Direct2D]]: Direct2D および Direct2D をサポートする ATF クラスの使用方法を示すサンプルアプリケーションです。
 * [[ATF Using Dom Sample_j|Using Dom]]: DOM の基本的な使用法を簡単に示します。
-* [[WinFormsApp|ATF Win Forms App Sample_j]]: 基本的な WinForms のサンプルアプリケーションです。
+* [[ATF Win Forms App Sample_j|Win Forms App]]: 基本的な WinForms のサンプルアプリケーションです。
 * [[ATF Wpf App Sample_j|Wpf App]]: 基本的な WPF のサンプルアプリケーションです。
