@@ -4,6 +4,6 @@
 
 サンプルの内容に関する詳細は、[[DOM Property Editor Programming Discussion]] を参照してください。
 
-[[/images/DOMPropertyEditor.jpg]]
+[[/images/DOMPropertyEditor_j.jpg]]
 
 == このセクションのトピック一覧 ==
