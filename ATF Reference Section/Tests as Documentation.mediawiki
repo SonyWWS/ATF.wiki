@@ -1,1 +1,24 @@
-ATF has test suites for its code and samples. 
+ATF has test suites for its code and samples. In particular, the unit tests consist of a set of C# files that test various parts of the ATF API. As such, this code demonstrates how to call various functions properly and can serve as API documentation. All test code is part of the <code>Everything.sln</code> VS solution, and the functional tests are in the <code>UnitTests.vs2010</code> project.
+
+ATF uses <code>NUnit</code> for its test framework. For a description of how ATF tests work, see [[ATF Test Code]]. In particular, the [[ATF Test Code#wiki-C_Sharp_Unit_Tests|C Sharp Unit Tests]] describes how unit tests are put together.
+
+Unit tests reside in <code>Test\UnitTests\Sce.Atf</code>. This folder holds files that test a variety of areas. In addition, this folder contains test files that are grouped by folders whose names describe the area tested:
+
+* <code>Adaptation</code>: Test adapters and adaptation functions, such as <code>As()</code>.
+* <code>Applications</code>: Basic application function tests, such as testing commands.
+* <code>Controls</code>: Test controls, such as property editing controls.
+* <code>Dom</code>: Test various DOM related classes, such as <code>DomNode</code>, <code>DomNodeType</code>, and <code>DomNodeAdapter</code>.
+* <code>VectorMath</code>: Test vector math classes, such as <code>BezierCurve</code>, <code>Matrix3F</code>, and <code>QuatF</code>.
+* <code>Wpf</code>: Test WPF models.
+
+The ungrouped test files cover such areas as:
+* Active collections (<code>TestActiveCollection.cs</code>)
+* Events (<code>TestEvent.cs</code>)
+* Selection (<code>TestSelection.cs</code>)
+* Trees (<code>TestTree.cs</code>)
+
+Test file names prefix "Test" to the item tested, such as <code>TestDomNode.cs</code>.
+
+If you want to see how a certain API function is used, you can search the test code for it.
+
+Tests are a work in progress and currently cover only the most fundamental ATF areas.
