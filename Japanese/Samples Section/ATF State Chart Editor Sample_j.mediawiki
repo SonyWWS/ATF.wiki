@@ -28,7 +28,7 @@ StatechartEditor はステートチャート用のサンプルエディターで
 # ATF\Samples\StatechartEditor\bin\Release にある StatechartEditor.exe をダブルクリックします。
 # [StatechartEditor] ウィンドウが表示されます。
 
-[[/images/StateschartSample.jpg]]
+[[/images/StateschartSample_j.png]]
 
 StatechartEditor には以下のペインがあります。
 * [パレット]: [Statecharts] パーツパレット: [Comment]、[State]、[Start State]、[Final State]、[History State]、[Conditional State]

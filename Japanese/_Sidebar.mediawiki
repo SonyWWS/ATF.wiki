@@ -1,24 +1,28 @@
-﻿[[/images/ATFIcon.png]]
-
-== オーサリングツールフレームワーク ==
+[[/images/ATFIcon.png]]
 
 === 説明 ===
 
-* [[Home_j|ATF ホーム]]
-* [[ATF Features & Benefits_j|機能と利点]]
-* [[ATF Adoption_j|導入状況]]
-* [[Roadmap_j|ロードマップ]]
-
-=== リファレンス ===
-
+* [[Home_j|ホーム]]
 * [[ATF Getting Started_j|ご使用の前に]]
+* [[ATF Features & Benefits_j|機能と利点]]
 * [[ATF Requirements & Dependencies_j|システム要件および依存コンポーネント]]
-* [[ATF Documentation_j|ドキュメント]]
-* [[ATF Programmer's Guide|ATF プログラマーズガイド (英語)]]
-* [[ATF Code Samples_j|コードサンプル]]
-* [[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]
 * [[ATF Gallery_j|ギャラリー]]
+* [[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]
+* [[ATF Adoption_j|導入状況]]
+* [https://github.com/SonyWWS/LevelEditor/wiki/LevelEditor-Open-Source-Press-Release ニュース] (英語)
+* [[Roadmap_j|リリースノート]]
+
+=== 学習用資料 ===
+
+* [[How to Use the Documentation#wiki-Searching_the_Documentation|ドキュメントの検索]] (英語)
+* [[How to Use the Documentation|ドキュメントの使用法]] (英語)
 * [[ATF Videos_j|動画]]
+* [[ATF Tutorials|チュートリアル]] (英語)
+* [[How To|手順]] (英語)
+* [[ATF Programmer's Guide|プログラマーズガイド]] (英語)
+* [[ATF Reference|リファレンス]] (英語)
+* [[ATF Code Samples_j|コードサンプル]]
+* [[ATF Documentation_j|ドキュメント]]
 
 ----
 &copy; Copyright 2014, Sony Computer Entertainment America LLC

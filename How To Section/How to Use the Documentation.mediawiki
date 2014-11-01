@@ -1,8 +1,16 @@
-Here are some tips for getting the most out of the documentation and finding what you need.
+Here is information for getting the most out of the documentation and finding what you need.
+
+== Types of Documentation ==
+
+All ATF documentation can be accessed from [[ATF Documentation]] and consists of:
+
+* Wiki. Most documentation is on this wiki, and its main component is the [[ATF Programmer's Guide]].
+* PDF Documents. You can download PDF documents from [[ATF Documentation]].
+* ATF API Reference. This CHM document is also downloadable from [[ATF Documentation]].
 
 == Navigation ==
 
-The sidebar links to the documentation's major topic areas. The ''About'' section provides more general information about ATF, such as [[ATF Features & Benefits]] and [[ATF Requirements & Dependencies]]. The ''Learning'' section takes you to the in depth topics, such as [[How To]] and [[ATF Programmer's Guide]]. At the top of the sidebar, the '''Pages''' button drops down a list of pages in the ATF wiki that you can expand to see the entire list.
+The sidebar links to the documentation's major topic areas. The '''About''' section provides more general information about ATF, such as [[ATF Features & Benefits]] and [[ATF Requirements & Dependencies]]. The '''Learning''' section takes you to the in depth topics, such as [[How To]] and [[ATF Programmer's Guide]]. At the top of the sidebar, the '''Pages''' button drops down a list of pages in the ATF wiki that you can expand to see the entire list.
 
 Pages in the [[ATF Programmer's Guide]] have a ''Topics in this Section'' footer that links to all the other pages in that section.
 
@@ -19,6 +27,8 @@ Of course, you can also search individual pages. There are several lengthy pages
 * [[ Important ATF Components]]: Describes ATF components that provide capabilities needed by many applications, such as common menus and menu items.
 
 You can also download and search the <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a>, which is a CHM file. It is organized by namespace.
+
+PDF documents are also searchable, and their search index can be downloaded from [[ATF Documentation]].
 
 == ATF Overviews ==
 

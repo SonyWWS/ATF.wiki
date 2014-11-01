@@ -23,7 +23,7 @@ TimelineEditor は、比較的機能豊富なタイムラインエディター�
 # ATF\Samples\TimelineEditor\bin\Release にある TimelineEditor.exe をダブルクリックします。
 # \[TimelineEditor] ウィンドウが表示されます。
 
-[[/images/TimeLineEditorSample.jpg]]
+[[/images/TimeLineEditorSample_j.jpg]]
 
 TimelineEditor には以下のペインがあります。
 * [パレット]: タイムラインパーツのパレットには、次のパーツがあります。

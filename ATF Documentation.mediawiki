@@ -1,9 +1,5 @@
 <a href="ATF Documentation_j"><img src="images/view_in_jp.gif"/></a>
 
-[[images/NoteIcon.bmp]] '''New''': 
-The ATF API Reference is a CHM file that describes the ATF API, including its classes and interfaces.
-
-----
 == Wiki-based ==
 
 Most of ATF's documentation is wiki-based:
