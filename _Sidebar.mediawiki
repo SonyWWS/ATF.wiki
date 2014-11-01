@@ -7,7 +7,7 @@
 * [[ATF Features & Benefits|Features & Benefits]]
 * [[ATF Requirements & Dependencies|Requirements & Dependencies]]
 * [[ATF Gallery|Gallery]]
-* [[ATF Technology and Sample App Matrix|Technology and Samples Matrix]]
+* [[ATF Technology and Sample App Matrix|Technology & Samples]]
 * [[ATF Adoption|Adoption]]
 * [https://github.com/SonyWWS/LevelEditor/wiki/LevelEditor-Open-Source-Press-Release News]
 * [[Roadmap|Release Notes]]
