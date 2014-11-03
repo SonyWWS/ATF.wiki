@@ -1,22 +1,23 @@
-ATF is divided into the following assemblies:
+The Visual Studio solutions <code>Samples\Samples.sln</code> and <code>Test\Everything.sln</code> both have '''Framework''' folders that contain all the ATF source projects. Each project builds an assembly:
 
-* <code>Atf.Atgi</code>: support for ATGI asset description files.
-* <code>Atf.Collada</code>: support for Collada asset description files.
-* <code>Atf.Core</code>: core application services, including components.
+* <code>Atf.Atgi</code>: Support for ATGI asset description files.
+* <code>Atf.Collada</code>: Support for Collada asset description files.
+* <code>Atf.Core</code>: Core application services, including components.
 * <code>Atf.Gui.OpenGL</code>: OpenGL&reg; support.
-* <code>Atf.Gui</code>: additional GUI support. 
-* <code>Atf.Gui.WinForms</code>: primary WinForms application support.
+* <code>Atf.Gui</code>: Additional GUI support. 
+* <code>Atf.Gui.WinForms</code>: Primary WinForms application support.
 * <code>Atf.Gui.Wpf</code>: WPF application support.
 * <code>Atf.IronPython</code>: Python services.
 * <code>Atf.Perforce</code>: Perforce services.
 * <code>Atf.Subversion</code>: Subversion services.
-* <code>Atf.SyntaxEditorControl</code>: syntax editor controls
+* <code>Atf.SyntaxEditorControl</code>: Syntax editor controls.
+
+All ATF source is in the corresponding folders in the <code>Framework</code> folder.
 
 These assemblies vary considerably in their number of constituent classes. The largest are <code>Atf.Core</code>, <code>Atf.Gui</code>, <code>Atf.Gui.WinForms</code>, and <code>Atf.Gui.Wpf</code>.
 
 Each assembly contains namespaces. Some namespaces are in more than one assembly.
 
 Each assembly can be built into a single DLL, which can be included with applications, if needed.
-
 
 == Topics in this section ==
