@@ -31,7 +31,7 @@ Note the following:
 
 You need a <code>SettingsService</code> object on which to invoke the <code>ISettingsService</code> methods to register settings. You get this by using MEF to import the <code>SettingsService</code> component you added to the application.
 
-For example, the [[ATF Timeline Editor Sample]] uses an <code>[[ImportingConstructor]]</code> attribute to import the <code>SettingsService</code> object in the constructor parameter <code>settingsService</code>, which is then saved in the field <code>m_settingsService</code>:
+For example, the [[ATF Timeline Editor Sample]] uses an <code>[ImportingConstructor]</code> attribute to import the <code>SettingsService</code> object in the constructor parameter <code>settingsService</code>, which is then saved in the field <code>m_settingsService</code>:
 
 ```cs
 [ImportingConstructor]

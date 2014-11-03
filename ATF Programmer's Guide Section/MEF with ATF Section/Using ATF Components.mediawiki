@@ -1,4 +1,4 @@
-__TOC__
+﻿__TOC__
 
 This section discusses what you need to do to use ATF components.
 
@@ -50,7 +50,7 @@ private Form m_mainForm;
 
 The latter two imports are common in components that work with a UI: a <code>System.Windows.Forms.Form</code> for a WinForm application, and a <code>Sce.Atf.Applications.IMainWindow</code>. <code>IMainWindow</code> abstracts the idea of a main window for the application and allows components to work with WinForms, WPF, and other UI toolkits. The <code>Main()</code> function in <code>Program.cs</code> creates a <code>MainForm</code> (derived from <code>Form</code>), which satisfies these two import requirements.
 
-The parameter for the constructor decorated with <code>[[ImportingConstructor]]</code> indicates the component also imports <code>ICommandService</code>. In turn, the ATF component <code>CommandService</code> exports <code>ICommandService</code>:
+The parameter for the constructor decorated with <code>[ImportingConstructor]</code> indicates the component also imports <code>ICommandService</code>. In turn, the ATF component <code>CommandService</code> exports <code>ICommandService</code>:
 
 ```cs
 [Export(typeof(ICommandService))]
@@ -84,7 +84,7 @@ private IStatusService m_statusService;
 private Lazy<IDocumentClient>[] m_documentClients;
 ```
 
-The constructor associated with the <code>[[ImportingConstructor]]</code> has three parameters. This import is very similar to the one for <code>StandardFileExitCommand</code>. It indicates components are required that export <code>ICommandService</code>, <code>IDocumentRegistry</code>, and <code>IFileDialogService</code>. These exports can be supplied by the ATF components <code>CommandService</code>, <code>DocumentRegistry</code>, and <code>FileDialogService</code>.
+The constructor associated with the <code>[ImportingConstructor]</code> has three parameters. This import is very similar to the one for <code>StandardFileExitCommand</code>. It indicates components are required that export <code>ICommandService</code>, <code>IDocumentRegistry</code>, and <code>IFileDialogService</code>. These exports can be supplied by the ATF components <code>CommandService</code>, <code>DocumentRegistry</code>, and <code>FileDialogService</code>.
 
 Similarly, the second import indicates that a component supplying <code>IStatusService</code> is needed, which is exported by the ATF component <code>StatusService</code>.
 
@@ -92,7 +92,7 @@ The last import indicates something the application itself must supply: somethin
 
 There are two other things to note about the <code>IDocumentClient</code> import:
 
-* An array is imported into and the attribute <code>[[ImportMany]]</code> is used. This allows an application to provide several implementations of <code>IDocumentClient</code> in case it handles multiple document types.
+* An array is imported into and the attribute <code>[ImportMany]</code> is used. This allows an application to provide several implementations of <code>IDocumentClient</code> in case it handles multiple document types.
 * It uses <code>Lazy<T></code> for lazy initialization of components providing the <code>IDocumentClient</code> implementation. Such components might be large, and especially if there is more than one, all components might not be needed during an application's lifetime. Creating the components as needed improves the application's performance and resource usage.
 
 

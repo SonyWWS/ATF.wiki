@@ -200,9 +200,9 @@ public ICollection<DataItem> Children
 
 The <code>Children</code> property gets an <code>ICollection<DataItem></code> of all the child data.
 
-Note that the property <code>HasChildren</code> is marked with the attribute <code>[[PropertyEditingAttribute]]</code>, but <code>Children</code> isn't.
+Note that the property <code>HasChildren</code> is marked with the attribute <code>[PropertyEditingAttribute]</code>, but <code>Children</code> isn't.
 
-<code>[[PropertyEditingAttribute]]</code> is a custom attribute that Tree List Editor uses to mark the properties to be displayed in the Property Editor. It's defined this way:
+<code>[PropertyEditingAttribute]</code> is a custom attribute that Tree List Editor uses to mark the properties to be displayed in the Property Editor. It's defined this way:
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property, AllowMultiple = true)]
@@ -211,7 +211,7 @@ public class PropertyEditingAttribute : Attribute
 }
 ```
 
-The <code>PropertyEditingAttribute</code> class itself is marked with the attribute <code>[[AttributeUsageAttribute()]]</code>, which tells how the defined attribute can be used. In this case, the <code>AttributeTargets.Property</code> enumeration value means the attribute applies to C# properties. <code>AllowMultiple = true</code> means that the attribute can be used more than once in a class. The attribute <code>[[PropertyEditingAttribute]]</code> has no parameters, so the class is very simple, requiring nothing but its declaration. The properties here are marked with the full attribute name <code>[[PropertyEditingAttribute]]</code>, although <code>[[PropertyEditing]]</code> also works, by convention.
+The <code>PropertyEditingAttribute</code> class itself is marked with the attribute <code>[AttributeUsageAttribute()]</code>, which tells how the defined attribute can be used. In this case, the <code>AttributeTargets.Property</code> enumeration value means the attribute applies to C# properties. <code>AllowMultiple = true</code> means that the attribute can be used more than once in a class. The attribute <code>[PropertyEditingAttribute]</code> has no parameters, so the class is very simple, requiring nothing but its declaration. The properties here are marked with the full attribute name <code>[PropertyEditingAttribute]</code>, although <code>[PropertyEditing]</code> also works, by convention.
 
 ==== PropertyPropertyDescriptor Class ====
 
@@ -252,9 +252,9 @@ public override PropertyDescriptorCollection GetProperties()
 }
 ```
 
-This method iterates through all the C# properties defined in the <code>DataItem</code> class, obtained from <code>GetProperties()</code>, and creates a <code>PropertyPropertyDescriptor</code> for each property. It then checks all the <code>Attribute</code>s for the data in the property descriptor. If any of the attributes is <code>PropertyEditingAttribute</code>, it adds the property descriptor to the <code>PropertyDescriptorCollection</code> object <code>props</code>. It does not add the property descriptor more than once, because the only attribute marking properties in <code>DataItem</code> is <code>[[PropertyEditingAttribute]]</code>.
+This method iterates through all the C# properties defined in the <code>DataItem</code> class, obtained from <code>GetProperties()</code>, and creates a <code>PropertyPropertyDescriptor</code> for each property. It then checks all the <code>Attribute</code>s for the data in the property descriptor. If any of the attributes is <code>PropertyEditingAttribute</code>, it adds the property descriptor to the <code>PropertyDescriptorCollection</code> object <code>props</code>. It does not add the property descriptor more than once, because the only attribute marking properties in <code>DataItem</code> is <code>[PropertyEditingAttribute]</code>.
 
-This <code>GetProperties()</code> method includes properties that have the checked for attribute. This guarantees that only <code>[[PropertyEditingAttribute]]</code> marked properties are listed in the Property Editor.
+This <code>GetProperties()</code> method includes properties that have the checked for attribute. This guarantees that only <code>[PropertyEditingAttribute]</code> marked properties are listed in the Property Editor.
 
 === DataContainer Class ===
 

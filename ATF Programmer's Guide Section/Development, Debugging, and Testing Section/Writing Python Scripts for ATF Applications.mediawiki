@@ -66,7 +66,7 @@ For the full list of variables, see [[General ATF Scripting Support#wiki-AtfScri
 
 Using <code>NUnit</code> in C#, you can call all test methods that have the appropriate attributes, as shown in [[ATF Test Code#wiki-C#_Unit_Tests|C# Unit Tests]] and [[ATF Test Code#wiki-Python_Functional_Tests|Python Functional Tests]]. This includes setting up the <code>Main()</code> function to run all tests. You also need to create C# test classes showing the Python scripts you want to run.
 
-For example, here's part of the <code>CircuitEditorTests</code> class, which specifies the tests for the [[ATF Circuit Editor Sample]]. The class has the <code>NUnit</code> <code>[[TestFixture]]</code> attribute, and individual test methods have the <code>[[Test]]</code> attribute:
+For example, here's part of the <code>CircuitEditorTests</code> class, which specifies the tests for the [[ATF Circuit Editor Sample]]. The class has the <code>NUnit</code> <code>[TestFixture]</code> attribute, and individual test methods have the <code>[Test]</code> attribute:
 
 ```csharp
 [TestFixture]
@@ -253,7 +253,7 @@ Wire IEditableGraph<Element, Wire, ICircuitPin>.Connect(
     Element fromNode, ICircuitPin fromRoute, Element toNode, ICircuitPin toRoute, Wire existingEdge)
 ```
 
-The objects <code>btn</code> and <code>light</code> serve as the <code>Element</code> parameters, but <code>ICircuitPin</code> parameters are also required to indicate which pins are connected. The <code>Element.Type</code> property is a <code>ICircuitElementType</code>, the circuit element type. The <code>Outputs</code> and <code>Inputs</code> properties in <code>ICircuitElementType</code> are of type <code>IList<ICircuitPin></code>, designating lists of output and input pins. Thus, <code>btn.Type.Outputs\[[0]]</code> is the first output pin on <code>btn</code>.
+The objects <code>btn</code> and <code>light</code> serve as the <code>Element</code> parameters, but <code>ICircuitPin</code> parameters are also required to indicate which pins are connected. The <code>Element.Type</code> property is a <code>ICircuitElementType</code>, the circuit element type. The <code>Outputs</code> and <code>Inputs</code> properties in <code>ICircuitElementType</code> are of type <code>IList<ICircuitPin></code>, designating lists of output and input pins. Thus, <code>btn.Type.Outputs[[0]]</code> is the first output pin on <code>btn</code>.
 
 Note that the final <code>Wire</code> parameter is <code>None</code>, the Python equivalent to <code>null</code>.
 
