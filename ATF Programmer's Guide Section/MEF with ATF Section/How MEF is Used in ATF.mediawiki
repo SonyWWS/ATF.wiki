@@ -10,7 +10,7 @@ Components are what MEF refers to as ''composable parts''. These parts can be pu
 
 ATF mainly uses <code>TypeCatalog</code>, which creates a catalog from a collection of types. In ATF, you don't need to instantiate or directly access components to use them in your application. Instead, you simply list them in the <code>TypeCatalog</code> in the application's <code>Main()</code> function, followed by some standard initialization. Each of the parts listed in the catalog is instantiated by MEF, that is, an instance of each class is created during composition. In some cases, more than one instance may be created, depending on the [[How MEF is Used in ATF#wiki-Part_Creation_Policy|Part Creation Policy]].
 
-Here is a typical block of sample code setting up a MEF catalog from the <code>Main()</code> function in <code>Program.cs</code> for the [[ATF Win Forms App Sample]] ([https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WinFormsApp/Program.cs#L40-66 Link to source]):
+Here is a typical block of sample code setting up a MEF catalog from the <code>Main()</code> function in <code>Program.cs</code> for the [[ATF Win Forms App Sample]] ([https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WinFormsApp/Program.cs#L40-66 link to source]):
 
 ```cs
 // Using MEF, declare the composable parts that will make up this application
@@ -25,7 +25,7 @@ TypeCatalog catalog = new TypeCatalog(
 
 <code>TypeCatalog</code>'s constructor lists all the types of the components the application uses, one parameter for each type.
 
-Occasionally ATF uses other catalogs besides <code>TypeCatalog</code>. This code, from the  <code>StandardInteropParts</code> class, creates a <code>TypeCatalog</code> and returns it as a <code>ComposablePartCatalog</code> type property ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.Wpf/Interop/StandardInteropParts.cs Link to source]):
+Occasionally ATF uses other catalogs besides <code>TypeCatalog</code>. This code, from the  <code>StandardInteropParts</code> class, creates a <code>TypeCatalog</code> and returns it as a <code>ComposablePartCatalog</code> type property ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.Wpf/Interop/StandardInteropParts.cs link to source]):
 
 ```cs
 /// Gets type catalog for all components</summary>
@@ -43,7 +43,7 @@ public static ComposablePartCatalog Catalog
 }
 ```
 
-The [[ATF Wpf App Sample]] creates its own <code>TypeCatalog</code> and then uses it and the preceding <code>ComposablePartCatalog</code> from <code>StandardInteropParts</code> (plus a similar catalog from <code>StandardViewModels</code>) to create an <code>AggregateCatalog</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WpfApp/App.xaml.cs#L34-68 Link to source]):
+The [[ATF Wpf App Sample]] creates its own <code>TypeCatalog</code> and then uses it and the preceding <code>ComposablePartCatalog</code> from <code>StandardInteropParts</code> (plus a similar catalog from <code>StandardViewModels</code>) to create an <code>AggregateCatalog</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WpfApp/App.xaml.cs#L34-68 link to source]):
 
 ```cs
 protected override AggregateCatalog GetCatalog()
@@ -68,7 +68,7 @@ The [[ATF Wpf App Sample]] uses the <code>AggregateCatalog</code> as a convenien
 
 After creating a catalog of components, samples use the catalog to initiate MEF's composition process.
 
-Here's how [[ATF Win Forms App Sample]] does it ([https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WinFormsApp/Program.cs#L68-96 Link to source]):
+Here's how [[ATF Win Forms App Sample]] does it ([https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WinFormsApp/Program.cs#L68-96 link to source]):
 
 ```cs
 // Create the MEF container for the composable parts
@@ -95,7 +95,7 @@ CompositionContainer container = new CompositionContainer(catalog);
 
 === Add Part for Main Form ===
 
-A <code>CompositionBatch</code> is a set of parts (components) that can be added to a <code>CompositionContainer</code>. <code>MainForm</code> is also a component class. This next section of code from [[ATF Win Forms App Sample]] adds the main form to the <code>CompositionBatch</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WinFormsApp/Program.cs#L80-82 Link to source]):
+A <code>CompositionBatch</code> is a set of parts (components) that can be added to a <code>CompositionContainer</code>. <code>MainForm</code> is also a component class. This next section of code from [[ATF Win Forms App Sample]] adds the main form to the <code>CompositionBatch</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WinFormsApp/Program.cs#L80-82 link to source]):
 
 ```cs
 // Create an MEF composable part from the main form, and add into container
@@ -117,7 +117,7 @@ container.Compose(batch);
 
 === Component Initialization ===
 
-The comment here from [[ATF Win Forms App Sample]] pretty well explains what's going on ([https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WinFormsApp/Program.cs#L85-89 Link to source]):
+The comment here from [[ATF Win Forms App Sample]] pretty well explains what's going on ([https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WinFormsApp/Program.cs#L85-89 link to source]):
 
 ```cs
 // Initialize components that require it. Initialization often can't be done in the constructor,
@@ -131,7 +131,7 @@ Invoking InitializeAll() on the container causes the <code>IInitializable.Initia
 
 === Disposal ===
 
-When the application terminates, this final statement in <code>Program.cs</code> of [[ATF Win Forms App Sample]] releases all resources used by the <code>CompositionContainer</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WinFormsApp/Program.cs#L95-96 Link to source]):
+When the application terminates, this final statement in <code>Program.cs</code> of [[ATF Win Forms App Sample]] releases all resources used by the <code>CompositionContainer</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WinFormsApp/Program.cs#L95-96 link to source]):
 
 ```cs
 // Give components a chance to clean up.
@@ -154,7 +154,7 @@ The <code>Export</code> attribute is used in the component to announce its prese
 
 where ''type'' is the type of the component, usually its class name.
 
-Multiple Export attributes are sometime used, as in this example from <code>StandardFileExitCommand</code> ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.WinForms/Applications/StandardFileExitCommand.cs#L12-15 Link to source]):
+Multiple Export attributes are sometime used, as in this example from <code>StandardFileExitCommand</code> ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.WinForms/Applications/StandardFileExitCommand.cs#L12-15 link to source]):
 
 ```cs
 [Export(typeof(StandardFileExitCommand))]
@@ -169,7 +169,7 @@ ATF often provides a variety of Export attributes on a class, one for each impor
 
 === Import ===
 
-<code>[Import]</code> is often used, and it only rarely specifies a type, as in the <code>EditLabelCommand</code> component ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.Wpf/Applications/EditLabelCommand.cs#L27 Link to source]):
+<code>[Import]</code> is often used, and it only rarely specifies a type, as in the <code>EditLabelCommand</code> component ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.Wpf/Applications/EditLabelCommand.cs#L27 link to source]):
 
 ```cs
 [Import(typeof(ICommandService))]
@@ -190,7 +190,7 @@ For an example of getting a component from an import, see [[SettingsService Comp
 
 === ImportingConstructor ===
 
-Note that during composition, the parameter-less constructor is used by default to instantiate the component. To make the composition engine use a different constructor, mark it with the <code>[ImportingConstructor]</code> attribute. ATF often uses this attribute, as in this sample component from the [[ATF DOM Property Editor Sample]] ([https://github.com/SonyWWS/ATF/blob/master/Samples/DomTreeEditor/Editor.cs#L32-37 Link to source]):
+Note that during composition, the parameter-less constructor is used by default to instantiate the component. To make the composition engine use a different constructor, mark it with the <code>[ImportingConstructor]</code> attribute. ATF often uses this attribute, as in this sample component from the [[ATF DOM Property Editor Sample]] ([https://github.com/SonyWWS/ATF/blob/master/Samples/DomTreeEditor/Editor.cs#L32-37 link to source]):
 
 ```cs
 [ImportingConstructor]
@@ -235,7 +235,7 @@ The <code>System.ComponentModel.Composition.Hosting.ExportProvider</code> class 
 
 For example, the [[ATF DOM Property Editor Sample]] uses one of these methods to get references to a component in its <code>Program.cs</code> <code>Main()</code> function. Such components are often used as parameters in an importing constructor.
 
-The <code>ExportProvider.GetExportedValue<T>()</code> method gets the exported object with the contract name derived from the specified type parameter. In this example from [[ATF DOM Property Editor Sample]], <code>container</code> is an object in the <code>CompositionContainer</code> class, which derives from <code>ExportProvider</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/DomPropertyEditor/Program.cs#L94-101 Link to source]):
+The <code>ExportProvider.GetExportedValue<T>()</code> method gets the exported object with the contract name derived from the specified type parameter. In this example from [[ATF DOM Property Editor Sample]], <code>container</code> is an object in the <code>CompositionContainer</code> class, which derives from <code>ExportProvider</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/DomPropertyEditor/Program.cs#L94-101 link to source]):
 
 ```cs
 container.InitializeAll();
