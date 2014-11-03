@@ -1,4 +1,8 @@
-ATF has test suites for its code and samples. In particular, the unit tests consist of a set of C# files that test various parts of the ATF API. As such, this code demonstrates how to call various functions properly and can serve as API documentation. All test code is part of the <code>Everything.sln</code> VS solution, and the functional tests are in the <code>UnitTests.vs2010</code> project.
+__TOC__
+
+== Unit Tests ==
+
+ATF has test suites for its code and samples. In particular, the unit tests are a set of C# files that test various parts of the ATF API. As such, this code demonstrates how to use classes and call various functions properly, so it serves as another form of API documentation besides the API Reference. All test code is part of the <code>Everything.sln</code> Visual Studio solution, and the unit tests are in the <code>UnitTests.vs2010</code> project.
 
 ATF uses <code>NUnit</code> for its test framework. For a description of how ATF tests work, see [[ATF Test Code]]. In particular, the [[ATF Test Code#wiki-C_Sharp_Unit_Tests|C Sharp Unit Tests]] describes how unit tests are put together.
 
@@ -7,7 +11,7 @@ Unit tests reside in <code>Test\UnitTests\Sce.Atf</code>. This folder holds file
 * <code>Adaptation</code>: Test adapters and adaptation functions, such as <code>As()</code>.
 * <code>Applications</code>: Basic application function tests, such as testing commands.
 * <code>Controls</code>: Test controls, such as property editing controls.
-* <code>Dom</code>: Test various DOM related classes, such as <code>DomNode</code>, <code>DomNodeType</code>, and <code>DomNodeAdapter</code>.
+* <code>Dom</code>: Test various ATF DOM related classes, such as <code>DomNode</code>, <code>DomNodeType</code>, and <code>DomNodeAdapter</code>.
 * <code>VectorMath</code>: Test vector math classes, such as <code>BezierCurve</code>, <code>Matrix3F</code>, and <code>QuatF</code>.
 * <code>Wpf</code>: Test WPF models.
 
@@ -17,8 +21,143 @@ The ungrouped test files cover such areas as:
 * Selection (<code>TestSelection.cs</code>)
 * Trees (<code>TestTree.cs</code>)
 
-Test file names prefix "Test" to the item tested, such as <code>TestDomNode.cs</code>.
+Test file names prefix "Test" to the item tested, so <code>TestDomNode.cs</code> tests <code>DomNode</code>.
 
-If you want to see how a certain API function is used, you can search the test code for it.
+If you want to see how a certain class or API function is used, search the test code source for it.
 
 Tests are a work in progress and currently cover only the most fundamental ATF areas.
+
+== Unit Test Examples ==
+
+=== DomNode ===
+
+The file <code>TestDomNode.cs</code> in the <code>Test\UnitTests\Sce.Atf\Dom</code> folder tests the <code>DomNode</code> class, one of the most important in the ATF DOM. The following tests the class's constructor and so shows how to construct a <code>DomNode</code> instance:
+
+```csharp
+[Test]
+public void TestConstructor()
+{
+    DomNodeType type = new DomNodeType("child");
+    ChildInfo info = new ChildInfo("test", type);
+    DomNode test = new DomNode(type, info);
+    Assert.AreSame(test.Type, type);
+    Assert.AreSame(test.ChildInfo, info);
+}
+```
+
+The <code>[Test]</code> attribute is used by <code>NUnit</code>, as described in [[ATF Test Code]].
+
+This test demonstrates adding a child to a <code>DomNode</code>:
+
+```csharp
+[Test]
+public void TestChildParent()
+{
+    DomNodeType type = new DomNodeType("type");
+    ChildInfo childInfo = new ChildInfo("child", type, true);
+    type.Define(childInfo);
+
+    DomNode child = new DomNode(type);
+    DomNode parent = new DomNode(type);
+    parent.GetChildList(childInfo).Add(child);
+    Assert.AreSame(child.Parent, parent);
+}
+```
+
+And this one shows how to remove a child:
+
+```csharp
+[Test]
+public void TestRemoveFromParentList()
+{
+    DomNodeType type = new DomNodeType("type");
+    ChildInfo childInfo = new ChildInfo("child", type, true);
+    type.Define(childInfo);
+    DomNode parent = new DomNode(type);
+    DomNode child = new DomNode(type);
+    parent.GetChildList(childInfo).Add(child);
+    child.RemoveFromParent();
+    CollectionAssert.IsEmpty(parent.Children);
+    Assert.Null(child.Parent);
+}
+```
+
+These tests go on to perform more complicated operations, such as testing that <code>DomNode</code> events work for changing attributes and child insertion or removal. In the process, they show how to set up <code>DomNode</code> events.
+
+=== Adaptation ===
+
+<code>TestAdapter.cs</code> in <code>Test\UnitTests\Sce.Atf\Adaptation</code> tests adaptation basics and so demonstrates them. This test uses the <code>SimpleAdapter</code> class, defined in <code>SimpleAdapter.cs</code> in this folder, to show setting the adaptee:
+
+```csharp
+[Test]
+public void TestAdaptee()
+{
+    SimpleAdapter test = new SimpleAdapter();
+    test.Adaptee = this;
+    Assert.AreSame(test.Adaptee, this);
+    Assert.True(test.OnAdapteeChangedCalled);
+    test.Adaptee = null;
+    Assert.Null(test.Adaptee);
+}
+```
+
+This more involved examples tests the adaptation function <code>AsAll()</code>:
+
+```csharp
+[Test]
+public void TestAsAll()
+{
+    SimpleAdapter test;
+
+    test = new SimpleAdapter();
+    Utilities.TestSequenceEqual(test.GetDecorators(typeof(ISimpleInterface)), test);
+    Assert.True(test.AdaptCalled);
+
+    test = new SimpleAdapter();
+    CollectionAssert.IsEmpty(test.GetDecorators(typeof(TestAdapter)));
+    Assert.True(test.AdaptCalled);
+
+    SimpleAdapter adaptee = new SimpleAdapter();
+    test = new SimpleAdapter(adaptee); // wrap itself
+    Utilities.TestSequenceEqual(test.GetDecorators(typeof(SimpleAdapter)), test, adaptee);
+    Assert.True(test.AdaptCalled);
+
+    // If the adaptee can be adapted to the adapter, we want to make sure that
+    //  GetDecorators() doesn't return two identical decorators. http://tracker.ship.scea.com/jira/browse/WWSATF-1483
+    var decoratableAdaptee = new DecoratableAdaptee();
+    var decoratingAdapter = new DecoratingAdapter(decoratableAdaptee);
+    var adapters = new List<DecoratingAdapter>(decoratingAdapter.AsAll<DecoratingAdapter>());
+    Utilities.TestSequenceContainSameItems(adapters, decoratingAdapter);
+}
+```
+
+=== ActiveCollection ===
+
+The file <code>TestActiveCollection.cs</code> in the <code>Test\UnitTests\Sce.Atf</code> folder tests the <code>ActiveCollection</code> class. This test attempts to enumerate objects in a collection, with the help of the <code>Utilities.TestSequenceEqual()</code> function:
+
+```csharp
+[Test]
+public void TestIEnumerable()
+{
+    ActiveCollection<object> test = new ActiveCollection<object>();
+    CollectionAssert.IsEmpty(test);
+    test.Add("a");
+    Utilities.TestSequenceEqual(test, "a");
+    test.Add("b");
+    Utilities.TestSequenceEqual(test, "a", "b");
+}
+```
+
+And this tests the <code>Count</code> property:
+
+```csharp
+public void TestCount()
+{
+    ActiveCollection<object> test = new ActiveCollection<object>();
+    Assert.True(test.Count == 0);
+    test.Add("a");
+    Assert.True(test.Count == 1);
+    test.Add("b");
+    Assert.True(test.Count == 2);
+}
+```
