@@ -115,7 +115,7 @@ Similarly to <code>UnitTests</code>, the <code>FunctionalTests</code> project co
 
 === Running a Python Script ===
 
-<code>FunctionalTests</code> has a set of C# files similar to those in <code>UnitTests</code> that have the test methods to be run with the <code>[[Test]]</code> attribute. The difference is that each C# method runs a similarly named Python test script &mdash; instead of C# test code. All these files contain C# classes that derive from <code>TestBase</code>, and hence from <code>FunctionalTestBase</code>.
+<code>FunctionalTests</code> has a set of C# files similar to those in <code>UnitTests</code> that have the test methods to be run with the <code>[[Test]</code> attribute. The difference is that each C# method runs a similarly named Python test script &mdash; instead of C# test code. All these files contain C# classes that derive from <code>TestBase</code>, and hence from <code>FunctionalTestBase</code>.
 
 For example, the <code>CircuitEditorTests</code> class in <code>CircuitEditorTests.cs</code> has an <code>AddAllItems()</code> method that runs the Python script in <code>AddAllItems.py</code>:
 
