@@ -1,4 +1,4 @@
-[[/images/ATFIcon.png]]
+﻿[[/images/ATFIcon.png]]
 
 === 説明 ===
 
@@ -14,7 +14,7 @@
 
 === 学習用資料 ===
 
-* [[How to Use the Documentation#wiki-Searching_the_Documentation|ドキュメントの検索]] (英語)
+* [[How to Use the Documentation#wiki-Searching_Documentation|ドキュメントの検索]] (英語)
 * [[How to Use the Documentation|ドキュメントの使用法]] (英語)
 * [[ATF Videos_j|動画]]
 * [[ATF Tutorials|チュートリアル]] (英語)
