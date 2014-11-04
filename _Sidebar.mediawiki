@@ -9,7 +9,7 @@
 * [[ATF Gallery|Gallery]]
 * [[ATF Technology and Sample App Matrix|Technology & Samples]]
 * [[ATF Adoption|Adoption]]
-* [https://github.com/SonyWWS/LevelEditor/wiki/LevelEditor-Open-Source-Press-Release News]
+* [[ATF News|News]]
 * [[Roadmap|Release Notes]]
 
 === Learning ===
