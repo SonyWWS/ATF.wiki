@@ -1,11 +1,15 @@
-== An Inside Look at ATF ==
-* [http://www.develop-online.net/tools-and-tech/sharing-sony-s-tech-a-look-inside-the-authoring-tools-framework/0199425 Sharing Sony's tech: A look inside the Authoring Tools Framework]
-<br/>Thursday, Oct. 30, 2014 ''Develop'' James Batchelor
+__NOTOC__
+
+== ATF ==
+==== Thursday, Oct. 30, 2014 ''Develop'' James Batchelor ====
+[http://www.develop-online.net/tools-and-tech/sharing-sony-s-tech-a-look-inside-the-authoring-tools-framework/0199425 Sharing Sony's tech: A look inside the Authoring Tools Framework]
 
 == Sony Releases New Open Source Tool, Level Editor ==
-* [http://www.gamasutra.com/view/news/224682/Sony_releases_level_editor_thats_open_source_and_engineagnostic.php Sony releases level editor that’s open source and engine-agnostic] 
-<br/>Tuesday, Sep. 02, 2014 ''Gamasutra'' Alex Wawro
-* [http://www.shacknews.com/article/86084/sony-releases-new-level-editor-for-developers Sony releases new level editor for developers]
-<br/>Tuesday, Sep. 02, 2014 ''Shacknews'' Ozzie Mejia 
-* [http://www.computerandvideogames.com/475735/sony-releases-open-source-level-editor-dev-tool Sony releases open-source Level Editor dev tool]
-<br/>Tuesday, Sep. 02, 2014 ''Computer and Videogames'' Mike Jackson
+==== Tuesday, Sep. 02, 2014 ''Gamasutra'' Alex Wawro ====
+[http://www.gamasutra.com/view/news/224682/Sony_releases_level_editor_thats_open_source_and_engineagnostic.php Sony releases level editor thatâ€™s open source and engine-agnostic] 
+==== Tuesday, Sep. 02, 2014 ''Shacknews'' Ozzie Mejia ====
+[http://www.shacknews.com/article/86084/sony-releases-new-level-editor-for-developers Sony releases new level editor for developers]
+==== Tuesday, Sep. 02, 2014 ''Computer and Videogames'' Mike Jackson ====
+[http://www.computerandvideogames.com/475735/sony-releases-open-source-level-editor-dev-tool Sony releases open-source Level Editor dev tool]
+==== Tuesday, Sep. 02, 2014 ''Sony Press Release'' ====
+[https://github.com/SonyWWS/LevelEditor/wiki/LevelEditor-Open-Source-Press-Release Sony Computer Entertainment to Release LevelEditor]
