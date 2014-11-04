@@ -1,21 +1,30 @@
 ﻿__TOC__
 
-This section discusses what you need to do to use ATF components.
+This section discusses what you need to do to use ATF components. What's needed varies from component to component, and this section provides guidelines on finding what you need to do to use a component.
 
 == Add Components to Catalog ==
 
-As shown in [[How MEF is Used in ATF#wiki-Creating_a_Catalog|Creating a Catalog]], you add the components you want to a MEF catalog in your <code>Main()</code> function. You don’t need to instantiate or directly access component classes.
+As shown in [[How MEF is Used in ATF#wiki-Creating_a_Catalog|Creating a Catalog]], you add the components you want to a MEF <code>TypeCatalog</code> in your <code>Main()</code> function. You don’t need to instantiate or directly access component classes.
 
 You also need to add <code>using</code> statements for the namespaces of whatever components you use, or fully qualify the component names in the catalog.
 
 For guidance in choosing components, see [[Important ATF Components]] and [[Finding ATF Components]].
 
-
 == Set Up MEF Infrastructure ==
 
 The section [[How MEF is Used in ATF#wiki-MEF_Composing|MEF Composing]] shows how most ATF samples provide the code that MEF requires. You can adapt this to your own application.
 
-Note that if you are using any component that requires initialization that its constructor can't do, you must call the <code>InitializeAll()</code> extension method of <code>CompositionContainer</code>.
+Note that if you are using any component that requires initialization that its constructor can't do, you must call the <code>InitializeAll()</code> extension method of <code>CompositionContainer</code>, as seen in these lines from <code>Program.cs</code> of [[ATF Simple DOM Editor Sample]]; most samples that use MEF have code like this ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Program.cs#L109-113 link to source]):
+
+```csharp
+// Initialize components that require it. Initialization often can't be done in the constructor,
+//  or even after imports have been satisfied by MEF, since we allow circular dependencies between
+//  components, via the System.Lazy class. IInitializable allows components to defer some operations
+//  until all MEF composition has been completed.
+container.InitializeAll();
+```
+
+Even if no components require initialization, making this call does no harm, so your application should probably always do it.
 
 == Satisfy Component Requirements ==
 
@@ -23,19 +32,19 @@ Most components are ''not'' self-contained and require something additional to w
 
 For some components, you need to do very little. You can simply add the component to your MEF catalog. For instance, the <code>StandardFileExitCommand</code> component adds the '''File > Exit''' menu item that exits the application, and it requires no additional code in the application to do this.
 
-However, <code>StandardFileExitCommand</code> does require the <code>CommandService</code> component, which handles commands in menus and toolbars. If you include <code>StandardFileExitCommand</code> but leave <code>CommandService</code> out of your MEF catalog, the '''File > Exit''' menu item does not appear. In fact, your application would have no menus at all (unless you added them some other way). If a component requires other components in order to function properly, this is generally noted in the component's documentation.
+However, <code>StandardFileExitCommand</code> does require the <code>CommandService</code> component, which handles commands in menus and toolbars. If you include <code>StandardFileExitCommand</code> but leave <code>CommandService</code> out of your MEF catalog, the '''File > Exit''' menu item does not appear. In fact, your application would have no menus at all (unless you added them some other way). If a component requires other components in order to function properly, this is generally noted in the component's source.
 
-Other components require the application to provide some functionality. For example, the <code>StandardFileCommands</code> component adds standard '''File''' menu commands for '''New''', '''Open''', '''Save''', '''SaveAs''', and '''Close'''. The application, in turn, must provide its own component containing code to handle these file commands: processing opened file data, displaying it, and so on. In other words, the application performs its own specialized functions for each menu command.
+Other components require the application to provide some functionality. For example, the <code>StandardFileCommands</code> component adds standard '''File''' menu commands for '''New''', '''Open''', '''Save''', '''SaveAs''', and '''Close'''. The application, in turn, must provide its own component containing code to handle these file commands: processing opened file data, displaying it, and so on. In other words, the application performs its own specialized functions for each menu command. How to add these functions is discussed in the next section.
 
 === Discovering What's Required ===
 
 ''To see what is needed by a component to function, look at its Import attributes.'' As mentioned, a component may require other components or require some functionality from the application itself.
 
-If any ATF samples use a component of interest, any other components needed by that component are listed in the sample's MEF catalog.
+If any ATF samples use a component, any other components needed by that component are also listed in the sample's MEF <code>TypeCatalog</code>.
 
 ==== Functionality Required From Other Components ====
 
-Consider what <code>StandardFileExitCommand</code> needs by looking at its Imports. <code>StandardFileExitCommand.cs</code> contains three:
+For example, consider what <code>StandardFileExitCommand</code> needs by looking at its Imports. <code>StandardFileExitCommand.cs</code> contains three Import attributes ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.WinForms/Applications/StandardFileExitCommand.cs#L20-21 link to source1] and [https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.WinForms/Applications/StandardFileExitCommand.cs#L86-90 link to source2]):
 
 ```cs
 [ImportingConstructor]
@@ -50,7 +59,7 @@ private Form m_mainForm;
 
 The latter two imports are common in components that work with a UI: a <code>System.Windows.Forms.Form</code> for a WinForm application, and a <code>Sce.Atf.Applications.IMainWindow</code>. <code>IMainWindow</code> abstracts the idea of a main window for the application and allows components to work with WinForms, WPF, and other UI toolkits. The <code>Main()</code> function in <code>Program.cs</code> creates a <code>MainForm</code> (derived from <code>Form</code>), which satisfies these two import requirements.
 
-The parameter for the constructor decorated with <code>[ImportingConstructor]</code> indicates the component also imports <code>ICommandService</code>. In turn, the ATF component <code>CommandService</code> exports <code>ICommandService</code>:
+In the first import, decorated with <code>[ImportingConstructor]</code>, the parameter for the <code>StandardFileExitCommand</code> constructor indicates the component imports <code>ICommandService</code>. In turn, the ATF component <code>CommandService</code> exports <code>ICommandService</code> ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.WinForms/Applications/CommandService.cs#L20-24 link to source]):
 
 ```cs
 [Export(typeof(ICommandService))]
@@ -60,15 +69,15 @@ The parameter for the constructor decorated with <code>[ImportingConstructor]</c
 public class CommandService : CommandServiceBase
 ```
 
-Adding the <code>CommandService</code> component satisfies <code>StandardFileExitCommand</code>'s needs, so <code>CommandService</code> should be included in the MEF catalog whenever <code>StandardFileExitCommand</code> is.
+Therefore, adding the <code>CommandService</code> component satisfies <code>StandardFileExitCommand</code>'s need for a <code>ICommandService</code>, so <code>CommandService</code> should be included in the MEF catalog whenever <code>StandardFileExitCommand</code> is.
 
-Note that you can also satisfy this import by creating and adding your own component that exports <code>ICommandService</code>.
+Note that you could also satisfy this import by creating and adding your own component that exports <code>ICommandService</code>.
 
 ==== Functionality Required in Application ====
 
 Now consider the <code>StandardFileCommands</code> component, which adds standard '''File''' menu commands. It stands to reason that this component would require support from the application, since these commands are clearly application-dependent. What exactly is required?
 
-Here are <code>StandardFileCommands</code>'s imports:
+Here are <code>StandardFileCommands</code>'s imports ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui/Applications/StandardFileCommands.cs#L28-32 link to source1] and [https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui/Applications/StandardFileCommands.cs#L1000-1004 link to source2]):
 
 ```cs
 [ImportingConstructor]
@@ -88,12 +97,39 @@ The constructor associated with the <code>[ImportingConstructor]</code> has thre
 
 Similarly, the second import indicates that a component supplying <code>IStatusService</code> is needed, which is exported by the ATF component <code>StatusService</code>.
 
-The last import indicates something the application itself must supply: something that exports <code>IDocumentClient</code>. This makes sense, because the <code>IDocumentClient</code> interface contains methods to support '''File''' commands, such as <code>CanOpen()</code> and <code>Open()</code> for the '''Open''' command. For example, the [[ATF Simple DOM Editor Sample]] uses <code>StandardFileCommands</code> and provides an <code>Editor</code> component that both exports and implements the <code>IDocumentClient</code> interface. Examining this sample shows that it also includes the ATF components listed above in its MEF catalog to meet the other import requirements.
+The last import indicates something the application itself must supply: something that exports <code>IDocumentClient</code>. This makes sense, because the <code>IDocumentClient</code> interface contains methods to support '''File''' commands, such as <code>CanOpen()</code> and <code>Open()</code> for the '''Open''' command ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui/Applications/IDocumentClient.cs link to <code>IDocumentClient</code> source]).
+
+For example, the [[ATF Simple DOM Editor Sample]] uses <code>StandardFileCommands</code>. Examining this sample's <code>Program.cs</code> file shows that it also includes the ATF components in its MEF catalog to meet the other import requirements: <code>CommandService</code>, <code>DocumentRegistry</code>, and <code>FileDialogService</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Program.cs#L42-90 link to source]).
+
+This sample also provides an <code>Editor</code> component that both exports and implements the <code>IDocumentClient</code> interface. Here is the <code>Editor</code> component class declaration ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Editor.cs#L20-24 link to source]):
+
+```csharp
+[Export(typeof(IDocumentClient))]
+[Export(typeof(Editor))]
+[Export(typeof(IInitializable))]
+[PartCreationPolicy(CreationPolicy.Shared)]
+public class Editor : IDocumentClient, IControlHostClient, IInitializable
+```
+Note that it both exports and implements <code>IDocumentClient</code>:
+
+And indeed, among other things, <code>Editor</code> contains an implementation of <code>IDocumentClient</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Editor.cs#L75-200 link to source]):
+
+```csharp
+#region IDocumentClient Members
+
+/// <summary>
+/// Gets information about the document client, such as the file type and file
+/// extensions it supports, whether or not it allows multiple documents to be open, etc.</summary>
+public DocumentClientInfo Info
+{
+    get { return DocumentClientInfo; }
+}
+...
+```
 
 There are two other things to note about the <code>IDocumentClient</code> import:
 
 * An array is imported into and the attribute <code>[ImportMany]</code> is used. This allows an application to provide several implementations of <code>IDocumentClient</code> in case it handles multiple document types.
-* It uses <code>Lazy<T></code> for lazy initialization of components providing the <code>IDocumentClient</code> implementation. Such components might be large, and especially if there is more than one, all components might not be needed during an application's lifetime. Creating the components as needed improves the application's performance and resource usage.
-
+* It uses <code>Lazy<T></code> for lazy initialization of components providing the <code>IDocumentClient</code> implementation. That is, the component is not loaded until it is needed. Such components might be large, and especially if there is more than one, all components might not be needed during an application's lifetime. Creating the components as needed improves the application's performance and resource usage.
 
 == Topics in this section ==
