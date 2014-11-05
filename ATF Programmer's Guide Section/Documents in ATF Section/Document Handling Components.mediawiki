@@ -14,8 +14,6 @@ However, other components import and require <code>IDocumentRegistry</code>: <co
 
 For additional information on this component, see [[Document Registry and Services#wiki-IDocumentRegistry_Interface_and_DocumentRegistry_Component|IDocumentRegistry Interface and DocumentRegistry Component]].
 
-
-
 == StandardFileCommands Component ==
 
 <code>StandardFileCommands</code> implements '''File''' menu commands that modify the document registry: '''New''', '''Open''', '''Save''', '''SaveAs''', '''Save All''', and '''Close'''. '''New''' and '''Open''' commands are created for each <code>IDocumentClient</code> component in the application.
@@ -41,7 +39,7 @@ Note that the application can implement as many <code>IDocumentClient</code> imp
 private Lazy<IDocumentClient>[] m_documentClients;
 ```
 
-
+For an example of using <code>StandardFileCommands</code> in an application, see [[Using ATF Components#wiki-Functionality_Required_From_the_Application|Functionality Required From the Application]].
 
 == AutoDocumentService Component ==
 
