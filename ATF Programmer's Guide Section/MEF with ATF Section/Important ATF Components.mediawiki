@@ -56,7 +56,7 @@ For information about instancing, see [[Instancing In ATF]].
 
 === Commands ===
 
-* <code>StandardFileExitCommand</code>: add the '''File > Exit''' command that closes the application's main form.
+* <code>StandardFileExitCommand</code>: add the '''File > Exit''' command that closes the application's main form. For information on using this component in an application, see [[Using ATF Components#wiki-Functionality_Required_From_Other_Components|Functionality Required From Other Components]].
 * <code>StandardPrintCommands</code>: add standard printing commands to '''File''' menu: '''Print''', '''PageSetup''', and '''PrintPreview'''.
 * <code>StandardViewCommands</code>: add the standard viewing commands on contexts implementing the <code>IViewingContext</code> interface.
 * <code>SourceControlCommands</code>: implement source control commands.
