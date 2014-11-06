@@ -12,7 +12,7 @@ For guidance in choosing components, see [[Important ATF Components]] and [[Find
 
 == Set Up MEF Infrastructure ==
 
-The section [[How MEF is Used in ATF#wiki-MEF_Composing|MEF Composing]] shows how most ATF samples provide the code that MEF requires. You can adapt this to your own application.
+The section [[How MEF is Used in ATF#wiki-MEF_Composition|MEF Composition]] shows how most ATF samples provide the code that MEF requires. You can adapt this to your own application. To see how the [[ATF Win Forms App Sample]] does it, [https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WinFormsApp/Program.cs#L68-96 link to the sample source].
 
 Note that if you are using any component that requires initialization that its constructor can't do, you must call the <code>InitializeAll()</code> extension method of <code>CompositionContainer</code>, as seen in these lines from <code>Program.cs</code> of [[ATF Simple DOM Editor Sample]]; most samples that use MEF have code like this ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Program.cs#L109-113 link to source]):
 
@@ -24,7 +24,7 @@ Note that if you are using any component that requires initialization that its c
 container.InitializeAll();
 ```
 
-Even if no components require initialization, making this call does no harm, so your application should probably always do it.
+Even if none of the components you use requires initialization, making this call does no harm, so your application should probably always do it&mdash;in case you add a component that needs initialization or a component changes to require initialization.
 
 == Satisfy Component Requirements ==
 
@@ -73,7 +73,7 @@ Therefore, adding the <code>CommandService</code> component satisfies <code>Stan
 
 Note that you could also satisfy this import by creating and adding your own component that exports <code>ICommandService</code>.
 
-==== Functionality Required in Application ====
+==== Functionality Required From the Application ====
 
 Now consider the <code>StandardFileCommands</code> component, which adds standard '''File''' menu commands. It stands to reason that this component would require support from the application, since these commands are clearly application-dependent. What exactly is required?
 
@@ -99,9 +99,14 @@ Similarly, the second import indicates that a component supplying <code>IStatusS
 
 The last import indicates something the application itself must supply: something that exports <code>IDocumentClient</code>. This makes sense, because the <code>IDocumentClient</code> interface contains methods to support '''File''' commands, such as <code>CanOpen()</code> and <code>Open()</code> for the '''Open''' command ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui/Applications/IDocumentClient.cs link to <code>IDocumentClient</code> source]).
 
-For example, the [[ATF Simple DOM Editor Sample]] uses <code>StandardFileCommands</code>. Examining this sample's <code>Program.cs</code> file shows that it also includes the ATF components in its MEF catalog to meet the other import requirements: <code>CommandService</code>, <code>DocumentRegistry</code>, and <code>FileDialogService</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Program.cs#L42-90 link to source]).
+There are two other things to note about the <code>IDocumentClient</code> import:
 
-This sample also provides an <code>Editor</code> component that both exports and implements the <code>IDocumentClient</code> interface. Here is the <code>Editor</code> component class declaration ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Editor.cs#L20-24 link to source]):
+* An array is imported into and the attribute <code>[ImportMany]</code> is used. This allows an application to provide several implementations of <code>IDocumentClient</code> in case it handles multiple document types.
+* It uses <code>Lazy<T></code> for lazy initialization of components providing the <code>IDocumentClient</code> implementation. That is, the component is not loaded until it is needed. Such components might be large, and especially if there is more than one, all components might not be needed during an application's lifetime. Creating the components as needed improves the application's performance and resource usage.
+
+For example, the [[ATF Simple DOM Editor Sample]] uses <code>StandardFileCommands</code>. Examining this sample's <code>Program.cs</code> file shows that it also includes the ATF components in its MEF catalog to meet the other import requirements: <code>CommandService</code>, <code>DocumentRegistry</code>, <code>FileDialogService</code>, and <code>StatusService</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Program.cs#L42-90 link to source]).
+
+This sample also provides an <code>Editor</code> component that exports and implements the <code>IDocumentClient</code> interface. Here is the <code>Editor</code> component class declaration ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Editor.cs#L20-24 link to source]):
 
 ```csharp
 [Export(typeof(IDocumentClient))]
@@ -110,9 +115,7 @@ This sample also provides an <code>Editor</code> component that both exports and
 [PartCreationPolicy(CreationPolicy.Shared)]
 public class Editor : IDocumentClient, IControlHostClient, IInitializable
 ```
-Note that it both exports and implements <code>IDocumentClient</code>:
-
-And indeed, among other things, <code>Editor</code> contains an implementation of <code>IDocumentClient</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Editor.cs#L75-200 link to source]):
+Here is <code>Editor</code>'s implementation of <code>IDocumentClient</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Editor.cs#L75-200 link to source]):
 
 ```csharp
 #region IDocumentClient Members
@@ -125,11 +128,25 @@ public DocumentClientInfo Info
     get { return DocumentClientInfo; }
 }
 ...
+/// <summary>
+/// Closes the document and removes any views of it from the UI</summary>
+/// <param name="document">Document to close</param>
+public void Close(IDocument document)
+{
+    EventSequenceContext context = Adapters.As<EventSequenceContext>(document);
+    m_controlHostService.UnregisterControl(context.ListView);
+    context.ControlInfo = null;
+
+    // close all active EditingContexts in the document
+    foreach (DomNode node in context.DomNode.Subtree)
+        foreach (EditingContext editingContext in node.AsAll<EditingContext>())
+            m_contextRegistry.RemoveContext(editingContext);
+
+    // close the document
+    m_documentRegistry.Remove(document);
+}
+
+#endregion
 ```
-
-There are two other things to note about the <code>IDocumentClient</code> import:
-
-* An array is imported into and the attribute <code>[ImportMany]</code> is used. This allows an application to provide several implementations of <code>IDocumentClient</code> in case it handles multiple document types.
-* It uses <code>Lazy<T></code> for lazy initialization of components providing the <code>IDocumentClient</code> implementation. That is, the component is not loaded until it is needed. Such components might be large, and especially if there is more than one, all components might not be needed during an application's lifetime. Creating the components as needed improves the application's performance and resource usage.
 
 == Topics in this section ==
