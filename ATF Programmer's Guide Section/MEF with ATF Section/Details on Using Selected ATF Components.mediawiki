@@ -2,6 +2,18 @@ __TOC__
 
 This section discusses details of how to use specific ATF components, using examples to illustrate. For a general discussion, see [[Using ATF Components]].
 
+To use a component, the application usually needs to do one or more of the following:
+
+* Import other components. For an example, see [[Details on Using Selected ATF Components#wiki-StandardFileExitCommand|StandardFileExitCommand]].
+* Export an interface. For an example, see [[Details on Using Selected ATF Components#wiki-StandardFileCommands|StandardFileCommands]].
+* Use methods that the component provides. For an example, see [[Details on Using Selected ATF Components#wiki-CommandService|CommandService]].
+
+== CommandService ==
+
+This component doesn't require any other components, but is required by some other components, such as <code>StandardFileCommands</code> and <code>StandardFileExitCommand</code>.
+
+This component allows the user to add commands to an application that are triggered by menu items, buttons, and other controls by calling <code>CommandService</code> methods. This process is described generally in [[Using Commands in ATF#wiki-Registering_Commands|Registering Commands]] and in more detail in [[Registering Menus and Commands]]. For the full discussion of how commands are used in ATF, see [[Commands in ATF]].
+
 == StandardFileCommands ==
 
 This component requires:
@@ -55,8 +67,6 @@ public void Close(IDocument document)
 
 #endregion
 ```
-
-For 
 
 == StandardFileExitCommand ==
 
