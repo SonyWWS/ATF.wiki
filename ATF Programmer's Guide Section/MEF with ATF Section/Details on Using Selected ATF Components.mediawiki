@@ -1,3 +1,63 @@
-?__TOC__
+__TOC__
 
-This section discusses details on how to use specific ATF components. 
+This section discusses details of how to use specific ATF components, using examples to illustrate. For a general discussion, see [[Using ATF Components]].
+
+== StandardFileCommands ==
+
+This component requires:
+
+* <code>CommandService</code>, <code>DocumentRegistry</code>, <code>FileDialogService</code>, and <code>StatusService</code> components.
+* Component that exports <code>IDocumentClient</code>.
+
+For an explanation of these requirements, see [[Using ATF Components#wiki-Functionality_Required_From_the_Application|Functionality Required From the Application]].
+
+The [[ATF Simple DOM Editor Sample]] uses <code>StandardFileCommands</code>. Examining this sample's <code>Program.cs</code> file shows that it also includes the ATF components in its MEF catalog to meet the other import requirements: <code>CommandService</code>, <code>DocumentRegistry</code>, <code>FileDialogService</code>, and <code>StatusService</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Program.cs#L42-90 link to source]).
+
+This sample also provides an <code>Editor</code> component that exports and implements the <code>IDocumentClient</code> interface. Here is the <code>Editor</code> component class declaration ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Editor.cs#L20-24 link to source]):
+
+```csharp
+[Export(typeof(IDocumentClient))]
+[Export(typeof(Editor))]
+[Export(typeof(IInitializable))]
+[PartCreationPolicy(CreationPolicy.Shared)]
+public class Editor : IDocumentClient, IControlHostClient, IInitializable
+```
+Here is <code>Editor</code>'s implementation of <code>IDocumentClient</code> ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Editor.cs#L75-200 link to source]):
+
+```csharp
+#region IDocumentClient Members
+
+/// <summary>
+/// Gets information about the document client, such as the file type and file
+/// extensions it supports, whether or not it allows multiple documents to be open, etc.</summary>
+public DocumentClientInfo Info
+{
+    get { return DocumentClientInfo; }
+}
+...
+/// <summary>
+/// Closes the document and removes any views of it from the UI</summary>
+/// <param name="document">Document to close</param>
+public void Close(IDocument document)
+{
+    EventSequenceContext context = Adapters.As<EventSequenceContext>(document);
+    m_controlHostService.UnregisterControl(context.ListView);
+    context.ControlInfo = null;
+
+    // close all active EditingContexts in the document
+    foreach (DomNode node in context.DomNode.Subtree)
+        foreach (EditingContext editingContext in node.AsAll<EditingContext>())
+            m_contextRegistry.RemoveContext(editingContext);
+
+    // close the document
+    m_documentRegistry.Remove(document);
+}
+
+#endregion
+```
+
+For 
+
+== StandardFileExitCommand ==
+
+Along with <code>StandardFileExitCommand</code>, add <code>CommandService</code> to the MEF <code>TypeCatalog</code>. For a discussion of why this is required, see [[Using ATF Components#wiki-Functionality_Required_From_Other_Components|Functionality Required From Other Components]].
