@@ -27,6 +27,3 @@ The following books contain lots of useful information about developing framewor
 ATF has followed design guidelines to provide a unified programming model with .NET to enhance developer productivity. For more details on this, see [[Steps to Learn ATF#wiki-Learn_About_Framework_Development|Learn About Framework Development]].
 
 If you are a Sony employee who is a member of SCE with a SHIP account, read the [http://wiki.ship.scea.com/confluence/display/WWSSDKATF/ATF+Programming+Guidelines ATF Programming Guidelines] to learn the programming and code style guidelines followed by the Authoring Tools Framework team. Even though you are not developing ATF itself, these are useful development guidelines.
-
-=== Join the ATF Community ===
-Ask questions, request features, and report problems on our [https://github.com/SonyWWS/ATF/issues GitHub issue tracker]. Sony employees who are members of SCE with SHIP accounts can also use this [http://forums.ship.scea.com/jive/forum.jspa?forumID=844 private forum].
