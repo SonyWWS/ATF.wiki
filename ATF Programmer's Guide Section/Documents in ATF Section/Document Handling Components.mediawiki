@@ -39,7 +39,7 @@ Note that the application can implement as many <code>IDocumentClient</code> imp
 private Lazy<IDocumentClient>[] m_documentClients;
 ```
 
-For an example of using <code>StandardFileCommands</code> in an application, see [[Using ATF Components#wiki-Functionality_Required_From_the_Application|Functionality Required From the Application]].
+For an example of using <code>StandardFileCommands</code> in an application, see [[Details on Using Selected ATF Components#wiki-StandardFileCommands|StandardFileCommands]].
 
 == AutoDocumentService Component ==
 
