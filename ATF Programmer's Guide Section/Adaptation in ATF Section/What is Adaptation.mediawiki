@@ -1,4 +1,4 @@
-''Adaptation'' is the process of allowing an object of one type to behave like another type. This means the object can use the API of another type: its methods, properties, and events&mdash;with its own data. You can think of adaptation as dynamic casting.
+''Adaptation'' is the process of allowing an object of one type to behave like another type. This means the object can use the API of another type: its methods, properties, and events&mdash;with its own data. You can think of adaptation as dynamic casting. However, ATF's adaptation goes beyond casting like the C# <code>as</code> operator does, because type compatibility is ''not'' required. In addition, if casting fails, adaptation looks for an object that performs the adaptation. For more details, see [[General Adaptation Classes#wiki-As_Methods|As Methods]].
 
 An ''adapter'' for an object <code>A</code> to type <code>T</code> is an object that has all the behavior and data of <code>A</code> and also behaves like an object of type <code>T</code>. In this case, <code>A</code> is the ''adaptee'' of the adapter. An object can be its own adapter.
 
