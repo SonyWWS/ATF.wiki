@@ -25,6 +25,15 @@ Find out what ATF offers in building applications to help you create games.
 * [[ATF Gallery|Views of ATF]]: Gallery of applications people have built from ATF.
 * [[ATF Adoption]]: Teams that have used ATF and their projects.
 
+=== Join the ATF Community ===
+[[/images/bluefade.png]]<br/>
+
+You can join and participate in our [https://groups.google.com/forum/?hl=en#!forum/authoring-tools-framework Google Group].
+
+Ask questions, request features, and report problems on our [https://github.com/SonyWWS/ATF/issues GitHub issue tracker]. 
+
+Sony employees who are members of SCE with SHIP accounts can also use this [http://forums.ship.scea.com/jive/forum.jspa?forumID=844 private forum].
+
 === ATF Basics ===
 [[/images/bluefade.png]]<br/>
 

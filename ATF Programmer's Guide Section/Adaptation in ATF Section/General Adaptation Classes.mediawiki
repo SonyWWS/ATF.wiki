@@ -14,7 +14,7 @@ The <code>As()</code> methods are the adaptation workhorses, doing the basic wor
 * <code>T As<T>(this object reference)</code>: Type is the generic parameter.
 * <code>T As<T>(this IAdaptable adaptable)</code>: Type is the generic parameter; invoked on object implementing <code>IAdaptable</code>.
 
-The <code>As()</code> method attempts to return an adapter for the object it is invoked on. Examining this method in detail illuminates how adaptation works. Here's the entire method:
+The <code>As()</code> method attempts to return an adapter for the object it is invoked on. Examining this method in detail illuminates how adaptation works. Here's the entire method ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Core/Adaptation/Adapters.cs#L13-41 link to source]):
 
 ```csharp
 public static object As(this object reference, Type type)
@@ -55,7 +55,9 @@ When <code>type.IsAssignableFrom(reference.GetType())</code> is true, an object 
 
 If casting is not possible, the method then tries to get an adapter for <code>reference</code>. It can only do this when <code>reference</code> implements <code>IAdaptable</code>, so <code>GetAdapter()</code> can be invoked on <code>reference</code> to get an adapter to return. Failing this, <code>As()</code> returns <code>null</code> to indicate no adapter is available.
 
-The method <code>As<T>(this object reference)</code> works similarly:
+This highlights how ATF's adaptation goes beyond what the C# <code>as</code> operator offers, because type compatibility is ''not'' required. If casting fails, the <code>As()</code> method looks for an adapter for the object it is invoked on. You define the adapter that is returned in your <code>reference</code> object's implementation of <code>IAdaptable.GetAdapter()</code>, so adaptation is under your control.
+
+The method <code>As<T>(this object reference)</code> works similarly ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Core/Adaptation/Adapters.cs#L43-67 link to source]):
 
 ```csharp
 public static T As<T>(this object reference)
@@ -189,7 +191,7 @@ public class Adapter : IAdapter, IAdaptable, IDecoratable
 
 In addition to <code>IAdapter</code>, <code>Adapter</code> implements <code>IAdaptable</code> and <code>IDecoratable</code>. (This is more of a reminder than a requirement, because <code>IAdapter</code> implements both of these anyway.)
 
-The <code>IAdapter.Adaptee</code> property gets and sets the adaptee, that is, the object being adapted:
+The <code>IAdapter.Adaptee</code> property gets and sets the adaptee, that is, the object being adapted ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Core/Adaptation/Adapter.cs#L26-40 link to source]):
 
 ```csharp
 public object Adaptee
@@ -209,7 +211,7 @@ public object Adaptee
 
 The <code>Adapter</code> class gets adapters using the methods in <code>Adapters</code>. For details on <code>Adapters</code> methods, see [[General Adaptation Classes#wiki-Adapters_Class|Adapters Class]].
 
-<code>Adapter</code>'s casting methods (<code>As<>T()</code>, <code>Cast<>T()</code>, and <code>Is<>T()</code>) simply use the corresponding <code>Adapters</code> methods. For example, <code>As<T>()</code> calls <code>Adapters.As<T>()</code>:
+<code>Adapter</code>'s casting methods (<code>As<>T()</code>, <code>Cast<>T()</code>, and <code>Is<>T()</code>) simply use the corresponding <code>Adapters</code> methods. For example, <code>As<T>()</code> calls <code>Adapters.As<T>()</code> ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Core/Adaptation/Adapter.cs#L80-89 link to source]):
 
 ```csharp
 public T As<T>()
@@ -219,7 +221,7 @@ public T As<T>()
 }
 ```
 
-The <code>IAdaptable.GetAdapter()</code> method is more involved than the casting methods:
+The <code>IAdaptable.GetAdapter()</code> method is more involved than the casting methods ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Core/Adaptation/Adapter.cs#L44-58 link to source]):
 
 ```csharp
 public object GetAdapter(Type type)
@@ -235,7 +237,7 @@ public object GetAdapter(Type type)
 }
 ```
 
-<code>GetAdapter()</code> first tries the <code>Adapt()</code> method to determine if the object itself can serve as an adapter:
+<code>GetAdapter()</code> first tries the <code>Adapt()</code> method to determine if the object itself can serve as an adapter ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Core/Adaptation/Adapter.cs#L131-142 link to source]):
 
 ```csharp
 protected virtual object Adapt(Type type)
@@ -262,7 +264,7 @@ adapter = m_adaptee.As(type);
 * <code>Adapters.As()</code> is an extension method on <code>object</code>.
 * <code>Adapter</code> is in the <code>Sce.Atf.Adaptation</code> namespace, same as <code>Adapters</code>.
 
-Here's another example, <code>IDecoratable.GetDecorators()</code> returning an <code>IEnumerable</code> of adapters:
+Here's another example, <code>IDecoratable.GetDecorators()</code> returning an <code>IEnumerable</code> of adapters ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Core/Adaptation/Adapter.cs#L60-76 link to source]):
 
 ```csharp
 public IEnumerable<object> GetDecorators(Type type)
@@ -273,7 +275,8 @@ public IEnumerable<object> GetDecorators(Type type)
         yield return adapter;
 
     foreach (object obj in m_adaptee.AsAll(type))
-        yield return obj;
+        if (obj != adapter)
+            yield return obj;
 }
 ```
 

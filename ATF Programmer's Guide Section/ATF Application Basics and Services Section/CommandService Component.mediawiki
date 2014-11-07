@@ -12,6 +12,6 @@ For more information on satisfying components' import needs, see [[Using ATF Com
 
 There are versions of <code>CommandService</code> and <code>ICommandService</code> for both WinForms and WPF.
 
-For more information about <code>CommandService?</code> and commands, see [[Commands in ATF]].
+For more information about <code>CommandService</code> and commands, see [[Commands in ATF]]. For information on using <code>CommandService</code>, see [[Details on Using Selected ATF Components#wiki-CommandService|CommandService]].
 
 == Topics in this section ==

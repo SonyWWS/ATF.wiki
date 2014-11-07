@@ -1,6 +1,10 @@
 __NOTOC__
 
 == ATF ==
+
+==== Thursday, Nov. 6, 2014 ''ATF Google Group'' ====
+ATF now has its own [https://groups.google.com/forum/?hl=en#!forum/authoring-tools-framework Google Group]  that you can join to participate in the ATF community.
+
 ==== Thursday, Oct. 30, 2014 ''Develop'' James Batchelor ====
 [http://www.develop-online.net/tools-and-tech/sharing-sony-s-tech-a-look-inside-the-authoring-tools-framework/0199425 Sharing Sony's tech: A look inside the Authoring Tools Framework]
 

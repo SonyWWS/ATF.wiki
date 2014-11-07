@@ -217,11 +217,11 @@ The following table shows the ATF components that add standard commands and the 
 | Redo the last edit 
 |-
 | StandardFileCommands 
-| Add standard file commands 
+| Add standard file commands. For more information, see [[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]]
 | '''File''' 
 | '''Save''' 
 | FileSave 
-| Save the active file. For more information, see [[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]]
+| Save the active file.
 |-
 | 
 | 
