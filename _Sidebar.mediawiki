@@ -11,6 +11,7 @@
 * [[ATF Adoption|Adoption]]
 * [[ATF News|News]]
 * [[Roadmap|Release Notes]]
+* [https://groups.google.com/forum/?hl=en#!forum/authoring-tools-framework ATF Community]
 
 === Learning ===
 
