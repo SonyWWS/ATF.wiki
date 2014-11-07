@@ -4,7 +4,7 @@ To use one of these components, do the following:
 
 # Add the component to the MEF type catalog, as described in [[How MEF is Used in ATF]].
 # Add the <code>CommandService</code> component to the MEF type catalog. <code>CommandService</code> is required for commands.
-# Add a command client to implement <code>ICommandClient</code> for each command the component provides.
+# Provide whatever the component needs, which may be other other components, or exporting and implementing an interface. For details on what individual components need, see [[Details on Using Selected ATF Components]].
 
 These components handle all the command registration, so you only need to implement the command clients. For details, see [[Creating Command Clients]].
 
