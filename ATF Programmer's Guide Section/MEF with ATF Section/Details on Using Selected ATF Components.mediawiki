@@ -4,17 +4,150 @@ This section discusses details of how to use specific ATF components, using exam
 
 To use a component, the application usually needs to do one or more of the following:
 
-* Import other components. For an example, see [[Details on Using Selected ATF Components#wiki-StandardFileExitCommand|StandardFileExitCommand]].
-* Export an interface. For an example, see [[Details on Using Selected ATF Components#wiki-StandardFileCommands|StandardFileCommands]].
-* Use methods that the component provides. For an example, see [[Details on Using Selected ATF Components#wiki-CommandService|CommandService]].
+* Import an interface. You satisfy this by either importing a component that implements the interface or implementing that interface in the application, typically through a component the application creates. In some cases, this is all you need to do to use the component. For details, see [[Details on Using Selected ATF Components#wiki-Components_Requiring_Imports|Components Requiring Imports]]. Usually an import is satisfied by importing a single component, but if the import attribute is <code>[ImportMany]</code>, the application can import more than one component exporting the interface.
+* Export an interface. If there is no component that exports an interface that a component imports, the application needs to export and implement that interface itself. For a list of some of these components, see [[Details on Using Selected ATF Components#wiki-Components_that_Import_Interfaces|Components that Import Interfaces]]. For an example, see [[Details on Using Selected ATF Components#wiki-StandardFileCommands|StandardFileCommands]]. Usually an import is satisfied by exporting a single component, but if the import attribute is <code>[ImportMany]</code> for the imported interface, the application can supply more than one component exporting the interface.
+* Use methods that the component provides. For information on these, see [[Details on Using Selected ATF Components#wiki-Components_with_Methods_that_are_Called|Components with Methods that are Called]]. For an example, see [[Details on Using Selected ATF Components#wiki-CommandService|CommandService]].
+* Derive from the component. Some components simply provide useful infrastructure, such as methods, and you need to derive from them. For a list of these, see [[Details on Using Selected ATF Components#wiki-CommandService|CommandService]].
 
-== CommandService ==
+Note that because some components have multiple requirements, they may be on more than one of the lists here.
 
-This component doesn't require any other components, but is required by some other components, such as <code>StandardFileCommands</code> and <code>StandardFileExitCommand</code>.
+== Components Requiring Imports ==
 
-This component allows the user to add commands to an application that are triggered by menu items, buttons, and other controls by calling <code>CommandService</code> methods. This process is described generally in [[Using Commands in ATF#wiki-Registering_Commands|Registering Commands]] and in more detail in [[Registering Menus and Commands]]. For the full discussion of how commands are used in ATF, see [[Commands in ATF]].
+This table indicates what interfaces/components a component needs to import to function properly. Import components by including them in the MEF <code>TypeCatalog</code>. For information on how to import, see [[How MEF is Used in ATF#wiki-Creating_a_Catalog|Creating a Catalog]]. Keep in mind that instead of using the component listed, you can create your own that exports the specified interface.
 
-== StandardFileCommands ==
+Several components import <code>System.Windows.Forms.Form</code> or <code>System.Windows.Forms.MainForm</code> (for a WinForm application) and <code>Sce.Atf.Applications.IMainWindow</code>. Generally speaking, these imports are satisfied by creating a <code>MainForm</code>. For more information, see [[Using ATF Components#wiki-Functionality_Required_From_Other_Components|Functionality Required From Other Components]].
+
+{|
+! style="text-align:left;"| Component 
+! Interfaces/Components<br/>to import
+! Remarks
+|-
+| <code>DefaultTabCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IControlHostService</code>/<code>ControlHostService</code>,<br/>
+<code>IControlRegistry</code>/<code>ControlRegistry</code>
+| 
+|-
+| <code>PropertyEditingCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>
+| 
+|-
+| <code>RecentDocumentCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IDocumentRegistry</code>/<code>DocumentRegistry</code>,<br/>
+<code>IDocumentService</code>/<code>StandardFileCommands</code>,<br/>
+<code>ISettingsService</code>/<code>SettingsService</code>
+| This component also requires importing <code>IDocumentClient</code>. <code>StandardFileCommands</code> is one way to satisfy <code>IDocumentService</code>.
+|-
+| <code>RenameCommand</code>
+| <code>ICommandService</code>/<code>ICommandService</code>,<br/>,
+<code>IContextRegistry</code>/<code>ContextRegistry</code>,<br/>
+<code>ISettingsService</code>/<code>SettingsService</code>,<br/>
+<code>IMainWindow</code>,<br/>
+<code>Form</code>
+| 
+|-
+| <code>SourceControlCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IDocumentRegistry</code>/<code>DocumentRegistry</code>,<br/>
+<code>IDocumentService</code>/<code>StandardFileCommands</code>,<br/>
+<code>IContextRegistry</code>/<code>ContextRegistry</code>,<br/>
+<code>SourceControlService</code>,<br/>
+<code>IMainWindow</code>,<br/>
+<code>Form</code>
+| This component also requires importing <code>IDocumentClient</code>. <code>StandardFileCommands</code> is one way to satisfy <code>IDocumentService</code>.
+|-
+| <code>StandardEditCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IContextRegistry</code>/<code>ContextRegistry</code>
+| 
+|-
+| <code>StandardEditHistoryCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IContextRegistry</code>/<code>ContextRegistry</code>
+| 
+|-
+| <code>StandardFileCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IDocumentRegistry</code>/<code>DocumentRegistry</code>,<br/>
+<code>IFileDialogService</code>/<code>FileDialogService</code>,<br/>
+<code>IStatusService</code>/<code>StatusService</code>
+| This component also requires importing <code>IDocumentClient</code>. For more details, see [[Details on Using Selected ATF Components#wiki-StandardFileCommands|StandardFileCommands]].
+|-
+| <code>StandardFileExitCommand</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IMainWindow</code>,<br/>
+<code>Form</code>
+| For a discussion of why <code>ICommandService</code> is required, see [[Using ATF Components#wiki-Functionality_Required_From_Other_Components|Functionality Required From Other Components]].
+|-
+| <code>StandardLayoutCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IContextRegistry</code>/<code>ContextRegistry</code>
+| 
+|-
+| <code>StandardLockCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IContextRegistry</code>/<code>ContextRegistry</code>
+| 
+|-
+| <code>StandardPrintCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IContextRegistry</code>/<code>ContextRegistry</code>
+| <code>StandardPrintCommands</code> does not currently work with Direct2D.
+|-
+| <code>StandardSelectionCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IContextRegistry</code>/<code>ContextRegistry</code>
+| 
+|-
+| <code>StandardShowCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IContextRegistry</code>/<code>ContextRegistry</code>
+| 
+|-
+| <code>StandardViewCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>IContextRegistry</code>/<code>ContextRegistry</code>,<br/>
+<code>ScriptingService</code>
+| 
+|-
+| <code>TargetCommands</code>
+| <code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>ITargetProvider</code>/<br/>
+<code>Deci4pTargetProvider</code>,<br/>
+<code>TcpIpTargetProvider</code>
+| Note that several components derive from <code>TcpIpTargetProvider</code> to export <code>ITargetProvider</code>: <code>X86TargetProvider</code>, <code>Ps3TargetProvider</code>, and <code>Ps4TargetProvider</code>.
+|-
+| <code>WindowLayoutServiceCommands</code>
+| <code>IWindowLayoutService</code>/<code>WindowLayoutService</code>,<br/>
+<code>ICommandService</code>/<code>CommandService</code>,<br/>
+<code>MainForm</code>
+| 
+|}
+
+== Components that Import Interfaces ==
+
+These components import interfaces that are not exported by a standard ATF components, so the application must implement and export the interface. In some cases, the interface is decorated by the <code>[ImportMany]</code> attribute, so the application can supply multiple exports. These interfaces are marked with as asterisk in the table.
+
+{|
+! style="text-align:left;"| Component
+! Interface(s) Imported
+! Remarks
+|-
+| <code>RecentDocumentCommands</code>
+| <code>IDocumentClient</code>*
+| Several components import <code>IDocumentClient</code>, such as <code>StandardFileCommands</code>. For an example of importing this interface, see [[Details on Using Selected ATF Components#wiki-StandardFileCommands|StandardFileCommands]].
+|-
+| <code>SourceControlCommands</code>
+| <code>IDocumentClient</code>*
+| For an example of importing <code>IDocumentClient</code>, see [[Details on Using Selected ATF Components#wiki-StandardFileCommands|StandardFileCommands]].
+|-
+| <code>StandardFileCommands</code>
+| <code>IDocumentClient</code>*
+| For details, see [[Details on Using Selected ATF Components#wiki-StandardFileCommands|StandardFileCommands]].
+|}
+
+=== StandardFileCommands ===
 
 This component requires:
 
@@ -68,6 +201,28 @@ public void Close(IDocument document)
 #endregion
 ```
 
-== StandardFileExitCommand ==
+== Components with Methods that are Called ==
 
-Along with <code>StandardFileExitCommand</code>, add <code>CommandService</code> to the MEF <code>TypeCatalog</code>. For a discussion of why this is required, see [[Using ATF Components#wiki-Functionality_Required_From_Other_Components|Functionality Required From Other Components]].
+{|
+! style="text-align:left;"| Component 
+! Remarks
+|-
+| <code>CommandService</code>
+| For more information, see [[Details on Using Selected ATF Components#wiki-CommandService|CommandService]].
+|}
+
+=== CommandService ===
+
+This component doesn't require any other components, but is required by some other components, such as <code>StandardFileCommands</code> and <code>StandardFileExitCommand</code>.
+
+This component allows the user to add commands to an application that are triggered by menu items, buttons, and other controls by calling <code>CommandService</code> methods. This process is described generally in [[Using Commands in ATF#wiki-Registering_Commands|Registering Commands]] and in more detail in [[Registering Menus and Commands]]. For the full discussion of how commands are used in ATF, see [[Commands in ATF]].
+
+== Components to Derive From ==
+
+{|
+! style="text-align:left;"| Component 
+! Remarks
+|-
+| <code>HelpAboutCommand</code>
+| Many of the samples use this component. In [[ATF Simple DOM Editor Sample]] for instance, see its [https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/HelpAboutCommand.cs <code>HelpAboutCommand.cs</code> file].
+|}
