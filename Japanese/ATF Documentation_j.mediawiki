@@ -1,4 +1,4 @@
-<a href="ATF Documentation"><img src="/images/view_in_en.gif"/></a>
+<a href="ATF Documentation"><img src="images/view_in_en.gif"/></a>
 
 == ウィキ形式のドキュメント ==
 
