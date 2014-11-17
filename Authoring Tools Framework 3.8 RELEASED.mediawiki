@@ -402,14 +402,9 @@ Added:
 * Controls\ValueChangedEventManager: A more robust event manager for PropertyDescriptor value changed events
 * Controls\VirtualizingWrapPanel: Arranges and virtualizes content on a panel with wrapping
 * Controls\WindowLayoutNewDialog: Dialog for editing the name of a new window layout
-* Docking\ContentSettings: Contains properties related to dock settings for a given control
-* Docking\DockContent: Class representing content to be docked in the docking framework
 * Docking\DockedWindow: This class represents a window while it is docked into the hierarchy. It provides the title bar, close and collapse icons, and can be resized within the hierarchy.
-* Docking\DockIcon: Class for the docking indicators that are displayed when the user is dragging a control to be docked
-* Docking\DocklingsWindow: Transparent window that displays the DockIcons
 * Docking\DockPanel: Root class that provides docking\undocking\collapsing windows and other things
 * Docking\FloatingWindow: Window that contains undocked content
-* Docking\GridLayout: Layout that lays its children horizontally or vertically separated with separators. Each child is a DockedWindow, or another GridLayout.
 * Docking\IDockable:  Interface used by every class that can accept and preview dock\drops
 * Docking\IDockContent: IDockable content interface, every content that can be docked must implement this.
 * Docking\IDockLayout: Interface implemented by every docking control host
@@ -417,7 +412,6 @@ Added:
 * Docking\SideBarButton: Button that works with the SidePopup
 * Docking\SidePopup: Collapsible panel on the side of the docking window
 * Docking\TabLayout: Docking container that represents its children as tabs
-* Docking\Win32Calls: Utility class that wraps some Win32 interop
 * DOM\DataContextAdapter: Utility class used to adapt FrameworkElement DataContext using ATF IAdaptable pattern
 * DOM\DomRecorder:  DOM recorder that records DOM events on the active context and displays them in a list.
 * DOM\HelpAnnotations: Class for working with objects that provide context sensitive help via schema annotations
