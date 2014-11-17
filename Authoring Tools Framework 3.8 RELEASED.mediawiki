@@ -352,7 +352,7 @@ Added:
 * Behaviors\ButtonPopupBehavior: Displays the associated context menu on a button click.
 * Behaviors\ContextSensitiveToolbar: Toolbar behavior to display context sensitive information based on the current selection
 * Behaviors\DataPiping: Dependency property management for DataPipes
-* Behaviors\DialogButtonWorkaround: Attached property replacement for the standard Button.IsDefault to work around a bug in WPF detailed [http:\\www.thomasclaudiushuber.com\blog\2008\05\02\lostfocus-textbox-vs-buttons-isdefault-property here].
+* Behaviors\DialogButtonWorkaround: Attached property replacement for the standard Button.IsDefault to work around a bug in WPF detailed [http://www.thomasclaudiushuber.com/blog/2008/05/02/lostfocus-textbox-vs-buttons-isdefault-property here].
 * Behaviors\EventToCommand: Invokes a command when a UI event trigger is activated.
 * Behaviors\InstancingDropTargetBehavior: Drag and drop target that creates a new instance of the object on drop
 * Behaviors\ItemsControlInsertionAdornerBehavior: Abstract base class for drawing insertion adorners on items controls, such as an insertion line for list controls or highlighting the drop target item on tree controls.
@@ -867,7 +867,7 @@ HelpAboutCommand を Atf.Gui アセンブリに移動。ShowHelpAbout メソッ�
 * Behaviors\ButtonPopupBehavior: ボタンクリックで関連するコンテキストメニューを表示。
 * Behaviors\ContextSensitiveToolbar: 現在の選択に基づいた状況依存の情報を表示する、ツールバーの振る舞い。
 * Behaviors\DataPiping: DataPipes の依存性プロパティ管理。
-* Behaviors\DialogButtonWorkaround: WPS のバグを回避するために、標準の Button.IsDefault に代わる添付プロパティ。バグの詳細は、http:\\www.thomasclaudiushuber.com\blog\2008\05\02\lostfocus-textbox-vs-buttons-isdefault-property\ を参照してください。
+* Behaviors\DialogButtonWorkaround: WPS のバグを回避するために、標準の Button.IsDefault に代わる添付プロパティ。バグの詳細は、http://www.thomasclaudiushuber.com/blog/2008/05/02/lostfocus-textbox-vs-buttons-isdefault-property を参照してください。
 * Behaviors\EventToCommand: UI イベントトリガーが有効になった時にコマンドを起動します。
 * Behaviors\InstancingDropTargetBehavior: ドロップ時にオブジェクトの新規インスタンスを作成する、ドラッグアンドドロップのターゲット。
 * Behaviors\ItemsControlInsertionAdornerBehavior: アイテムコントロールに挿入ガイドを描画するための抽象基底クラス。リストコントロールへの行の挿入、ツリーコントロール上のドロップターゲットのハイライトなどに使用します。
