@@ -352,7 +352,7 @@ Added:
 * Behaviors\ButtonPopupBehavior: Displays the associated context menu on a button click.
 * Behaviors\ContextSensitiveToolbar: Toolbar behavior to display context sensitive information based on the current selection
 * Behaviors\DataPiping: Dependency property management for DataPipes
-* Behaviors\DialogButtonWorkaround: Attached property replacement for the standard Button.IsDefault to work around a bug in WPF detailed here: http:\\www.thomasclaudiushuber.com\blog\2008\05\02\lostfocus-textbox-vs-buttons-isdefault-property\
+* Behaviors\DialogButtonWorkaround: Attached property replacement for the standard Button.IsDefault to work around a bug in WPF detailed [http:\\www.thomasclaudiushuber.com\blog\2008\05\02\lostfocus-textbox-vs-buttons-isdefault-property here].
 * Behaviors\EventToCommand: Invokes a command when a UI event trigger is activated.
 * Behaviors\InstancingDropTargetBehavior: Drag and drop target that creates a new instance of the object on drop
 * Behaviors\ItemsControlInsertionAdornerBehavior: Abstract base class for drawing insertion adorners on items controls, such as an insertion line for list controls or highlighting the drop target item on tree controls.
