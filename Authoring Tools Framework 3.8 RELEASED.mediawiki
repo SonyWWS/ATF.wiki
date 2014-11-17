@@ -515,64 +515,64 @@ Updated WinGui samples:
 
 == Authoring Tools Framework 3.8 をリリース ==
 
-Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業とクライアントからの協力により、多くの改良およびバグ修正が含まれています。 数件の主要な機能追加および互換性に影響のある変更点が含まれます。 詳細は、以下を参照してください。
+Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業とクライアントからの協力により、多くの改良およびバグ修正が含まれています。数件の主要な機能追加および互換性に影響のある変更点が含まれます。詳細は、以下を参照してください。
 
 === 主要な新機能 ===
 * 2014 年 3 月 10 日に、[https://github.com/SonyWWS/ATF GitHub] でオープンソースとしてリリース。Apache 2.0 ライセンスに準拠します。
 * Windows Presentation Foundation (WPF) の対応をクライアントから大幅に統合。
-* Skin Editor を追加。これにより現在のスキンを編集し、新規のスキンファイルを作成できます。 Timeline Editor サンプルアプリケーションを使い、[表示] > [スキンを編集] コマンドからお試しください。
-* 履歴表示機能を追加。元に戻す/やり直しのスタックの、視覚的な表示と操作が可能になりました。 Circuit Editor のサンプルアプリケーションを使い、[ウィンドウ] > [History] コマンドからお試しください。 
+* Skin Editor を追加。これにより現在のスキンを編集し、新規のスキンファイルを作成できます。Timeline Editor サンプルアプリケーションを使い、[表示] > [スキンを編集] コマンドからお試しください。
+* 履歴表示機能を追加。元に戻す/やり直しのスタックの、視覚的な表示と操作が可能になりました。Circuit Editor のサンプルアプリケーションを使い、[ウィンドウ] > [History] コマンドからお試しください。
 * Circuit Editor が、外部ファイルの回路テンプレートの参照に対応。[テンプレート] タブのコンテキストメニューコマンドでご確認ください。
 * プロパティ編集および DomPropertyEditor サンプルアプリケーションを改良。
  
 === Windows 8 および Windows 8.1 との互換性 ===
-サンプルアプリケーションはすべて、Windows 8 および Windows 8.1 上で正常に動作します。唯一、Direct2D のパフォーマンスが Windows 7 上に比べて大抵の場合遅く、ばらつきがあるという問題点があります。Windows 8 に比べると Windows 8.1 上の方が、全体的によいパフォーマンスが出ています。これは、新しいドライバーのリリースを重ねるにしたがい、改善して行くことが期待されます。また ATF 3.8 では、自動化された機能テストに断続的なエラーが起きるようになりました。自動化サービスの例外が発生し、テストの実行がハングします。 この問題は Windows 8 および 8.1 でのみ発生します。サンプルアプリケーションはすべて、手動で問題なく実行できます。
+サンプルアプリケーションはすべて、Windows 8 および Windows 8.1 上で正常に動作します。唯一、Direct2D のパフォーマンスが Windows 7 上に比べて大抵の場合遅く、ばらつきがあるという問題点があります。Windows 8 に比べると Windows 8.1 上の方が、全体的によいパフォーマンスが出ています。これは、新しいドライバーのリリースを重ねるにしたがい、改善して行くことが期待されます。また ATF 3.8 では、自動化された機能テストに断続的なエラーが起きるようになりました。自動化サービスの例外が発生し、テストの実行がハングします。この問題は Windows 8 および 8.1 でのみ発生します。サンプルアプリケーションはすべて、手動で問題なく実行できます。
 
 === 互換性に影響する変更点 ===
-* 以下のメソッド、プロパティ、および型は、以前の ATF リリースで既に廃止されており、ソニー・コンピュータエンタテインメント社内向けにリリースされた ATF 3.7 以降、および GitHub でのリリース以前に削除されています。GitHub のユーザーには、以下に示す削除済みの廃止項目の影響はありません。なお、この一覧には、内部 Legacy ディレクトリの項目は含みません。
-** Sce.Atf.Selection &ndash; Toggle(IEnumerable<T> の項目) を削除。 代わりに ToggleRange を使用してください。
+* 以下のメソッド、プロパティ、および型は、以前の ATF リリースで既に廃止されており、ソニー・コンピュータエンタテインメント社内向けにリリースされた ATF 3.7 以降、および GitHub でのリリース以前に削除されています。GitHub のユーザーには、以下に示す削除済みの廃止項目の影響はありません。なお、この一覧には、内部 Legacy ディレクトリの項目は含まれません。
+** Sce.Atf.Selection &ndash; Toggle(IEnumerable<T> の項目) を削除。代わりに ToggleRange を使用してください。
 ** Sce.Atf.VectorMath.Matrix3F &ndash; 用途がなく現在のオブジェクト「this」を返すのみだったプロパティ M を削除。
 ** Sce.Atf.VectorMath.Matrix4F
-*** GetTranslation() を削除。 代わりに Translation プロパティを使用してください。
+*** GetTranslation() を削除。代わりに Translation プロパティを使用してください。
 *** Sce.Atf.VectorMath.Matrix3F &ndash; 用途がなく現在のオブジェクトである「this」を返すのみだったプロパティ M を削除。
-** Sce.Atf.Applications.CommandInfo &ndash; Shortcut プロパティを削除。 代わりに Shortcuts プロパティを使用してください。
-** Sce.Atf.Applications.ScriptingService &ndash; SetObject() および RemoveObject() を削除。 代わりに SetVariable() および RemoveVariable() を使用してください。
-** Sce.Atf.Controls.Adaptable.Graphs.Annotation &ndash; Synchronize() を削除。 このメソッドは空で用途がありませんでした。
-** Sce.Atf.Controls.Adaptable.Graphs.Element &ndash; Synchronize() を削除。 このメソッドは空で用途がありませんでした。
-** Sce.Atf.Controls.Adaptable.Graphs.GroupPin &ndash; Synchronize() を削除。 このメソッドは空で用途がありませんでした。
-** Sce.Atf.Applications.AutoDocumentService &ndash; Form を取るコンストラクターを削除。 代わりに IMainWindow を使用してください。
-** Sce.Atf.Applications.MainFormTitleService &ndash; このクラスを削除。 IMainWindow で使用できる MainWindowTitleService を使用してください。
+** Sce.Atf.Applications.CommandInfo &ndash; Shortcut プロパティを削除。代わりに Shortcuts プロパティを使用してください。
+** Sce.Atf.Applications.ScriptingService &ndash; SetObject() および RemoveObject() を削除。代わりに SetVariable() および RemoveVariable() を使用してください。
+** Sce.Atf.Controls.Adaptable.Graphs.Annotation &ndash; Synchronize() を削除。このメソッドは空で用途がありませんでした。
+** Sce.Atf.Controls.Adaptable.Graphs.Element &ndash; Synchronize() を削除。このメソッドは空で用途がありませんでした。
+** Sce.Atf.Controls.Adaptable.Graphs.GroupPin &ndash; Synchronize() を削除。このメソッドは空で用途がありませんでした。
+** Sce.Atf.Applications.AutoDocumentService &ndash; Form を取るコンストラクターを削除。代わりに IMainWindow を使用してください。
+** Sce.Atf.Applications.MainFormTitleService &ndash; このクラスを削除。IMainWindow で使用できる MainWindowTitleService を使用してください。
 ** Sce.Atf.Applications.ShoutOutputService &ndash; このサンプルコードを ModelViewer サンプルアプリケーションに移動。
-** Sce.Atf.Applications.PaletteService &ndash; Form を取るコンストラクターを削除。 代わりに IMainWindow を使用してください。
-** Sce.Atf.Applications.SettingsService &ndash; Form を取るコンストラクターを削除。 代わりに IMainWindow を使用してください。
-** Sce.Atf.Applications.StandardFileExitCommand &ndash; Form を取るコンストラクターを削除。 代わりに IMainWindow を使用してください。
-** Sce.Atf.Applications.UnhandledExceptionService &ndash; Form を取るコンストラクターを削除。 代わりに IMainWindow を使用してください。
-** Sce.Atf.Applications.SourceControlCommands &ndash; CheckoutOnEdit プロパティを削除。 代わりに CheckoutOnEditBehavior を使用してください。
-** Sce.Atf.ChartUtil &ndash; DrawHorizontalScale() オーバーロードメソッドの 1 つおよび DrawVerticalScale() オーバーロードメソッドの 1 つを削除。 異なるオーバーロードを使用し、minimumGraphStep に 0.0f を渡してください。
-** Sce.Atf.Controls.Adaptable.Graphs.D2dSubCircuitRenderer &ndash; FloatingPinNodeHeight および FloatingPinNodeWidth を削除。 代わりに CircuitGroupPinInfo.FloatingPinBoxHeight および CircuitGroupPinInfo.FloatingPinBoxWidth を使用してください。
+** Sce.Atf.Applications.PaletteService &ndash; Form を取るコンストラクターを削除。代わりに IMainWindow を使用してください。
+** Sce.Atf.Applications.SettingsService &ndash; Form を取るコンストラクターを削除。代わりに IMainWindow を使用してください。
+** Sce.Atf.Applications.StandardFileExitCommand &ndash; Form を取るコンストラクターを削除。代わりに IMainWindow を使用してください。
+** Sce.Atf.Applications.UnhandledExceptionService &ndash; Form を取るコンストラクターを削除。代わりに IMainWindow を使用してください。
+** Sce.Atf.Applications.SourceControlCommands &ndash; CheckoutOnEdit プロパティを削除。代わりに CheckoutOnEditBehavior を使用してください。
+** Sce.Atf.ChartUtil &ndash; DrawHorizontalScale() オーバーロードメソッドの 1 つおよび DrawVerticalScale() オーバーロードメソッドの 1 つを削除。異なるオーバーロードを使用し、minimumGraphStep に 0.0f を渡してください。
+** Sce.Atf.Controls.Adaptable.Graphs.D2dSubCircuitRenderer &ndash; FloatingPinNodeHeight および FloatingPinNodeWidth を削除。代わりに CircuitGroupPinInfo.FloatingPinBoxHeight および CircuitGroupPinInfo.FloatingPinBoxWidth を使用してください。
 ** Sce.Atf.CustomFileDialog
-*** InitialDirectory を削除。 このプロパティは無効でした。 特定のディレクトリでダイアログボックスを開くには、ForcedInitialDirectory をご覧ください。
-*** UserControl を削除。 このプロパティへのサポートが終了しました。
-** Sce.Atf.Controls.FloatInputControl &ndash; TickFrequency を削除。 このプロパティは無効でした。
-** Sce.Atf.Controls.IntInputControl &ndash; TickFrequency を削除。 このプロパティは無効でした。
-** Sce.Atf.Controls.Timelines.Direct2D.D2dTimelineControl &ndash; events パラメーターを持つ GetBoundingRect() を削除。 このパラメーターは常に無視されていました。パラメーターのない GetBoundingRect() を使用してください。
-** Sce.Atf.Perforce.PerforceService &ndash; ShowErrors プロパティを削除。 このプロパティは無効でした。 エラーや警告の表示は、Sce.Atf.Outputs、OutputService および ErrorDialogService をご覧ください。
+*** InitialDirectory を削除。このプロパティは無効でした。特定のディレクトリでダイアログボックスを開くには、ForcedInitialDirectory をご覧ください。
+*** UserControl を削除。このプロパティへのサポートが終了しました。
+** Sce.Atf.Controls.FloatInputControl &ndash; TickFrequency を削除。このプロパティは無効でした。
+** Sce.Atf.Controls.IntInputControl &ndash; TickFrequency を削除。このプロパティは無効でした。
+** Sce.Atf.Controls.Timelines.Direct2D.D2dTimelineControl &ndash; events パラメーターを持つ GetBoundingRect() を削除。このパラメーターは常に無視されていました。パラメーターのない GetBoundingRect() を使用してください。
+** Sce.Atf.Perforce.PerforceService &ndash; ShowErrors プロパティを削除。このプロパティは無効でした。エラーや警告の表示は、Sce.Atf.Outputs、OutputService および ErrorDialogService をご覧ください。
  
-* Vec3F などのほとんどの math クラスにおいて ToString() メソッドが改善され、ヨーロッパ言語での使用が可能になり、振る舞いの一貫性が高まりました。小数点としてコンマ (,) を使用する言語では、リストの数字はセミコロン (;) で区切らなければならないところを、以前のバージョンでは、現在の文化圏の設定に関わらず、数字の区切りにコンマ (,) がハードコードされているという問題がありました。詳細は、[https://github.com/SonyWWS/ATF/issues/5] を参照してください。
+* Vec3F などのほとんどの math クラスにおいて ToString() メソッドが改善され、ヨーロッパ言語での使用が可能になり、振る舞いの一貫性が高まりました。小数点としてコンマ (,) を使用する言語では、リストの数字はセミコロン (;) で区切らなければならないところを、以前のバージョンでは、現在の文化圏の設定に関わらず、ハードコードされたコンマ (,) が数字の区切りに使用されるという問題がありました。詳細は、[https://github.com/SonyWWS/ATF/issues/5] を参照してください。
 ** StringUtil.GetNumberListSeparator(IFormatProvider) を追加。
-** FloatArrayConverter: 現在の文化圏の設定に基づいて、数字の区切り文字として、コンマ (,) もしくはセミコロン (;) の適切な方を使用するように変更。
-*** 以前の振る舞い: ToString() はヨーロッパ文化圏での永続化や GUI には無効でした。 英語圏では永続化や GUI で有効です。 ToString(null, null) は ToString() と同じです。 ToString(“G”, englishCulture) は英語の GUI で有効です。 かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 ToString(“G”, euroCulture) はどの文化圏の GUI でも無効です。  かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 ToString(“R”, CultureInfo.InvariantCulture) はどの文化圏の永続化でも有効です。  かっこが追加されます。 浮動小数点数は出力前に倍精度浮動小数点に変換されます。 
-*** 現在の振る舞い: ToString() はすべての文化圏の GUI で有効です。 英語圏では永続化や GUI で有効です。  ToString(null, null) は ToString() と同じです。 ToString(“G”, englishCulture) は英語の GUI で有効です。 ToString(“G”, euroCulture) はヨーロッパ言語の GUI で有効です。 ToString(“R”, CultureInfo.InvariantCulture) はどの文化圏の永続化でも有効です。
+** FloatArrayConverter: 数字の区切り文字として、現在の文化圏の設定に基づき、コンマ (,) もしくはセミコロン (;) の適切な方を使用するように変更。
+*** 以前の振る舞い: ToString() はヨーロッパ文化圏での永続化や GUI には無効でした。英語圏では永続化や GUI で有効です。ToString(null, null) は ToString() と同じです。ToString(“G”, englishCulture) は英語の GUI で有効です。かっこが追加されます。浮動小数点数は出力前に倍精度浮動小数点に変換されます。ToString(“G”, euroCulture) はどの文化圏の GUI でも無効です。かっこが追加されます。浮動小数点数は出力前に倍精度浮動小数点に変換されます。ToString(“R”, CultureInfo.InvariantCulture) はどの文化圏の永続化でも有効です。かっこが追加されます。浮動小数点数は出力前に倍精度浮動小数点に変換されます。
+*** 現在の振る舞い: ToString() はすべての文化圏の GUI で有効です。英語圏では永続化や GUI で有効です。ToString(null, null) は ToString() と同じです。ToString(“G”, englishCulture) は英語の GUI で有効です。ToString(“G”, euroCulture) はヨーロッパ言語の GUI で有効です。ToString(“R”, CultureInfo.InvariantCulture) はどの文化圏の永続化でも有効です。
  
-* Sce.Atf.Controls.Adaptable.Graphs.D2dGraphRenderer のプロパティにスペルミスがありました。 MaxiumEdgeThickness というプロパティ名を MaximumEdgeThickness に変更しました。
-* Sce.Atf.Dom.Template の 抽象 Model プロパティを削除し、Target プロパティを抽象プロパティに変更。 派生クラスを使用するクライアントは、Model プロパティを Target プロパティに変更することにより、コンパイルエラーが解消します。 Target プロパティと Model プロパティは同じものであり、クラスが不必要に複雑になったため、この互換性に影響のある変更を行いました。
-* PerforceService.RequestProcessed に誤って含まれていたセッターを削除。 Perforce リクエストがすべて処理されたかどうかは、PerforceService 内部の情報であるため、呼び出し元からの確認が不可能でした。 
+* Sce.Atf.Controls.Adaptable.Graphs.D2dGraphRenderer のプロパティにスペルミスがありました。MaxiumEdgeThickness というプロパティ名を MaximumEdgeThickness に変更しました。
+* Sce.Atf.Dom.Template の 抽象 Model プロパティを削除し、Target プロパティを抽象プロパティに変更。派生クラスを使用するクライアントは、Model プロパティを Target プロパティに変更することにより、コンパイルエラーが解消します。Target プロパティと Model プロパティは同じものであり、クラスが不必要に複雑になったため、この互換性に影響のある変更を行いました。
+* PerforceService.RequestProcessed に誤って含まれていたセッターを削除。Perforce リクエストがすべて処理されたかどうかは、PerforceService 内部の情報であるため、呼び出し元からの確認が不可能でした。
 * Sce.Atf.Controls.PropertyEditing.LongEnumEditor に以下の互換性に影響のある変更が追加されました。
-** デフォルトでは、ユーザーによるコンボボックスへの任意のテキスト入力が不可能になりました。 これは最も期待されていた振る舞いです。 任意のユーザー入力を許可するには、TextEditEnabled を true に設定します。 
-** Initialize(string[]) が明示的なインターフェイスの実装になりました。 代わりに DefineEnum(string[]) を使用してください。 
-** DropDownHeight を削除。 ドロップダウンアイテムのリストの高さの最大値を指定するには、代わりに MaxDropDownItems を使用してください。 
-** DefineEnum(string[] names, int[] values) を削除。values パラメーターが常に無視されていたためです。 
-** パブリック静的イベント EnumSelectionChanging を削除。リクエストしたクライアントがこのイベントを使用しないこと、および、リスナーからは選択されたアイテムしかわからず、編集中の LongEnumEditor オブジェクトは知ることができないためです。このような理由から、このイベントは一般的に有用ではないと判断しました。 
+** デフォルトでは、ユーザーによるコンボボックスへの任意のテキスト入力が不可能になりました。これは最も期待されていた振る舞いです。任意のユーザー入力を許可するには、TextEditEnabled を true に設定します。
+** Initialize(string[]) が明示的なインターフェイスの実装になりました。代わりに DefineEnum(string[]) を使用してください。
+** DropDownHeight を削除。ドロップダウンアイテムのリストの高さの最大値を指定するには、代わりに MaxDropDownItems を使用してください。
+** DefineEnum(string[] names, int[] values) を削除。values パラメーターが常に無視されていたためです。
+** パブリック静的イベント EnumSelectionChanging を削除。リクエストしたクライアントがこのイベントを使用しないこと、および、リスナーからは選択されたアイテムしかわからず、編集中の LongEnumEditor オブジェクトは知ることができないためです。このような理由から、このイベントは一般的に有用ではないと判断しました。
 * IFileDialogService 呼び出しが System.Windows.Forms.DialogResult ではなく Sce.Atf.Applications.FileDialogResult を返すように変更。WinForms への依存性を解消します。
 
  
@@ -581,26 +581,26 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 '''オープンソース/ドキュメント'''
 * すべての ATF ウィキドキュメントを SHIP から GitHub に移動。
 * License.txt に Apache v2.0 ライセンスを追加し、ソースコードとテストスクリプトの著作権情報をアップデート。
-* 廃止マークがつけられたコードを削除。 詳細は、「互換性に影響する変更点」を参照してください。
-* PDF ドキュメントおよび元となる Word ドキュメントのライセンスおよび機密保持の文面を、オープンソースライセンスに合わせて変更。 著作権情報の文面をアップデート。
+* 廃止マークがつけられたコードを削除。詳細は、「互換性に影響する変更点」を参照してください。
+* PDF ドキュメントおよび元となる Word ドキュメントのライセンスおよび機密保持の文面を、オープンソースライセンスに合わせて変更。著作権情報の文面をアップデート。
 * GitHub で必須とされる README.md を追加。*.md はマークダウンウィキ形式を意味しますが、実質はテキストファイルです。内容は ReadMe.txt に基づくものですが、パブリックリポジトリの構造の違いを反映しています。
-* パブリック GitHub リポジトリで、ATF の使用状況ロギングを簡単に無効にする方法を追加。 このような違いに対して、PUBLIC 前処理ディレクティブを使用できるようになりました。
+* パブリック GitHub リポジトリで、ATF の使用状況ロギングを簡単に無効にする方法を追加。このような違いに対して、PUBLIC 前処理ディレクティブを使用できるようになりました。
 * ATFProgrammer_Guide_exported_from_wiki.pdf を削除。GitHub で公開されていること、フォーマットエラーがあること、サイズが大きいことが理由です。
 * ドキュメントから SHIP へのリンクを削除。
-* 古い Samples/LevelEditor ディレクトリおよび、LevelEditor の場所を示す、ディレクトリ内の ReadMe.txt を削除。 新規クライアントに混乱を引き起こさないための配慮です。
+* 古い Samples/LevelEditor ディレクトリおよび、LevelEditor の場所を示す、ディレクトリ内の ReadMe.txt を削除。新規クライアントに混乱を引き起こさないための配慮です。
 * 『ATF-GettingStarted.doc』の「Supported Tools」の項をアップデート。.NET Framework 4 および C# 4 が必須であり VS2013 に対応している旨を記述しました。
 * コメントを改良し、公開された型やメンバーに不足していたコメントを追加。
-* Sandcastle で作成した ATF_API-Reference.chm ファイルを追加。 また、ATF API の chm ファイルを作成するプロジェクトを追加。
+* Sandcastle で作成した ATF_API-Reference.chm ファイルを追加。また、ATF API の chm ファイルを作成するプロジェクトを追加。
  
 '''GitHub から取り入れた変更'''
 * Pair.cs の冗長なヌルチェックを削除。(lioncash)
-* BezierCurve および Seg2F の ToString() フォーマットを修正。 (lioncash)
-* DomNodePropertyMatch コンストラクター内の例外メッセージを修正。 (lioncash)
+* BezierCurve および Seg2F の ToString() フォーマットを修正。(lioncash)
+* DomNodePropertyMatch コンストラクター内の例外メッセージを修正。(lioncash)
 
 '''回路'''
 * StandardLayoutCommands で右端もしくは下端を正常に揃えられない問題の原因となった、回路要素の Bounds プロパティのバグを修正。
 * CreateTestCircuitProgrammatically() にワイヤーを追加した際に起こるクラッシュを修正。ワイヤー追加後に、デフォルトでは非表示だったグループのピンを表示することにより修正しました。
-* CircuitValidator は適合した DomNode が不要となり、ReferenceValidator に対応します。(CTE は、ワイヤーの設定が大幅に異なり特別に処理されるため、ReferenceValidator が不要です。)
+* CircuitValidator は適合した DomNode が不要となり、ReferenceValidator に対応します。(CTE はワイヤーの設定が大幅に異なり、特別に処理されるため、ReferenceValidator が不要です。)
 * Circuit Editor の Editor クラスにコメントを追加。
 * 回路テンプレート: テンプレート参照インスタンスを、コピーインスタンスにレベル下げした後に参照インスタンスに再度レベル上げすると、元のテンプレートの UUID が復元されず、代替または追加のテンプレートダイアログの表示に失敗するバグを修正。
 * ほかのドキュメント内に配置可能な、回路テンプレートフォルダーのサポートを初期実装。
@@ -608,28 +608,28 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 ** DomNode: 実行時にノードにタグ付けをする SetTag() および GetTag() を追加。同様の目的で、動的 (変更可能) DOM 属性の方法を調査する必要があります。
 ** テンプレートへの参照インスタンスはすべてドキュメントに依存しない GUID で解決されます。現在、回路でカスタマイズされたリーダーおよびライターのみで GUID ベースの解決がされています。
 * テンプレートフォルダーが External の場合は、外部の性質を示す特別なアイコンが表示されるようになりました。
-* テンプレートライブラリ外部フォルダー: テンプレートリストの UI の処理を微調整。外部テンプレートフォルダー内でのアイテムの移動、ドキュメント間での移動、および外部フォルダーへのアイテムの直接移動を禁止しました。選択されたフォルダーが外部フォルダーの場合は、代わりにアイテムはルートフォルダーに追加されます。
+* テンプレートライブラリ外部フォルダー: テンプレートリストの UI の処理を微調整。外部テンプレートフォルダー内でのアイテムの移動、ドキュメント間での移動、および外部フォルダーへのアイテムの直接移動を禁止しました。選択されたフォルダーが外部フォルダーの場合は、アイテムはルートフォルダーに追加されます。
 * 外部テンプレートフォルダー上にカーソル移動すると、テンプレートファイルのパスを表示します。
 * 外部テンプレートが見つからないファイルの読み込み、表示、保存に対応。見つからないテンプレートは特別なスタイルで表示されます。
 * リソース package_error.png を追加。見つからない外部テンプレートを参照する回路要素のレンダリングに使用します。
 * テンプレートリストのコンテキストメニューに [Rescan Template Documents] コマンドを追加。テンプレートリストで参照されているすべてのテンプレートドキュメントを再度読み込みます。
-* UpdateGroupPins における出力グループピンの、インデックス初期値の設定に関する問題を修正。 修正前は m_inputs.Count が使用されていましたが、現在は正しく m_outputs.Count が使用されます。
+* UpdateGroupPins における出力グループピンの、インデックス初期値の設定に関する問題を修正。修正前は m_inputs.Count が使用されていましたが、現在は正しく m_outputs.Count が使用されます。
 * 回路要素: ヘルパーメソッドの InputPin(index) および OutputPin(index) を追加。
 * 回路テンプレートの編集は、そのテンプレートを所有するドキュメント内でのみ可能になりました。
 * 参照されたグループピンを、UI からほかのピンに関連付けられない問題を修正。
 * スペルミスの修正: GroupingCommands.DefaultPinOderStyle プロパティの名前を DefaultPinOrderStyle に修正。
-* レイアウトの制約がない場合のクラッシュを ViewingContext.ConstrainBounds() で修正。 (Creature Editor のグラフビューには通常のグリッドアダプターがありません。)
-* CircuitEditingContext に 3 つの仮想の保護されたメソッドを追加。OnObjectInserted()、OnObjectRemoved()、および OnObjectChanged()。派生クラスはそれぞれ ItemInserted、ItemRemoved、および ItemChanged イベントを発生させることができます。 
+* レイアウトの制約がない場合のクラッシュを ViewingContext.ConstrainBounds() で修正。(Creature Editor のグラフビューには通常のグリッドアダプターがありません。)
+* CircuitEditingContext に 3 つの仮想の保護されたメソッドを追加。OnObjectInserted()、OnObjectRemoved()、および OnObjectChanged()。派生クラスはそれぞれ ItemInserted、ItemRemoved、および ItemChanged イベントを発生させることができます。
 * CircuitEditor: 内部テンプレートのサブノードから、外部ノードへの関連付けを作成する際のクラッシュを修正。
 * FSM Editor および StateChart Editor: 要素間の接続の作成を示す、一時的なワイヤーが表示されない問題を修正。
 * 回路の外部テンプレート: テンプレートドキュメントの再スキャン処理の最後に古いテンプレートを削除。
 * Circuit Editor: スキーマファイルのテンプレート型の参照用に、廃止された typeRef 属性を再度追加。これにより、テンプレートのある古い回路ドキュメントが読めるようになります。また変換コードを追加し、古いバージョンの回路ドキュメントが新しいフォーマットで保存されるようになりました。なお、廃止された typeRef 属性は、現在は guidRef に置き換わっています。
-* Circuit Editor の配置コマンドを修正。グループや要素が正しく配置されます。 BoundsSpecified を無視していた ILayoutContext の実装を 3 箇所修正しました。
+* Circuit Editor の配置コマンドを修正。グループや要素が正しく配置されます。BoundsSpecified を無視していた ILayoutContext の実装を 3 箇所修正しました。
 * 回路グループ: 回路グループの幅を広く変更する度に、高さも少しずつ増えるバグを修正しました。
-* ノード配置のオフセットに関する問題を修正。浮動ピンの Y 座標の範囲を計算するコードを D2dSubgraphAdapter.GetBounds(items) から ViewingContext.GetBounds() に移動しました。 前者のメソッドは選択されたアイテム用であるため、すべての浮動ピンの Y 座標の範囲を常に含めるためには適していませんでした。後者はすべてのアイテム用のメソッドであるため、ビューがグループエディターに関連付けられている場合に Y 座標の範囲を含めるために適しています。
+* ノード配置のオフセットに関する問題を修正。浮動ピンの Y 座標の範囲を計算するコードを D2dSubgraphAdapter.GetBounds(items) から ViewingContext.GetBounds() に移動しました。前者のメソッドは選択されたアイテムを対象とするため、すべての浮動ピンの Y 座標の範囲を常に含めるには適していませんでした。後者はすべてのアイテムを対象とするメソッドであるため、ビューがグループエディターに関連付けられている場合に Y 座標の範囲を含めるのに適しています。
 * Circuit Editor: 展開されたビューでグループ内の要素間のワイヤーを作成する際に、表示されるカーソルアイコンを修正。
 * 外部から参照されているテンプレートのノードを削除したため、接続先のなくなったワイヤーがクラッシュする問題を修正。
-* GroupInstance および ModuleInstance: 見つからない型を処理ための InputPin(index) および OutputPin(index) のオーバーライドを追加。 
+* GroupInstance および ModuleInstance: 見つからない型を処理ための InputPin(index) および OutputPin(index) のオーバーライドを追加。
  
 '''Direct2D'''
 * D2DFactory.MeasureText を追加。指定されたフォントで描画された文字列の幅を測定します。
@@ -644,11 +644,11 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 * 長いマーカーラベルに対応するため、ラベルおよびヒント管理の処理を改良。
 * D2dCircuitRenderer: 
 ** 要素の描画をカスタム化するためのプロパティを追加: RoundedBorder、TitleBackgroundFilled、および PinDrawStyle。
-** カスタム化された要素を描画するための、保護された仮想メソッドを追加: GetElementTitle および GetElementDisplayName。 
+** カスタム化された要素を描画するための、保護された仮想メソッドを追加: GetElementTitle および GetElementDisplayName。
 ** 要素の型に関連付けられたブラシが D2dLinearGradientBrush ではない場合に起きるクラッシュを修正。
 ** オプションのドキュメントレジストリのパラメーターを、コンストラクター内に追加。ドキュメントが削除された際に、要素型のキャッシュをクリアします。
 ** GetElementSizeInfo: オプションのタイトルパラメーターを追加。要素サイズの計算に、カスタム化されたタイトルテキストのサイズを含めます。
-** ElementTypeInfo: Title フィールドを追加。キャッシュされたタイトルが異なる場合は、キャッシュされたデータが無効とされ、要素のサイズを再計算します。 Creature Editor が同じ型の要素に異なるタイトルをつけている場合があるため、タイトルの値をキャッシュする必要があります。
+** ElementTypeInfo: Title フィールドを追加。キャッシュされたタイトルが異なる場合は、キャッシュされたデータが無効とされ、要素のサイズを再計算します。Creature Editor が同じ型の要素に異なるタイトルをつけている場合があるため、タイトルの値をキャッシュする必要があります。
 ** 展開したグループをレンダリングするための、高さの計算方法を変更。
 * 派生クラスがマウスのヒット記録へのアクセスを必要とする場合に備え、D2dGraphEdgeEditAdapter の DraggingContext ゲッターの MousePick をアップデート。
 * D2dGraphAdapter: エッジ編集時のカーソルをカスタム化する OverRouteCursor、FromPlaceCursor、ToPlaceCursor および InadmissibleCursor を追加。
@@ -658,7 +658,7 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 * 新規のカスタムボタン OverlayButton を追加。
 * PropertyGridView が現在選択中のプロパティのリセットボタンを表示。
 * PropertyGrid に [すべてのプロパティをリセット] ボタンを追加。
-* PropertyEditingCommands をリファクタリングし、より多くの機能を追加。 次のコンテキストメニューを追加しました。
+* PropertyEditingCommands をリファクタリングし、より多くの機能を追加。次のコンテキストメニューを追加しました。
 ** プロパティ値をコピー
 ** プロパティを貼り付け
 ** プロパティをリセット
@@ -668,7 +668,7 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 ** テキストエディターに表示
 * PropertyGridView で描画が 1 ピクセルずれるエラーを修正。
 * PropertyEditingControl の OnPaint メソッドおよび OnBackColorChanged メソッドを削除。
-* PropertyEditingControl: クライアントから報告された再現できない問題を修正。カスタムエディターを表示するためにプロパティのドロップダウンボタンを 2 度クリックすると、2 度目にはエディターが表示されない問題がありました。 この修正は、既に false である m_dropDownForm.Visible を false に設定するものであり、安全です。
+* PropertyEditingControl: クライアントから報告された再現できない問題を修正。カスタムエディターを表示するためにプロパティのドロップダウンボタンを 2 度クリックすると、2 度目にはエディターが表示されない問題がありました。この修正は、既に false である m_dropDownForm.Visible を false に設定するものであり、安全です。
 * PropertyGridView が矢印やタブキーを処理できるようになりました。
 * Enter キーを押すと、以下の UITypeEditor で次の入力ボックスにフォーカスが移動するようになりました。
 ** NumericTupleEditor
@@ -677,12 +677,12 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 * EmbeddedCollectionEditor: 
 ** 同じトランザクション内でアイテムが追加された後に削除された場合、この 2 つのイベントがお互いを取り消さないバグを修正。
 ** ユーザーによる「＋」もしくは「-」ボタンの押下に反応して、ObservableContext が ItemInserted もしくは ItemRemoved を発生させなかった場合、以前はアイテムの挿入や削除が不可能でしたが、今リリースからはアイテムの一覧が常にアップデートされるようになりました。
-* LongEnumEditor: 全面的な書き直し。 画像が表示できるようになりました。 リセットボタンでプロパティの元の値を復元します。以下の互換性に影響のある変更が追加されました。
-** デフォルトでは、ユーザーによるコンボボックスへの任意のテキスト入力が不可能になりました。 これは最も期待されていた振る舞いです。 任意のユーザー入力を許可するには、TextEditEnabled を true に設定します。
-** Initialize(string[]) が明示的なインターフェイスの実装になりました。 代わりに DefineEnum(string[]) を使用してください。
-** DropDownHeight を削除。 ドロップダウンアイテムのリストの高さの最大値を指定するには、代わりに MaxDropDownItems を使用してください。
+* LongEnumEditor: 全面的な書き直し。画像が表示できるようになりました。リセットボタンでプロパティの元の値を復元します。以下の互換性に影響のある変更が追加されました。
+** デフォルトでは、ユーザーによるコンボボックスへの任意のテキスト入力が不可能になりました。これは最も期待されていた振る舞いです。任意のユーザー入力を許可するには、TextEditEnabled を true に設定します。
+** Initialize(string[]) が明示的なインターフェイスの実装になりました。代わりに DefineEnum(string[]) を使用してください。
+** DropDownHeight を削除。ドロップダウンアイテムのリストの高さの最大値を指定するには、代わりに MaxDropDownItems を使用してください。
 ** オーバーロードの public void DefineEnum(string[] names, int[] values) を削除。values パラメーターが常に無視されていたためです。
-** パブリック静的イベント EnumSelectionChanging を削除。リクエストしたクライアントがこのイベントを使用しないこと、および。リスナーからは選択されたアイテムしかわからず、編集中の LongEnumEditor オブジェクトは知ることができないためです。このような理由から、このイベントは一般的に有用ではないと判断しました。 
+** パブリック静的イベント EnumSelectionChanging を削除。リクエストしたクライアントがこのイベントを使用しないこと、および、リスナーからは選択されたアイテムしかわからず、編集中の LongEnumEditor オブジェクトは知ることができないためです。このような理由から、このイベントは一般的に有用ではないと判断しました。
 * NumericTextBox: マウスクリックで、プロパティエディターの入力ボックスの内容を選択します。
 * DomPropertyEditor サンプル: 新しい Level プロパティを Orc に追加し、enum 値の整数もしくは文字列としての表示を実行します。
  
@@ -696,246 +696,240 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 * タイトルバーのスキニングへの対応および、Dark.skn と Light.skn にタイトルバーのスキンを追加。
 * SkinEditor を作成し、エディター UI、スキンの保存と読み込み、およびスキンスタイルのオブジェクトのプロパティ記述子への対応を追加。
 * スキンファイルの設定がされていない場合に起きるクラッシュを修正。
-* SkinningService に ActiveSkinFile プロパティを追加。 プロパティが null でない場合に Skin Editor を起動すると、このスキンが編集用に自動的に読み込まれます。
+* SkinningService に ActiveSkinFile プロパティを追加。プロパティが null でない場合に Skin Editor を起動すると、このスキンが編集用に自動的に読み込まれます。
 * 空のスキンファイル Classic.skn を削除。
 * ColorPicker のスキニングの問題を修正: 初期の色が正しく設定されず、ラジオボタンのテキストが完全に表示されない問題がありました。
 * TreeControl の Text プロパティの描画に使用される Brush を SystemBrushes.WindowText から ItemRenderer.TextBrush に変更。スキンが適用可能になりました。
-* SkinService: スキンエディター実行中の読み込みコマンドおよび元に戻すコマンドを無効化。スキンエディターは常にアクティブなスキンを編集することになり、わかりやすいユーザーインターフェースが保たれます。リファクタリングも行いました。静的内部プロパティ「Instance」が不要になったため削除しました。
+* SkinService: スキンエディター実行中の読み込みコマンドおよび元に戻すコマンドを無効化。スキンエディターは常にアクティブなスキンを編集することになり、わかりやすいユーザーインターフェイスが保たれます。リファクタリングも行いました。静的内部プロパティ「Instance」が不要になったため削除しました。
  
 '''ソース管理'''
 * PerforceService.GetInfo() - p4 コマンドの fstat が失敗し、エラーメッセージが提供されない場合には、エラーメッセージの出力を試みないように変更。
-* Perforce の .NET ライブラリをアップデートしてハートブリードのバグに対処。 http://www.perforce.com/blog/140422/heartbleed-vulnerability-update-patched-perforce-clients-now-available を参照してください。
-* PerforceService: マルチスレッドアクセスの問題に対処し、大幅なクリーンアップをしました。具体的には次のとおりです。 
+* Perforce の .NET ライブラリをアップデートしてハートブリードのバグに対処。http://www.perforce.com/blog/140422/heartbleed-vulnerability-update-patched-perforce-clients-now-available を参照してください。
+* PerforceService: マルチスレッドアクセスの問題に対処し、大幅な改善をしました。具体的には次のとおりです。
 ** ConnectionManager: P4API.NET オブジェクトは一度に 1 スレッドしかアクセスできないため、ガードを追加。
 ** FileInfo: PerforceRequestQueue クラスを必要とし、コードにかなりのオーバーヘッドを加える登録リクエストの方式を廃止。この機能の利点は、ファイルに対して保留中の Perforce サーバーリクエストがある場合は常に、「状態不明」を返すことでした。このような場合は、代わりに最後の既知の状態を使用してください。
 ** PerforceRequest: この内部クラスで使われていないプロパティを削除。
 ** PerforceRequestQueue: この内部クラスを完全に削除。必要な機能が追加されなかったことが理由です。
 ** バックグラウンドスレッドの書き直し。2 秒のポーリング方式ではなく、イベントをトリガーする方式を使用するようになりました。ロジックが簡潔になり、UI の応答性やパフォーマンスの改善が見込まれます。
 ** GUI スレッドとワーカースレッドの両方からアクセスされる、共有オブジェクトにロックを追加。
-** ワーカースレッドに複数の Perforce リクエストが保留中の場合、それらのリクエストは 1 つにまとめられ、Perforce サーバーに対してすべての関連ファイルを一度にクエリします。 以前のバージョンでは、保留中のリクエストがそれぞれ Perforce サーバーに別のクエリを行っていました。 数百もしくは数千個のファイルに対するステータスのクエリが、大幅に効率的になります。
+** ワーカースレッドに複数の Perforce リクエストが保留中の場合、それらのリクエストは 1 つにまとめられ、Perforce サーバーに対してすべての関連ファイルを一度にクエリします。以前のバージョンでは、保留中のリクエストがそれぞれ Perforce サーバーに別のクエリを行っていました。数百もしくは数千個のファイルに対するステータスのクエリが、大幅に効率的になります。
 * PerforceService ConnectionManager が例外を ValidateConnection() で処理するようになりました。
 * Atf.Subversion プロジェクトを追加。Subversion を使用して ISourceControlService を実装します。
-* 以前の P4.Net \ThirdParty ライブラリを削除。 これらのライブラリは ATF 3.7 より P4API.Net に置き換わっていました。
+* 以前の P4.Net \ThirdParty ライブラリを削除。これらのライブラリは ATF 3.7 より P4API.Net に置き換わっていました。
 
 '''WPF の改良'''
 * 付録 A 「ATF 3.8 リリースノート WPF に関する補足事項」に記載されています。
 
 '''その他'''
-* IronPython のウィンドウなどで使用する ConsoleTextBox が、複数のコマンドを含むテキストを処理できるようになりました。
-* グラフィックアーティストによる ATF ロゴとアイコンを追加。 ロゴは \[ヘルプ] -> \[バージョン情報] 画面に使用されています。 アイコンはタイトルバーおよび Windows タスクバーで、サンプルアプリケーションを示すために使用されます。
-* EnumerableUtil.ForEachWhileTrue を追加。特定の条件が true である間に、コレクションを列挙します。
-* Cartesian2dCanvas.cs: プライベートメソッドにメモリを描画する共通のコードを配置。
+* IronPython ウィンドウなどで使用する ConsoleTextBox が、複数のコマンドを含むテキストを処理できるようになりました。
+* グラフィックアーティストによる ATF ロゴとアイコンを追加。ロゴは [ヘルプ] > [バージョン情報] 画面に使用されています。アイコンはタイトルバーおよび Windows タスクバーで、サンプルアプリケーションを示すために使用されます。
+* EnumerableUtil.ForEachWhileTrue を追加。指定された条件が true である間に、コレクションを列挙します。
+* Cartesian2dCanvas.cs: プライベートメソッドに目盛りを描画する共通のコードを配置。
 * MathUtil: 値パラメーターが null の場合の、Clamp<T> メソッドの NullReferenceException を修正。
-* 元に戻す/やり直しのスタックの視覚的なリストである HistoryLister を追加。 ユーザーはリストをクリックして、多数のコマンドを元に戻すことや、やり直すことが可能です。 表示できるコマンドの最大数は、プロパティでユーザーが編集可能です。 デフォルト値は 150 で、最小値は 10 です。数件のサンプルアプリケーションに追加しました。
-* ATF ThreadSafeProgressDialog - Run() メソッドの最終ブロックに m_parent.Owner == null のチェックを追加し、まれに起こる Run() メソッドが終了する前に親ダイアログが処分された場合に対処します。
-* ドラッグアンドドロップの操作に、シェルスタイルのドラッグアンドドロップインターフェースを提供。 フォームで正しいメソッドを呼び出すと、シェルからアイコンが表示されます。たとえば、ファイルをエクスプローラーにドラッグすると画像が表示されます。ただし、ドラッグアンドドロップの開始時に、ドラッグアンドドロップ操作に独自の画像を添付することも可能です。 (Metrics で使用。)
-* DefaultTabCommands: コントロールの記述が「Untitled:Group」などの不正なパス名であるために、回路グループなどのサブドキュメントのウィンドウでクラッシュが起きることのある問題を修正。
-Vex3F などのほとんどの math クラスにおいて、ヨーロッパ言語の使用を可能にし、振る舞いの一貫性を高めるために ToString() メソッドが改善されています。 小数点としてコンマ (,) を使用する言語では、リストの数字はセミコロン (;) で区切らなければならないところを、以前のバージョンでは、現在の文化圏の設定に関わらず、数字の区切りにコンマ (,) がハードコードされているという問題がありました。 解決された問題の詳細: https://github.com/SonyWWS/ATF/issues/5 この振る舞いに関しては、「互換性に影響のある変更」を参照してください。
-* 安定した SharpDX 2.5.0 のリリースに更新。
+* 元に戻す/やり直しのスタックの視覚的なリストである HistoryLister を追加。ユーザーはリストをクリックして、多数のコマンドを元に戻すことや、やり直すことが可能です。表示できるコマンドの最大数は、ユーザーが編集可能なプロパティです。デフォルト値は 150 で、最小値は 10 です。一部のサンプルアプリケーションに追加しました。
+* ATF ThreadSafeProgressDialog - Run() メソッドが終了する前に親ダイアログが破棄されることがまれにあるため、これに対処するために、Run() メソッドの最終ブロックに m_parent.Owner == null のチェックを追加。
+* ドラッグアンドドロップの操作に、シェルスタイルのドラッグアンドドロップインターフェイスを提供。フォームで正しいメソッドを呼び出すと、シェルからアイコンが表示されます。たとえば、ファイルをエクスプローラーにドラッグすると画像が表示されます。ただし、ドラッグアンドドロップの開始時に、ドラッグアンドドロップ操作に独自の画像を添付することも可能です。(Metrics で使用。)
+* DefaultTabCommands: コントロールの記述が「Untitled:Group」などの不正なパス名であるために、回路グループウィンドウなどのサブドキュメントのウィンドウでクラッシュが起きることのある問題を修正。
+* Vec3F などのほとんどの math クラスにおいて ToString() メソッドが改善され、ヨーロッパ言語での使用が可能になり、振る舞いの一貫性が高まりました。小数点としてコンマ (,) を使用する言語では、リストの数字はセミコロン (;) で区切らなければならないところを、以前のバージョンでは、現在の文化圏の設定に関わらず、ハードコードされたコンマ (,) が数字の区切りに使用されるという問題がありました。詳細は、[https://github.com/SonyWWS/ATF/issues/5] を参照してください。この振る舞いに関しては、「互換性に影響のある変更」を参照してください。
+* 安定した SharpDX 2.5.0 のリリースにアップデート。
 * HistoryLister のユーザー設定のテキストを変更。
-* Atf.Core に ColorUtil.Lerp()、EnumerableUtil.IndexOf() および新規の AttributeUtils クラスを追加。
-=== 互換性に影響する細かい変更点 === Sce.Atf.Controls.Adaptable.Graphs.D2dGraphRenderer のプロパティにスペルミスがありました。 MaxiumEdgeThickness というプロパティ名を MaximumEdgeThickness に変更しました。
-* CustomColorTable: 4 箇所のスペルミスを修正。スペルミスのために誤った設定可能なプロパティが、設定不可能なプロパティで使用されていた問題を解決します。
-* Sce.Atf.Dom.Template の 抽象 Model プロパティを削除し、Target プロパティを抽象プロパティに変更。 派生クラスを使用するクライアントは、Model プロパティを Target プロパティに変更することにより、コンパイルエラーが解消します。 Target プロパティと Model プロパティは同じものであり、クラスが不必要に複雑になったため、この互換性に影響のある変更を行いました。
+* Atf.Core に ColorUtil.Lerp()、EnumerableUtil.IndexOf()、および新規の AttributeUtils クラスを追加。
+* 互換性に影響する小さな変更: Sce.Atf.Controls.Adaptable.Graphs.D2dGraphRenderer のプロパティにスペルミスがありました。MaxiumEdgeThickness というプロパティ名を MaximumEdgeThickness に変更しました。
+* CustomColorTable: 4 箇所のスペルミスを修正。スペルミスのために、誤った設定可能なプロパティが設定不可能なプロパティで使用されていた問題を解決します。
+* Sce.Atf.Dom.Template の 抽象 Model プロパティを削除し、Target プロパティを抽象プロパティに変更。派生クラスを使用するクライアントは、Model プロパティを Target プロパティに変更することにより、コンパイルエラーが解消します。Target プロパティと Model プロパティは同じものであり、クラスが不必要に複雑になったため、この互換性に影響のある変更を行いました。
 * LINQ に関連するパフォーマンスを最適化。
-* 最近の PropertyEditingControl の変更により、DrawingEditableValue ゲッターを廃止。 常に false を返していましたが、 廃止マークが付きました。
+* 最近の PropertyEditingControl の変更により、DrawingEditableValue ゲッターを廃止。常に false を返していましたが、廃止マークが付きました。
 * Atf.Gui.Input に KeyPressEventArgs および PreviewKeyDownEventArgs を追加。
 * DefaultTabCommands: カスタム化ポイントを追加。これによりクライアントは、どのドッキングした Control のタブで「フルパスをコピー」および「ドキュメントを含むディレクトリを開く」のコマンドを利用可能にするかを指定できます。
-* EnumerableUtil の IndexOf の拡張で、ArgumentNullException を発生させるのではなくデフォルトの等値比較を使用します。
-* メモリ破損の問題のため、DevilImageLoader に廃止マークを付けて ImageLoaderRegistry から使用箇所を削除。 一般的な画像ファイルフォーマットで使用できる、ほかの各種イメージローダーを使用してください。 DdsCompressor が DevilImageLoader の代わりに DdsImageLoader を使用するように変更しました。
+* EnumerableUtil の IndexOf の拡張で、ArgumentNullException を発生させるのではなくデフォルトの等値比較を使用。
+* メモリ破損の問題のため、DevilImageLoader に廃止マークを付けて ImageLoaderRegistry から使用箇所を削除。一般的な画像ファイルフォーマットに使用できる、ほかのイメージローダーがあります。DdsCompressor が DevilImageLoader の代わりに DdsImageLoader を使用するように変更しました。
 * [https://github.com/SonyWWS/ATF/issues/9]
-* Collada スキーマファイル: !DOCTYPE 要素を削除。!DOCTYPE 要素が .NET XmlSchemaSet の DTD 処理に関する XmlSchemaTypeLoader.Load(string) で、無害と思われる XML 例外を発生させていたことが理由です。 これは現時点で最適な修正です。 https://github.com/SonyWWS/ATF/issues/9 で報告された細かい問題の 1 つです。
-* CodeEditor サンプルを更新。サンプルは UnhandledExceptionService コンポーネントを使用するようになりました。
-* Sce.Atf.Adaptation.Adapter: Adapter と同じオブジェクトに Adaptee を適合できると、同じオブジェクトを 2 度返すことができる Adapter.GetDecorators() の問題を修正。 問題を再現実行し、正しい修正動作を確認するユニットテストを追加しました。 IDecoratable に関するいくつかのコメントを修正しました。
-* DomNode: Copy() メソッドも ChildInfo をコピーするように変更。 以前は親が設定されるまでは、親の DomNode から見たの現在の DomNode を説明する ChildInfo は null でした。 この方法は、永続化のために ChildInfo を必要とする ルート DomNode 以外の、すべてのノードには問題がありませんでした。 このリリースからは、ルート DomNode がコピーであっても、永続化が可能になりました。
-* ListViewAdapter: 同じ DomNode が複数回挿入された場合の、「An item with the same key has already been added (同じキーのアイテムが既に追加されています)」という例外を修正しました。 これは発生する可能性の低い問題でした。
+* Collada スキーマファイル: !DOCTYPE 要素を削除。!DOCTYPE 要素が .NET XmlSchemaSet の DTD 処理に関連する XmlSchemaTypeLoader.Load(string) で、XML 例外を発生させていたことが理由です。この例外は煩わしいですが、無害であると思われます。これがベストな修正方法だと思います。https://github.com/SonyWWS/ATF/issues/9 で報告された小さな問題の 1 つです。
+* CodeEditor サンプルをアップデート。サンプルは UnhandledExceptionService コンポーネントを使用するようになりました。
+* Sce.Atf.Adaptation.Adapter: Adapter と同じオブジェクトに Adaptee を適合できると、同じオブジェクトを 2 度返すことができる GetDecorators() の問題を修正。問題を再現し、修正で正しく動作するようになったことを確認するユニットテストを追加しました。IDecoratable に関するいくつかのコメントを修正しました。
+* DomNode: Copy() メソッドが ChildInfo もコピーするように変更。以前は親が設定されるまでは、親の DomNode から見たの現在の DomNode を説明する ChildInfo は null でした。これは、永続化のために ChildInfo を必要とする ルート DomNode 以外の、すべてのノードでは問題となりません。このリリースからは、ルート DomNode はコピーであっても、永続化が可能になりました。
+* ListViewAdapter: 同じ DomNode が複数回挿入された場合の、「An item with the same key has already been added (同じキーのアイテムが既に追加されています)」という例外を修正しました。これは発生する可能性の低い問題でした。
 * ColorPicker: エラーメッセージをローカライゼーション可能なものに変更。
 * ColorPicker に AutoScaleMode を追加。Font サイズに合わせて拡大縮小します。
-* System.Windows との競合を避けるために、名前空間 Sce.Atf.DragDrop を Sce.Atf に更新。
-* TransactionReporter を追加。たとえば、重複する属性変更をせずに、トランザクションの最後に起こる DOM のクリーンアップによる変更を報告する DomNodeAdapter です。
+* System.Windows 名前空間との競合を避けるために、名前空間 Sce.Atf.DragDrop を Sce.Atf にアップデート。
+* TransactionReporter を追加。たとえば、重複する属性変更をせずに、トランザクション中の DOM 変更の最終クリーンアップを報告する DomNodeAdapter です。
 * アセンブリ用のバナー画像の指定を可能にする Sce.Atf.AssemblyBannerAttribute を追加。
 * Atf.Gui.CustomizeAttribute および、その派生の Sce.Atf.Controls.PropertyEditing.PropertyView.CustomizeAttribute を追加。
 * Scea.Editors.Commands クラスを Atf.Gui.Commands にクローン。クローンされたクラスは独立したクラスで、元の Scea の場所から派生したものではありません。
-* ブール型プロパティ DocumentClientInfo.AllowStandardFileCommands を追加。登録された IDocumentClient が、標準ファイルコマンドを自動的にドキュメントタイプに追加するのを防ぎます。
-* RecentDocumentCommands.MaxPathLength.get を追加。これにより、ルートファイルメニューに表示されるパスを短くできます。
+* ブール型プロパティ DocumentClientInfo.AllowStandardFileCommands を追加。登録された IDocumentClient が、標準ファイルコマンドを自動的にドキュメントタイプに追加するのを防ぐオプションを提供します。
+* RecentDocumentCommands.MaxPathLength.get を追加。ルートファイルメニューに表示されるパスを切り詰めます。
 * WeifenLuo.WinFormsUI.Docking ライブラリのバグを修正。ドッキングパネルにアイコン指定がなく、ShowIcon が false に設定、Windows プレースホルダーアイコンが表示されており、いづれかのドッキングパネルが自動非表示の場合に起きるバグが解消されます。
 * ドッキングステートが Unknown のペインに GetTabStripRectangle が呼び出された際の、AutoHideStripBase の例外を修正。
-* DocumentClientInfo に DefaultExtension プロパティを追加。 エディターが複数の拡張子に対応する場合、デフォルト拡張子を設定することにより、新規ファイル作成時に ATF がユーザーに拡張子の選択を求めなくなります。
+* DocumentClientInfo に DefaultExtension プロパティを追加。エディターが複数の拡張子に対応する場合にデフォルトの拡張子を設定すると、新規ファイル作成時に ATF がユーザーに拡張子の選択を求めなくなります。
 * DomNode: 利便性を向上するために Copy(DomNode) メソッドを追加。
-* DomNode: GetLocalAttribute() の読み出し元に、属性がデフォルト値であるのか、それともデフォルトと同じ値に設定されたのかを識別可能にする細かい変更を追加。 この変更により、ATF 3.5 以前の Santa Monica Studio の Creature Editor などのクライアントのコードで、GetLocalAttribute() を使用して、値がデフォルトであるか、設定されたものであるかが識別可能になりました。
+* DomNode: 属性がデフォルト値であるのか、偶然にデフォルトと同じ値に設定されたのかを、GetLocalAttribute() の読み出し元が識別できるようにするわずかな変更を追加。この変更により、Santa Monica Studio の Creature Editor などの、ATF 3.5 以前のクライアントのコードが、GetLocalAttribute() を期待通りに使用できるようにになりました。
 * GetPhysicalMemoryMB() を AtfUsageLogger.cs から Kernel32.cs に移動し、アクセスレベルをプライベートからパブリックに変更。
-* WinFormsUtil: BoundsSpecified フラグのある Rectangle を更新する UpdateBounds() を追加。
-* Statechart Editor: 親ステートに貼り付けられた子ステートの位置に関する問題を修正。
-* アプリケーション起動時にドキュメントが開いていない場合は、タイトルバーが空にならないように、メインのフォームタイトルをサンプルアプリケーションの名前 (CircuitEditor、FsmEditor および StatechartEditor) に初期化します。
-* UsingDirect2D サンプルアプリケーション: テキストを読みやすくするためにタイトルバーの情報に細かい変更を追加。 スペースおよびピリオドを加えました。
+* WinFormsUtil: BoundsSpecified フラグのある Rectangle をアップデートする UpdateBounds() を追加。
+* Statechart Editor: 親ステートに貼り付けられた子ステートの位置に関する長年の問題を修正。
+* アプリケーション起動時にドキュメントが開いていない場合は、タイトルバーが空にならないように、メインのフォームタイトルをサンプルアプリケーションの名前 (CircuitEditor、FsmEditor および StatechartEditor) に初期化。
+* UsingDirect2D サンプルアプリケーション: テキストを読みやすくするためにタイトルバーの情報をわずかに変更。スペースおよびピリオドを加えました。
 * レガシーの FileExplorer サンプルの例外処理を改善。
 
 
  
 === 付録 A: ATF 3.8 リリースノート WPF に関する補足事項===
-このセクションでは、ATG の ATF 3.8 への WPF 実装にともなう変更を説明します。 変更はアセンブリ別に示します。 Atf.Gui.Wpf 以外のアセンブリの変更は、互換性に影響がありません。 なお、アセンブリへの互換性に影響のある変更については、ATF 3.8 リリースノート内に説明があります。 Atf.Gui.Wpf の変更および削除の多くは、既存の WPF アプリケーションの互換性に影響を及ぼす可能性があるため、変更内容をよくご確認ください。 このリリースによりお使いのコードが破損した場合には、https://github.com/SonyWWS/ATF/issues から New Issue を作成してお知らせください。
+このセクションでは、ATG の ATF 3.8 への WPF 実装にともなう変更を説明します。変更はアセンブリ別に示します。Atf.Gui.Wpf 以外のアセンブリの変更は、互換性に影響がありません。なお、アセンブリへの互換性に影響のある変更については、ATF 3.8 リリースノート内に説明があります。Atf.Gui.Wpf の変更および削除の多くは、既存の WPF アプリケーションの互換性に影響を及ぼす可能性があるため、変更内容をよくご確認ください。このリリースによりお使いのコードが破損した場合には、https://github.com/SonyWWS/ATF/issues から New Issue を作成してお知らせください。
 
 '''Atf.Core'''
-以下の新しいクラスを追加しました:
+以下の新しいクラスを追加。
 * ArgParser: Obsolete マークの付いていた Scea.Utilities 内のクラスの代わりになります。
-* IObservableCollection: 監視可能なコレクションのインターフェースの短縮形。 メソッドを追加することなく、IList、INotifyPropertyChanged および INotifyCollectionChanged を組み合わせます。
+* IObservableCollection: 監視可能なコレクションのインターフェイスの短縮形。メソッドを追加することなく、IList、INotifyPropertyChanged、および INotifyCollectionChanged を組み合わせます。
 * PropertyChangedEventArgsCollection: PropertyChangedEventArgs の特別なコレクション。既にコレクションに同名の引数セットがある場合、新しく追加されないようにします。
 * Adaptation\BindingAdapterObject: IAdaptable オブジェクトを適合させ、カスタマイズされたプロパティ記述子のセットをバインディング用に提供する CustomTypeDescriptor オブジェクト。
 * Dom\ObservableDomNodeAdapter: プロパティ変更の通知を提供する DomNodeAdapter。
 * Dom\ObservableDomNodeListAdapter: プロパティ変更の通知を提供する DomNodeListAdapter。
-* Dom\ObservableDomPropertyAttribute: ObservableDomNodeAdapter から派生した DomNodeAdapters のプロパティに使用される属性。 プロパティに使用すると、対応する属性が変更された際に ObservableDomNodeAdapter がこのプロパティに対し NotifyPropertyChanged イベントを発生させます。
+* Dom\ObservableDomPropertyAttribute: ObservableDomNodeAdapter から派生した DomNodeAdapters のプロパティに使用される属性。プロパティに使用すると、対応する属性が変更された際に ObservableDomNodeAdapter がこのプロパティに対し NotifyPropertyChanged イベントを発生させます。
 
 '''Atf.Gui'''
-以下の新しいクラスを追加しました:
+以下の新しいクラスを追加。
 * AssemblyBannerAttribute: アセンブリ用のバナー画像の指定を可能にする属性。
 * EnumUtil: enum を使用するための静的ユーティリティメソッド。
-* ObservableUtil: INotifyPropertyChanged に、強く定型化されたプロパティの変更通知を使用するユーティリティ。
+* ObservableUtil: INotifyPropertyChanged に、厳密に型指定されたプロパティの変更通知を使用するためのユーティリティ。
 * Applications\DirectoryWatcherService: ディレクトリの変更を監視するサービス。
-* Applications\ICommandService: メニューおよびツールバーのコントロールで、コマンドを表示するサービスのインターフェース。 WPF および WinForms アプリケーションで使用可能になりました。
-* Applications\IDirectoryWatcherService: ディレクトリ内にあるファイルの変更を監視するサービスのインターフェース。
-* Applications\IHelpContext: スキーマ注釈を介し、内容に特化したヘルプを提供するデータオブジェクトのインターフェース。
-* Applications\ILastHitAware: 最後にヒットしたアイテムの記録を保持するインターフェース。
-* Applications\IMessageBoxService: WinForms および WPF などの実装の詳細に関わらずに、メッセージボックスを表示するインターフェース。
+* Applications\ICommandService: メニューおよびツールバーのコントロールで、コマンドを表示するサービスのインターフェイス。WPF および WinForms アプリケーションで使用可能になりました。
+* Applications\IDirectoryWatcherService: ディレクトリ内にあるファイルの変更を監視するサービスのインターフェイス。
+* Applications\IHelpContext: スキーマ注釈を介し、状況依存のヘルプを提供するデータオブジェクトのインターフェイス。
+* Applications\ILastHitAware: 最後にヒットしたアイテムを記録するインターフェイス。
+* Applications\IMessageBoxService: WinForms および WPF の実装の詳細に依存せずに、メッセージボックスを表示するインターフェイス。
 * Applications\Listers\FilteredTreeView: フィルタリングを提供する ITreeView のラッパー。
 * Applications\Listers\IndependentFilteredTreeView: ラッピングされた TreeView から独立した ISelectionContext を使用してフィルターされたツリービュー。
-* Applications\MenuInfo: Tag、Text および Description を含むメニュー情報を保持。
-* Applications\SettingsServiceBase: ユーザーが編集可能な設定 (詳細設定) およびアプリケーション設定の永続化を管理するサービス。
+* Applications\MenuInfo: Tag、Text、および Description などのメニュー情報のコンテナー。
+* Applications\SettingsServiceBase: ユーザーが編集可能な設定 (基本設定) およびアプリケーション設定の永続化を管理するサービス。
 * Applications\VersionControl\SourceControlCommandsBase: ソース管理コマンドを実装するコンポーネント。
-* Collections\AdaptableObservableCollection: ある型の IObservableCollection をラッピングし、別の型の IObservableCollection を実装します。
-* Collections\AdaptingCollection: FilteringCollection や OrderingCollection を含む、コンテンツのソートやフィルタリングが可能なベースクラス。
-* Collections\CollectionChangedListener: コレクション内のすべてのアイテムに関する、特定のプロパティの変更をリッスン。
-* Collections\LinkedListExtensions: 指定された値を持つ LinkedList の次の要素および前の要素を見つける拡張メソッド。
+* Collections\AdaptableObservableCollection: ある型の IObservableCollection をラッピングし、別の型の IObservableCollection を実装。
+* Collections\AdaptingCollection: FilteringCollection や OrderingCollection などの、自身のコンテンツのソートやフィルタリングが可能なコレクションの基底クラス。
+* Collections\CollectionChangedListener: コレクション内のすべてのアイテムに対する、特定のプロパティの変更をリッスン。
+* Collections\LinkedListExtensions: 指定された値を持つ LinkedList の次の要素および前の要素を検出する拡張メソッド。
 * Collections\ObservableCollectionAdapter: AdaptableObservableCollection の基底クラス。
 * Collections\PriorityQueue: 優先度でソートされたアイテムのキュー。
 * Collections\ReferenceCollectionAdapter: 監視可能な参照のコレクションを、その監視可能な参照ターゲットのコレクションに適合するコレクション。
 * Collections\SortedObservableCollection: ソートされた監視可能なコレクションのユーティリティクラス。
-* Dom\BindingAdapter: IAdaptable インターフェースから取得したアダプターへの、データバインディングのサポートを追加する DomNodeAdapter。
+* Dom\BindingAdapter: IAdaptable インターフェイスを介して取得したアダプターへ、データバインディングのサポートを追加する DomNodeAdapter。
 * Dom\DomNodeHelpAdapter: スキーマ注釈のヘルプキーを使用して DomNode を IHelpContext に適合。
 * Dom\DomNodeTypeExtensions: DomNodeType を使用するための拡張メソッド。
-* Dom\ListContext: リストを編集するコンテキスト。 EditingContext に IInstancingContext、ILastHitAware、IObservableContext および INotifyPropertyChanged を追加します。
+* Dom\ListContext: リスト編集用のコンテキスト。EditingContext に IInstancingContext、ILastHitAware、IObservableContext、および INotifyPropertyChanged を追加します。
 * Dom\ObservableCustomTypeDescriptorNodeAdapter: NodeType やほかのメタデータから PropertyDescriptors を取得するノードアダプター。
 * Models\AdapterViewModel: 適合対象を適合し、バインド可能な As プロパティを提供することが可能なビューモデルクラス。
-* Models\CheckedTreeNode: Tri-state チェックボックスのあるツリーノードのビューモデル。
+* Models\CheckedTreeNode: 3 状態チェックボックスのあるツリーノードのビューモデル。
 StandardCommandGroup.WindowLayoutItems を追加。
-CommandInfo.ImageKey を追加。これによりアイコンを WPF アプリケーションで使用できるように、文字列ではなくオブジェクトとして指定できるようになりました。 imageName 文字列ではなく、imageKey オブジェクトを取る ICommandService.RegisterCommand のオーバーロードを追加しました。
+CommandInfo.ImageKey を追加。これによりアイコンを WPF アプリケーションで使用できるように、文字列ではなくオブジェクトとして指定できるようになりました。imageName 文字列ではなく、imageKey オブジェクトを取る ICommandService.RegisterCommand のオーバーロードを追加しました。
 DocumentClientInfo.NewIconKey および OpenIconKey を追加。これによりアイコンを WPF アプリケーションで使用できるように、文字列ではなくオブジェクトとして指定できるようになりました。
 
 '''Atf.Gui.WinForms'''
-以下を Atf.Gui アセンブリに移動。ただし名前空間は同じです。
+以下を Atf.Gui アセンブリに移動。ただし名前空間は元のままです。
 * Applications\FileWatcherService
 * Applications\IFileDialogService
 * Applications\StandardFileCommands
-HelpAboutCommand を Atf.Gui アセンブリに移動。 ShowHelpAbout メソッドを抽象メソッドに変更し、Atf.Gui.WinForms アセンブリの Sce.Atf.WinForms.Applications.HelpAboutCommand 内でデフォルトの実装を提供。 これにより、HelpAboutCommand ベースクラスがプラットフォームに依存しなくなります。
+HelpAboutCommand を Atf.Gui アセンブリに移動。ShowHelpAbout メソッドを抽象メソッドに変更し、Atf.Gui.WinForms アセンブリの Sce.Atf.WinForms.Applications.HelpAboutCommand 内でデフォルトの実装を提供。これにより、HelpAboutCommand 基底クラスがプラットフォームに依存しなくなります。
 
 '''Atf.Gui.Wpf'''
-以下を追加:
+以下を追加。
 * ColorUtil: 色を使用するためのユーティリティ関数。
-* DataContextSpy: 論理的ではないツリーの XAML アイテムで、ElementName および DataContext のバインディングを可能にするためのクラス。
+* DataContextSpy: 非ロジックツリーの XAML アイテムで、ElementName および DataContext のバインディングを可能にするためのクラス。
 * DebugUtils: 実行中に XAML バインディングをデバッグするための便利なクラス。
 * FindFileResolver: ユーザーの補助により、破損したファイルシステムの URI の修復を試みるリゾルバー。
-* IMenu: CommandService のメニューアイテムのインターフェース。
-* IToolBar: CommandService のツールバーアイテムのインターフェース。
+* IMenu: CommandService のメニューアイテムのインターフェイス。
+* IToolBar: CommandService のツールバーアイテムのインターフェイス。
 * ResourceUtil: WPF アプリケーションでアイコンやカーソルなどの、WinForms ベースのリソース使用をサポート。
 * Applications\AppearanceService: スキニングを管理するコンポーネント。
-* Applications\AutoDocumentService: アプリケーション開始時にドキュメントを自動的に読み込むサービス。
+* Applications\AutoDocumentService: アプリケーション起動時にドキュメントを自動的に読み込むサービス。
 * Applications\CommandInfos: WPF アプリケーションで Sce.Atf.Applications.CommandInfo を使用するための拡張メソッド。
 * Applications\FileDialogService: Sce.Atf.Applications.IFileDialogService の WPF の実装。
-* Applications\FIleSystemDataProvider: ファイルを特定のディレクトリに示し、ObservableFileInfo オブジェクトのコレクションを表示する DataSourceProvider。 このディレクトリのファイルに加えられた変更は、実行時に反映されます。 
-* Applications\IProtocol: プロトコルの情報を提供し、そのプロトコルで接続したターゲットとのやりとりを実行するインターフェース。
-* Applications\ITarget: 名前、プロトコル、接続ステータスなどのターゲット情報を取得するインターフェース。
-* Applications\ITargetDiscovery: プロトコル別のターゲット検出用インターフェース。
-* Applications\ITargetService: ターゲット管理のインターフェース。
-* Applications\ITransportLayer: トランスポート層の通信用インターフェース。
-* Applications\Listers\ITemplatingContext: コンテキストのプロトタイピングのインターフェース。コンテンツのツリービュー表示や、IDataObjects の作成が可能です。
-* Applications\MessageBoxService: Sce.Atf.Applications.* の型をボタン、画像、Sce.Atf.Wpf.WpfMessageBox に必要な System.Windows.* 型の戻り値の型に変換し、Sce.Atf.Wpf.WpfMessageBox を表示。
-* Applications\SettingsService: ユーザー設定や設定の保持を処理する ISettingsService の WPF 実装。
+* Applications\FIleSystemDataProvider: ファイルを特定のディレクトリに示し、ObservableFileInfo オブジェクトのコレクションを表示する DataSourceProvider。このディレクトリのファイルに加えられた変更は、実行時に反映されます。
+* Applications\IProtocol: プロトコルの情報を提供し、そのプロトコルで接続したターゲットとのやりとりを実行するインターフェイス。
+* Applications\ITarget: 名前、プロトコル、接続状態などのターゲット情報を取得するインターフェイス。
+* Applications\ITargetDiscovery: プロトコル別のターゲット検出用インターフェイス。
+* Applications\ITargetService: ターゲット管理のインターフェイス。
+* Applications\ITransportLayer: トランスポート層の通信用インターフェイス。
+* Applications\Listers\ITemplatingContext: コンテキストのプロトタイピングのインターフェイス。コンテンツのツリービュー表示や、IDataObjects の作成が可能です。
+* Applications\MessageBoxService: Sce.Atf.Applications.* の型をボタン、画像、Sce.Atf.Wpf.WpfMessageBox に必要な System.Windows.* 型への戻り値の型に変換し、Sce.Atf.Wpf.WpfMessageBox を表示。
+* Applications\SettingsService: ユーザー設定や設定の永続化を処理する ISettingsService の WPF 実装。
 * Applications\StandardEditCommands: WinForms DataObject を使用せずに Atf.Gui.WinForms.StandardEditCommands から作成。
-* Applications\SwitchToService: コンテキスト間の Ctrl+Tab を処理するサービス。
+* Applications\SwitchToService: コンテンツ間の Ctrl+Tab を処理するサービス。
 * Applications\SynchronizeInvoke: WPF アプリケーション用に ISynchronizeInvoke を実装するラッパークラス。
 * Applications\TargetService: ターゲット管理用の ITargetService の実装。
-* Applications\TcpIpProtocol: TCP/IP のターゲット管理用 IProtocol の実装。
-* Applications\TcpIpTarget: TCP/IP のターゲット用 ITarget の実装。
+* Applications\TcpIpProtocol: TCP/IP ターゲット管理用の IProtocol の実装。
+* Applications\TcpIpTarget: TCP/IP ターゲット用の ITarget の実装。
 * Applications\TcpIpTransport\*: TCP/IP ターゲットとの実際の通信を処理。
 * Applications\VersionControl\CheckInDialog: ソース管理にファイルをチェックインするための UI。
 * Applications\VersionControl\ReconcileDialog: オフラインで行った作業を調整するための UI。
 * Applications\WebServices\FeedbackForm: バグレポートを送信するフォーム。
-* Applications\WebService\ProjectMappingAttribute: バージョンチェックやバグ提出用に SourceForge プロジェクトにマップする際に使われる識別子を示すアセンブリに、この属性を配置できます。なお、このアセンブリは通常 AssemblyInfo ファイル内にあります。  この属性がない場合は、代わりに AssemblyTitle 属性が使用されます。
+* Applications\WebService\ProjectMappingAttribute: この属性をアセンブリに (通常 AssemblyInfo ファイル内にある) 配置すると、バージョンチェックやバグ起票用に SourceForge プロジェクトにマップする際に使用する識別子を示すことが可能。この属性がない場合は、代わりに AssemblyTitle 属性が使用されます。
 * Applications\WebServices\UserFeedbackService: フィードバックやバグ報告用のフォームの表示および送信の UI を提供するサービス。
-* Applications\WebServices\VersionCheck: SourceForge の更新を確認するユーティリティ。
-* Applications\WebService\VersionUpdateService: アプリケーションを SHIP の最新バージョンに更新するサービス。
-* Behaviors\ActivateContextBehavior: マウスボタンクリックのイベントを捕捉し、ATF コンテキストレジストリのアクティブコンテキストを、要素の現在のデータコンテキストに設定するビヘイビアー。
+* Applications\WebServices\VersionCheck: SourceForge のアップデートの有無を確認するユーティリティ。
+* Applications\WebService\VersionUpdateService: アプリケーションを SHIP 上の最新バージョンにアップデートするサービス。
+* Behaviors\ActivateContextBehavior: マウスボタンクリックのイベントを捕捉し、ATF コンテキストレジストリのアクティブコンテキストを、要素の現在のデータコンテキストに設定する振る舞い。
 * Behaviors\ButtonPopupBehavior: ボタンクリックで関連するコンテキストメニューを表示。
-* Behaviors\ContextSensitiveToolbar: 現在の選択に基づいて内容に特化した情報を表示する、ツールバーのビヘイビアー。
+* Behaviors\ContextSensitiveToolbar: 現在の選択に基づいた状況依存の情報を表示する、ツールバーの振る舞い。
 * Behaviors\DataPiping: DataPipes の依存性プロパティ管理。
-* Behaviors\DialogButtonWorkaround: 標準の Button.IsDefault が WPS のバグを回避するために、添付プロパティの代わりになります。バグの詳細: http:\\www.thomasclaudiushuber.com\blog\2008\05\02\lostfocus-textbox-vs-buttons-isdefault-property\
+* Behaviors\DialogButtonWorkaround: WPS のバグを回避するために、標準の Button.IsDefault に代わる添付プロパティ。バグの詳細は、http:\\www.thomasclaudiushuber.com\blog\2008\05\02\lostfocus-textbox-vs-buttons-isdefault-property\ を参照してください。
 * Behaviors\EventToCommand: UI イベントトリガーが有効になった時にコマンドを起動します。
 * Behaviors\InstancingDropTargetBehavior: ドロップ時にオブジェクトの新規インスタンスを作成する、ドラッグアンドドロップのターゲット。
-* Behaviors\ItemsControlInsertionAdornerBehavior: アイテムコントロールに挿入ガイドを描画するための抽象ベースクラス。リストコントロールに直線を挿入する場合、ツリーコントロール上のドロップターゲットをハイライトする場合に使います。
+* Behaviors\ItemsControlInsertionAdornerBehavior: アイテムコントロールに挿入ガイドを描画するための抽象基底クラス。リストコントロールへの行の挿入、ツリーコントロール上のドロップターゲットのハイライトなどに使用します。
 * Behaviors\ItemsControlSelectFirstBehavior: ItemsSource に変更があった時に、ComboBox などのリストベースのコントロールの最初のアイテムを自動的に選択。
-* Behaviors\LastHitAwareBehavior: クリックもしくはドラッグされた最後のアイテムの履歴を保持するビヘイビアー。
-* Behaviors\ListBoxScrollToEndBehavior: 新しくリストに追加されたアイテムを、自動スクロールして表示するビヘイビアー。
-* Behaviors\PasswordBoxBehavior: PasswordBox 上の PasswordChanged イベントを処理するビヘイビアー。
+* Behaviors\LastHitAwareBehavior: クリックもしくはドラッグされた最後のアイテムを把握しておく振る舞い。
+* Behaviors\ListBoxScrollToEndBehavior: 新しくリストに追加されたアイテムを、自動スクロールして表示する振る舞い。
+* Behaviors\PasswordBoxBehavior: PasswordBox 上の PasswordChanged イベントを処理する振る舞い。
 * Behaviors\RoutedTemplateSelector: DataTemplate を選択する必要がある時に、テンプレート化された要素のバブリング TemplateRequested ルーティングイベントを発生させる DataTemplateSelector。
-* Behaviors\SelectorSelectionBehavior: 選択が変更された時に実行するコマンドを設定するビヘイビアー。
-* Behaviors\TextBoxNumericBehavior: 最小値、最大値、整数もしくは少数を許可するかどうかなど、TextBox の数値入力に関するビヘイビアーを定義。
-* Behaviors\TextBoxSelectAllBehavior: TextBox にフォーカスが移った時に、全てのテキストを選択するビヘイビアー。
-* Behaviors\ThemeStyleBehavior: アプリケーションテーマが動的に変更された場合に、BasedOn="" を使用して変更するスタイルを許可する添付プロパティ。  通常あるスタイルの BasedOn プロパティが設定されている場合、アプリケーションが読み込まれる後は、ターゲットスタイルの変更は影響しません。派生したスタイルは元のスタイルがベースのままになります。
+* Behaviors\SelectorSelectionBehavior: 選択が変更された時に実行するコマンドを設定する振る舞い。
+* Behaviors\TextBoxNumericBehavior: 最小値、最大値、整数もしくは小数を許可するかどうかなど、TextBox の数値入力に関する振る舞いを定義。
+* Behaviors\TextBoxSelectAllBehavior: TextBox にフォーカスが移った時に、全てのテキストを選択する振る舞い。
+* Behaviors\ThemeStyleBehavior: アプリケーションテーマが動的に変更された場合に、BasedOn="" を使用するスタイルがベースを変更することを許可する添付プロパティ。通常、スタイルに BasedOn プロパティが設定されている場合、アプリケーションが読み込まれた後は、ターゲットのスタイルを変更しても効果がありません。派生したスタイルは元のスタイルがベースのままになります。
 * Collections\PriorityQuadTree: 優先度でソートされた QuadNodes のコレクション。
-* Controls\Adaptable\IViewAwareContext: バインドされたビューを認識しているコンテキストのインターフェース。
-* Controls\BalancedWrapPanel: 子要素を左から右、もしくは上から下の順番に並べます。 要素がパネルの端を超える場合には、次の行もしくは列に配置されます。
-* Controls\ClippingBorder: コンテンツを切り取る境界線
+* Controls\Adaptable\IViewAwareContext: バインドされたビューを認識しているコンテキストのインターフェイス。
+* Controls\BalancedWrapPanel: 子要素を左から右、もしくは上から下の順番に配置。要素がパネルの端を超える場合には、次の行もしくは列に配置されます。
+* Controls\ClippingBorder: コンテンツをクリップする境界線 (Microsoft)
 * Controls\ConfirmationDialog: 「はい」「いいえ」「キャンセル」ボタンのあるメッセージを表示。
 * Controls\DirectoryPicker: プロパティ編集に使用するディレクトリ選択のコントロール。
 * Controls\DomRecorderView: Sce.Atf.Wpf.Dom.DomRecorder が記録した DOM イベントを表示するユーザーコントロール。
-* Controls\EditTextBox: ユーザーがリターンキーを押下した時に、データバインディングを更新するテキストボックス。
+* Controls\EditTextBox: ユーザーがリターンキーを押下した時に、データバインディングをアップデートするテキストボックス。
 * Controls\FilePicker: プロパティ編集に使用するファイル選択のコントロール。
-* Controls\FindFileDialog: ユーザーの補助で見つからないファイルのを探す FindFileDialogViewModel および FindFileResolver とともに使用。
-* Controls\FindTargetsDialog: 利用可能なターゲットを検出して表示。
+* Controls\FindFileDialog: ユーザーの補助で見つからないファイルを探す、FindFileDialogViewModel および FindFileResolver とともに使用。
+* Controls\FindTargetsDialog: 利用可能なターゲットのリストを検出して表示。
 * Controls\Icon: アイコンクラス。画像ソース、選択された画像、選択解除された画像、および影のオプションがあります。
 * Controls\WindowLayoutManageDialog: ウィンドウのレイアウトを管理するダイアログ。
-* Controls\PropertyEditing\StandardValuesConverter: クエリされたときに標準値のセットを提供する型コンバーター。  プロパティエディターに強制的に標準値のセットを認識させるために、PropertyDescriptor に対して使うことができます。 たとえば、文字列ベースのプロパティを Enum プロパティのように動作させることが可能です。
+* Controls\PropertyEditing\StandardValuesConverter: クエリされたときに標準値のセットを提供する型コンバーター。プロパティエディターに強制的に標準値のセットを認識させるために、PropertyDescriptor に対して使うことができます。たとえば、文字列ベースのプロパティを Enum プロパティのように動作させることが可能です。
 * Controls\PropertyEditing\ValueEditors\FilePathValueEditor: ファイルパスを編集するカスタムのプロパティエディター。
 * Controls\PropertyEditing\ValueEditors\FolderPathValueEditor: フォルダーパスの編集にテンプレートを使用する、データにバインディングされたプロパティエディター。
-* Controls\PropertyEditing\ValueEditors\IStringValueFilter: 文字列の値をフィルタリングするインターフェース。
+* Controls\PropertyEditing\ValueEditors\IStringValueFilter: 文字列の値をフィルタリングするインターフェイス。
 * Controls\PropertyEditing\ValueEditors\RangeSliderValueEditor: 許可される値の範囲を編集できるスライダープロパティエディター。
 * Controls\PropertyEditing\ValueEditors\StandardValuesEditor: 列挙可能な値のリストのプロパティエディター。
-* Controls\RangeBaseEx: 特定の範囲内の値を持つ要素を表します。 デフォルト値、値が対数かどうか、値が編集中かどうかなどの拡張情報を追加します。
+* Controls\RangeBaseEx: 特定の範囲内の値を持つ要素を表す。デフォルト値、値が対数かどうか、値が編集中かどうかなどの拡張情報を追加します。
 * Controls\RangeSlider: 範囲の選択を許可するスライダーコントロール。
-* Controls\RangeSliderBase: 範囲選択の機能のオンオフを許可する RangeSlider のベースクラス。
+* Controls\RangeSliderBase: 範囲選択の機能のオンオフを許可する RangeSlider の基底クラス。
 * Controls\SettingDialog: ユーザー設定の表示および編集用のダイアログ。
 * Controls\SettingsLoadSaveDialog: ユーザー設定のインポートおよびエクスポート用のダイアログ。
 * Controls\SizeBasedTemplateSelector: 表示サイズに基づいてリストからテンプレートを選択。
 * Controls\SnappingBitmap: 親にスナップするビットマップ
-* Controls\SplitButton: ドロップダウンコンテントのあるボタン。
-* Controls\StylableListView: 標準 WPF ListView のスタイリングに関する問題の回避方法。詳細は次のリンクを参照してください。http:\\social.msdn.microsoft.com\Forums\en\wpf\thread\9cff5483-9608-4f33-98f3-a186de4fa306
-* Controls\SwitchToDialog: 利用可能なコントロールを表示し、コントロール間での Ctrl+Tab を許可するために、SwitchToService が使用するダイアログ。
+* Controls\SplitButton: ドロップダウンコンテンツのあるボタン。
+* Controls\StylableListView: 標準 WPF ListView へのスタイル使用に関する問題の回避方法。詳細は http:\\social.msdn.microsoft.com\Forums\en\wpf\thread\9cff5483-9608-4f33-98f3-a186de4fa306 を参照してください。
+* Controls\SwitchToDialog: 利用可能なコントロールを表示し、Ctrl+Tab で移動できるようにするために、SwitchToService が使用するダイアログ。
 * Controls\TargetDialog: ITargets の管理用ダイアログ。
 * Controls\TcpIpTargetEditDialog: TCP/IP ターゲットの詳細を編集するダイアログ。
-* Controls\TileView: 並べたレイアウト表示を示すクラス。
+* Controls\TileView: レイアウトの並べられた表示を示すクラス。
 * Controls\ToolBarItemTemplateSelector: ToolBarItems のテンプレートを選択するヘルパークラス。
 * Controls\TreeViewWithSelection: ISelectionContext の機能を追加するツリービュー。
-* Controls\ValueChangedEventManager: PropertyDescriptor 値の変更イベントの、より堅牢なイベントマネージャー。
+* Controls\ValueChangedEventManager: PropertyDescriptor 値の変更イベントの、より強力なイベントマネージャー。
 * Controls\VirtualizingWrapPanel: ラッピングを使用してパネルの内容を並べ、仮想化します。
-* Controls\WindowLayoutNewDialog: 新しいウィンドウのレイアウト名を編集するダイアログ。
-* Docking\ContentSettings: 各コントロールのドッキング設定に関連するプロパティが含まれます。
-* Docking\DockContent: ドッキングフレームワーク内にドッキングされるコンテンツを表すクラス。
-* Docking\DockedWindow: このクラスは階層にドッキングされているウィンドウを表します。 タイトルバー、閉じるアイコンおよび折りたたむアイコンがあり、階層内でサイズ変更が可能です。
-* Docking\DockIcon: ユーザーがドッキングするコントロールをドラッグしている時に表示される、ドッキングインジケーターのクラス。
-* Docking\DocklingsWindow: DockIcons を表示する透明のウィンドウ。
-* Docking\DockPanel: ウィンドウなどにドッキング、ドッキング解除、折りたたみを提供するルートクラス。
+* Controls\WindowLayoutNewDialog: 新しいウィンドウレイアウトの名前を編集するダイアログ。
+* Docking\DockedWindow: 階層にドッキングされているウィンドウを表すクラス。タイトルバー、閉じるアイコンおよび折りたたむアイコンがあり、階層内でサイズ変更が可能です。
+* Docking\DockPanel: ドッキング、ドッキング解除、折りたたみのウィンドウその他を提供するルートクラス。
 * Docking\FloatingWindow: ドッキングされていないコンテンツを含むウィンドウ。
-* Docking\GridLayout: 子を水平または垂直に区切りで分けて配置するレイアウト。 それぞれの子は、DockedWindow もしくはほかの GridLayout です。
-* Docking\IDockable:  ドッキングやドロップの受け入れおよびプレビューが可能な、すべてのクラスが使用するインターフェース。
-* Docking\IDockContent: IDockable コンテンツインターフェース。ドッキング可能なすべてのコンテンツで実装する必要があります。
-* Docking\IDockLayout: すべてのドッキングコントロールホストで実装されるインターフェース。
-* Docking\ResizablePopup: サイズ変更可能な Popup。ドッキングされている側に基づいて、一方向にサイズを変更できます。
+* Docking\IDockable: ドッキングやドロップの受け入れおよびプレビューが可能な、すべてのクラスが使用するインターフェイス。
+* Docking\IDockContent: IDockable コンテンツインターフェイス。ドッキング可能なすべてのコンテンツで実装する必要があります。
+* Docking\IDockLayout: すべてのドッキングコントロールホストで実装されるインターフェイス。
+* Docking\ResizablePopup: サイズ変更可能な Popup。ドッキングされる側に基づいて、一方向にサイズを変更できます。
 * Docking\SideBarButton: SidePopup で使用できるボタン
 * Docking\SidePopup: ドッキングウィンドウの横の折りたたみ可能なパネル
 * Docking\TabLayout: 子をタブとして表示するドッキングコンテナー。
-* Docking\Win32Calls: Win32 相互運用の一部をラッピングするユーティリティクラス。
 * DOM\DataContextAdapter: ATF IAdaptable パターンを使用して FrameworkElement の DataContext を適合する際に使用するユーティリティクラス。
-* DOM\DomRecorder:  アクティブなコンテキスト上の DOM イベントを記録し、リストに表示する DOM レコーダー。
-* DOM\HelpAnnotations: スキーマ注釈を介し、内容に特化したヘルプを提供するオブジェクトを使用するためのクラス。
+* DOM\DomRecorder: アクティブなコンテキスト上の DOM イベントを記録し、リストに表示する DOM レコーダー。
+* DOM\HelpAnnotations: スキーマ注釈を介して状況依存ヘルプを提供するオブジェクトを使用するためのクラス。
 * Extensions\DispatcherExtensions: InvokeIfRequired などの、よく使われる Dispatcher 拡張メソッドのセットを提供。
 * Extensions\MiscExtensions: 主にダイアログ表示に関連する各種の拡張メソッドのセット。
 * Extensions\TreeViewExtensions: GetAllTreeViewItems などの TreeView を使用するための拡張。
@@ -945,34 +939,34 @@ HelpAboutCommand を Atf.Gui アセンブリに移動。 ShowHelpAbout メソッ
 * Markup\EnumValuesExtension: 列挙値を使用するための XAML マークアップ拡張。
 * Markup\GenericExtension: ジェネリック型を使用するための XAML マークアップ拡張。
 * Markup\ResourceKeyBinding: リソースキーにデータバインディングを提供する XAML マークアップ拡張。
-* Markup\TypeConverterExtension: ソースやターゲットタイプのタイプ名および Type 間で変換を行う XAML マークアップ拡張。
-* Models\AdaptableViewModelCollection: このクラスは、ある型の IObservableCollection をラッピングし、別の型の IObservableCollection を実装します。 このクラスは AdaptableObservableCollection と異なり、コンストラクターに渡された IAdapterCreator を使用して、基になるコレクションの完全な新しいセットのアダプターを常に作成します。 この機能は、コレクションを共有のビューモデルではなく、一意のビューモデルの新規コレクションに適合させる必要のある WPF MVVM の使用状況で便利です。
-* Models\ConfirmationDialogViewModel:  ConfirmationDialog の相互作用ロジック。 CommonDialog の標準の[はい]、[OK]、[キャンセル] ボタンのほかに [いいえ] ボタンを追加します。
+* Markup\TypeConverterExtension: ソースやターゲットタイプの型名および Type 間で変換を行う XAML マークアップ拡張。
+* Models\AdaptableViewModelCollection: ある型の IObservableCollection をラッピングし、別の型の IObservableCollection を実装。このクラスは AdaptableObservableCollection と異なり、コンストラクターに渡された IAdapterCreator を使用して、基になるコレクションの完全な新しいセットのアダプターを常に作成します。この機能は、コレクションを、共有ではなく一意のビューモデルの新規コレクションに適合させる必要のある、WPF MVVM パターンを使用する際に有用です。
+* Models\ConfirmationDialogViewModel: ConfirmationDialog の相互作用ロジック。CommonDialog の標準の[はい]、[OK]、[キャンセル] ボタンのほかに [いいえ] ボタンを追加します。
 * Models\FindFileDialogViewModel: 見つからないファイルを解決する FindFileDialog の相互作用ロジック。
 * Models\FindTargetsViewModel: Find Targets ダイアログの相互作用ロジック。
 * Models\SettingsDialogViewModel: ユーザー設定を表示、編集する Setting ダイアログの相互作用ロジック。
 * Models\SettingsLoadSaveViewModel: ユーザー設定をインポート、エクスポートするダイアログの相互作用ロジック。
-* Models\ShowDialogEventArgs: ビューモデルをダイアログから分離させることのできるイベント引数。 ダイアログを直接起動するのではなく、これらのイベント引数を使用して、ビューモデルはビューが購読するイベントを提供できます。
+* Models\ShowDialogEventArgs: ビューモデルをダイアログから分離させることのできるイベント引数。ダイアログを直接起動するのではなく、これらのイベント引数を使用してビューモデルが提供するイベントを、ビューが購読します。
 * Models\TargetViewModel: Target の相互作用ロジック。
 * Models\TargetDialogViewModel: ターゲット管理ダイアログの相互作用ロジック。
 * Models\TcpIpTargetEditDialogViewModel: TCP/IP ターゲットの詳細を編集するダイアログの相互作用ロジック。
-* Models\WindowLayoutNewViewModel: 新しいウィンドウレイアウトの名付け用ダイアログの相互作用ロジック。
+* Models\WindowLayoutNewViewModel: 新しいウィンドウレイアウトの命名ダイアログの相互作用ロジック。
 * Models\ManageWindowLayoutsDialogViewModel: ウィンドウレイアウトの管理ダイアログの相互作用ロジック。
 * Resources\DockIcons.xaml: ドッキングフレームワークが使用するアイコン。
-* Resources\dialog_error、dialog_information、dialog_question、dialog_warning: メッセージボックスで使するアイコン。
+* Resources\dialog_error、dialog_information、dialog_question、dialog_warning: メッセージボックスで使用するアイコン。
 * Skins\ReferencedAssemblySkin: ほかのアセンブリから参照できるように URI を含むスキンの情報。
-* Skins\Skin: スキンリソースの読み込みを支援する抽象ベースクラス。
+* Skins\Skin: スキンリソースの読み込みを支援する抽象基底クラス。
 * Themes: ClippingBorder、CommonDialog、DockPanel、DockedWindow、FilePicker、DirectoryPicker、FloatingWindow、RangeSlider、SideBarButton、SidePopup、SplitButton、TabLayout および TileView に新しいスタイルを追加。
 * Value Converters\AdaptingValueConverter: 2 つの IAdaptable の型の間で変換したり戻したりするコンバーター。
 * Value Converters\SimpleAdaptingValueConverter: IAdaptable 型に変換する一方向のコンバーター。
 * Value Converters\AdaptingCollectionValueConverter: Iadaptable を使用して、ある型の IObservableCollection を、別の型の IObservableCollection に変換するコンバーター。
-* Value Converters\BoolVisibilityConverter: ブール値に基づいてアイテムの表示を設定する値コンバーター。
+* Value Converters\BoolVisibilityConverter: ブール値に基づいてアイテムの可視性を設定する値コンバーター。
 * Value Converters\DomDataTemplateSelector: データテンプレートタグの型メタデータを確認する DomNode の DataTemplateSelector。
-* Value Converters\InterfaceTemplateSelector: 具体型ではなくインターフェースに基づいてテンプレートを選択する DataTemplateSelector。
-* Value Converters\NullVisibilityConverter: アイテムが null の場合にアイテムの表示を Collapsed に設定する値コンバーター。
+* Value Converters\InterfaceTemplateSelector: 具象型ではなくインターフェイスに基づいてテンプレートを選択する DataTemplateSelector。
+* Value Converters\NullVisibilityConverter: アイテムが null の場合にアイテムの可視性を Collapsed に設定する値コンバーター。
 * Value Converters\TypeConverter: ある型をほかの型に変換するコンバーター。
 
-以下を削除:
+削除
 * CollectionUtil (VisualTreeExtensions に置き換えられました。)
 * DispatcherUtil (DispatcherExtensions に置き換えられました。)
 * TreeViewUtil (VisualTreeExtensions に置き換えられました。)
@@ -983,22 +977,22 @@ HelpAboutCommand を Atf.Gui アセンブリに移動。 ShowHelpAbout メソッ
 * Models\MenuUtil (MainMenuViewModel に置き換えられました。)
 * Models\ToolBarTrayBinder (IMenu 型に互換性がなかったため削除されました。)
 
-Atf.Gui に移動:
+Atf.Gui に移動
 * ObservableUtil
 * Applications\ICommandService
 * Applications\IHelpContext
 * Applications\MenuInfo
 * Models\AdapterViewModel
 
-以下を変更:
+変更
 * Applications\CommandService: 共通の Sce.Atf.Applications.ICommandService を実装するようになりました。
 * Applications\ControlHostService: Sce.Atf.Wpf.Interop.MainWindowAdapter の代わりに Sce.Atf.Applications.IMainWindow を取るようになりました。
 * Applications\EditLabelCommand: CanDoCommand および DoCommand は ICommandItem の代わりに Sce.Atf.Wpf.Applications.EditLabelCommand.Commands を予期するようになりました。
-* Applications\HelpCommands: CanDoCommand および DoCommand は ICommandItem の代わりに Sce.Atf.Wpf.Applications.HelpCommands.Commands を予期するようになりました。 ContextMenuHelpTag も使用可能です。
+* Applications\HelpCommands: CanDoCommand および DoCommand は ICommandItem の代わりに Sce.Atf.Wpf.Applications.HelpCommands.Commands を予期するようになりました。ContextMenuHelpTag も使用可能です。
 * Applications\ICommandItem: InputGestures と MenuPath を削除し、Shortcuts と Index を追加しました。
 * Applications\IThumbnailResolver: Uri ではなく ThumbnailParameters を取るようになりました。
 * Applications\ThumbnailService: ResolveThumbnail および ResolveThumbnailBlocking は、Uri ではなく ThumbnailParameters を取るようになりました。
-* Behaviors\ AtfTreeViewBehavior: プロパティバインディングを xaml スタイル定義からコードに移動しました。これにより、データコンテキストがつながる前にバインディングされるのを防ぎます。
+* Behaviors\ AtfTreeViewBehavior: プロパティバインディングを xaml スタイル定義からコードに移動しました。これにより、データコンテキストがつながる前にバインディングされなくなりました。
 * Behaviors\GridViewColumnHeaderBehavior: SetIsDClickable のスペルミスを SetIsClickable に修正しました。
 * Behaviors\ItemsControlDropTargetBehavior: ドラッグされたアイテムが挿入できない場合、OnDragOver がドラッグアイコンのエフェクトをクリアし、非許可を示すアイコンが表示されます。
 * Controls\FormattingTextBox: Value プロパティはオブジェクトではなく文字列型になりました
@@ -1006,10 +1000,10 @@ Atf.Gui に移動:
 * Controls\PropertyEditing\IPropertyFactory: CreateProperty は FrameworkElement ではなく ITransactionContext を取るようになりました。
 * Controls\PropertyEditing\PropertyGrid: PropertyGrid の ListBoxItemsPanel テンプレートおよび、その ListBoxItemContainer スタイルをカスタム化するプロパティを追加しました。
 * Controls\PropertyEditing\PropertyNode
-** 多くのパラメーターの ctor を削除しました。 代わりにプロパティから設定してください。
+** 多くのパラメーターの ctor を削除しました。代わりにプロパティから設定してください。
 ** Owner プロパティを削除。
 * Controls\PropertyEditing\TransactionPropertyNode: 多くのパラメーターの ctor を削除しました。
-* Controls\PropertyEditing\ValueEditors\ValueEditor: GetTemplate および GetStyle に DependencyObject パラメーターを追加。 MultiLineTextEditor と SliderEditor にも影響します。
+* Controls\PropertyEditing\ValueEditors\ValueEditor: GetTemplate および GetStyle に DependencyObject パラメーターを追加。MultiLineTextEditor と SliderEditor にも影響します。
 * Models\DialogViewModelBase: CanOk を CanExecuteOk に変更。
 * Models\MainMenuViewModel
 ** ICommandService を取る ctor を削除。
@@ -1019,15 +1013,15 @@ Atf.Gui に移動:
 ** ToolBars プロパティが ObservableCollection<IMenu> ではなく IToolBar[] 型になりました。
 * Models\TreeViewModel
 ** Atf.Gui.WinForms.TreeViewAdapter と同様に、m_itemToNodeMap を Dictionary から Multimap に変換。TreeViewModel.GetNode() がシグネチャを保持しますが、新しいメソッド IEnumerable<Node> GetNodes(object) を呼び出し、最初のノードもしくは、見つからない場合にはデフォルトのノードを返します。
-** マウスオーバーテキストのプロパティのあるツリーノード。ツリー表示内でノード上にマウスオーバーした時に、表示する文字列を指定します。
-** Node.ItemInfo をパブリックにし、すべての IItemInfo.GetInfo() 呼び出しの後に呼び出される OnNodeInfoUpdated(Node) を追加。  ノード自体が変更を処理する前に、クライアントコードがさらに Node.ItemInfo を変更することが可能です。
-* Sce.Atf.Wpf.WpfImageResourceAttribute に廃止マークが付きました。 代わりに Sce.Atf.ImageResourceAttribute を使用してください。
-* Sce.Atf.Wpf.WpfResourceUtil に廃止マークが付きました。 代わりに Sce.Atf.Wpf.ResourceUtil を使用してください。
-* WPF TreeViewItem のラベルフォントに影響する ItemInfo.FontStyle を有効にしました。
+** ツリーノードにマウスオーバーテキストプロパティを付与。ツリー表示内でノード上にマウスオーバーした時に、表示する文字列を指定します。
+** Node.ItemInfo をパブリックにし、IItemInfo.GetInfo() 呼び出しの後に必ず呼び出される OnNodeInfoUpdated(Node) を追加。ノード自体が変更を処理する前に、クライアントコードがさらに Node.ItemInfo を変更できるようになりました。
+* Sce.Atf.Wpf.WpfImageResourceAttribute に廃止マークが付きました。代わりに Sce.Atf.ImageResourceAttribute を使用してください。
+* Sce.Atf.Wpf.WpfResourceUtil に廃止マークが付きました。代わりに Sce.Atf.Wpf.ResourceUtil を使用してください。
+* デフォルトの WPF TreeViewItem のラベルフォントに影響を与える ItemInfo.FontStyle を有効にしました。
 * TreeViewModel 用のユニットテストを追加し、テストで発見したエラーを修正しました。
 
 '''サンプル'''
 
-WinGui サンプルを更新: 
-* WPF からの WinForms の分離を改善しました。 
-* 新しい WPF 機能を使用するために WpfApp を強化しました。 サンプルデータと、アクティブなドキュメントの現在の選択を追跡する表示ペインを追加しました。
+WinGui サンプルをアップデート 
+* WPF からの WinForms の分離を改善しました。
+* 新しい WPF 機能を使用するために WpfApp を強化しました。サンプルデータと、アクティブなドキュメントの現在の選択を追跡する表示ペインを追加しました。
