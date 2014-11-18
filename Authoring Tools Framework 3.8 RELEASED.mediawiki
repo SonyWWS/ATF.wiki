@@ -352,7 +352,7 @@ Added:
 * Behaviors\ButtonPopupBehavior: Displays the associated context menu on a button click.
 * Behaviors\ContextSensitiveToolbar: Toolbar behavior to display context sensitive information based on the current selection
 * Behaviors\DataPiping: Dependency property management for DataPipes
-* Behaviors\DialogButtonWorkaround: Attached property replacement for the standard Button.IsDefault to work around a bug in WPF detailed [http://www.thomasclaudiushuber.com/blog/2008/05/02/lostfocus-textbox-vs-buttons-isdefault-property here].
+* Behaviors\DialogButtonWorkaround: Attached property replacement for the standard Button.IsDefault to work around a bug in WPF detailed here: http://www.thomasclaudiushuber.com/blog/2008/05/02/lostfocus-textbox-vs-buttons-isdefault-property
 * Behaviors\EventToCommand: Invokes a command when a UI event trigger is activated.
 * Behaviors\InstancingDropTargetBehavior: Drag and drop target that creates a new instance of the object on drop
 * Behaviors\ItemsControlInsertionAdornerBehavior: Abstract base class for drawing insertion adorners on items controls, such as an insertion line for list controls or highlighting the drop target item on tree controls.
@@ -392,7 +392,7 @@ Added:
 * Controls\SizeBasedTemplateSelector: Selects a template from a list based on the display size
 * Controls\SnappingBitmap: Bitmap that snaps to its parent
 * Controls\SplitButton: A button which has drop down content
-* Controls\StylableListView: A workaround for the issues with styling a standard WPF ListView described here: http:\\social.msdn.microsoft.com\Forums\en\wpf\thread\9cff5483-9608-4f33-98f3-a186de4fa306
+* Controls\StylableListView: A workaround for the issues with styling a standard WPF ListView described here: http://social.msdn.microsoft.com/Forums/en/wpf/thread/9cff5483-9608-4f33-98f3-a186de4fa306
 * Controls\SwitchToDialog: Dialog used by SwitchToService to display available controls and allow Ctrl+Tabbing among them
 * Controls\TargetDialog: Dialog for management of ITargets
 * Controls\TcpIpTargetEditDialog: Dialog for editing details of a TCP/IP target
@@ -907,7 +907,7 @@ HelpAboutCommand を Atf.Gui アセンブリに移動。ShowHelpAbout メソッ�
 * Controls\SizeBasedTemplateSelector: 表示サイズに基づいてリストからテンプレートを選択。
 * Controls\SnappingBitmap: 親にスナップするビットマップ
 * Controls\SplitButton: ドロップダウンコンテンツのあるボタン。
-* Controls\StylableListView: 標準 WPF ListView へのスタイル使用に関する問題の回避方法。詳細は http:\\social.msdn.microsoft.com\Forums\en\wpf\thread\9cff5483-9608-4f33-98f3-a186de4fa306 を参照してください。
+* Controls\StylableListView: 標準 WPF ListView へのスタイル使用に関する問題の回避方法。詳細は http://social.msdn.microsoft.com/Forums/en/wpf/thread/9cff5483-9608-4f33-98f3-a186de4fa306 を参照してください。
 * Controls\SwitchToDialog: 利用可能なコントロールを表示し、Ctrl+Tab で移動できるようにするために、SwitchToService が使用するダイアログ。
 * Controls\TargetDialog: ITargets の管理用ダイアログ。
 * Controls\TcpIpTargetEditDialog: TCP/IP ターゲットの詳細を編集するダイアログ。
