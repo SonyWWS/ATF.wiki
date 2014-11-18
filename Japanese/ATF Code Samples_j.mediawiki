@@ -43,20 +43,18 @@ Lua、Squirrel、Python、XML、COLLADA、および Cg ファイルの<br>
 |-
 | [[ATF DOM Tree Editor Sample_j|DOM Tree Editor]] 
 | 単純なユーザーインターフェイス定義ファイルを操作するサンプル<br>
-エディターです。UI データは階層構造で、DomTreeEditor では TreeControl に<br>
-表示されます。ツリー内の UI 要素を選択して編集できます。選択した<br>
-要素のプロパティも編集できます。
+エディターです。UI データは階層構造で、DomTreeEditor では <br>
+TreeControl に表示されます。ツリー内の UI 要素を選択して編集できます。<br>
+選択した要素のプロパティも編集できます。
 |-
 | [[ATF File Explorer Sample_j|File Explorer]] 
 | 次の ATF の機能を示します。<br>
 * MEF を使用した、アプリケーションのまとめとファイル表示の展開<br>
 * アプリケーションシェルフレームワークの使用<br>
 * TreeControl などのコントロールの使用<br>
-* ATF リストコンポーネントを使用して、選択したファイルフォルダーに
-あるファイルを一覧表示する<br>
+* ATF リストコンポーネントを使用して、選択したファイルフォルダーにあるファイルを一覧表示する<br>
 * UserFeedbackService を使用したバグ報告<br>
-* VersionUpdateService を使用して、アプリケーションを 
-SHIP の最新バージョンにアップグレードする 
+* VersionUpdateService を使用して、アプリケーションを SHIP の最新バージョンにアップグレードする 
 |-
 | [[ATF Fsm Editor Sample_j|Fsm Editor]] 
 | 有限ステートマシンのエディターです。ステートを [Palette] から<br>
@@ -70,8 +68,8 @@ Editor] のリストや [Grid&nbsp;Property&nbsp;Editor] で、<br>
 および、OpenGL&reg; によるレンダリングの使用法を示します。
 |-
 | [[ATF DOM Property Editor Sample_j|DOM Property Editor]] 
-| このサンプルアプリケーションは、広範な種類のプロパティ編集コントロール<br>
-およびプロパティ記述子を備えたプロパティ編集の使用例を示します。<br>
+| 広範な種類のプロパティ編集コントロールおよびプロパティ記述子を<br>
+備えたプロパティ編集の使用例を示します。<br>
 プロパティの値は、DOM (ドキュメントオブジェクトモデル) に格納されます。
 |-
 | [[ATF Simple DOM Editor Sample_j|Simple DOM Editor]] 
