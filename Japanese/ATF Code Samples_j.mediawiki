@@ -13,7 +13,7 @@ File Explorer のファイル階層表示の簡単な機能から、複数のサ
 
 {|
 ! style="text-align:left;"| コードサンプル 
-! 目的 
+! 用途
 |-
 | [[ATF Circuit Editor Sample_j|Circuit Editor]] 
 | 入力ピンと出力ピンを持つモジュールとモジュール間の接続で構成される<br>
