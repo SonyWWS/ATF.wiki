@@ -48,7 +48,7 @@
 
 ドキュメントに関する詳細説明は、[[Documents in ATF]] (英語) を参照してください。
 
-ATF ドキュメントオブジェクトモデル (DOM) を使用してドキュメントデータを格納できます。 詳細は、[[Core ATF Frameworks_j#wiki-Document_Object_Model_Framework|Document Object Model Framework]] を参照してください。
+ATF ドキュメントオブジェクトモデル (DOM) を使用してドキュメントデータを格納できます。 詳細は、[[Core ATF Frameworks_j#wiki-ドキュメントオブジェクトモデル-dom-フレームワーク|ドキュメントオブジェクトモデル (DOM) フレームワーク]] を参照してください。
 
 == コマンドフレームワーク ==
 
@@ -123,11 +123,11 @@ ATF は以下の部分でインスタンス化フレームワークを使用し�
 
 主要なコンテキストインターフェイスは、以下のとおりです。
 * <code>IHistoryContext</code>: ドキュメントが最後に保存された後の変更内容を追跡し、元に戻す/やり直しのコマンドを実装可能にします。
-* <code>IInstancingContext</code>: アイテムのコピー、挿入、削除など、オブジェクトをインスタンス化できるコンテキストのインターフェイスです。 インスタンス化の詳細は、[[Core ATF Frameworks#wiki-Instancing_Framework|Instancing Framework]] (英語) を参照してください。
+* <code>IInstancingContext</code>: アイテムのコピー、挿入、削除など、オブジェクトをインスタンス化できるコンテキストのインターフェイスです。 インスタンス化の詳細は、[[Core ATF Frameworks_j#wiki-インスタンス化フレームワーク|インスタンス化フレームワーク]]を参照してください。
 * <code>ILayoutContext</code>: アイテムの配置やサイズ変更に対応するコンテキストのインターフェイスです。 アイテムの境界となる四角形を取得、設定し、設定可能なアイテムの境界を判断するメソッドを含みます。
 * <code>ILockingContext</code>: オブジェクトの変更や削除を不可にする、オブジェクトへのロックの有無を判断します。
 * <code>IObservableContext</code>: リストやツリーデータのオブザーバーによる変更を追跡し、データとの同期を保つ編集可能なビューを実装可能にします。
-* <code>IPropertyEditingContext</code>: プロパティ編集コンポーネントがプロパティおよびプロパティのあるアイテムを取得し、プロパティ編集コントロールがオブジェクトとプロパティを表示できるようにします。 詳細は、[[Core ATF Frameworks_j#wiki-Property_Editing_Framework|Property Editing Framework]] を参照してください。
+* <code>IPropertyEditingContext</code>: プロパティ編集コンポーネントがプロパティおよびプロパティのあるアイテムを取得し、プロパティ編集コントロールがオブジェクトとプロパティを表示できるようにします。 詳細は、[[Core ATF Frameworks_j#wiki-プロパティ編集フレームワーク|プロパティ編集フレームワーク]] を参照してください。
 * <code>ISelectionContext</code>: コンテキストにおける重要な選択内容を抽出します。 選択内のオブジェクトの取得、選択の設定および、前回の選択の取得を行うメソッドを提供します。
 * <code>ITransactionContext</code>: データのトランザクションの実装や、エディターデザインの簡素化に便利なインターフェイスです。 最終処理の実行前ならばいつでもトランザクションをキャンセルできるようにします。 
 * <code>IValidationContext</code>: ユーザーが論理コマンドを開始および終了した時に、イベントリスナーが検証を実行できるように、コンテキストがマーキングのイベントを提供します。
