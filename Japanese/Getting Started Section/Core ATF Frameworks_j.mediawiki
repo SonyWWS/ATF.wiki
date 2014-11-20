@@ -1,3 +1,4 @@
+__NOTOC__
 == 中核的な ATF フレームワーク == <a href="Core ATF Frameworks"><img src="images/view_in_en.gif"/></a>
 
 中核的な ATF フレームワークは、ATF アプリケーションを構成する存在です。 フレームワークは、インターフェイスを実装をするクラスやコンポーネントとともにインターフェイスを定義することにより、機能を提供します。 このセクションでは、各フレームワークの主要なインターフェイスおよびクラスについて説明します。 クラスの多くは [[MEF with ATF|Managed Extensibility Framework (MEF)]] (英語) のコンポーネントです。
