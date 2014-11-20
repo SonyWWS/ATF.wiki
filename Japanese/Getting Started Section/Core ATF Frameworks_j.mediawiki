@@ -64,7 +64,7 @@ ATF コンポーネントには、アプリケーションにコマンドのセ�
 * <code>StandardFileCommands</code>: 標準の [File] (ファイル) メニューのコマンドである、[Save] (保存)、[SaveAs] (名前を付けて保存)、[Save All] (すべて保存)、および [Close] (閉じる) を追加します。 詳細は、[[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]] (英語) を参照してください。
 * <code>StandardSelectionCommands</code>: 標準の選択コマンドである、 [Select All] (すべて選択)、[Deselect All] (すべて選択解除)、および [Invert Selection] (選択を切り替え) を追加します。
 * <code>StandardShowCommands</code>: 標準の [Show] (表示) メニューのコマンドである、[Show Selected] (選択項目の表示)、[Show Last Hidden] (直前に隠した項目を表示)、[Show All] (すべて表示)、および [Isolate] (選択的表示) を追加します。
-* <code>PropertyEditingCommands</code>: プロパティグリッドなどのプロパティエディターのコントロールで使用できる、プロパティ編集コマンドを提供します。 プロパティ編集の詳細は、[[Core ATF Frameworks_j#wiki-7|プロパティ編集フレームワーク]] を参照してください。
+* <code>PropertyEditingCommands</code>: プロパティグリッドなどのプロパティエディターのコントロールで使用できる、プロパティ編集コマンドを提供します。 プロパティ編集の詳細は、[[Core ATF Frameworks_j#wiki-プロパティ編集フレームワーク|プロパティ編集フレームワーク]] を参照してください。
 
 上記のコマンドコンポーネントや、コマンドを追加するコンポーネントの詳細は、[[Using Standard Command Components]] (英語) を参照してください。
 
