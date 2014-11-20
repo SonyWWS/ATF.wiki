@@ -14,7 +14,7 @@ ATF で使用する適応とは、型の継承を使用せずに、ある型の 
 
 ATF の目的は、ATF の提供するコントロールやコンポーネントを利用した、ゲームデベロッパーが使用可能なアプリケーションの開発です。 たとえば、[[ATF State Chart Editor Sample_j|ステートチャートエディター]]で示すように、状態や遷移を表すエディターの開発に使用するステートチャートレンダラーを提供します。 また、回路エディターの豊富なサポートもあります。 これらの特化した機能の詳細は、[[ATF Programmer's Guide#wiki-Specialized_Topics|Specialized ATF Topics]] (英語) を参照してください。
 
-[[ATF Win Forms App Sample_j|WinForms App]] および [[ATF Wpf App Sample_j|WPF App]] のサンプルで示すように、Windows フォーム (WinForms) および Windows Presentation Foundation (WPF) の両方を使用してアプリケーションを開発することが可能です。 詳しい情報や、ほかのサンプルを見るには [[ATF Code Samples]] (英語) を参照してください。
+[[ATF Win Forms App Sample_j|WinForms App]] および [[ATF Wpf App Sample_j|WPF App]] のサンプルで示すように、Windows フォーム (WinForms) および Windows Presentation Foundation (WPF) の両方を使用してアプリケーションを開発することが可能です。 詳しい情報やほかのサンプルを見るには、[[ATF Code Samples_j|ATF コードサンプル]]を参照してください。
 
 ATF には多数のクラスやインターフェイスがあります。 ATF の構成方法は、いくつかの異なる観点から見ることができます。詳しくは [[ATF Structure]] (英語) を参照してください。
 
