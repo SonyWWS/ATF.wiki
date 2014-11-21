@@ -1,4 +1,4 @@
-﻿[[/images/ATFIcon.png]]
+[[/images/ATFIcon.png]]
 
 === 説明 ===
 
@@ -9,8 +9,9 @@
 * [[ATF Gallery_j|ギャラリー]]
 * [[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]
 * [[ATF Adoption_j|導入状況]]
-* [https://github.com/SonyWWS/ATF/wiki/ATF-News ニュース] (英語)
+* [[ATF News_j|ニュース]]
 * [[Roadmap_j|リリースノート]]
+* [https://groups.google.com/forum/?hl=ja#!forum/authoring-tools-framework|ATF コミュニティ]
 
 === 学習用資料 ===
 
