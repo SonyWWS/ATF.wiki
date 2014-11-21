@@ -15,12 +15,12 @@ The following table shows the ATF components that add standard commands and the 
 {|
 ! style="text-align:left;"| Component 
 ! Component purpose 
-! Menu 
+! Menu
 ! Added <br/>Menu Item 
 ! Added Command <br/>(<code>StandardCommand</code>) 
 ! Command Function 
 |-
-| DefaultTabCommands 
+| <code>DefaultTabCommands</code>
 | Provide default commands related to document tab controls 
 | Context menu 
 | '''Close''' 
@@ -48,14 +48,14 @@ The following table shows the ATF components that add standard commands and the 
 | <nowiki>*</nowiki>OpenContainingFolder 
 | Open the folder containing the tab's document in Windows&reg; Explorer 
 |-
-| HelpAboutCommand 
+| <code>HelpAboutCommand</code>
 | Display a dialog box with a description of the application 
 | '''Help''' 
 | '''About''' 
 | HelpAbout 
 | Display information about the application 
 |-
-| PropertyEditingCommands 
+| <code>PropertyEditingCommands</code>
 | Provide property editing commands that can be used inside <code>PropertyGrid</code>-like controls, such as property editors 
 | Context menu 
 | '''Reset Current''' 
@@ -90,7 +90,7 @@ The following table shows the ATF components that add standard commands and the 
 | <nowiki>*</nowiki>ViewInTextEditor 
 | Open the file in the associated text editor 
 |-
-| RecentDocumentCommands 
+| <code>RecentDocumentCommands</code>
 | Provide menu commands to open and pin recent documents 
 | '''File''' 
 | Document name 
@@ -104,14 +104,14 @@ The following table shows the ATF components that add standard commands and the 
 | <nowiki>*</nowiki>Pin 
 | Pin the active document to the recently used list 
 |-
-| RenameCommand 
+| <code>RenameCommand</code>
 | Define a mass rename command 
 | '''Edit''' 
 | '''Rename...''' 
 | <nowiki>*</nowiki>Rename 
 | Rename selected objects 
 |-
-| SourceControlCommands 
+| <code>SourceControlCommands</code>
 | Implement source control commands 
 | '''File > Source Control''' 
 | '''Enable''' 
@@ -174,7 +174,7 @@ The following table shows the ATF components that add standard commands and the 
 | <nowiki>*</nowiki>Reconcile 
 | Reconcile offline work 
 |-
-| StandardEditCommands 
+| <code>StandardEditCommands</code>
 | Implement standard Edit menu commands. For more information, see [[StandardEditCommands and Instancing]]. 
 | '''Edit''' 
 | '''Cut''' 
@@ -202,7 +202,7 @@ The following table shows the ATF components that add standard commands and the 
 | EditDelete 
 | Delete the selection 
 |-
-| StandardEditHistoryCommands 
+| <code>StandardEditHistoryCommands</code>
 | Implement standard Edit Undo and Redo commands 
 | '''Edit''' 
 | '''Undo''' 
@@ -216,7 +216,7 @@ The following table shows the ATF components that add standard commands and the 
 | EditRedo 
 | Redo the last edit 
 |-
-| StandardFileCommands 
+| <code>StandardFileCommands</code>
 | Add standard file commands. For more information, see [[Document Handling Components#wiki-StandardFileCommands_Component|StandardFileCommands Component]]
 | '''File''' 
 | '''Save''' 
@@ -244,14 +244,14 @@ The following table shows the ATF components that add standard commands and the 
 | FileClose 
 | Close the active file 
 |-
-| StandardFileExitCommand 
-| Add File/Exit command that closes application's main form 
+| <code>StandardFileExitCommand</code>
+| Add '''File > Exit''' command that closes application's main form 
 | '''File''' 
 | '''Exit''' 
 | FileExit 
 | Exit the application 
 |-
-| StandardLayoutCommands 
+| <code>StandardLayoutCommands</code>
 | Provide standard layout commands 
 | '''Format > Align''' 
 | '''Lefts''' 
@@ -314,7 +314,7 @@ The following table shows the ATF components that add standard commands and the 
 | FormatMakeSizeEqual 
 | Make selected items have the same size 
 |-
-| StandardLockCommands 
+| <code>StandardLockCommands</code>
 | Implement standard Lock and Unlock commands 
 | '''Edit''' 
 | '''Lock''' 
@@ -328,7 +328,7 @@ The following table shows the ATF components that add standard commands and the 
 | EditUnlock 
 | Unlock the selection to enable editing 
 |-
-| StandardPrintCommands 
+| <code>StandardPrintCommands</code>
 | Implement standard printing commands 
 | '''Print''' 
 | '''Print...''' 
@@ -349,7 +349,7 @@ The following table shows the ATF components that add standard commands and the 
 | FilePrintPreview 
 | Show a print preview of the active document 
 |-
-| StandardSelectionCommands 
+| <code>StandardSelectionCommands</code>
 | Implement standard selection commands 
 | '''Edit''' 
 | '''Select All''' 
@@ -370,7 +370,7 @@ The following table shows the ATF components that add standard commands and the 
 | EditInvertSelection 
 | Select unselected items and deselect selected items 
 |-
-| StandardShowCommands 
+| <code>StandardShowCommands</code>
 | Implement standard Show commands 
 | '''View''' 
 | '''Hide''' 
@@ -405,7 +405,7 @@ The following table shows the ATF components that add standard commands and the 
 | ViewIsolate 
 | Show only the selected objects and hide all others 
 |-
-| StandardViewCommands 
+| <code>StandardViewCommands</code>
 | Implement standard viewing commands 
 | '''View''' 
 | '''Frame Selection''' 
@@ -419,7 +419,7 @@ The following table shows the ATF components that add standard commands and the 
 | ViewFrameAll 
 | Frame all objects in the current view 
 |-
-| TargetCommands 
+| <code>TargetCommands</code>
 | Commands to operate on currently selected targets 
 | Context menu 
 | '''Edit Vita Target in Neighborhood''' 
@@ -440,7 +440,7 @@ The following table shows the ATF components that add standard commands and the 
 | Remove TTT 
 | Remove selected target of type TTT 
 |-
-| WindowLayoutServiceCommands 
+| <code>WindowLayoutServiceCommands</code>
 | Provide menu options and GUIs for managing and using layouts 
 | '''Window''' 
 | '''Layouts > Save Layout As...''' 
@@ -451,7 +451,7 @@ The following table shows the ATF components that add standard commands and the 
 | 
 | 
 | '''Layouts > Manage Layouts...''' 
-| \'''ManageLayouts 
+| ManageLayouts 
 | Display '''Manage Layouts''' dialog
 |}
 
