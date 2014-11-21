@@ -1,6 +1,6 @@
 __NOTOC__
 
-== ATF ==
+== ATF ニュース== <a href="ATF-News"><img src="images/view_in_en.gif"/></a>
 
 ====2014/11/6 (木) 「ATF Google グループ」がオープン ====
 * ATF の [https://groups.google.com/forum/?hl=ja#!forum/authoring-tools-framework|Google グループ]を作りました。ATF コミュニティにご参加ください。
