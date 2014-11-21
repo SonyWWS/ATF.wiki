@@ -11,7 +11,7 @@
 * [[ATF Adoption_j|導入状況]]
 * [[ATF News_j|ニュース]]
 * [[Roadmap_j|リリースノート]]
-* [https://groups.google.com/forum/?hl=ja#!forum/authoring-tools-framework|ATF コミュニティ]
+* [https://groups.google.com/forum/?hl=ja#!forum/authoring-tools-framework ATF コミュニティ]
 
 === 学習用資料 ===
 
