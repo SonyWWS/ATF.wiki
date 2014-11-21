@@ -1,0 +1,19 @@
+__NOTOC__
+
+== ATF ==
+
+====2014/11/6 (木) 「ATF Google グループ」がオープン ====
+* ATF の [https://groups.google.com/forum/?hl=ja#!forum/authoring-tools-framework|Google グループ]を作りました。ATF コミュニティにご参加ください。
+
+====2014/10/30 (木)「Develop」 が ATF の記事を掲載 ====
+[http://www.develop-online.net/tools-and-tech/sharing-sony-s-tech-a-look-inside-the-authoring-tools-framework/0199425 ソニーの技術を共有: ATF の内容を紹介] by James Batchelor
+
+== ソニーが新しいオープンソースツール LevelEditor をリリース ==
+==== 2014/9/2 (火)「Gamasutra」が LevelEditor の記事を掲載 ====
+[http://www.gamasutra.com/view/news/224682/Sony_releases_level_editor_thats_open_source_and_engineagnostic.php ソニーが任意のエンジンを使用できるオープンソースのレベルエディターをリリース] by Alex Wawro 
+==== 2014/9/2 (火)「Shacknews」が LevelEditor の記事を掲載 ====
+[http://www.shacknews.com/article/86084/sony-releases-new-level-editor-for-developers ソニーがゲーム開発者向けの新しいレベルエディターをリリース] by Ozzie Mejia
+==== 2014/9/2 (火)「Computer and Videogames」が LevelEditor の記事を掲載 ====
+[http://www.computerandvideogames.com/475735/sony-releases-open-source-level-editor-dev-tool ソニーがオープンソースの開発ツールのレベルエディターをリリース]
+==== 2014/9/2 (火)ソニープレスリリース ====
+[https://github.com/SonyWWS/LevelEditor/wiki/LevelEditor-Open-Source-Press-Release ソニー・コンピューター・エンターテイメントが LevelEditor をリリース]
