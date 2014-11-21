@@ -38,9 +38,16 @@ Other components require the application to provide some functionality. For exam
 
 === Discovering What's Required ===
 
-''To see what is needed by a component to function, look at its Import attributes.'' As mentioned, a component may require other components or require some functionality from the application itself.
+''To see what is needed by a component to function, look at its Import attributes.'' Typically an interface is imported, though components are also imported.
 
 If any ATF samples use a component, any other components needed by that component are also listed in the sample's MEF <code>TypeCatalog</code>.
+
+An import can be satisfied in two ways:
+
+* Import a component that exports the interface.
+* Implement the interface in the application, which can be done in a component the application supplies. You do this when there is no component that exports the interface, or you need to implement the interface differently.
+
+As mentioned, a component may require other components or require some functionality from the application itself.
 
 ==== Functionality Required From Other Components ====
 
