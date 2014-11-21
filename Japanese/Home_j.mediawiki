@@ -10,10 +10,10 @@ Authoring Tools Framework (ATF) は、Windows&reg;マシンで動作するゲー
 [[/images/LBP_PSP_2.png]]
 
 ATF が提供する機能は、[[ATF Getting Started#wiki-Is_ATF_for_You|こちら]]を参照してください。 ATF の大まかな概要が、動画、機能の説明、本質などからおわかりいただけます。 このセクションは [[ATF Getting Started_j|ATF ご使用の前に]]の一部で、次のような有用なリンクが提供されています。
-* [[ATF Getting Started_j#wiki-ATF-の入手|ATF の入手]]
-* [[ATF Getting Started_j#wiki-ATF-の基本|ATF の基本]]
+* [[ATF Getting Started_j#wiki-atf-%E3%81%AE%E5%85%A5%E6%89%8B|ATF の入手]]
+* [[ATF Getting Started_j#wiki-atf-%E3%81%AE%E5%9F%BA%E6%9C%AC|ATF の基本]]
 * [[ATF Getting Started_j#wiki-サンプルおよびチュートリアル|サンプルおよびチュートリアル]]
-* [[ATF Getting Started_j#wiki-ATF-の習得|ATF の習得]]
+* [[ATF Getting Started_j#wiki-atf-%E3%81%AE%E7%BF%92%E5%BE%97|ATF の習得]]
 
 ほかにも次のような有用な情報があります。
 
