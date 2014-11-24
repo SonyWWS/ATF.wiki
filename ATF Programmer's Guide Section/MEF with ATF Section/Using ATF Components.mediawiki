@@ -30,15 +30,15 @@ Even if none of the components you use requires initialization, making this call
 
 Most components are ''not'' self-contained and require something additional to work properly.
 
-For some components, you need to do very little. You can simply add the component to your MEF catalog. For instance, the <code>StandardFileExitCommand</code> component adds the '''File > Exit''' menu item that exits the application, and it requires no additional code in the application to do this.
+For some components, you need to do very little: the main thing you do is add the component to your MEF catalog. For instance, the <code>StandardFileExitCommand</code> component adds the '''File > Exit''' menu item that exits the application, and it requires no additional code in the application to do this.
 
-However, <code>StandardFileExitCommand</code> does require the <code>CommandService</code> component, which handles commands in menus and toolbars. If you include <code>StandardFileExitCommand</code> but leave <code>CommandService</code> out of your MEF catalog, the '''File > Exit''' menu item does not appear. In fact, your application would have no menus at all (unless you added them some other way). If a component requires other components in order to function properly, this is generally noted in the component's source.
+However, <code>StandardFileExitCommand</code> does require the <code>CommandService</code> component, which handles commands in menus and toolbars. If you include <code>StandardFileExitCommand</code> but leave <code>CommandService</code> out of your MEF catalog, the '''File > Exit''' menu item does not appear. In fact, your application would have no menus at all (unless you added them some other way). If a component requires other components in order to function properly, this is sometimes noted in the component's source.
 
-Other components require the application to provide some functionality. For example, the <code>StandardFileCommands</code> component adds standard '''File''' menu commands for '''New''', '''Open''', '''Save''', '''SaveAs''', and '''Close'''. The application, in turn, must provide its own component containing code to handle these file commands: processing opened file data, displaying it, and so on. In other words, the application performs its own specialized functions for each menu command. How to add these functions is discussed in the next section.
+Other components require the application to provide some functionality. For example, the <code>StandardFileCommands</code> component adds standard '''File''' menu commands for '''New''', '''Open''', '''Save''', '''SaveAs''', and '''Close'''. The application, in turn, must provide its own code (possibly in a component) to handle these file commands: processing opened file data, displaying it, and so on. In other words, the application performs its own specialized functions for each menu command. How to add these functions is discussed in the next section.
 
 === Discovering What's Required ===
 
-''To see what is needed by a component to function, look at its Import attributes.'' Typically an interface is imported, though components are also imported.
+''To see what is needed by a component to function, look at its <code>[Import]</code> attributes.'' Typically an interface is imported, though components are also imported. For information on what's required for some components, see [[Details on Using Selected ATF Components]].
 
 If any ATF samples use a component, any other components needed by that component are also listed in the sample's MEF <code>TypeCatalog</code>.
 
@@ -51,7 +51,7 @@ As mentioned, a component may require other components or require some functiona
 
 ==== Functionality Required From Other Components ====
 
-For example, consider what <code>StandardFileExitCommand</code> needs by looking at its Imports. <code>StandardFileExitCommand.cs</code> contains three Import attributes ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.WinForms/Applications/StandardFileExitCommand.cs#L20-21 link to source1] and [https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.WinForms/Applications/StandardFileExitCommand.cs#L86-90 link to source2]):
+To illustrate with an example, determine what <code>StandardFileExitCommand</code> needs by looking at its <code>[Import]</code> attributes. <code>StandardFileExitCommand.cs</code> contains three <code>[Import]</code> attributes ([https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.WinForms/Applications/StandardFileExitCommand.cs#L20-21 link to source1] and [https://github.com/SonyWWS/ATF/blob/master/Framework/Atf.Gui.WinForms/Applications/StandardFileExitCommand.cs#L86-90 link to source2]):
 
 ```cs
 [ImportingConstructor]
