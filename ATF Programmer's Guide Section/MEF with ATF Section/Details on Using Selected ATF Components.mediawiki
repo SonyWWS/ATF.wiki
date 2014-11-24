@@ -4,10 +4,10 @@ This section discusses details of how to use specific ATF components, using exam
 
 To use a component, the application usually needs to do one or more of the following:
 
-* Import an interface. You satisfy this by either importing a component that implements the interface or implementing that interface in the application, typically through a component the application creates. In some cases, this is all you need to do to use the component. For details, see [[Details on Using Selected ATF Components#wiki-Components_Requiring_Imports|Components Requiring Imports]]. Usually an import is satisfied by importing a single component, but if the import attribute is <code>[ImportMany]</code>, the application can import more than one component exporting the interface.
-* Export an interface. If there is no component that exports an interface that a component imports, the application needs to export and implement that interface itself. For a list of some of these components, see [[Details on Using Selected ATF Components#wiki-Components_that_Import_Interfaces|Components that Import Interfaces]]. For an example, see [[Details on Using Selected ATF Components#wiki-StandardFileCommands|StandardFileCommands]]. Usually an import is satisfied by exporting a single component, but if the import attribute is <code>[ImportMany]</code> for the imported interface, the application can supply more than one component exporting the interface.
-* Use methods that the component provides. For information on these, see [[Details on Using Selected ATF Components#wiki-Components_with_Methods_that_are_Called|Components with Methods that are Called]]. For an example, see [[Details on Using Selected ATF Components#wiki-CommandService|CommandService]].
-* Derive from the component. Some components simply provide useful infrastructure, such as methods, and you need to derive from them. For a list of these, see [[Details on Using Selected ATF Components#wiki-CommandService|CommandService]].
+* '''Import an interface required by component'''. You satisfy this by importing a component that implements the interface. In some cases, this is all you need to do to use the component. For details, see [[Details on Using Selected ATF Components#wiki-Components_Requiring_Imports|Components Requiring Imports]]. Usually an import is satisfied by importing a single component, but if the import attribute is <code>[ImportMany]</code>, the application can import more than one component exporting the interface.
+* '''Export an interface required by component'''. If there is no component that exports an interface that a component imports, the application needs to export and implement that interface itself. For a list of some of these components, see [[Details on Using Selected ATF Components#wiki-Components_that_Import_Interfaces|Components that Import Interfaces]]. For an example, see [[Details on Using Selected ATF Components#wiki-StandardFileCommands|StandardFileCommands]]. Usually an import is satisfied by exporting a single component, but if the import attribute is <code>[ImportMany]</code> for the imported interface, the application can supply more than one component exporting the interface.
+* '''Use methods that the component provides'''. For information on these, see [[Details on Using Selected ATF Components#wiki-Components_with_Methods_that_are_Called|Components with Methods that are Called]]. For an example, see [[Details on Using Selected ATF Components#wiki-CommandService|CommandService]].
+* '''Derive from the component'''. Some components simply provide useful infrastructure, such as methods, and you need to derive from them. For a list of these, see [[Details on Using Selected ATF Components#wiki-Components_to__Derive_From|Components to Derive From]].
 
 Note that because some components have multiple requirements, they may be on more than one of the lists here.
 
@@ -15,7 +15,9 @@ Note that because some components have multiple requirements, they may be on mor
 
 This table indicates what interfaces/components a component needs to import to function properly. Import components by including them in the MEF <code>TypeCatalog</code>. For information on how to import, see [[How MEF is Used in ATF#wiki-Creating_a_Catalog|Creating a Catalog]]. Keep in mind that instead of using the component listed, you can create your own that exports the specified interface.
 
-Several components import <code>System.Windows.Forms.Form</code> or <code>System.Windows.Forms.MainForm</code> (for a WinForm application) and <code>Sce.Atf.Applications.IMainWindow</code>. Generally speaking, these imports are satisfied by creating a <code>MainForm</code>. For more information, see [[Using ATF Components#wiki-Functionality_Required_From_Other_Components|Functionality Required From Other Components]].
+Several components import <code>System.Windows.Forms.Form</code> or <code>System.Windows.Forms.MainForm</code> (for a WinForm application) and <code>Sce.Atf.Applications.IMainWindow</code>. Generally speaking, these imports are satisfied by creating a <code>MainForm</code>. 
+
+For more details on determining what components import, see [[Using ATF Components#wiki-Functionality_Required_From_Other_Components|Functionality Required From Other Components]].
 
 {|
 ! style="text-align:left;"| Component 
@@ -218,6 +220,8 @@ This component doesn't require any other components, but is required by some oth
 This component allows the user to add commands to an application that are triggered by menu items, buttons, and other controls by calling <code>CommandService</code> methods. This process is described generally in [[Using Commands in ATF#wiki-Registering_Commands|Registering Commands]] and in more detail in [[Registering Menus and Commands]]. For the full discussion of how commands are used in ATF, see [[Commands in ATF]].
 
 == Components to Derive From ==
+
+Some components supply useful methods, but users must override them in their own component that derives from the ATF component. For instance, many samples use <code>HelpAboutCommand</code> to display a Help dialog.
 
 {|
 ! style="text-align:left;"| Component 
