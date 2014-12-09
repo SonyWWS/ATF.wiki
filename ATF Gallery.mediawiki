@@ -25,10 +25,10 @@ To see the full size image, right click on an image and choose "Open image in ne
 | Repertoire is an animation logic editor (somewhat like a state machine), developed by Ryan Wallace of the Home team. This tool was written using ATF 3. 
 |-
 | [[images/ATG_Sulpha.png|width=432px]] <br/>Sulpha
-| The Sulpha Tool, developed by Daniel Radford of the Advanced Technology Group (ATG), enables sound designers to visualize and edit sound effects. This tool was written using ATF 3, modified to work with Windows&reg; Presentation Foundation (WPF). 
+| The Sulpha Tool, developed by the Advanced Technology Group (ATG), enables sound designers to visualize and edit sound effects. This tool was written using ATF 3, modified to work with Windows Presentation Foundation (WPF). 
 |-
 | [[images/TNT_GAW.png|width=432px]] <br/>Game Audio Workstation
-| Game Audio Workstation (GAW) is designed to replace the SCREAM desktop application while maintaining compatibility with the SCREAM run-time. Uses ATF 3 and Windows&reg; Presentation Foundation (WPF). Developed by TNT Audio Group. 
+| Game Audio Workstation (GAW) is designed to replace the SCREAM desktop application while maintaining compatibility with the SCREAM run-time. Uses ATF 3 and Windows Presentation Foundation (WPF). Developed by TNT Audio Group. 
 |-
 | [[images/MetricsViewer.png|width=432px]] <br/>Metrics Viewer
 | The Metrics Viewer, developed by the TNT Game Tech Group, enables real-time viewing and analysis of large streams of metric data running on the target platform. Built using ATF 3. 
