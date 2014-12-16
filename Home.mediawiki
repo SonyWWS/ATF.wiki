@@ -9,6 +9,8 @@ The Authoring Tools Framework (ATF) is a collection of C#/.NET components for bu
 The LittleBigPlanet Level Editor shown here was developed by Cambridge Studio using ATF. For other applications like this, see the [[ATF Gallery]] and [[ATF Adoption|list of ATF adopters]].
 [[images/LBP_PSP_2.png]]
 
+ATF is a technology with great depth in some of its areas. To learn whether ATF is for you and to make effective use of it, you'd be well-advised to acquire the background offered in the ATF documentation, especially topics mentioned in the [[ATF Getting Started]] section.
+
 To see what ATF has to offer, look at [[ATF Getting Started#wiki-Is_ATF_for_You|Is ATF for You]]. You'll find high level overviews of ATF in a video, feature descriptions, and the essence of ATF. This section is part of [[ATF Getting Started]], where you can find all sorts of useful links:
 * [[ATF Getting Started#wiki-Obtaining_ATF|How to install and build ATF]]
 * [[ATF Getting Started#wiki-ATF_Basics|ATF Basics]]
