@@ -377,23 +377,6 @@ This table shows which samples illustrate various technologies and ATF features.
 |  
 | 
 |-
-| Skinning Service 
-|
-| 
-|  
-|  
-|  
-|  
-|  
-|  
-|  
-|  
-| 
-| [[images/GreenCheckmarkIcon.jpg]] 
-|  
-|  
-| 
-|-
 | Target Service 
 |
 | 
