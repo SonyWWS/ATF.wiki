@@ -9,7 +9,7 @@ Authoring Tools Framework (ATF) は、Windows&reg;マシンで動作するゲー
 ここに示すリトルビッグプラネット Level Editor は Cambridge Studio によって ATF を使用して開発されました。同様のアプリケーションの例は、[[ATF Gallery_j|ATF ギャラリー]]および[[ATF Adoption_j|導入状況]]を参照してください。
 [[/images/LBP_PSP_2.png]]
 
-ATF の一部は非常に奥深いものとなっています。ATF が提供する機能は、[[ATF Getting Started_j#wiki-atf-%E3%81%AE%E6%A9%9F%E8%83%BD%E3%81%8A%E3%82%88%E3%81%B3%E7%94%A8%E9%80%94%E3%81%AE%E7%B4%B9%E4%BB%8B|こちら]]を参照してください。ATF の大まかな概要が、動画、機能の説明、本質などからおわかりいただけます。このセクションは [[ATF Getting Started_j|ATF ご使用の前に]]の一部で、次のような有用なリンクが提供されています。
+ATF は、非常に奥深い部分があるテクノロジーです。ATF が提供する機能は、[[ATF Getting Started_j#wiki-atf-%E3%81%AE%E6%A9%9F%E8%83%BD%E3%81%8A%E3%82%88%E3%81%B3%E7%94%A8%E9%80%94%E3%81%AE%E7%B4%B9%E4%BB%8B|こちら]]を参照してください。ATF の大まかな概要が、動画、機能の説明、本質などからおわかりいただけます。このセクションは [[ATF Getting Started_j|ATF ご使用の前に]]の一部で、次のような有用なリンクが提供されています。
 * [[ATF Getting Started_j#wiki-atf-%E3%81%AE%E5%85%A5%E6%89%8B|ATF のインストールおよびビルド]]
 * [[ATF Getting Started_j#wiki-atf-%E3%81%AE%E5%9F%BA%E6%9C%AC|ATF の基本]]
 * [[ATF Getting Started_j#wiki-サンプルおよびチュートリアル|サンプルおよびチュートリアル]]
