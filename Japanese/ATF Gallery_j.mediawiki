@@ -27,7 +27,7 @@
 | [[/images/ATG_Sulpha.png|width=432px]] <br/>Sulpha
 | Sulpha Tool は、<br>Advanced Technology<br>Group (ATG) が<br>開発したもので、<br>サウンドデザイナーは<br>これを使用してサウンド<br>エフェクトを視覚化およ<br>び編集できます。この<br>ツールは ATF 3 <br>および Windows&reg; Presentation<br>Foundation (WPF) を<br>使って書かれて<br>います。
 |-
-| [[images/ATG_Amadeus.png|width=432px]] <br/>Amadeus
+| [[/images/ATG_Amadeus.png|width=432px]] <br/>Amadeus
 | Amadeus 音楽<br>エディターは、<br>Advanced Technology<br>Group (ATG) が開発<br>した、ミュージシャン用の<br>オーサリングツールで、<br>ゲームの経過や<br>ゲームの入力に応じて<br>動的に変化する楽曲を<br>作成できます。この<br>ツールは ATF 3 <br>および Windows&reg;<br>Presentation<br>Foundation (WPF) を<br>使って書かれています。
 |-
 | [[/images/TNT_GAW.png|width=432px]] <br/>Game Audio Workstation
