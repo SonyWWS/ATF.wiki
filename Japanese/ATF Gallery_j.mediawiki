@@ -28,7 +28,7 @@
 | Sulpha Tool は、<br>Advanced Technology<br>Group (ATG) が<br>開発したもので、<br>サウンドデザイナーは<br>これを使用してサウンド<br>エフェクトを視覚化およ<br>び編集できます。この<br>ツールは ATF 3 <br>および Windows&reg; Presentation<br>Foundation (WPF) を<br>使って書かれて<br>います。
 |-
 | [[images/ATG_Amadeus.png|width=432px]] <br/>Amadeus
-| Amadeus 音楽エディターは、<br>Advanced Technology<br>Group (ATG) が<br>開発しました。<br>ミュージシャン用の<br>オーサリングツールで、<br>ゲームの経過やゲームの入力に応じて<br>動的に変化する楽曲を<br>作成できます。この<br>ツールは ATF 3 <br>および Windows&reg; Presentation<br>Foundation (WPF) を<br>使って書かれて<br>います。
+| Amadeus 音楽<br>エディターは、<br>Advanced Technology<br>Group (ATG) が開発<br>した、ミュージシャン用の<br>オーサリングツールで、<br>ゲームの経過や<br>ゲームの入力に応じて<br>動的に変化する楽曲を<br>作成できます。この<br>ツールは ATF 3 <br>および Windows&reg;<br>Presentation<br>Foundation (WPF) を<br>使って書かれています。
 |-
 | [[/images/TNT_GAW.png|width=432px]] <br/>Game Audio Workstation
 | Game Audio<br>Workstation (GAW) は、<br>SCREAM デスクトップ<br>アプリケーションに代わ<br>るものですが、<br>SCREAM ランタイムと<br>の互換性は維持するよ<br>うに設計されています。<br> ATF 3 と Windows&reg;<br>Presentation Foundation<br>(WPF) を使用しています。<br> TNT Audio Group に<br>よって開発されました。
