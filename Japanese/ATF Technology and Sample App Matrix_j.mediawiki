@@ -377,23 +377,6 @@
 |  
 | 
 |-
-| Skinning Service 
-|
-| 
-|  
-|  
-|  
-|  
-|  
-|  
-|  
-|  
-| 
-| [[/images/GreenCheckmarkIcon.jpg]] 
-|  
-|  
-| 
-|-
 | Target Service 
 |
 | 

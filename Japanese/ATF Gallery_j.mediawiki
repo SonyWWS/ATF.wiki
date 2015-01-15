@@ -25,10 +25,13 @@
 | Repertoire は、Home<br>チームの Ryan Wallace<br>さんが開発したアニメー<br>ションロジックエディター<br>です (ステートマシンに<br>類似)。ATF 3 を使って<br>書かれています。
 |-
 | [[/images/ATG_Sulpha.png|width=432px]] <br/>Sulpha
-| Sulpha Tool は、<br>Advanced Technology<br>Group (ATG) の<br>Daniel Radford<br>さんが開発したもので、<br>サウンドデザイナーは<br>これを使用してサウンド<br>エフェクトを視覚化およ<br>び編集できます。この<br>ツールは ATF 3 を<br>使って書かれ、<br>Windows&reg; Presentation<br>Foundation (WPF) に<br>対応するように修正され<br>ています。
+| Sulpha Tool は、<br>Advanced Technology<br>Group (ATG) が<br>開発したもので、<br>サウンドデザイナーは<br>これを使用してサウンド<br>エフェクトを視覚化およ<br>び編集できます。この<br>ツールは ATF 3 <br>および Windows Presentation<br>Foundation (WPF) を<br>使って書かれて<br>います。
+|-
+| [[/images/ATG_Amadeus.png|width=432px]] <br/>Amadeus
+| Amadeus 音楽<br>エディターは、<br>Advanced Technology<br>Group (ATG) が開発<br>した、ミュージシャン用の<br>オーサリングツールで、<br>ゲームの経過や<br>ゲームの入力に応じて<br>動的に変化する楽曲を<br>作成できます。この<br>ツールは ATF 3 <br>および Windows<br>Presentation<br>Foundation (WPF) を<br>使って書かれています。
 |-
 | [[/images/TNT_GAW.png|width=432px]] <br/>Game Audio Workstation
-| Game Audio<br>Workstation (GAW) は、<br>SCREAM デスクトップ<br>アプリケーションに代わ<br>るものですが、<br>SCREAM ランタイムと<br>の互換性は維持するよ<br>うに設計されています。<br> ATF 3 と Windows&reg;<br>Presentation Foundation<br>(WPF) を使用しています。<br> TNT Audio Group に<br>よって開発されました。
+| Game Audio<br>Workstation (GAW) は、<br>SCREAM デスクトップ<br>アプリケーションに代わ<br>るものですが、<br>SCREAM ランタイムと<br>の互換性は維持するよ<br>うに設計されています。<br> ATF 3 と Windows<br>Presentation Foundation<br>(WPF) を使用しています。<br> TNT Audio Group に<br>よって開発されました。
 |-
 | [[/images/MetricsViewer.png|width=432px]] <br/>Metrics Viewer
 | Metrics Viewer は、<br>TNT Game Tech<br>Group が開発したもの<br>で、これを<br>使用してターゲット<br>プラットフォーム上で実行<br>している大量なメトリック<br>データのストリームを<br>リアルタイムで表示し、<br>解析できます。ATF 3 を<br>使って作成されました。

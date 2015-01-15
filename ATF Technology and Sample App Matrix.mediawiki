@@ -20,6 +20,23 @@ This table shows which samples illustrate various technologies and ATF features.
 ! [[ATF Using Dom Sample|Using Dom]] 
 ! [[ATF Wpf App Sample|Wpf App]]
 |-
+| [[WPF-Support|WPF]]
+| 
+|
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| 
+| [[images/GreenCheckmarkIcon.jpg]] 
+|-
 | [[MEF with ATF|MEF]]
 | [[images/GreenCheckmarkIcon.jpg]] 
 | [[images/GreenCheckmarkIcon.jpg]] 
@@ -35,23 +52,6 @@ This table shows which samples illustrate various technologies and ATF features.
 | [[images/GreenCheckmarkIcon.jpg]] 
 | [[images/GreenCheckmarkIcon.jpg]] 
 |  
-| [[images/GreenCheckmarkIcon.jpg]] 
-|-
-| [[DOM-in-a-Nutshell|DOM]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-|  
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-|  
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| 
-| [[images/GreenCheckmarkIcon.jpg]] 
-|  
-| [[images/GreenCheckmarkIcon.jpg]] 
 | [[images/GreenCheckmarkIcon.jpg]] 
 |-
 | XML, Schema 
@@ -88,21 +88,38 @@ This table shows which samples illustrate various technologies and ATF features.
 |  
 | [[images/GreenCheckmarkIcon.jpg]] 
 |-
-| [[WPF-Support|WPF]]
+| [[Property-Editing-in-ATF|Property Editing]]
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]]  
+|  
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+|  
 | 
-|
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
 | 
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+|  
 | 
+|-
+| [[DOM-in-a-Nutshell|DOM]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+|  
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+|  
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
 | 
-| 
-| 
-| 
-| 
-| 
-| 
-| 
-| 
-| 
+| [[images/GreenCheckmarkIcon.jpg]] 
+|  
+| [[images/GreenCheckmarkIcon.jpg]] 
 | [[images/GreenCheckmarkIcon.jpg]] 
 |-
 | [[Documents-in-ATF|Documents]]
@@ -122,46 +139,12 @@ This table shows which samples illustrate various technologies and ATF features.
 |  
 | [[images/GreenCheckmarkIcon.jpg]] 
 |-
-| [[Property-Editing-in-ATF|Property Editing]]
+| Window Layout Service 
 | [[images/GreenCheckmarkIcon.jpg]] 
 | [[images/GreenCheckmarkIcon.jpg]]  
-|  
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-|  
-| 
 | [[images/GreenCheckmarkIcon.jpg]] 
 | [[images/GreenCheckmarkIcon.jpg]] 
 | [[images/GreenCheckmarkIcon.jpg]] 
-| 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-|  
-| 
-|-
-| Child properties, sub-categories 
-| 
-|
-|  
-|  
-|  
-|  
-|  
-| [[images/GreenCheckmarkIcon.jpg]] 
-|  
-|  
-| 
-|  
-|  
-|  
-| 
-|-
-| Circuits, FSM, Statechart 
-|
-| [[images/GreenCheckmarkIcon.jpg]]  
-|  
-| [[images/GreenCheckmarkIcon.jpg]] 
-|  
 |  
 |  
 |  
@@ -169,9 +152,9 @@ This table shows which samples illustrate various technologies and ATF features.
 |  
 | 
 |  
+| [[images/GreenCheckmarkIcon.jpg]] 
 |  
-|  
-| 
+| [[images/GreenCheckmarkIcon.jpg]] 
 |-
 | [[ATF-Custom-Controls|Tree Control]]
 | [[images/GreenCheckmarkIcon.jpg]] 
@@ -190,56 +173,22 @@ This table shows which samples illustrate various technologies and ATF features.
 |  
 | 
 |-
-| [[Tree-List-Editor-Programming-Discussion|Tree List View]]
-|
-| 
-|  
-|  
-|  
-|  
-|  
-|  
-|  
-|  
-| 
-|  
+| Python scripting 
 | [[images/GreenCheckmarkIcon.jpg]] 
-|  
-| 
-|-
-| [[Timelines-in-ATF|Timeline]]
-|
-| 
-|  
-|  
-|  
-|  
-|  
-|  
-|  
-|  
+| [[images/GreenCheckmarkIcon.jpg]]  
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
 | 
 | [[images/GreenCheckmarkIcon.jpg]] 
-|  
-|  
-| 
-|-
-| Curve Editing 
-|
-| 
-|  
-|  
 | [[images/GreenCheckmarkIcon.jpg]] 
 |  
-|  
-|  
-|  
-|  
-| 
-|  
-|  
-|  
-| 
+| [[images/GreenCheckmarkIcon.jpg]]  
 |-
 | Direct2D 
 |
@@ -274,6 +223,25 @@ This table shows which samples illustrate various technologies and ATF features.
 |  
 |  
 | 
+|}
+
+{|
+! style="text-align:left;"| Tech/Sample
+! [https://github.com/SonyWWS/LevelEditor/wiki LevelEditor] 
+! [[ATF Circuit Editor Sample|Circuit Editor]] 
+! [[ATF Code Editor Sample|Code Editor]] 
+! [[ATF Diagram Editor Sample|Diagram Editor*]] 
+! [[ATF DOM Tree Editor Sample|DOM Tree Editor]] 
+! [[ATF File Explorer Sample|File Explorer]] 
+! [[ATF Model Viewer Sample|ModelViewer]] 
+! [[ATF DOM Property Editor Sample|DOM Property Editor]] 
+! [[ATF Simple DOM Editor Sample|Simple DOM Editor]] 
+! [[ATF Simple DOM No XML Editor Sample|Simple DOM No XML]] 
+! [[ATF Target Manager Sample|Target Manager]] 
+! [[ATF Timeline Editor Sample|Timeline Editor]] 
+! [[ATF Tree List Editor Sample|Tree List Editor]] 
+! [[ATF Using Dom Sample|Using Dom]] 
+! [[ATF Wpf App Sample|Wpf App]]
 |-
 | Skin Editing
 | [[images/GreenCheckmarkIcon.jpg]] 
@@ -287,6 +255,40 @@ This table shows which samples illustrate various technologies and ATF features.
 |
 |  
 | [[images/GreenCheckmarkIcon.jpg]] 
+| [[images/GreenCheckmarkIcon.jpg]] 
+|  
+|  
+| 
+|-
+| Circuits, FSM, Statechart 
+|
+| [[images/GreenCheckmarkIcon.jpg]]  
+|  
+| [[images/GreenCheckmarkIcon.jpg]] 
+|  
+|  
+|  
+|  
+|  
+|  
+| 
+|  
+|  
+|  
+| 
+|-
+| [[Timelines-in-ATF|Timeline]]
+|
+| 
+|  
+|  
+|  
+|  
+|  
+|  
+|  
+|  
+| 
 | [[images/GreenCheckmarkIcon.jpg]] 
 |  
 |  
@@ -309,29 +311,12 @@ This table shows which samples illustrate various technologies and ATF features.
 |  
 | 
 |-
-| Python scripting 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]]  
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
+| [[Tree-List-Editor-Programming-Discussion|Tree List View]]
+|
 | 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
 |  
-| [[images/GreenCheckmarkIcon.jpg]]  
-|-
-| Window Layout Service 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]]  
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
-| [[images/GreenCheckmarkIcon.jpg]] 
+|  
+|  
 |  
 |  
 |  
@@ -341,7 +326,7 @@ This table shows which samples illustrate various technologies and ATF features.
 |  
 | [[images/GreenCheckmarkIcon.jpg]] 
 |  
-| [[images/GreenCheckmarkIcon.jpg]] 
+| 
 |-
 | Filtered tree view 
 |
@@ -377,19 +362,19 @@ This table shows which samples illustrate various technologies and ATF features.
 |  
 | 
 |-
-| Skinning Service 
+| Curve Editing 
 |
 | 
 |  
 |  
-|  
+| [[images/GreenCheckmarkIcon.jpg]] 
 |  
 |  
 |  
 |  
 |  
 | 
-| [[images/GreenCheckmarkIcon.jpg]] 
+|  
 |  
 |  
 | 
@@ -407,6 +392,23 @@ This table shows which samples illustrate various technologies and ATF features.
 |  
 | [[images/GreenCheckmarkIcon.jpg]] 
 | 
+|  
+|  
+| 
+|-
+| Child properties, sub-categories 
+| 
+|
+|  
+|  
+|  
+|  
+|  
+| [[images/GreenCheckmarkIcon.jpg]] 
+|  
+|  
+| 
+|  
 |  
 |  
 | 
