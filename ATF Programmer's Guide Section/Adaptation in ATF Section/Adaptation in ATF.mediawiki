@@ -1,5 +1,5 @@
 === Frog.Is&lt;Prince>()? ===
 
-Adaptation allows an object of one type to behave like an object of another type. Adaptation is one of the most useful features of ATF and is fundamental to the ATF DOM.
+Adaptation allows an object of one type to behave like an object of another type. Adaptation weaves together the tapestry of objects, like documents and contexts, making them easier to handle. Adaptation is one of the most useful features of ATF and is fundamental to the ATF DOM.
 
 == Topics in this Section ==
