@@ -87,7 +87,7 @@ Use the <code>DomNodeType.Define()</code> method to define DOM adapters for the 
 
 <code>DomNodeType.BaseOfAllTypes</code> is the node type from which all node types ultimately derive. This type is useful to define general-purpose DOM adapters that apply to all types of <code>DomNode</code>s.
 
-In particular, <code>DomNodeType.BaseOfAllTypes</code> is used to enable metadata driven property editing for the DOM. For more details, see [[WinForms Application#wiki-Metadata_Driven_Property_Editing|Metadata Driven Property Editing]] and [[Adapting to All Available Interfaces#wiki-AddAdapterCreator()_Method|AddAdapterCreator() Method]].
+In particular, <code>DomNodeType.BaseOfAllTypes</code> is used to enable metadata driven property editing for the DOM. For more details, see [[WinForms Application#wiki-Metadata_Driven_Property_Editing|Metadata Driven Property Editing]].
 
 === Other Metadata Classes ===
 
