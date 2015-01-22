@@ -32,7 +32,6 @@ For details of programming this sample, see [[Circuit Editor Programming Discuss
 * PrototypingContext.cs shows how to implement IPrototypingContext and uses the PrototypeLister component to allow prototyping.
 * LayeringContext.cs shows how to implement ILayeringContext and uses the LayerLister component to allow editing and showing/hiding layers.
 * GroupingCommands.cs shows how to implement group/ungroup commands: replace selected modules with a single module that contains the original modules and preserves all connections and the reverse process.
-* MasteringCommands.cs shows how to implement master/un-master commands: create a new module type from the selection, replace the selection with an instance of the new module type, and the reverse process.
 
 == Run CircuitEditor ==
 
@@ -56,7 +55,6 @@ The menu bar contains:
 * File: create a new circuit, open an existing circuit, Save, Save As, Save All, Close, Recent Files, and Exit CircuitEditor.
 * Edit: in addition to the standard editing functions (Cut, Copy, Paste, Undo/Redo, and so on), Edit provides:
 ** Selection: Select All, Deselect All, Invert Selection.
-** Master/Unmaster: create/disassemble a master circuit.
 ** Group/Ungroup: create/disassemble a circuit module group.
 ** Keyboard Shortcuts: use the Customize Keyboard Shortcuts window to set up keyboard shortcuts.
 ** Load or Save Settings: use the Load and Save Settings window to save current CircuitEditor application settings, or to load application settings from a file.
@@ -105,16 +103,6 @@ To create a layer:
 # Click the "New Layer" field and enter the name you want for the layer.
 
 The Layers pane shows the circuit layers in a tree view. Click the + or - to expand and collapse the tree view. Check/uncheck the boxes next to the layer or its components to show/hide the layer or its elements.
-
-To create a master circuit:
-# Select the circuit modules to be part of the new master circuit module type.
-# Select Edit > Master. The circuit collapses into a "MasterInstance".
-
-You can copy the master and paste it to create new, identical instances of the circuit, paste it into the Prototype pane to use as a circuit prototype, or in the Layers pane to use as a layer. Hovering the mouse over the master displays a subwindow showing the master's elements. Double-clicking a master opens a sub-document that shows what that master contains and allows the contents to be edited.
-
-To undo the master circuit module type:
-# Select the master circuit.
-# Select Edit > Unmaster.
 
 To create a group:
 # Select the circuit modules to be grouped.
