@@ -25,7 +25,7 @@ For information about programming in this sample, see [[Simple DOM Editor WPF Pr
 # The SimpleDomEditorWpf window appears.
 # You can create or open a file using toolbar buttons or the File menu item.
 
-[[/images/SimpleDomEditorWpf.png]]
+[[/images/SimpleDomEditorWpf.jpg]]
 
 SimpleDomEditorWpf has the following windows:
 * Palette (Events and Resources): choose Event, Animation, or Geometry.
