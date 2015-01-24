@@ -98,6 +98,9 @@ command components can be used to get undo/redo, cut/paste, and selection comman
 
 property editing on selected UI elements, and how to implement a standard Help/About dialog. 
 |-
+| [[ATF Simple DOM Editor WPF Sample|Simple DOM Editor WPF]] 
+| This sample is very similar to the SimpleDomEditor sample, but it is implemented using ATF's WPF framework. It demonstrates the use of the DOM (Document Object Model) with data containing a sequence of events, which can contain resources. Each event sequence file displays in a WPF Grid containing a ListView control, which shows all events and resources that can be selected and edited, as well as the properties on the selected items to be edited. The Resources editor tracks the last selected event and displays its resources in another ListView control in a Grid.
+|-
 | [[ATF Simple DOM No XML Editor Sample|Simple DOM No XML Editor]] 
 | This sample editor is very similar to the Simple DOM Editor sample, but does not use XML. It 
 
@@ -170,14 +173,4 @@ does not use MEF.
 | This sample application is a simple demo of basic DOM use. It has no UI, running in a command prompt 
 
 window. 
-|-
-| [[ATF Win Forms App Sample|Win Forms App]] 
-| This is a basic WinForms sample application. It illustrates how to compose a WinForms application with 
-
-ATF components using MEF. 
-|-
-| [[ATF Wpf App Sample|Wpf App]] 
-| This is a basic WPF sample application. It illustrates how to compose a WPF application with ATF 
-
-components using MEF. 
 |}
