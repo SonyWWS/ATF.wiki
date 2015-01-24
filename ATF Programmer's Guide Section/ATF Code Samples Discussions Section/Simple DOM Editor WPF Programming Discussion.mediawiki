@@ -1,0 +1,964 @@
+__TOC__
+
+The [[ATF Simple DOM Editor WPF Sample]] is very similar to [[ATF Simple DOM Editor Sample]], but it is implemented using ATF’s WPF framework. It shows defining a data model in an XML Schema, editing data, and saving the edited data in an XML file. Application data is displayed in two WPF <code>Grid</code> controls, each containing a <code>ListView</code>, and data properties can be examined in a property editor.
+
+This application's data consist of sequences of events, which can contain resources. The sequence of events is displayed in the main <code>Grid</code> control, and the resources of the selected event are listed in the '''Resources''' <code>Grid</code> control.
+
+Note that "event" in this context means application data, not an event that is processed by an event handler. Both meanings of the term are used in this discussion, and the meaning of "event" should be clear from the context.
+
+== Programming Overview ==
+
+Simple DOM Editor WPF uses an XML Schema to define its data model of sequences of events with resources. Its schema loader also defines DOM adapters, palette items, and property descriptors that determine which properties appear in the property editors. The data model is identical to Simple DOM Editor.
+
+The files <code>EventSequenceView.xaml.cs</code> and <code>ResourceListView.xaml.cs</code> define the EventSequenceView and ResourceListView controls. The contain the XAML and behind code for WPF <code>Grid</code> controls that display the lists of event sequences and resources associated with an event. These also define data bindings between the controls and application data.
+
+The application's <code>PaletteClient</code>, along with the WPF version of ATF's <code>PaletteService</code>, creates a palette of events and resource items.
+
+Simple DOM Editor WPF provides the DOM adapters <code>Event</code>, <code>EventSequence</code>, and <code>Resource</code> for their corresponding types to provide properties that access information in a <code>DomNode</code> of that type. These DOM adapters are nearly identical to ones in Simple DOM Editor.
+
+Simple DOM Editor WPF relies heavily on contexts. <code>ResourceListContext</code> handles resources belonging to the selected event and manages the '''Resources''' window <code>ListView</code> editing. This context implements interfaces to handle displaying items, selection, and editing. <code>EventSequenceContext</code> does a similar job for a sequence of events in the main window's <code>ListView</code>.
+
+<code>EventSequenceDocument</code> extends <code>DomDocument</code>, which implements <code>IDocument</code>. The <code>Editor</code> component is its document client, handling closing and saving documents.
+
+The <code>ResourceListEditor</code> component registers a "slave" <code>ListView</code> control to display and edit resources that belong to the most recently selected event.
+
+== Application Initialization ==
+
+Simple DOM Editor WPF's initialization is typical for a WPF application, as described in [[WPF Application]] in the [[ATF Application Basics and Services]] section. Its MEF <code>TypeCatalog</code> contains components in the application shell framework, such as <code>SettingsService</code>, <code>FileDialogService</code>, <code>CommandService</code>, and <code>ControlHostService</code>. The WPF <code>MainWindow</code> component handles the application's main window. Simple DOM Editor WPF uses components to handle documents: <code>DocumentRegistry</code>, <code>RecentDocumentCommands</code>, <code>StandardFileCommands</code>, <code>StandardFileExitCommand</code>, and <code>MainWindowTitleService</code>. Editing and context management are handled by <code>ContextRegistry</code>, <code>StandardEditCommands</code>, and <code>StandardEditHistoryCommands</code>. How these common components function is discussed elsewhere in this Guide, such as [[Documents in ATF]] and [[ATF Contexts]]. 
+
+The <code>PropertyEditor</code> component handles property editing. This is well integrated with the ATF DOM, so the application only needs to include this component to be able to edit properties of the application's data. For details on property editing, see [[Property Editing in ATF]].
+
+Note that some of these components are the WPF versions, such as <code>ControlHostService</code>, <code>SettingsService</code>, <code>CommandService</code>, <code>FileDialogService</code>, <code>StandardEditCommands</code>, <code>PropertyEditor</code>, and <code>HelpCommands</code>.
+
+Simple DOM Editor WPF adds a few custom components of its own:
+
+* <code>PaletteClient</code>: populate the palette with the basic DOM types, with help from the WPF ATF component <code>PaletteService</code>. For details, see [[Simple DOM Editor WPF Programming Discussion#wiki-Using_a_Palette|Using a Palette]].
+* <code>Editor</code>: create and save event sequence documents. See [[Simple DOM Editor WPF Programming Discussion#wiki-Document_Handling|Document Handling]].
+* <code>SchemaLoader</code>: load the XML Schema for the data model as well as define property descriptors and palette items. See [[Simple DOM Editor WPF Programming Discussion#wiki-Data_Model|Data Model]].
+* <code>EventSequenceContext</code>: track event sequence contexts and controls that display event sequences. See [[Simple DOM Editor WPF Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
+* <code>ResourceListContext</code>: track resource contexts and controls that display resource lists. See [[Simple DOM Editor WPF Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
+* <code>ResourceListEditor</code>: display and edit resources that belong to the most recently selected event. See [[Simple DOM Editor WPF Programming Discussion#wiki-ResourceListEditor_Component|ResourceListEditor Component]].
+
+== Data Model ==
+
+=== Type Definition ===
+
+This application creates and edits event sequences. An event has attributes, such as duration, and can contain one or more resources, such as animations. The sample defines its data model in the XML Schema Definition (XSD) language in the type definition file <code>eventSequence.xsd</code>. This figure shows the Visual Studio '''XML Schema Explorer''' view of the sample's data definition:
+
+[[/images/SimpleDOMEditorXMLSchema.jpg]]
+
+This tree view shows that an "Event", <code>eventType</code>, contains a "Resource", <code>resourceType</code>,  and has "name", "time", and "duration" attributes. The XML Schema for this type definition shows a different view of the same thing:
+
+```xml
+<!--Event, with name, start time, duration and a list of resources-->
+<xs:complexType name ="eventType">
+  <xs:sequence>
+    <xs:element name="resource" type="resourceType" maxOccurs="unbounded"/>
+  </xs:sequence>
+  <xs:attribute name="name" type="xs:string"/>
+  <xs:attribute name="time" type="xs:integer"/>
+  <xs:attribute name="duration" type="xs:integer"/>
+</xs:complexType>
+```
+
+The data model has a "Resource" type, and the types "Animation" and "Geometry" are based on "Resource". "Resource" types have the attributes "name", "size", and "compressed".
+
+An event sequence is simply a sequence of any number of events, as this type definition shows:
+
+```xml
+<!--Event sequence, a sequence of events-->
+<xs:complexType name ="eventSequenceType">
+  <xs:sequence>
+    <xs:element name="event" type="eventType" maxOccurs="unbounded"/>
+  </xs:sequence>
+</xs:complexType>
+```
+
+Note this definition for the root element:
+
+```xml
+<!--Declare the root element of the document-->
+<xs:element name="eventSequence" type="eventSequenceType"/>
+```
+
+The root element is of "EventSequence" type, because a document contains one event sequence. This is very important, because this type has several DOM adapters defined for it, which can apply to the entire document.
+
+==== Schema Class ====
+
+The ATF DomGen utility generated a <code>Schema</code> class file from the type definition file. The file <code>GenSchemaDef.bat</code> contains commands for DomGen.
+
+<code>Schema</code> contains subclasses for all the data types and fields for the attributes that are of the appropriate ATF DOM metadata classes.
+
+For example, the "Resource" type has three <code>AttributeInfo</code> fields for its "name", "size", and "compressed" attributes:
+
+```cs
+public static class resourceType
+{
+    public static DomNodeType Type;
+    public static AttributeInfo nameAttribute;
+    public static AttributeInfo sizeAttribute;
+    public static AttributeInfo compressedAttribute;
+}
+```
+
+The "Event" type also has <code>AttributeInfo</code> fields for its attributes, plus a <code>ChildInfo</code> field for any resources contained in the object:
+
+```cs
+public static class eventType
+{
+    public static DomNodeType Type;
+    public static AttributeInfo nameAttribute;
+    public static AttributeInfo timeAttribute;
+    public static AttributeInfo durationAttribute;
+    public static ChildInfo resourceChild;
+}
+```
+
+Even though an event may contain any number of resources, it needs only one <code>ChildInfo</code> object, because in the ATF DOM, a node can have either a single child or a single list of children in the DOM node tree.
+
+=== Schema Loader Component ===
+
+The <code>SchemaLoader</code> component loads the XML schema and does any other initialization required for the data model. It derives from <code>XmlSchemaTypeLoader</code>, which performs a substantial part of the schema loading process.
+
+Its constructor, which is automatically called during MEF initialization when the component object is created, resolves the type definition file address and loads the file:
+
+```cs
+public SchemaLoader()
+{
+    // set resolver to locate embedded .xsd file
+    SchemaResolver = new ResourceStreamResolver(Assembly.GetExecutingAssembly(), "SimpleDomEditorWpfSample/schemas");
+    Load("eventSequence.xsd");
+}
+```
+
+<code>SchemaLoader</code> constructors nearly always take this form. Other standard items are the <code>NameSpace</code> and <code>TypeCollection</code> properties:
+
+```cs
+public string NameSpace
+{
+    get { return m_namespace; }
+}
+private string m_namespace;
+...
+public XmlSchemaTypeCollection TypeCollection
+{
+    get { return m_typeCollection; }
+}
+private XmlSchemaTypeCollection m_typeCollection;
+```
+
+The other work to do is to define the method <code>OnSchemaSetLoaded()</code>, which is called after the schema set has been loaded and the <code>DomNodeType</code> objects have been created. This method accomplishes several things, described in the following sections.
+
+==== Schema.Initialize ====
+
+The schema loader calls <code>Schema.Initialize()</code> to initialize the <code>Schema</code> class. This method was also created by DomGen when it generated the rest of the metadata classes.
+
+==== Define DOM Extensions ====
+
+The loader defines DOM extensions for data types, so that methods in the various DOM adapters are called appropriately:
+
+```cs
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequenceDocument>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequenceContext>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<MultipleHistoryContext>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequence>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<ReferenceValidator>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<UniqueIdValidator>());
+Schema.eventSequenceType.Type.Define(new ExtensionInfo<DomNodeQueryable>());
+
+Schema.eventType.Type.Define(new ExtensionInfo<Event>());
+Schema.eventType.Type.Define(new ExtensionInfo<ResourceListContext>());
+
+Schema.resourceType.Type.Define(new ExtensionInfo<Resource>());
+```
+
+Note that the types used here are the ones defined in the <code>Schema</code> class.
+
+The first group's definitions all apply to <code>Schema.eventSequenceType</code>, which is the type of the document's root. These DOM adapters thus apply to the entire document and accomplish a number of purposes. A document describes a single sequence of events, so its <code>DomNode</code> tree has only one node of type "EventSequence", the tree root <code>DomNode</code>. This root node can be adapted to all of the adapters listed above. For instance, it's useful to treat the document as a <code>EventSequenceContext</code>. For more details, see [[Simple DOM Editor WPF Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
+
+The <code>Schema.eventType</code> and <code>Schema.resourceType</code> types also have DOM adapters. For more information on these adapters, see [[Simple DOM Editor WPF Programming Discussion#wiki-DOM_Adapters|DOM Adapters]].
+
+==== Metadata Driven Property Editing ====
+
+The schema loader enables metadata driven property editing for events and resources by creating an <code>AdapterCreator</code>:
+
+```cs
+var creator = new AdapterCreator<CustomTypeDescriptorNodeAdapter>();
+Schema.eventType.Type.AddAdapterCreator(creator);
+Schema.resourceType.Type.AddAdapterCreator(creator);
+```
+
+If this were not done, the property editors would not show properties from the property descriptors, defined later on.
+
+==== Palette Type Setup ====
+
+This step adds tag information to the type that is used later to add these types to the palette: "Event", "Animation", and "Geometry". The palette item information is encapsulated in a <code>NodeTypePaletteItem</code> object, a container class:
+
+```cs
+Schema.eventType.Type.SetTag(
+    new NodeTypePaletteItem(
+        Schema.eventType.Type,
+        "Event".Localize(),
+        "Event in a sequence".Localize(),
+        "Events".Localize(),
+        Resources.EventImage));
+```
+
+The <code>NodeTypePaletteItem</code> contains all the information needed to display and use the palette item: its type, name, descriptive text, category, and an icon image to appear on the palette and in the <code>ListView</code> controls.
+
+For further details on how this sets up the palette, see [[Simple DOM Editor WPF Programming Discussion#wiki-Using_a_Palette|Using a Palette]].
+
+==== Create Property Descriptors ====
+
+Property descriptors for types specify the data that shows up in property editors for the types. For details on how this works, see [[Property Editing in ATF]] and [[Property Descriptors]] in particular.
+
+The <code>NamedMetadata.SetTag()</code> method used below creates a <code>PropertyDescriptorCollection</code> containing an <code>AttributePropertyDescriptor</code> for each attribute of an "Event" type. This information is required for each attribute to appear in a property editor when an event is selected in the main <code>ListView</code>. The <code>AdapterCreator</code> must also be set up, as described previously in [[Simple DOM Editor WPF Programming Discussion#wiki-Metadata_Driven_Property_Editing|Metadata Driven Property Editing]].
+
+```cs
+Schema.eventType.Type.SetTag(
+    new PropertyDescriptorCollection(
+        new PropertyDescriptor[] {
+            new AttributePropertyDescriptor(
+                "Name".Localize(),
+                Schema.eventType.nameAttribute,
+                null,
+                "Event name".Localize(),
+                false),
+            new AttributePropertyDescriptor(
+                "Time".Localize(),
+                Schema.eventType.timeAttribute,
+                null,
+                "Event starting time".Localize(),
+                false),
+            new AttributePropertyDescriptor(
+                "Duration".Localize(),
+                Schema.eventType.durationAttribute,
+                null,
+                "Event duration".Localize(),
+                false),
+    }));
+```
+
+== Using a Palette ==
+
+Simple DOM Editor WPF uses the WPF version of the ATF <code>PaletteService</code> component, which manages a palette of objects that can be dragged on to other controls. Simple DOM Editor WPF allows dragging palette items onto the two <code>ListView</code> controls: the main <code>ListView</code> for event sequences and the '''Resources''' <code>ListView</code> for resources of the selected event. <code>PaletteService</code>'s constructor creates a <code>PaletteContent</code> view model for the palette and registers it with the <code>ControlHostService</code> component, placing the control on the left side of the main window.
+
+=== Add Palette Items ===
+
+Simple DOM Editor WPF adds its own <code>PaletteClient</code> component that imports <code>IPaletteService</code>, which is satisfied by the <code>PaletteService</code> component. The <code>IInitializable.Initialize()</code> method for the <code>PaletteClient</code> component adds items to the palette:
+
+```cs
+void IInitializable.Initialize()
+{
+    NodeTypePaletteItem eventTag = Schema.eventType.Type.GetTag<NodeTypePaletteItem>();
+    if (eventTag != null)
+        m_paletteService.AddItem(eventTag, eventTag.Category, this);
+
+    foreach (DomNodeType resourceType in m_schemaLoader.GetNodeTypes(Schema.resourceType.Type))
+    {
+        NodeTypePaletteItem resourceTag = resourceType.GetTag<NodeTypePaletteItem>();
+        if (resourceTag != null)
+            m_paletteService.AddItem(resourceTag, resourceTag.Category, this);
+    }
+}
+```
+
+This method adds items to the palette with the <code>IPaletteService.AddItem()</code> method, defined as:
+
+```cs
+void AddItem(object item, string categoryName, IPaletteClient client);
+```
+
+In the first call to <code>AddItem()</code>, the type for an event is added, <code>Schema.eventType.Type</code>.
+
+The <code>foreach</code> loop iterates through all the types for the "Resource" type, <code>Schema.resourceType.Type</code>. The types "Animation" and "Geometry" are both based on the "Resource" type. For each of these "Resource" types, the loop checks that it can get a <code>NodeTypePaletteItem</code> for the type:
+
+```cs
+NodeTypePaletteItem resourceTag = resourceType.GetTag<NodeTypePaletteItem>();
+	if (resourceTag != null)
+		m_paletteService.AddItem(resourceTag, resourceTag.Category, this);
+```
+
+Recall that in the <code>SchemaLoader</code> class, this kind of initialization occurs to add information for each "Resource" type for the palette:
+
+```cs
+string resourcesCategory = "Resources".Localize();
+                
+Schema.animationResourceType.Type.SetTag(
+    new NodeTypePaletteItem(
+        Schema.animationResourceType.Type,
+        "Animation".Localize(),
+        "Animation resource".Localize(),
+        resourcesCategory,
+        Resources.AnimationImage));
+```
+
+The call to <code>GetTag()</code> above simply retrieves the above <code>NodeTypePaletteItem</code> information, if present. After it verifies that the type has an associated <code>NodeTypePaletteItem</code> tag, <code>Initialize()</code> adds the type to the palette.
+
+Looping in this way guarantees that all resource types are added to the palette and makes adding new resource types to the palette later easier.
+
+=== Implement IPaletteClient ===
+
+The <code>IPaletteClient.GetInfo()</code> method gets display information for the item. It retrieves the data from the <code>NodeTypePaletteItem</code> that was set in <code>SchemaLoader</code>:
+
+```cs
+void IPaletteClient.GetInfo(object item, ItemInfo info)
+{
+    NodeTypePaletteItem paletteItem =item.As<NodeTypePaletteItem>();
+    if (paletteItem != null)
+    {
+        info.Label = paletteItem.Name;
+        info.Description = paletteItem.Description;
+        ...
+    }
+}
+```
+
+The <code>item</code> parameter in <code>Convert()</code> is a selected item in the palette. This method first verifies that it can adapt the given <code>item</code> to a <code>NodeTypePaletteItem</code>. If so, <code>GetInfo()</code> simply sets the <code>ItemInfo</code> properties from the fields of the type's <code>NodeTypePaletteItem</code> object, which it obtains by calling <code>GetTag()</code>.
+
+<code>Convert()</code> takes a palette item and returns an object that can be inserted into an <code>IInstancingContext</code> &mdash; a <code>DomNode</code> in this case:
+
+```cs
+object IPaletteClient.Convert(object item)
+{
+    DomNode node = null;
+    NodeTypePaletteItem paletteItem = item.As<NodeTypePaletteItem>();
+    if (paletteItem != null)
+    {
+        DomNodeType nodeType = paletteItem.NodeType;
+        node = new DomNode(nodeType);
+
+        if (nodeType.IdAttribute != null)
+            node.SetAttribute(nodeType.IdAttribute, paletteItem.Name); // unique id, for referencing
+
+        if (nodeType == Schema.eventType.Type)
+            node.SetAttribute(Schema.eventType.nameAttribute, paletteItem.Name);
+        else if (Schema.resourceType.Type.IsAssignableFrom(nodeType))
+            node.SetAttribute(Schema.resourceType.nameAttribute, paletteItem.Name);
+    }
+    return node;
+}
+```
+
+The <code>item</code> parameter in <code>Convert()</code> is a selected item in the palette. This method first verifies that it can adapt the given <code>item</code> to a <code>NodeTypePaletteItem</code>. If so, it obtains the <code>DomNodeType</code> of the type associated with the palette item and creates a new <code>DomNode</code> of that <code>DomNodeType</code>.
+
+Next, the <code>IdAttribute</code> of the <code>DomNode</code> is set, if it wasn't already, with the <code>DomNode.SetAttribute()</code> method:
+
+```cs
+public void SetAttribute(AttributeInfo attributeInfo, object value);
+```
+
+Finally, it sets the name attribute of the <code>DomNode</code>. The type of item is checked, so that the proper <code>nameAttribute</code> is set.
+
+== DOM Adapters ==
+
+DOM adapters allow a <code>DomNode</code> to be dynamically cast to another interface. Simple DOM Editor WPF provides the DOM adapters <code>Event</code>, <code>EventSequence</code>, and <code>Resource</code> for their corresponding types. All these adapters do is provide properties that access information in a <code>DomNode</code>. For instance, <code>Event</code> has a <code>Name</code> property:
+
+```cs
+/// Gets or sets name associated with event, such as a label
+public string Name
+{
+    get { return GetAttribute<string>(Schema.eventType.nameAttribute); }
+    set { SetAttribute(Schema.eventType.nameAttribute, value); }
+}
+```
+
+The <code>DomNodeAdapter.GetAttribute()</code> method gets the value of a specified attribute, <code>Schema.eventType.nameAttribute</code>, defined in the <code>Schema</code> class as
+
+```cs
+public static AttributeInfo nameAttribute;
+```
+
+Most of the DOM adapter properties simply access attribute values of the type, but the <code>EventSequence</code> DOM adapter's <code>Events</code> property gets all the events in an event sequence:
+
+```cs
+/// Gets list of Events in sequence
+public IList<Event> Events
+{
+    get { return GetChildList<Event>(Schema.eventSequenceType.eventChild); }
+}
+```
+
+Note that the returned property value is a <code>IList<Event></code>, that is, a list of the DOM adapter <code>Event</code> objects associated with an event sequence DOM adapter <code>EventSequence</code>.
+
+The DOM adapters in this application provide a simple way to get properties for the event, event sequence, and resource objects, all embodied in <code>DomNode</code> objects.
+
+== Working With Contexts ==
+
+Simple DOM Editor WPF relies heavily on contexts. A context provides services for operations in certain situations, hence the name context. ATF provides quite a few interfaces and classes for different types of contexts, and this sample uses several. For information about contexts in general, see [[ATF Contexts]].
+
+This section illustrates how contexts control and facilitate editing operations in the main and '''Resources''' <code>ListView</code> controls.
+
+=== ResourceListContext Class ===
+
+<code>ResourceListContext</code> handles resources belonging to the selected event and manages the '''Resources''' <code>ListView</code>'s editing. This class adapts the application data to a list and uses contexts to enable data editing as well as undoing and redoing data changes. In this respect, it is similar to the <code>EventContext</code> class in the Simple Dom Editor sample.
+
+<code>ResourceListContext</code> has this derivation ancestry: <code>EditingContext</code>, <code>HistoryContext</code>, <code>TransactionContext</code>, and finally <code>DomNodeAdapter</code>, so all these context classes are DOM adapters. <code>EditingContext</code> is a history context with a selection, providing a basic self-contained editing context. Several samples, such as [[ATF Fsm Editor Sample]] and [[ATF State Chart Editor Sample]] have context classes that extend <code>EditingContext</code>. For more information about this context, see [[Context Classes#wiki-General_Purpose_EditingContext_Class|General Purpose EditingContext Class]].
+
+As its declaration shows, <code>ResourceListContext</code> also implements several interfaces:
+
+```cs
+public class ResourceListContext : EditingContext,
+	IObservableContext,
+    IInstancingContext,
+    IEnumerableContext,
+    INotifyPropertyChanged
+```
+
+The ancestor classes of <code>EditingContext</code> also implement some useful interfaces, such as <code>IHistoryContext</code> and <code>ITransactionContext</code>, which allow changes in the context, such as deleting resources in an event, to be undone and redone.
+
+<code>ResourceListContext</code>'s constructor creates a new <code>ResourceListView</code> object, in which resources are listed for the selected event.
+
+==== ResourceListContext Properties ====
+
+Several useful properties are defined:
+
+* <code>View</code>: Get the <code>ResourceListView</code> object.
+* <code>Items</code>: Get a list of the event's <code>Resource</code> objects.
+* <code>Resources</code>: Get <code>IEnumerable<Resource></code> for the event's resources.
+* <code>BindableSelection</code>: Gets and sets the selection. It exposes the selection for two way data binding and is needed because the <code>ISelectionContext.Selection</code> property is read-only. This property is bound to the <code>SelectedItem</code> in <code>ResourceListView.xaml</code>.
+
+==== OnNodeSet Method ====
+
+As a DOM adapter, <code>ResourceListContext</code>'s <code>OnNodeSet()</code> method subscribes to several events for a <code>DomNode</code>, such as <code>ChildInserted</code>:
+
+```cs
+DomNode.ChildInserted += new EventHandler<ChildEventArgs>(DomNode_ChildInserted);
+...
+private void DomNode_ChildInserted(object sender, ChildEventArgs e)
+{
+    Resource resource = e.Child.As<Resource>();
+    if (resource != null)
+    {
+        ItemInserted.Raise(this, new ItemInsertedEventArgs<object>(e.Index, resource));
+    }
+	
+	OnPropertyChanged();
+}
+...
+private void OnPropertyChanged()
+{
+    if (PropertyChanged != null)
+    {
+        PropertyChanged(this, new PropertyChangedEventArgs("Resources"));
+    }
+}
+```
+
+If this handler can adapt the child <code>DomNode</code> <code>e.Child</code> to the <code>Resource</code> DOM adapter, it raises the <code>ItemInserted</code> event, which is defined in the <code>IObservableContext</code> interface.
+
+The other event handlers defined deal with <code>Resource</code> objects, too, in a similar way.
+
+A very important thing <code>OnNodeSet()</code> does is this:
+
+```cs
+m_view.DataContext = this;
+```
+
+The field <code>m_view</code> contains the <code>ResourceListView</code>. Setting its <code>DataContext</code> dependency property to <code>this</code>, i.e., the <code>ResourceListContext</code>, means that the <code>Source</code> dependency property for the <code>ResourceListView</code> is the <code>ResourceListContext</code> object.
+
+==== INotifyPropertyChanged Interface ====
+
+This WPF interface notifies clients that a property value has changed for the WPF property system. It contains the <code>PropertyChanged</code> event, which should be raised any time a property changes. Numerous functions in <code>ResourceListContext</code> raise this event.
+
+==== IInstancingContext Interface ====
+
+<code>IInstancingContext</code> handles instancing in the '''Resources''' <code>ListView</code>, that is, working with resource instances in this control, which can be edited using menu items and by drag and drop. You insert resources in the '''Resources''' <code>ListView</code> for an event by dragging and dropping a resource from the palette onto the '''Resources''' <code>ListView</code>. Drag and drop behavior is governed by the <code>InstancingDropTargetBehavior</code> WPF behavior class.
+
+The <code>IInstancingContext</code> interface provides methods to check whether items can be copied, inserted (pasted), or deleted, and performs these actions, too.
+
+Here are the copy related methods:
+
+```cs
+public bool CanCopy()
+{
+    return Selection.Count > 0;
+}
+...
+public object Copy()
+{
+    IEnumerable<DomNode> resources = Selection.AsIEnumerable<DomNode>();
+    List<object> copies = new List<object>(DomNode.Copy(resources));
+    return new DataObject(copies.ToArray());
+}
+```
+
+<code>Selection</code> is defined in the <code>EditingContext</code> class and is an <code>AdaptableSelection</code> representing a collection of selected objects; this class handles basic selection mechanics. <code>CanCopy()</code> uses <code>Selection</code> to simply verify that there is at least one selected item. <code>Copy()</code> adapts the selection to a collection of <code>DomNode</code>s, copies them as a list of <code>object</code>s, and then constructs a <code>System.Windows.Forms.DataObject</code> from the copy, which can be placed on the Windows&reg; clipboard. The <code>StandardEditCommands</code> component actually calls <code>Copy()</code> and puts the copied data onto the clipboard.
+
+<code>CanInsert()</code> and <code>Insert()</code> do the following:
+
+```cs
+public bool CanInsert(object insertingObject)
+{
+    IDataObject dataObject = (IDataObject)insertingObject;
+    object[] items = dataObject.GetData(typeof(object[])) as object[];
+    if (items == null)
+        return false;
+
+    foreach (object item in items)
+        if (!Adapters.Is<Resource>(item))
+            return false;
+
+    return true;
+}
+...
+public void Insert(object insertingObject)
+{
+    IDataObject dataObject = (IDataObject)insertingObject;
+    object[] items = dataObject.GetData(typeof(object[])) as object[];
+    if (items == null)
+        return;
+
+    DomNode[] itemCopies = DomNode.Copy(Adapters.AsIEnumerable<DomNode>(items));
+    IList<Resource> resources = this.Cast<Event>().Resources;
+    foreach (Resource resource in Adapters.AsIEnumerable<Resource>(itemCopies))
+        resources.Add(resource);
+
+    Selection.SetRange(itemCopies);
+}
+```
+
+The first part of both methods is identical, simply verifying that there are items to insert.
+
+<code>StandardEditCommands</code> calls <code>CanInsert()</code> to determine whether the '''Edit > Insert''' menu item is enabled or not. <code>CanInsert()</code> casts the inserted data as a <code>IDataObject</code> and then casts it to an array of selected <code>object</code>s, each of which is a <code>DomNode</code> of type "Resource". The second part of <code>CanInsert()</code> checks whether all the selected items can be adapted as <code>Resource</code> objects. If so, the method returns true, and false otherwise.
+
+For the insert operation, <code>StandardEditCommands</code> gets the clipboard data and calls <code>Insert()</code> to insert this data. <code>Insert()</code> casts the inserted data as a <code>IDataObject</code> and then casts it to an array of selected <code>object</code>s, just as for <code>CanInsert()</code>. These <code>object</code>s are adapted to <code>DomNode</code>s and then copied.
+
+In this method, <code>this</code> represents an <code>ResourceListContext</code> object,which is an adapted <code>DomNode</code> of type "Event" representing a selected event in the main <code>ListView</code>. Both <code>ResourceListContext</code> and <code>Event</code> are DOM adapters for the "Event" type, as shown in these lines from <code>SchemaLoader</code> where DOM adapters are defined:
+
+```cs
+Schema.eventType.Type.Define(new ExtensionInfo<Event>());
+Schema.eventType.Type.Define(new ExtensionInfo<ResourceListContext>());
+```
+
+Because both of the DOM adapters are defined for the "Event" type, <code>DomNode</code>s of these types can be adapted to each other. So this <code>DomNode</code> can be adapted to an <code>Event</code> object, and its list of resources can be obtained from the <code>Resources</code> property of the <code>Event</code> DOM adapter:
+
+```cs
+IList<Resource> resources = this.Cast<Event>().Resources;
+```
+
+Finally, each inserted <code>DomNode</code> is adapted to a <code>Resource</code> object and added to the list of resources for the selected <code>Event</code> in the main <code>ListView</code>.
+
+The deletion operations are simpler:
+
+```cs
+public bool CanDelete()
+{
+    return Selection.Count > 0;
+}
+...
+public void Delete()
+{
+    List<DomNode> nodesToRemove = new List<DomNode>();
+    foreach (DomNode node in Selection.AsIEnumerable<DomNode>())
+        nodesToRemove.Add(node);
+
+    foreach (DomNode node in nodesToRemove)
+        node.RemoveFromParent();
+
+    Selection.Clear();
+    OnPropertyChanged();
+}
+```
+
+<code>CanDelete()</code> is identical to <code>CanCopy()</code>, simply verifying that there's something selected to delete.
+
+<code>Delete()</code> iterates all selected items' underlying <code>DomNode</code>s and adds them to a temporary list. It then removes each one from the parent with <code>DomNode.RemoveFromParent()</code>, effectively removing them from the application data. It also clears the selection using the <code>Selection.Clear()</code> method. Finally it calls <code>OnPropertyChanged()</code> to raise the <code>PropertyChanged</code> event so displays are updated.
+
+=== EventSequenceContext Class ===
+
+<code>EventSequenceContext</code> handles a sequence of events in the main <code>ListView</code>, managing editing this list.
+
+<code>EventSequenceContext</code> has many similarities to <code>ResourceListContext</code>, including its derivation ancestry from <code>EditingContext</code>. One of the differences is that <code>EventSequenceContext</code>'s constructor creates a <code>EventSequenceView</code> instance used to display events.
+
+<code>EventSequenceContext</code> implements all the interfaces that <code>ResourceListContext</code> does. Their implementations are very similar, but <code>Resource</code> objects are replaced by <code>Event</code> objects in <code>EventSequenceContext</code>. The <code>IInstancingContext</code> implementations look identical except for that substitution, for example.
+
+Similarly to <code>ResourceListContext</code>, <code>EventSequenceContext</code>'s <code>OnNodeSet()</code> method does this:
+
+```cs
+m_view.DataContext = this;
+```
+
+The field <code>m_view</code> contains the <code>EventSequenceView</code>. Setting its <code>DataContext</code> dependency property to <code>this</code>, i.e., the <code>EventSequenceContext</code>, means that the <code>Source</code> dependency property for the <code>EventSequenceView</code> is the <code>EventSequenceContext</code> object.
+
+==== EventSequenceContext Properties ====
+
+Several useful properties are defined:
+
+* <code>ControlInfo</code>: Gets and sets basic info about the hosted control such as its name and dock location.
+* <code>Document</code>: Gets and sets the DOM document being displayed.
+* <code>View</code>: Get the <code>EventSequenceView</code> object.
+* <code>Items</code>: Get a list of the <code>Event</code> objects.
+* <code>Events</code>: Get <code>IEnumerable<Event></code> for the events.
+* <code>BindableSelection</code>: Gets and sets the selection. It exposes the selection for two way data binding and is needed because the <code>ISelectionContext.Selection</code> property is read-only. This property is bound to the <code>SelectedItem</code> in <code>EventSequenceView.xaml</code>.
+
+== Document Handling ==
+
+Document handling applications typically implement both <code>IDocument</code> for a document object and <code>IDocumentClient</code> for the document client.
+
+=== EventSequenceDocument Class ===
+
+<code>EventSequenceDocument</code> extends <code>DomDocument</code>, which implements <code>IDocument</code>.
+
+The <code>DomDocument</code> class provides the basics of a document: <code>IsReadOnly</code> and <code>Dirty</code> properties, a <code>DirtyChanged</code> event, and the <code>OnDirtyChanged()</code> and <code>OnReloaded</code> event handlers. <code>DomDocument</code> extends <code>DomResource</code> and implements <code>IResource</code> to provide the resource properties <code>Type</code> and <code>Uri</code> to describe a document's type and location.
+
+<code>EventSequenceDocument</code> itself implements overrides for the property <code>Type</code> and the methods <code>OnUriChanged()</code> and <code>OnDirtyChanged()</code> for application-specific behavior. These latter event handlers simply execute the base methods, as well as update <code>ControlInfo</code> for the <code>ListView</code> displaying the new document. <code>ControlInfo</code> holds information about controls hosted by <code>ControlHostService</code>.
+
+=== Editor Component Document Client ===
+
+The <code>Editor</code> component is the client for event sequence documents.
+
+==== DocumentClientInfo Class ====
+
+<code>Editor</code> uses the <code>DocumentClientInfo</code> class to hold document editor information. The <code>Info</code> property gets the <code>DocumentClientInfo</code> from a <code>static</code> variable:
+
+```cs
+public DocumentClientInfo Info
+{
+    get { return DocumentClientInfo; }
+}
+
+/// <summary>
+/// Information about the document client</summary>
+public static DocumentClientInfo DocumentClientInfo = new DocumentClientInfo(
+    "Event Sequence".Localize(),
+    new string[] { ".xml", ".esq" },
+    Sce.Atf.Resources.DocumentImage,
+    Sce.Atf.Resources.FolderImage,
+    true);
+```
+
+==== Opening a Document ====
+
+<code>CanOpen()</code> simply checks that the filename extension is suitable, using the <code>DocumentClientInfo</code>:
+
+```cs
+public bool CanOpen(Uri uri)
+{
+    return DocumentClientInfo.IsCompatibleUri(uri);
+}
+```
+
+The <code>Open()</code> method reads the document file's data and converts it into a tree of <code>DomNode</code> objects. After that, it sets up the context and other information needed for the new document. The initial phase of opening creates a <code>DomNode</code> for the tree root and gets the file name:
+
+```cs
+public IDocument Open(Uri uri)
+{
+    DomNode node = null;
+    string filePath = uri.LocalPath;
+    string fileName = Path.GetFileName(filePath);
+```
+
+For an existing document, a <code>FileStream</code> is created and read. Because the document is stored as an XML document, you can use an <code>DomXmlReader</code> to read data and convert it to a tree of <code>DomNode</code>s. <code>DomXmlReader.Read()</code> returns the root <code>DomNode</code> of the tree it creates. For a new document, a <code>DomNode</code> with the <code>DomNodeType</code> of the event sequence root element &mdash; from the <code>Schema</code> class &mdash; is created.
+
+```cs
+if (File.Exists(filePath))
+{
+    // read existing document using standard XML reader
+    using (FileStream stream = new FileStream(filePath, FileMode.Open, FileAccess.Read))
+    {
+        DomXmlReader reader = new DomXmlReader(m_schemaLoader);
+        node = reader.Read(stream, uri);
+    }
+}
+else
+{
+    // create new document by creating a Dom node of the root type defined by the schema
+    node = new DomNode(Schema.eventSequenceType.Type, Schema.eventSequenceRootElement);
+}
+```
+
+Next, <code>Open()</code> performs a series of ATF DOM set up operations to complete the open process:
+
+```cs
+EventSequenceDocument document = null;
+if (node != null)
+{
+    // Initialize Dom extensions now that the data is complete
+    node.InitializeExtensions();
+
+    EventSequenceContext context = node.As<EventSequenceContext>();
+
+    ControlInfo controlInfo = new ControlInfo(Path.Combine(filePath, fileName),
+        StandardControlGroup.Center,
+        new DockContent(null, null), this);
+    context.ControlInfo = controlInfo;
+
+    // set document URI
+    document = node.As<EventSequenceDocument>();
+    document.Uri = uri;
+
+    context.Document = document;
+
+    // show the document editor
+    // This line requires references to System.Drawing and System.Windows.Forms. Would really like to remove those dependencies!
+    m_controlHostService.RegisterControl(context.View, 
+        fileName, 
+        "Event sequence document", 
+        StandardControlGroup.Center, 
+        Path.Combine(filePath, fileName), 
+        this);
+}
+
+return document;
+```
+
+First, a <code>null</code> <code>EventSequenceDocument</code> object is created.
+
+<code>InitializeExtensions()</code> initializes all the DOM adapters defined in the schema loader, shown in [[Simple DOM Editor WPF Programming Discussion#wiki-Define_DOM_Extensions|Define DOM Extensions]].
+
+An <code>EventSequenceContext</code> is created by adapting the root <code>DomNode</code> to <code>EventSequenceContext</code>, which is a DOM adapter for the "EventSequence" type. Recall that the "EventSequence" type is the type of the document's root.
+
+The event sequence document's data is going to be displayed in a <code>EventSequenceView</code>. A <code>ControlInfo</code> is set up for this control and is placed in the <code>EventSequenceContext</code> <code>ControlInfo</code> property.
+
+<code>EventSequenceDocument</code> is also a DOM adapter for the "EventSequence" type, so the tree root <code>DomNode</code> can be adapted to <code>EventSequenceDocument</code>.
+
+The <code>document</code> is saved in the context's <code>Document</code> property for future reference:
+
+```cs
+context.Document = document;
+```
+
+Finally, the <code>EventSequenceView</code> control is registered with the <code>ControlHostService</code> component.
+
+==== Saving a Document ====
+
+<code>Save()</code> uses the capabilities of <code>DomXmlWriter</code> to write the <code>DomNode</code> tree to an XML file. <code>DomXmlWriter</code> gets data model information from the schema so it knows how to write the <code>DomNode</code> tree to XML with its <code>Write()</code> method. The document is cast back to an <code>EventSequenceDocument</code> to get its root <code>DomNode</code> for <code>Write()</code>.
+
+```cs
+public void Save(IDocument document, Uri uri)
+{
+    string filePath = uri.LocalPath;
+    FileMode fileMode = File.Exists(filePath) ? FileMode.Truncate : FileMode.OpenOrCreate;
+    using (FileStream stream = new FileStream(filePath, fileMode))
+    {
+        DomXmlWriter writer = new DomXmlWriter(m_schemaLoader.TypeCollection);
+        EventSequenceDocument eventSequenceDocument = (EventSequenceDocument)document;
+        writer.Write(eventSequenceDocument.DomNode, stream, uri);
+    }
+}
+```
+
+==== Closing a Document ====
+
+Closing the document entails cleaning up the contexts that were used:
+
+```cs
+public void Close(IDocument document)
+{
+    EventSequenceContext context = Adapters.As<EventSequenceContext>(document);
+    m_controlHostService.UnregisterContent(context.View);
+    context.ControlInfo = null;
+
+    // close all active EditingContexts in the document
+    foreach (DomNode node in context.DomNode.Subtree)
+        foreach (EditingContext editingContext in node.AsAll<EditingContext>())
+            m_contextRegistry.RemoveContext(editingContext);
+
+    // close the document
+    m_documentRegistry.Remove(document);
+}
+```
+
+The <code>EventSequenceView</code> control is unregistered.
+
+Finally, any <code>EditingContext</code>s that were created are removed from the <code>ContextRegistry</code>, and the document is removed from the <code>DocumentRegistry</code>.
+
+Contexts are discussed in [[Simple DOM Editor WPF Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
+
+=== Editor Component Control Host Client ===
+
+<code>Editor</code> also implements <code>IControlHostClient</code> for the <code>EventSequenceView</code>. This requires it to handle the control's activation, deactivation, and close events.
+
+The <code>Activate()</code> method updates the document and context registries:
+
+```cs
+void IControlHostClient.Activate(Control control)
+{
+    var view = control as EventSequenceView;
+    if (view != null)
+    {
+        var context = view.DataContext as EventSequenceContext;
+        if (context != null)
+        {
+            EventSequenceDocument document = context.Document;
+            if (document != null)
+            {
+                m_documentRegistry.ActiveDocument = document;
+                m_contextRegistry.ActiveContext = context;
+            }
+        }
+    }
+}
+```
+
+It casts the control to <code>EventSequenceView</code>, which is a <code>Control</code>. Assuming this cast succeeds, it retrieves the <code>EventSequenceContext</code> from the <code>DataContext</code> property of the <code>EventSequenceView</code> in which it was stored. Finally, it obtains the <code>EventSequenceDocument</code> from the <code>EventSequenceContext</code>'s <code>Document</code> property and sets it as the active document in the <code>DocumentRegistry</code> component. It sets the <code>EventSequenceContext</code> as the active context with the <code>ContextRegistry</code>.
+
+<code>Close()</code> performs a similar operation to <code>Activate()</code>, but with the aim of closing things out. It uses the <code>IDocumentService</code> in the variable <code>m_documentService</code>, provided by the <code>StandardFileCommands</code> component in this sample, to close the document. If it succeeds, it then removes the context associated with the document from the <code>ContextRegistry</code>.
+
+```cs
+bool IControlHostClient.Close(Control control)
+{
+    bool closed = true;
+
+    var view = control as EventSequenceView;
+    if (view != null)
+    {
+        var context = view.DataContext as EventSequenceContext;
+        if (context != null)
+        {
+            EventSequenceDocument document = context.Document;
+            if (document != null)
+            {
+                closed = m_documentService.Close(document);
+                if (closed)
+                    m_contextRegistry.RemoveContext(document);
+            }
+        }
+    }
+    return closed;
+}
+```
+
+<code>Close()</code> obtains the <code>EventSequenceDocument</code> the same way that <code>Activate()</code> does.
+
+== ResourceListEditor Component ==
+
+The <code>ResourceListEditor</code> component handles displaying resources in the <code>ResourceListView</code> it creates. Resources are edited by either dragging and dropping them from the palette onto a <code>ListView</code> or deleting them from the <code>ResourceListView</code>. You can also edit resources with context menus in the <code>ResourceListView</code>. Resource attributes can also be edited, but that falls under property editing, which is all performed by the <code>PropertyEditor</code> component.
+
+Drag and drop behavior is governed by the <code>InstancingDropTargetBehavior</code> WPF behavior class. Context menus by the <code>ContextMenuBehavior</code> WPF behavior class. These functions are not handled in <code>ResourceListEditor</code>.
+
+=== ResourceListEditor Constructor ===
+
+Because the <code>ResourceListEditor</code> shows the resources for the currently selected event, this component must track context changes. The <code>ResourceListEditor</code> constructor sets up event handling for context changes, that is, tracking which <code>ResourceListContext</code> is active:
+
+```cs
+m_contextRegistry.ActiveContextChanged += new EventHandler(contextRegistry_ActiveContextChanged);
+```
+
+The <code>ActiveContextChanged</code> event handler, <code>contextRegistry_ActiveContextChanged</code>, gets the current <code>EventSequenceContext</code> and, if it is different from the previous <code>EventSequenceContext</code> and non-<code>null</code>, unsubscribes the previous context from the <code>SelectionChanged</code> event and subscribes the new context to the event:
+
+```cs
+private void contextRegistry_ActiveContextChanged(object sender, EventArgs e)
+{
+    // make sure we're always tracking the most recently active EventSequenceContext
+    EventSequenceContext context = m_contextRegistry.GetMostRecentContext<EventSequenceContext>();
+    if (m_eventSequenceContext != context)
+    {
+        if (m_eventSequenceContext != null)
+        {
+            m_eventSequenceContext.SelectionChanged -= new EventHandler(eventSequenceContext_SelectionChanged);
+        }
+
+        m_eventSequenceContext = context;
+
+        if (m_eventSequenceContext != null)
+        {
+            // track the most recently active EventSequenceContext's selection to get the most recently
+            //  selected event.
+            m_eventSequenceContext.SelectionChanged += new EventHandler(eventSequenceContext_SelectionChanged);
+        }
+
+        UpdateEvent();
+    }
+}
+```
+
+The <code>UpdateEvent()</code> call updates the <code>ResourceListContext</code> in the Context Registry. It also updates the <code>ResourceListView</code>'s <code>DataContext</code> property:
+
+```cs
+private void UpdateEvent()
+{
+    Event nextEvent = null;
+    if (m_eventSequenceContext != null)
+        nextEvent = m_eventSequenceContext.Selection.GetLastSelected<Event>();
+
+    if (m_event != nextEvent)
+    {
+        // remove last event's editing context in case it was activated
+        if (m_event != null)
+            m_contextRegistry.RemoveContext(m_event.Cast<ResourceListContext>());
+
+        m_event = nextEvent;
+
+        // get next event's editing context and bind to resources list view
+        ResourceListContext eventContext = null;
+        if (nextEvent != null)
+            eventContext = nextEvent.Cast<ResourceListContext>();
+
+        m_resourceListView.DataContext = eventContext;
+    }
+}
+```
+
+In this method, <code>Event</code> refers to event data that is edited by this sample, not a subscribable event.
+
+Because application data is in an ATF DOM, an event is represented by a <code>DomNode</code>. Such a <code>DomNode</code> can be adapted to both <code>Event</code> and <code>ResourceListContext</code> DOM node adapters, as indicated by this definition in the <code>SchemaLoader</code> for the "Event" type:
+
+```cs
+Schema.eventType.Type.Define(new ExtensionInfo<Event>());
+Schema.eventType.Type.Define(new ExtensionInfo<ResourceListContext>());
+```
+
+Both these adaptations are used in the <code>UpdateEvent()</code> method. This method gets the last selected event item in the current <code>EventSequenceContext</code>'s <code>ListView</code> as an <code>Event</code> in this line:
+
+```cs
+nextEvent = m_eventSequenceContext.Selection.GetLastSelected<Event>();
+```
+
+If <code>nextEvent</code> is different from the previous <code>Event</code>, <code>m_event</code>, then <code>m_event</code> is adapted to <code>ResourceListContext</code> and removed from the <code>ContextRegistry</code>:
+
+```cs
+m_contextRegistry.RemoveContext(m_event.Cast<ResourceListContext>());
+```
+
+Finally, the last selected event, <code>nextEvent</code>, is adapted to <code>ResourceListContext</code> and used to update the <code>ResourceListEditor</code>'s <code>ListView</code>:
+
+```cs
+if (nextEvent != null)
+    eventContext = nextEvent.Cast<ResourceListContext>();
+
+m_resourceListView.DataContext = eventContext;
+```
+
+The last line sets the <code>DataContext</code> property in the <code>ResourceListView</code>. This makes the <code>ResourceListContext</code> object the <code>Source</code> dependency property for the <code>ResourceListView</code>.
+
+=== ResourceListEditor IInitializable.Initialize ===
+
+The <code>IInitializable.Initialize()</code> function creates a new <code>ResourceListView</code> and registers this control.
+
+```cs
+void IInitializable.Initialize()
+{
+    m_resourceListView = new ResourceListView();
+
+    m_resourcesControlDef = new ControlDef()
+    {
+        Name = "Resources".Localize(),
+        Description = "Resources for selected Event".Localize(),
+        Group = StandardControlGroup.Bottom,
+        Id = s_resourceListEditorId.ToString()
+    };
+
+    m_controlHostService.RegisterControl(m_resourcesControlDef, m_resourceListView, this);
+}
+```
+
+=== ResourceListEditor IControlHostClient Interface ===
+
+This interface mainly updates the active <code>ResourceListContext</code> when the <code>ResourceListView</code> is activated in <code>Activate()</code>.
+
+```cs
+void IControlHostClient.Activate(object control)
+{
+    // if our ListView has become active, make the last selected event
+    //  the current context.
+    if (control == m_resourceListView)
+    {
+        if (m_event != null)
+            m_contextRegistry.ActiveContext = m_event.Cast<ResourceListContext>();
+    }
+}
+```
+
+== Topics in this section ==

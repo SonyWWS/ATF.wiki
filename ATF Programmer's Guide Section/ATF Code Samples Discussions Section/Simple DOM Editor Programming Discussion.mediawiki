@@ -1,6 +1,6 @@
 __TOC__
 
-The [[ATF Simple DOM Editor Sample]] shows defining a data model in an XML Schema, editing them, and saving the edited data in an XML file. Application data is displayed in two <code>ListView</code> controls, and its properties can be examined in two property editors.
+The [[ATF Simple DOM Editor Sample]] shows defining a data model in an XML Schema, editing data, and saving the edited data in an XML file. Application data is displayed in two <code>ListView</code> controls, and its properties can be examined in two property editors.
 
 This application's data consist of sequences of events, which can contain resources. The sequence of events is displayed in the main <code>ListView</code> control, and the resources of the selected event are listed in the '''Resources''' <code>ListView</code> control.
 
