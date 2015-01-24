@@ -6,7 +6,8 @@
 * [[ATF File Explorer Sample|File Explorer]]: Shows how to build a simple Windows® Explorer-like application to view the contents of a disk.
 * [[ATF FSM Editor Sample|FSM Editor]]: Finite state machine editor.
 * [[ATF Model Viewer Sample|Model Viewer]]: Shows how to use the ATF's ATGI and Collada file loaders and OpenGL® rendering. 
-* [[ATF Simple DOM Editor Sample|Simple DOM Editor]]: Demonstrates the use of the DOM (Document Object Model), including defining a data model.
+* [[ATF Simple DOM Editor Sample|Simple DOM Editor]]: Demonstrates the use of the DOM (Document Object Model) in WinForms, including defining a data model.
+* [[ATF Simple DOM Editor Sample WPF|Simple DOM Editor WPF]]: Similar to ATF Simple DOM Editor Sample, but implemented using ATF’s WPF framework.
 * [[ATF Simple DOM No XML Editor Sample|Simple DOM No XML Editor]]: Very similar to the Simple DOM Editor sample, but does not use XML.
 * [[ATF State Chart Editor Sample|State Chart Editor]]: Editor for statecharts.
 * [[ATF Target Manager Sample|Target Manager]]: Shows how to use the TargetEnumerationService to discover, add, configure and select targets, which are network endpoints, such as TCP/IP addresses, PS3™ DevKits or PlayStation®Vita DevKits.
@@ -14,5 +15,3 @@
 * [[ATF Tree List Editor Sample|Tree List Editor]]: Shows how to create and add entries to various kinds of Tree lists, including a hierarchical list to display selected folders' underlying folders and files.
 * [[ATF Using Direct2D Sample|Using Direct2D]]: Demonstrates how to use Direct2D and ATF classes that support Direct2D.
 * [[ATF Using Dom Sample|Using Dom]]: Simple demo of basic DOM use.
-* [[ATF Win Forms App Sample|Win Forms App]]: Basic WinForms sample application.
-* [[ATF Wpf App Sample|Wpf App]]: Basic WPF sample application.
