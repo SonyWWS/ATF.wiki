@@ -7,7 +7,7 @@
 * [[ATF FSM Editor Sample|FSM Editor]]: Finite state machine editor.
 * [[ATF Model Viewer Sample|Model Viewer]]: Shows how to use the ATF's ATGI and Collada file loaders and OpenGL® rendering. 
 * [[ATF Simple DOM Editor Sample|Simple DOM Editor]]: Demonstrates the use of the DOM (Document Object Model) in WinForms, including defining a data model.
-* [[ATF Simple DOM Editor Sample WPF|Simple DOM Editor WPF]]: Similar to ATF Simple DOM Editor Sample, but implemented using ATF’s WPF framework.
+* [[ATF Simple DOM Editor WPF Sample|Simple DOM Editor WPF]]: Similar to ATF Simple DOM Editor Sample, but implemented using ATF’s WPF framework.
 * [[ATF Simple DOM No XML Editor Sample|Simple DOM No XML Editor]]: Very similar to the Simple DOM Editor sample, but does not use XML.
 * [[ATF State Chart Editor Sample|State Chart Editor]]: Editor for statecharts.
 * [[ATF Target Manager Sample|Target Manager]]: Shows how to use the TargetEnumerationService to discover, add, configure and select targets, which are network endpoints, such as TCP/IP addresses, PS3™ DevKits or PlayStation®Vita DevKits.
