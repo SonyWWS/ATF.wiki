@@ -37,11 +37,15 @@ The comment on <code>DoEvents()</code> notes that this call must occur early to 
 
 These methods are called early so that user-readable strings are localized correctly in soon to follow initialization code.
 
-
-
 === Metadata Driven Property Editing ===
 
-If the application uses the ATF DOM, the call to <code>AddAdapterCreator</code> ensures that you can edit the properties of data types defined in the DOM for the application data. This statement (used in several samples) adds a DOM adapter to allow all DOM nodes to adapt to an appropriate property descriptor, if any. The adapter is called on <code>BaseOfAllTypes</code>, so it applies to all types.
+If the application uses the ATF DOM, a call to <code>AddAdapterCreator</code> ensures that you can edit the properties of data types defined in the DOM for the application data. This statement (used in several samples) adds a DOM adapter to allow all DOM nodes to adapt to an appropriate property descriptor, if any. The adapter is called on <code>BaseOfAllTypes</code>, so it applies to all types:
+
+```csharp
+DomNodeType.BaseOfAllTypes.AddAdapterCreator(new AdapterCreator<CustomTypeDescriptorNodeAdapter>());
+```
+
+<code>AddAdapterCreator()</code> adds an adapter creator onto every type for <code>CustomTypeDescriptorNodeAdapter</code>, which implements <code>ICustomTypeDescriptor</code>. This means that an adapter can be found for <code>ICustomTypeDescriptor</code> for every type in the application. That is, every <code>DomNode</code> can be adapted to <code>ICustomTypeDescriptor</code>. This is useful in extracting attribute information from the <code>DomNode</code>.
 
 This statement enables metadata-driven property editing in the application. That is, the properties that appear in property editors are determined by the metadata provided about the properties in property descriptors. If this statement were removed, the properties visible in a property editor for an object would be properties of the object and classes it derives from&mdash;not the properties you provide in your type definition.
 
