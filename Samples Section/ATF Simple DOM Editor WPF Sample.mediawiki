@@ -1,0 +1,62 @@
+<a href="ATF Simple DOM Editor Sample WPF_j"><img src="images/view_in_jp.gif"/></a>
+
+== Description ==
+
+SimpleDomEditorWpf is very similar to the SimpleDomEditor sample, but it is implemented using ATF’s WPF framework. It demonstrates the use of the DOM (Document Object Model) with data containing a sequence of events, which can contain resources. Each event sequence file displays in a WPF Grid containing a ListView control, which shows all events and resources that can be selected and edited, as well as the properties on the selected items to be edited. The Resources editor tracks the last selected event and displays its resources in another ListView control in a Grid. 
+
+SimpleDomEditorWpf shows how to implement IDocumentClient and use the document framework to manage multiple documents, how to implement File menu items. It shows how to implement a UI parts palette and how to display editable lists of events and resources, how to adapt data to a list, and how to use ContextRegistry to track the active editing context. It also demonstrates how to adapt data so that ATF command components can be used to get undo/redo and cut/paste commands, how to enable property editing on selected UI elements, and how to implement a standard Help/About dialog.
+
+For information about programming in this sample, see [[Simple DOM Editor WPF Programming Discussion]].
+
+== ATF Features Demonstrated by SimpleDomEditorWpf ==
+
+* Define a data model using an EventSequence.xsd XML schema. XML is also used for application data.
+* Use of DomGen to autogenerate DOM metadata for use by adapters.
+* Use of adapters to decorate the DOM to create event sequence data models.
+* Use of IDocumentClient and the document framework to manage multiple documents.
+* Show implementing IPaletteClient to create a UI parts palette.
+* Use of ContextRegistry to track the active editing context, so application components always apply where the user is editing.
+* Use of the interfaces IInstancingContext and ISelectionContext to adapt data for editing commands.
+* Use of the WPF ATF PropertyEditor component to allow property editing on selected UI elements.
+
+== Run SimpleDomEditorWpf ==
+
+# Double-click the SimpleDomEditorWpf.exe in ATF\Samples\SimpleDomEditorWpf\bin\Release.
+# The SimpleDomEditorWpf window appears.
+# You can create or open a file using toolbar buttons or the File menu item.
+
+[[/images/SimpleDomEditorWpf.png]]
+
+SimpleDomEditorWpf has the following windows:
+* Palette (Events and Resources): choose Event, Animation, or Geometry.
+* Event sequence file: the current event sequence file being edited.
+* Property Grid: edit a selected event or resource property in a list control.
+* Resources: list the resources for the active event sequence file.
+
+The toolbar and menu bar contain standard buttons for file management: save, create new, open existing, and so on, and editing: cut, copy, paste, delete, undo/redo. The Edit menu also provides the standard editing functions as well as keyboard shortcuts, load or save settings, and preferences. Use the Window menu item to hide and display windows. Help provides information about SimpleDomEditorWpf.
+
+== How to Use SimpleDomEditorWpf ==
+
+To start:
+# Create an event sequence file. Select File > New Event Sequence in the SimpleDomEditorWpf menu. A Save As window appears. Choose location and new file name for your event sequence file, then click OK. An empty sequence file opens in the editing canvas.
+# From the Palette, drag and drop an Event onto the event sequence file in the editing canvas.
+# Select an event to view and edit event properties.
+
+To add resources:
+# Select an event.
+# Drag and drop resources (Animation or Geometry) onto the Resource pane.
+# Select a resource to view and edit resource properties.
+
+== SimpleDomEditorWpf Modules ==
+
+Modules perform these functions:
+
+* App.xaml.cs: Contains the partial class App. It creates a TypeCatalog listing the ATF and internal MEF components used.
+* EventSequenceView.xaml: Defines the EventSequenceView control displaying event sequences.
+* ResourceListView.xaml: Defines the ResourceListView control displaying resources.
+* Editor.cs: Implements IDocumentClient and uses the document framework to manage multiple documents, implement File menu commands, auto-new and open documents on startup.
+* PaletteClient.cs: Implements IPaletteClient and uses IPaletteService to create a UI parts palette.
+* ResourceListEditor.cs: Display and edit the resources that belong to the most recently selected event. It handles drag and drop, and right-click context menus for events and resources.
+* EventSequenceContext.cs: Implement the ATF interfaces IInstancingContext and ISelectionContext to adapt data so that ATF command components can be used to get undo/redo, cut/paste, and selection commands.
+
+== Topics in this section ==

@@ -33,28 +33,28 @@ SimpleDomEditor has the following windows:
 * Property Editor: edit a selected event or resource property in a list control.
 * Grid Property Editor: edit a selected event or resource property in a grid control.
 * Resources: list the resources for the active event sequence file.
-* Canvas: display the event sequence file contents.
 * Search and Replace: two panes to search and replace or search using a regular expression for DomNodes.
 
-The toolbar and menu bar contain standard buttons for file management: save, create new, open existing, and so on, and editing: cut, copy, paste, delete, undo/redo, lock/unlock. The Edit menu item also provides the standard editing functions as well as keyboard shortcuts, load or save settings, and preferences. Use the Window menu item to select and deselect panes. Help provides information about SimpleDomEditor.
+The toolbar and menu bar contain standard buttons for file management: save, create new, open existing, and so on, and editing: cut, copy, paste, delete, undo/redo, lock/unlock. The Edit menu also provides the standard editing functions as well as keyboard shortcuts, load or save settings, and preferences. Use the Window menu item to hide and show windows. Help provides information about SimpleDomEditor.
 
 == How to Use SimpleDomEditor ==
 
 To start:
-# Create an event sequence file. Use the initial "Untitled.xml", or choose File > New Event Sequence in the SimpleDomEditor toolbar. A Save As window appears. Choose location and new file name for your event sequence file, then click OK. An empty sequence file opens in the editing canvas.
-# From the Palette, drag and drop an Event onto the event sequence file in the editing canvas.
-# Click the tabs for the various panes to view and edit event properties.
+# Create an event sequence file. Use the initial "Untitled.xml", or choose File > New Event Sequence in the SimpleDomEditor menu. A Save As window appears. Choose location and new file name for your event sequence file, then click OK. An empty sequence file opens in the editing canvas.
+# From the Palette, drag and drop an Event onto the event sequence file window.
+# Select an event to view and edit event properties.
 
 To add resources:
+# Select an event.
 # Drag and drop resources (Animation or Geometry) onto the Resource pane.
-# Click the tabs for the various panes to view and edit resource properties.
+# Select a resource to view and edit resource properties.
 
 == SimpleDomEditor Modules ==
 
 Modules perform these functions:
 
-* Program.cs: Contains the Main program. It creates a TypeCatalog listing the ATF and internal classes used.
-* Editors.cs: Implements IDocumentClient and uses the document framework to manage multiple documents, implement File menu commands, auto-new and open documents on startup.
+* Program.cs: Contains the Main program. It creates a TypeCatalog listing the ATF and internal MEF components used.
+* Editor.cs: Implements IDocumentClient and uses the document framework to manage multiple documents, implement File menu commands, auto-new and open documents on startup.
 * PaletteClient.cs: Implements IPaletteClient and uses IPaletteService to create a UI parts palette.
 * EventListEditor.cs: Uses ListView and ListViewAdapter to display editable lists of events and resources.
 * ResourceListEditor.cs: Display and edit the resources that belong to the most recently selected event. It handles drag and drop, and right-click context menus for events and resources.
