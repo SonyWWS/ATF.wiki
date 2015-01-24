@@ -54,9 +54,12 @@ Modules perform these functions:
 * App.xaml.cs: Contains the partial class App. It creates a TypeCatalog listing the ATF and internal MEF components used.
 * EventSequenceView.xaml: Defines the EventSequenceView control displaying event sequences.
 * ResourceListView.xaml: Defines the ResourceListView control displaying resources.
-* Editor.cs: Implements IDocumentClient and uses the document framework to manage multiple documents, implement File menu commands, auto-new and open documents on startup.
+* Editor.cs: Implements IDocumentClient and uses the document framework to implement File menu commands.
 * PaletteClient.cs: Implements IPaletteClient and uses IPaletteService to create a UI parts palette.
-* ResourceListEditor.cs: Display and edit the resources that belong to the most recently selected event. It handles drag and drop, and right-click context menus for events and resources.
-* EventSequenceContext.cs: Implement the ATF interfaces IInstancingContext and ISelectionContext to adapt data so that ATF command components can be used to get undo/redo, cut/paste, and selection commands.
+* ResourceListEditor.cs: Display resources that belong to the most recently selected event.
+* EventSequenceContext.cs: Implement the ATF interfaces IInstancingContext and ISelectionContext to adapt event data so that ATF command components can be used to get undo/redo, cut/paste, and selection commands in the EventSequenceView.
+* ResourceListContext.cs: Implement the ATF interfaces IInstancingContext and ISelectionContext to adapt resource data so that ATF command components can be used to get undo/redo, cut/paste, and selection commands in the ResourceListView.
+* ResourceListEditor: Handle displaying resources in the ResourceListView.
+* EventSequenceDocument: Extend DomDocument, which implements IDocument. 
 
 == Topics in this section ==

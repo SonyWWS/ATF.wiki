@@ -16,7 +16,7 @@ The application's <code>PaletteClient</code>, along with the WPF version of ATF'
 
 Simple DOM Editor WPF provides the DOM adapters <code>Event</code>, <code>EventSequence</code>, and <code>Resource</code> for their corresponding types to provide properties that access information in a <code>DomNode</code> of that type. These DOM adapters are nearly identical to ones in Simple DOM Editor.
 
-Simple DOM Editor WPF relies heavily on contexts. <code>ResourceListContext</code> handles resources belonging to the selected event and manages the '''Resources''' window <code>ListView</code> editing. This context implements interfaces to handle displaying items, selection, and editing. <code>EventSequenceContext</code> does a similar job for a sequence of events in the main window's <code>ListView</code>.
+Simple DOM Editor WPF relies heavily on contexts. <code>ResourceListContext</code> handles resources belonging to the selected event and manages the '''Resources''' <code>ResourceListView</code> editing. This context implements interfaces to handle displaying items, selection, and editing. <code>EventSequenceContext</code> does a similar job for a sequence of events in the main window's <code>ListView</code>.
 
 <code>EventSequenceDocument</code> extends <code>DomDocument</code>, which implements <code>IDocument</code>. The <code>Editor</code> component is its document client, handling closing and saving documents.
 
@@ -391,7 +391,7 @@ This section illustrates how contexts control and facilitate editing operations 
 
 === ResourceListContext Class ===
 
-<code>ResourceListContext</code> handles resources belonging to the selected event and manages the '''Resources''' <code>ListView</code>'s editing. This class adapts the application data to a list and uses contexts to enable data editing as well as undoing and redoing data changes. In this respect, it is similar to the <code>EventContext</code> class in the Simple Dom Editor sample.
+<code>ResourceListContext</code> handles resources belonging to the selected event and manages the '''Resources''' <code>ResourceListView</code>'s editing. This class adapts the application data to a list and uses contexts to enable data editing as well as undoing and redoing data changes. In this respect, it is similar to the <code>EventContext</code> class in the Simple Dom Editor sample.
 
 <code>ResourceListContext</code> has this derivation ancestry: <code>EditingContext</code>, <code>HistoryContext</code>, <code>TransactionContext</code>, and finally <code>DomNodeAdapter</code>, so all these context classes are DOM adapters. <code>EditingContext</code> is a history context with a selection, providing a basic self-contained editing context. Several samples, such as [[ATF Fsm Editor Sample]] and [[ATF State Chart Editor Sample]] have context classes that extend <code>EditingContext</code>. For more information about this context, see [[Context Classes#wiki-General_Purpose_EditingContext_Class|General Purpose EditingContext Class]].
 
