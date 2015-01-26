@@ -11,8 +11,8 @@ These samples' complexity varies greatly. Here's a suggested order for studying 
 * Using Dom
 * Simple DOM Editor and its variants:
 ** Simple DOM Editor
+** Simple DOM Editor WPF
 ** Simple DOM No XML Editor
-** WinForms and WPF Apps
 * DOM Tree Editor
 * Diagram Editor
 * Timeline Editor
