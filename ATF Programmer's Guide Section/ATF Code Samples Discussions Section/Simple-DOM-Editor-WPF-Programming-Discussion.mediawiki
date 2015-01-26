@@ -8,9 +8,9 @@ Note that "event" in this context means application data, not an event that is p
 
 == Programming Overview ==
 
-Simple DOM Editor WPF uses an XML Schema to define its data model of sequences of events with resources. Its schema loader also defines DOM adapters, palette items, and property descriptors that determine which properties appear in the property editors. The data model is identical to Simple DOM Editor.
+The files <code>EventSequenceView.xaml</code> and <code>ResourceListView.xaml</code> define the <code>EventSequenceView</code> and <code>ResourceListView</code> controls. The contain the XAML and behind code for WPF <code>Grid</code> controls that display the lists of event sequences and resources associated with an event. These also define behaviors and data bindings between the controls and application data.
 
-The files <code>EventSequenceView.xaml.cs</code> and <code>ResourceListView.xaml.cs</code> define the EventSequenceView and ResourceListView controls. The contain the XAML and behind code for WPF <code>Grid</code> controls that display the lists of event sequences and resources associated with an event. These also define behaviors and data bindings between the controls and application data.
+Simple DOM Editor WPF uses an XML Schema to define its data model of sequences of events with resources. Its schema loader also defines DOM adapters, palette items, and property descriptors that determine which properties appear in the property editors. The data model is identical to Simple DOM Editor.
 
 The application's <code>PaletteClient</code>, along with the WPF version of ATF's <code>PaletteService</code>, creates a palette of events and resource items.
 
@@ -22,9 +22,39 @@ Simple DOM Editor WPF relies heavily on contexts. <code>ResourceListContext</cod
 
 The <code>ResourceListEditor</code> component registers a "slave" <code>ListView</code> control to display and edit resources that belong to the most recently selected event.
 
-== Application Initialization ==
+== WPF and WinForms Commonalities ==
 
-Simple DOM Editor WPF's initialization is typical for a WPF application, as described in [[WPF Application]] in the [[ATF Application Basics and Services]] section. Its MEF <code>TypeCatalog</code> contains components in the application shell framework, such as <code>SettingsService</code>, <code>FileDialogService</code>, <code>CommandService</code>, and <code>ControlHostService</code>. The WPF <code>MainWindow</code> component handles the application's main window. Simple DOM Editor WPF uses components to handle documents: <code>DocumentRegistry</code>, <code>RecentDocumentCommands</code>, <code>StandardFileCommands</code>, <code>StandardFileExitCommand</code>, and <code>MainWindowTitleService</code>. Editing and context management are handled by <code>ContextRegistry</code>, <code>StandardEditCommands</code>, and <code>StandardEditHistoryCommands</code>. How these common components function is discussed elsewhere in this Guide, such as [[Documents in ATF]] and [[ATF Contexts]]. 
+A lot of types have both WinForms and WPF versions. The WinForms versions are in-scope even for WPF applications, because their namespaces aren't segregated from the non-WinForms core GUI code. (That is, <code>Atf.Gui.WinForms.dll</code>'s namespaces are the same as those in <code>Atf.Gui.dll</code>.) If you add a type to the MEF catalog and it doesn’t seem to be recognized, or you're seeing odd behavior at runtime such as typecasts that should succeed failing, make sure you're explicitly specifying the WPF version of the type.
+
+For instance, the <code>SchemaLoader</code> class has the following statement to explicitly specify the WPF version:
+
+```cs
+using NodeTypePaletteItem = Sce.Atf.Wpf.Models.NodeTypePaletteItem;
+```
+
+== Application Basics ==
+
+<code>App.xaml.cs</code> derives <code>App</code> from <code>Sce.Atf.Gui.Wpf.Applications.AtfApp</code>. This handles all the MEF composition and other initialization for you, and provides a <code>MainFormAdapter</code>, which is a <code>System.Window</code> with some decoration to allow interoperation with ATF's WinForms components.
+
+Here's the bare minimum code to display a window in WPF:
+
+```cs
+public partial class App : AtfApp
+{
+	/// <summary>
+	/// Gets MEF AggregateCatalog for application</summary>
+	protected override AggregateCatalog GetCatalog()
+	{
+		var typeCatalog = new TypeCatalog(
+			typeof(MainWindow)
+			);
+
+		return new AggregateCatalog(typeCatalog, StandardInteropParts.Catalog, StandardViewModels.Catalog);
+	}
+}
+```
+
+Simple DOM Editor WPF's initialization is typical for a WPF application, as described in [[WPF Application]] in the [[ATF Application Basics and Services]] section. Its MEF <code>TypeCatalog</code> contains components in the application shell framework, such as <code>SettingsService</code>, <code>FileDialogService</code>, <code>CommandService</code>, and <code>ControlHostService</code>. The WPF <code>MainWindow</code> component handles the application's main window. Simple DOM Editor WPF uses components to handle documents: <code>DocumentRegistry</code>, <code>RecentDocumentCommands</code>, <code>StandardFileCommands</code>, <code>StandardFileExitCommand</code>, and <code>MainWindowTitleService</code>. Editing and context management are handled by <code>ContextRegistry</code>, <code>StandardEditCommands</code>, and <code>StandardEditHistoryCommands</code>. How these common components function is discussed elsewhere in this Guide, such as [[Documents in ATF]] and [[ATF Contexts]]. Such components as <code>SettingsService</code>, <code>RecentDocumentCommands</code>, <code>MainWindowTitleService</code> can simply be added to the <code>TypeCatalog</code>, requiring no other modifications: they should "just work".
 
 The <code>PropertyEditor</code> component handles property editing. This is well integrated with the ATF DOM, so the application only needs to include this component to be able to edit properties of the application's data. For details on property editing, see [[Property Editing in ATF]].
 
@@ -38,6 +68,110 @@ Simple DOM Editor WPF adds a few custom components of its own:
 * <code>EventSequenceContext</code>: track event sequence contexts and controls that display event sequences. See [[Simple DOM Editor WPF Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
 * <code>ResourceListContext</code>: track resource contexts and controls that display resource lists. See [[Simple DOM Editor WPF Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
 * <code>ResourceListEditor</code>: display resources that belong to the most recently selected event. See [[Simple DOM Editor WPF Programming Discussion#wiki-ResourceListEditor_Component|ResourceListEditor Component]].
+
+== Display Controls ==
+
+Simple DOM Editor WPF defines two controls in XAML for lists of events and resources, <code>EventSequenceView</code> and <code>ResourceListView</code>, in the files <code>EventSequenceView.xaml</code> and <code>ResourceListView.xaml</code>. Both controls and their definitions are very similar.
+
+=== EventSequenceView Control ===
+
+The <code>EventSequenceView</code> control displays a sequence of events in the file being edited. <code>EventSequenceView</code> is a <code>UserControl</code> containing a <code>Grid</code> which contains a <code>ListView</code>, as seen in these lines from <code>EventSequenceView.xaml</code> that set up the control's layout:
+
+```xml
+<UserControl x:Class="SimpleDomEditorWpfSample.EventSequenceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             ...>
+	...
+    <Grid>
+        <ListView ...>
+            <ListView.View>
+                <GridView AllowsColumnReorder="False">
+                    <GridViewColumn Header="Name">
+					...
+                    <GridViewColumn Header="Duration">
+					...
+```
+
+Two columns, "Name" and "Duration", are defined.
+
+==== Data Binding ====
+
+Because <code>EventSequenceView</code> is a <code>UserControl</code>, it ultimately derives from 
+<code>FrameworkElement</code>. <code>FrameworkElement</code> has the <code>DataContext</code> dependency property that defines the <code>Source</code> for the control.
+
+<code>EventSequenceContext.OnNodeSet()</code> sets <code>DataContext</code> for the <code>EventSequenceView</code>. Here, <code>m_view</code> holds the <code>EventSequenceView</code> instance:
+
+```cs
+m_view.DataContext = this;
+```
+
+The XAML also defines data binding for the <code>ListView</code>:
+
+```xml
+<ListView x:Name="m_listView" ItemsSource="{Binding Events}" 
+		  SelectedItem="{Binding BindableSelection, Converter={StaticResource SelectionConverter}}">
+```
+
+We just saw that the <code>Source</code> for the <code>EventSequenceView</code>'s <code>ListView</code> is <code>EventSequenceContext</code>. The XAML binding above sets the <code>Path</code> for the <code>ListView</code>'s to the <code>Events</code> property of <code>EventSequenceView</code>. As a result, the <code>EventSequenceView</code>'s <code>ListView</code> displays <code>EventSequenceContext.Events</code>.
+
+<code>EventSequenceContext</code> defines a <code>BindableSelection</code> property:
+
+```xml
+/// <summary>
+/// Exposes the Selection for two way data binding. Needed because the ISelectionContext.Selection
+/// property is read-only.</summary>
+public IEnumerable<object> BindableSelection
+{
+	get { return this.As<ISelectionContext>().Selection; }
+	set { this.As<ISelectionContext>().SetRange(value); }
+}
+```
+
+The second part of the XAML binding refers to this property:
+
+```xml
+SelectedItem="{Binding BindableSelection, Converter={StaticResource SelectionConverter}}">
+```
+
+Setting the binding this way means that when the user selects an event in the list, <code>BindableSelection</code>'s <code>set()</code> method is called, and so we set the <code>ISelectionContext</code>'s selection so it raises all the appropriate ATF selection changed events are raised, and so the other views get updated. Thus the appropriate list shows up in the '''Resources''' window's <code>ListView</code> and the <code>PropertyGrid</code> in the '''Property''' window shows the properties of the selected event.
+
+<code>ISelectionContext.Selection</code> itself is read-only, so the <code>BindableSelection</code> wrapper property was added to call <code>SetRange()</code> instead.
+
+<code>SelectionConverter</code> is a <code>IValueConverter</code> that just handles the data type conversion between the displayed <code>ListView.SelectedItem</code> and the <code>ISelectionContext.Selection</code>. It is defined in <code>SelectionConverter.cs.</code> and has very basic implementations of <code>Convert()</code> and <code>ConvertBack()</code>.
+
+Finally, look at the bindings for the cell in the <code>GridView</code> cell that displays the data for a column:
+
+```xml
+<ListView.View>
+	<GridView AllowsColumnReorder="False">
+		<GridViewColumn Header="Name">
+			<GridViewColumn.CellTemplate>
+				<DataTemplate>
+					<TextBlock Text="{Binding Name}" />
+```
+
+As previous seen, the <code>EventSequenceView</code>'s <code>ListView</code> displays <code>EventSequenceContext.Events</code> &mdash; which is a list of <code>Event</code> objects. Each row in the <code>ListView</code> displays a single <code>Event</code>. And the binding above is to the <code>Name</code> property of the DOM adapter class <code>Event</code>, so the value of the <code>Event</code>'s <code>Name</code> appears in the cell.
+
+There is a similar binding for the <code>Event.Duration</code> property.
+
+==== Behaviors ====
+
+Behaviors are also defined for the <code>ListView</code>. Note that the namespace <code>i</code> is defined xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity":
+
+```xml
+<ListView x:Name="m_listView" ItemsSource="{Binding Events}" 
+		  SelectedItem="{Binding BindableSelection, Converter={StaticResource SelectionConverter}}">
+	<i:Interaction.Behaviors>
+		<behaviors:InstancingDropTargetBehavior/>
+		<behaviors:ContextMenuBehavior/>
+	</i:Interaction.Behaviors>
+```
+
+<code>Interaction.Behaviors</code> is an attached property holding a list of attached behaviors: <code>InstancingDropTargetBehavior</code> and <code>ContextMenuBehavior</code>, which are defined in ATF to handle drag and drop and context menu behaviors. For instance, <code>InstancingDropTargetBehavior</code> implements <code>IDataObject</code> to handle setting data after a drag and drop. <code>InstancingDropTargetBehavior</code> derives from the ATF class <code>DropTargetBehavior<T></code>, which defines basic drag and drop functions and itself derives from <code>Behavior<T></code>. Simple DOM Editor WPF differs from Simple DOM Editor by relying on WPF to handle drag and drop behavior, instead of implementing drag and drop directly.
+
+=== ResourceListView Control ===
+
+The <code>ResourceListView</code> control displays a list of resources associated with an event. <code>ResourceListView</code> is almost identical to <code>EventSequenceView</code>. The XAML files differ only in the names of the control and the column names.
 
 == Data Model ==
 
@@ -174,7 +308,7 @@ Schema.resourceType.Type.Define(new ExtensionInfo<Resource>());
 
 Note that the types used here are the ones defined in the <code>Schema</code> class.
 
-The first group's definitions all apply to <code>Schema.eventSequenceType</code>, which is the type of the document's root. These DOM adapters thus apply to the entire document and accomplish a number of purposes. A document describes a single sequence of events, so its <code>DomNode</code> tree has only one node of type "EventSequence", the tree root <code>DomNode</code>. This root node can be adapted to all of the adapters listed above. For instance, it's useful to treat the document as a <code>EventSequenceContext</code>. For more details, see [[Simple DOM Editor WPF Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
+The first group's definitions all apply to <code>Schema.eventSequenceType</code>, which is the type of the document's root. These DOM adapters thus apply to the entire document and accomplish a number of purposes. A document describes a single sequence of events, so its <code>DomNode</code> tree has only one node of type "EventSequence", the tree root <code>DomNode</code>. This root node can be adapted to all of the adapters listed above. For instance, defining both <code>EventSequenceDocument</code> and <code>EventSequenceContext</code> as extensions of <code>eventSequenceType</code> makes it possible to convert between these types using <code>As<></code>. For more details, see [[Simple DOM Editor WPF Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
 
 The <code>Schema.eventType</code> and <code>Schema.resourceType</code> types also have DOM adapters. For more information on these adapters, see [[Simple DOM Editor WPF Programming Discussion#wiki-DOM_Adapters|DOM Adapters]].
 
@@ -391,7 +525,7 @@ This section illustrates how contexts control and facilitate editing operations 
 
 === ResourceListContext Class ===
 
-<code>ResourceListContext</code> handles resources belonging to the selected event and manages the '''Resources''' <code>ResourceListView</code>'s editing. This class adapts the application data to a list and uses contexts to enable data editing as well as undoing and redoing data changes. In this respect, it is similar to the <code>EventContext</code> class in the Simple Dom Editor sample.
+<code>ResourceListContext</code> provides the editing context for the <code>ResourceListView</code> in the '''Resources'''  window, manages DOM events, and handles resources belonging to the selected event. This class adapts the application data to a list and uses contexts to enable data editing as well as undoing and redoing data changes. In this respect, it is similar to the <code>EventContext</code> class in the Simple Dom Editor sample.
 
 <code>ResourceListContext</code> has this derivation ancestry: <code>EditingContext</code>, <code>HistoryContext</code>, <code>TransactionContext</code>, and finally <code>DomNodeAdapter</code>, so all these context classes are DOM adapters. <code>EditingContext</code> is a history context with a selection, providing a basic self-contained editing context. Several samples, such as [[ATF Fsm Editor Sample]] and [[ATF State Chart Editor Sample]] have context classes that extend <code>EditingContext</code>. For more information about this context, see [[Context Classes#wiki-General_Purpose_EditingContext_Class|General Purpose EditingContext Class]].
 
@@ -567,7 +701,7 @@ public void Delete()
 
 === EventSequenceContext Class ===
 
-<code>EventSequenceContext</code> handles a sequence of events in the main <code>ListView</code>, managing editing this list.
+<code>EventSequenceContext</code> handles the logic of document related events and passes them on to the <code>EventSequenceView</code>, which lists a sequence of events.
 
 <code>EventSequenceContext</code> has many similarities to <code>ResourceListContext</code>, including its derivation ancestry from <code>EditingContext</code>. One of the differences is that <code>EventSequenceContext</code>'s constructor creates a <code>EventSequenceView</code> instance used to display events.
 
@@ -598,7 +732,7 @@ Document handling applications typically implement both <code>IDocument</code> f
 
 === EventSequenceDocument Class ===
 
-<code>EventSequenceDocument</code> extends <code>DomDocument</code>, which implements <code>IDocument</code>.
+<code>EventSequenceDocument</code> represents document data and extends <code>DomDocument</code>, which implements <code>IDocument</code>.
 
 The <code>DomDocument</code> class provides the basics of a document: <code>IsReadOnly</code> and <code>Dirty</code> properties, a <code>DirtyChanged</code> event, and the <code>OnDirtyChanged()</code> and <code>OnReloaded</code> event handlers. <code>DomDocument</code> extends <code>DomResource</code> and implements <code>IResource</code> to provide the resource properties <code>Type</code> and <code>Uri</code> to describe a document's type and location.
 
@@ -606,7 +740,7 @@ The <code>DomDocument</code> class provides the basics of a document: <code>IsRe
 
 === Editor Component Document Client ===
 
-The <code>Editor</code> component is the client for event sequence documents.
+The <code>Editor</code> component tracks documents with the <code>DocumentRegistry</code>, registers the editor view control <code>EventSequenceView</code> with the <code>ControlHostService</code>, and tracks the active context for the <code>ContextRegistry</code>. <code>Editor</code> is the client for event sequence documents.
 
 ==== DocumentClientInfo Class ====
 
@@ -766,7 +900,7 @@ Finally, any <code>EditingContext</code>s that were created are removed from the
 
 Contexts are discussed in [[Simple DOM Editor WPF Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
 
-=== Editor Component Control Host Client ===
+==== Editor Component Control Host Client ====
 
 <code>Editor</code> also implements <code>IControlHostClient</code> for the <code>EventSequenceView</code>. This requires it to handle the control's activation, deactivation, and close events.
 
@@ -824,7 +958,7 @@ bool IControlHostClient.Close(Control control)
 
 == ResourceListEditor Component ==
 
-The <code>ResourceListEditor</code> component handles displaying resources in the <code>ResourceListView</code> it creates. Resources are edited by either dragging and dropping them from the palette onto a <code>ListView</code> or deleting them from the <code>ResourceListView</code>. You can also edit resources with context menus in the <code>ResourceListView</code>. Resource attributes can also be edited, but that falls under property editing, which is all performed by the <code>PropertyEditor</code> component.
+The <code>ResourceListEditor</code> component creates the <code>ResourceListView</code> and registers it with the <code>ControlHostService</code>, and handles <code>IControlHostClient</code> events and context changed events. It handles displaying resources in the <code>ResourceListView</code>. Resources are edited by either dragging and dropping them from the palette onto a <code>ListView</code> or deleting them from the <code>ResourceListView</code>. You can also edit resources with context menus in the <code>ResourceListView</code>. Resource attributes can also be edited, but that falls under property editing, which is all performed by the <code>PropertyEditor</code> component.
 
 Drag and drop behavior is governed by the <code>InstancingDropTargetBehavior</code> WPF behavior class. Context menus by the <code>ContextMenuBehavior</code> WPF behavior class. These functions are not handled in <code>ResourceListEditor</code>.
 
