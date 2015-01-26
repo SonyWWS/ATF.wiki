@@ -18,7 +18,7 @@ This table shows which samples illustrate various technologies and ATF features.
 ! [[ATF Timeline Editor Sample|Timeline Editor]] 
 ! [[ATF Tree List Editor Sample|Tree List Editor]] 
 ! [[ATF Using Dom Sample|Using Dom]] 
-! [[ATF Wpf App Sample|Wpf App]]
+! [[ATF Simple DOM Editor WPF Sample|WPF Simple DOM Editor]]
 |-
 | [[WPF-Support|WPF]]
 | 
@@ -103,7 +103,7 @@ This table shows which samples illustrate various technologies and ATF features.
 | [[images/GreenCheckmarkIcon.jpg]] 
 | [[images/GreenCheckmarkIcon.jpg]] 
 |  
-| 
+| [[images/GreenCheckmarkIcon.jpg]]
 |-
 | [[DOM-in-a-Nutshell|DOM]] 
 | [[images/GreenCheckmarkIcon.jpg]] 
@@ -241,7 +241,7 @@ This table shows which samples illustrate various technologies and ATF features.
 ! [[ATF Timeline Editor Sample|Timeline Editor]] 
 ! [[ATF Tree List Editor Sample|Tree List Editor]] 
 ! [[ATF Using Dom Sample|Using Dom]] 
-! [[ATF Wpf App Sample|Wpf App]]
+! [[ATF Simple DOM Editor WPF Sample|WPF Simple DOM Editor]]
 |-
 | Skin Editing
 | [[images/GreenCheckmarkIcon.jpg]] 
@@ -431,4 +431,4 @@ This table shows which samples illustrate various technologies and ATF features.
 | 
 |}
 
-(*) Note that [[ATF Diagram Editor Sample|Diagram Editor]] contains most of [[ATF Circuit Editor Sample|Circuit Editor]], [[ATF FSM Editor Sample|FSM Editor]], and [[ATF State Chart Editor Sample|Statechart Editor]], so the latter two are not listed. [[ATF Win Forms App Sample|Win Forms App]] is not listed either, because it is a basic WinForms application, which is illustrated by all the other samples, except [[ATF Using Dom Sample|Using Dom]].
+(*) Note that [[ATF Diagram Editor Sample|Diagram Editor]] contains most of [[ATF Circuit Editor Sample|Circuit Editor]], [[ATF FSM Editor Sample|FSM Editor]], and [[ATF State Chart Editor Sample|Statechart Editor]], so the latter two are not listed.
