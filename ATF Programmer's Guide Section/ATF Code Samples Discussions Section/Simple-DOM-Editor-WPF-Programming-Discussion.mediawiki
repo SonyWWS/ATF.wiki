@@ -1,14 +1,14 @@
 __TOC__
 
-The [[ATF Simple DOM Editor WPF Sample]] is very similar to [[ATF Simple DOM Editor Sample]], but it is implemented using ATF’s WPF framework. It shows defining a data model in an XML Schema, editing data, and saving the edited data in an XML file. Application data is displayed in two WPF <code>Grid</code> controls, each containing a <code>ListView</code>, and data properties can be examined in a property editor.
+The [[ATF Simple DOM Editor WPF Sample]] is very similar to [[ATF Simple DOM Editor Sample]], but it is implemented using ATF’s WPF framework. It shows defining a data model in an XML Schema, editing data, and saving the edited data in an XML file. Application data is displayed in two WPF <code>ListView</code> controls, and data properties can be examined in a property editor.
 
-This application's data consist of sequences of events, which can contain resources. The sequence of events is displayed in the main <code>Grid</code> control, and the resources of the selected event are listed in the '''Resources''' <code>Grid</code> control.
+This application's data consist of sequences of events, which can contain resources. The sequence of events is displayed in the main tab, and the resources of the selected event are listed in the '''Resources''' control.
 
 Note that "event" in this context means application data, not an event that is processed by an event handler. Both meanings of the term are used in this discussion, and the meaning of "event" should be clear from the context.
 
 == Programming Overview ==
 
-The files <code>EventSequenceView.xaml</code> and <code>ResourceListView.xaml</code> define the <code>EventSequenceView</code> and <code>ResourceListView</code> controls. The contain the XAML and behind code for WPF <code>Grid</code> controls that display the lists of event sequences and resources associated with an event. These also define behaviors and data bindings between the controls and application data.
+The files <code>EventSequenceView.xaml</code> and <code>ResourceListView.xaml</code> define the <code>EventSequenceView</code> and <code>ResourceListView</code> controls. The contain the XAML and code behind for WPF controls that display the lists of events and resources associated with an event sequence. These also define behaviors and data bindings between the controls and application data.
 
 Simple DOM Editor WPF uses an XML Schema to define its data model of sequences of events with resources. Its schema loader also defines DOM adapters, palette items, and property descriptors that determine which properties appear in the property editors. The data model is identical to Simple DOM Editor.
 
@@ -36,23 +36,44 @@ using NodeTypePaletteItem = Sce.Atf.Wpf.Models.NodeTypePaletteItem;
 
 <code>App.xaml.cs</code> derives <code>App</code> from <code>Sce.Atf.Gui.Wpf.Applications.AtfApp</code>. This handles all the MEF composition and other initialization for you, and provides a <code>MainFormAdapter</code>, which is a <code>System.Window</code> with some decoration to allow interoperation with ATF's WinForms components.
 
-Here's the bare minimum code to display a window in WPF:
+At a bare minimum, to display a window using ATF and WPF, you can create a WPF application project, add references to Atf.Core.dll, Atf.Gui.Wpf.dll, and System.ComponentModel.Composition. Then include the following for App.xaml:
+
+```x
+<atf:AtfApp x:Class="SimpleDomEditorWpfSample.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:atf="http://www.sce.net/Atf.Gui.Wpf">
+</atf:AtfApp>
+```
+
+And finally the contents of App.xaml.cs:
 
 ```cs
-public partial class App : AtfApp
-{
-	/// <summary>
-	/// Gets MEF AggregateCatalog for application</summary>
-	protected override AggregateCatalog GetCatalog()
-	{
-		var typeCatalog = new TypeCatalog(
-			typeof(MainWindow)
-			);
+using System.ComponentModel.Composition.Hosting;
+using Sce.Atf.Wpf.Applications;
+using Sce.Atf.Wpf.Controls;
+using Sce.Atf.Wpf.Interop;
+using Sce.Atf.Wpf.Models;
 
-		return new AggregateCatalog(typeCatalog, StandardInteropParts.Catalog, StandardViewModels.Catalog);
-	}
+namespace SimpleDomEditorWpfSample
+{
+    public partial class App : AtfApp
+    {
+        /// <summary>
+        /// Gets MEF AggregateCatalog for application</summary>
+        protected override AggregateCatalog GetCatalog()
+        {
+            var typeCatalog = new TypeCatalog(
+                typeof(MainWindow)             // Application's main window
+                );
+
+            return new AggregateCatalog(typeCatalog, StandardInteropParts.Catalog, StandardViewModels.Catalog);
+        }
+    }
 }
 ```
+
+This is all the code necessary to display a simple empty window. From there we can build up the functionality as follows.
 
 Simple DOM Editor WPF's initialization is typical for a WPF application, as described in [[WPF Application]] in the [[ATF Application Basics and Services]] section. Its MEF <code>TypeCatalog</code> contains components in the application shell framework, such as <code>SettingsService</code>, <code>FileDialogService</code>, <code>CommandService</code>, and <code>ControlHostService</code>. The WPF <code>MainWindow</code> component handles the application's main window. Simple DOM Editor WPF uses components to handle documents: <code>DocumentRegistry</code>, <code>RecentDocumentCommands</code>, <code>StandardFileCommands</code>, <code>StandardFileExitCommand</code>, and <code>MainWindowTitleService</code>. Editing and context management are handled by <code>ContextRegistry</code>, <code>StandardEditCommands</code>, and <code>StandardEditHistoryCommands</code>. How these common components function is discussed elsewhere in this Guide, such as [[Documents in ATF]] and [[ATF Contexts]]. Such components as <code>SettingsService</code>, <code>RecentDocumentCommands</code>, <code>MainWindowTitleService</code> can simply be added to the <code>TypeCatalog</code>, requiring no other modifications: they should "just work".
 
