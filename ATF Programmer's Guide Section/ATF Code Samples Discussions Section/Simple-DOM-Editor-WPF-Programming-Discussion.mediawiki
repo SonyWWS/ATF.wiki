@@ -396,7 +396,7 @@ Schema.eventType.Type.SetTag(
 
 == Using a Palette ==
 
-Simple DOM Editor WPF uses the WPF version of the ATF <code>PaletteService</code> component, which manages a palette of objects that can be dragged on to other controls. Simple DOM Editor WPF allows dragging palette items onto the two <code>ListView</code> controls: the main <code>ListView</code> for event sequences and the '''Resources''' <code>ListView</code> for resources of the selected event. <code>PaletteService</code>'s constructor creates a <code>PaletteContent</code> view model for the palette and registers it with the <code>ControlHostService</code> component, placing the control on the left side of the main window.
+Simple DOM Editor WPF uses the WPF version of the ATF <code>PaletteService</code> component, which manages a palette of objects that can be dragged on to other controls. Simple DOM Editor WPF allows dragging palette items onto the two <code>ListView</code> controls: the main <code>ListView</code> for events and the '''Resources''' <code>ListView</code> for resources of the selected event. <code>PaletteService</code>'s constructor creates a <code>PaletteContent</code> view model for the palette and registers it with the <code>ControlHostService</code> component, placing the control on the left side of the main window.
 
 === Add Palette Items ===
 
@@ -430,8 +430,8 @@ The <code>foreach</code> loop iterates through all the types for the "Resource" 
 
 ```cs
 NodeTypePaletteItem resourceTag = resourceType.GetTag<NodeTypePaletteItem>();
-	if (resourceTag != null)
-		m_paletteService.AddItem(resourceTag, resourceTag.Category, this);
+if (resourceTag != null)
+	m_paletteService.AddItem(resourceTag, resourceTag.Category, this);
 ```
 
 Recall that in the <code>SchemaLoader</code> class, this kind of initialization occurs to add information for each "Resource" type for the palette:
@@ -459,17 +459,14 @@ The <code>IPaletteClient.GetInfo()</code> method gets display information for th
 ```cs
 void IPaletteClient.GetInfo(object item, ItemInfo info)
 {
-    NodeTypePaletteItem paletteItem =item.As<NodeTypePaletteItem>();
+    NodeTypePaletteItem paletteItem = item.As<NodeTypePaletteItem>();
     if (paletteItem != null)
     {
         info.Label = paletteItem.Name;
         info.Description = paletteItem.Description;
-        ...
     }
 }
 ```
-
-The <code>item</code> parameter in <code>Convert()</code> is a selected item in the palette. This method first verifies that it can adapt the given <code>item</code> to a <code>NodeTypePaletteItem</code>. If so, <code>GetInfo()</code> simply sets the <code>ItemInfo</code> properties from the fields of the type's <code>NodeTypePaletteItem</code> object, which it obtains by calling <code>GetTag()</code>.
 
 <code>Convert()</code> takes a palette item and returns an object that can be inserted into an <code>IInstancingContext</code> &mdash; a <code>DomNode</code> in this case:
 
@@ -534,7 +531,7 @@ public IList<Event> Events
 }
 ```
 
-Note that the returned property value is a <code>IList<Event></code>, that is, a list of the DOM adapter <code>Event</code> objects associated with an event sequence DOM adapter <code>EventSequence</code>.
+Note that the returned property value is an <code>IList<Event></code>, that is, a list of the DOM adapter <code>Event</code> objects associated with an event sequence DOM adapter <code>EventSequence</code>.
 
 The DOM adapters in this application provide a simple way to get properties for the event, event sequence, and resource objects, all embodied in <code>DomNode</code> objects.
 
@@ -554,7 +551,7 @@ As its declaration shows, <code>ResourceListContext</code> also implements sever
 
 ```cs
 public class ResourceListContext : EditingContext,
-	IObservableContext,
+    IObservableContext,
     IInstancingContext,
     IEnumerableContext,
     INotifyPropertyChanged
@@ -588,7 +585,7 @@ private void DomNode_ChildInserted(object sender, ChildEventArgs e)
         ItemInserted.Raise(this, new ItemInsertedEventArgs<object>(e.Index, resource));
     }
 	
-	OnPropertyChanged();
+    OnPropertyChanged();
 }
 ...
 private void OnPropertyChanged()
@@ -679,7 +676,7 @@ The first part of both methods is identical, simply verifying that there are ite
 
 For the insert operation, <code>StandardEditCommands</code> gets the clipboard data and calls <code>Insert()</code> to insert this data. <code>Insert()</code> casts the inserted data as a <code>IDataObject</code> and then casts it to an array of selected <code>object</code>s, just as for <code>CanInsert()</code>. These <code>object</code>s are adapted to <code>DomNode</code>s and then copied.
 
-In this method, <code>this</code> represents an <code>ResourceListContext</code> object,which is an adapted <code>DomNode</code> of type "Event" representing a selected event in the main <code>ListView</code>. Both <code>ResourceListContext</code> and <code>Event</code> are DOM adapters for the "Event" type, as shown in these lines from <code>SchemaLoader</code> where DOM adapters are defined:
+In this method, <code>this</code> represents a <code>ResourceListContext</code> object, which is an adapted <code>DomNode</code> of type "Event" representing a selected event in the main <code>ListView</code>. Both <code>ResourceListContext</code> and <code>Event</code> are DOM adapters for the "Event" type, as shown in these lines from <code>SchemaLoader</code> where DOM adapters are defined:
 
 ```cs
 Schema.eventType.Type.Define(new ExtensionInfo<Event>());
@@ -724,7 +721,7 @@ public void Delete()
 
 <code>EventSequenceContext</code> handles the logic of document related events and passes them on to the <code>EventSequenceView</code>, which lists a sequence of events.
 
-<code>EventSequenceContext</code> has many similarities to <code>ResourceListContext</code>, including its derivation ancestry from <code>EditingContext</code>. One of the differences is that <code>EventSequenceContext</code>'s constructor creates a <code>EventSequenceView</code> instance used to display events.
+<code>EventSequenceContext</code> has many similarities to <code>ResourceListContext</code>, including its derivation ancestry from <code>EditingContext</code>. One of the differences is that <code>EventSequenceContext</code>'s constructor creates an <code>EventSequenceView</code> instance used to display events, while <code>ResourceListContext</code>'s constructor creates a <code>ResourceListView</code>.
 
 <code>EventSequenceContext</code> implements all the interfaces that <code>ResourceListContext</code> does. Their implementations are very similar, but <code>Resource</code> objects are replaced by <code>Event</code> objects in <code>EventSequenceContext</code>. The <code>IInstancingContext</code> implementations look identical except for that substitution, for example.
 
