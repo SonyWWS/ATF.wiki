@@ -2,9 +2,9 @@
 
 == Description ==
 
-SimpleDomEditorWpf is very similar to the SimpleDomEditor sample, but it is implemented using ATF’s WPF framework. It demonstrates the use of the DOM (Document Object Model) with data containing a sequence of events, which can contain resources. Each event sequence file displays in a WPF Grid containing a ListView control, which shows all events and resources that can be selected and edited, as well as the properties on the selected items to be edited. The Resources editor tracks the last selected event and displays its resources in another ListView control in a Grid. 
+SimpleDomEditorWpf is very similar to the SimpleDomEditor sample, but it is implemented using ATF’s WPF framework. It demonstrates the use of the DOM (Document Object Model) with data containing a sequence of events, which can contain resources. Each event sequence file displays in a WPF ListView control, which shows all events and resources that can be selected and edited, as well as the properties on the selected items to be edited. The Resources editor tracks the last selected event and displays its resources in another ListView control. 
 
-SimpleDomEditorWpf shows how to implement IDocumentClient and use the document framework to manage multiple documents, how to implement File menu items. It shows how to implement a UI parts palette and how to display editable lists of events and resources, how to adapt data to a list, and how to use ContextRegistry to track the active editing context. It also demonstrates how to adapt data so that ATF command components can be used to get undo/redo and cut/paste commands, how to enable property editing on selected UI elements, and how to implement a standard Help/About dialog.
+SimpleDomEditorWpf shows how to implement IDocumentClient and use the document framework to manage multiple documents, and how to implement File menu items. It shows how to implement a UI parts palette and how to display editable lists of events and resources, how to adapt data to a list, and how to use ContextRegistry to track the active editing context. It also demonstrates how to adapt data so that ATF command components can be used to get undo/redo and cut/paste commands, how to enable property editing on selected UI elements, and how to implement a standard Help/About dialog.
 
 For information about programming in this sample, see [[Simple DOM Editor WPF Programming Discussion]].
 
@@ -29,9 +29,9 @@ For information about programming in this sample, see [[Simple DOM Editor WPF Pr
 
 SimpleDomEditorWpf has the following windows:
 * Palette (Events and Resources): choose Event, Animation, or Geometry.
-* Event sequence file: the current event sequence file being edited.
+* Event sequence file: the current event sequence file being edited. Multiple documents are supported.
 * Property Grid: edit a selected event or resource property in a list control.
-* Resources: list the resources for the active event sequence file.
+* Resources: list the resources for the currently selected Event in the active event sequence file.
 
 The toolbar and menu bar contain standard buttons for file management: save, create new, open existing, and so on, and editing: cut, copy, paste, delete, undo/redo. The Edit menu also provides the standard editing functions as well as keyboard shortcuts, load or save settings, and preferences. Use the Window menu item to hide and display windows. Help provides information about SimpleDomEditorWpf.
 
@@ -59,7 +59,6 @@ Modules perform these functions:
 * ResourceListEditor.cs: Display resources that belong to the most recently selected event.
 * EventSequenceContext.cs: Implement the ATF interfaces IInstancingContext and ISelectionContext to adapt event data so that ATF command components can be used to get undo/redo, cut/paste, and selection commands in the EventSequenceView.
 * ResourceListContext.cs: Implement the ATF interfaces IInstancingContext and ISelectionContext to adapt resource data so that ATF command components can be used to get undo/redo, cut/paste, and selection commands in the ResourceListView.
-* ResourceListEditor: Handle displaying resources in the ResourceListView.
-* EventSequenceDocument: Extend DomDocument, which implements IDocument. 
+* EventSequenceDocument.cs: Extend DomDocument, which implements IDocument. 
 
 == Topics in this section ==
