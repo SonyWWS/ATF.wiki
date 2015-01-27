@@ -133,7 +133,7 @@ The XAML also defines data binding for the <code>ListView</code>:
 		  SelectedItem="{Binding BindableSelection, Converter={StaticResource SelectionConverter}}">
 ```
 
-We just saw that the <code>Source</code> for the <code>EventSequenceView</code>'s <code>ListView</code> is <code>EventSequenceContext</code>. The XAML binding above sets the <code>Path</code> for the <code>ListView</code>'s to the <code>Events</code> property of <code>EventSequenceView</code>. As a result, the <code>EventSequenceView</code>'s <code>ListView</code> displays <code>EventSequenceContext.Events</code>.
+We just saw that the <code>Source</code> for the <code>EventSequenceView</code>'s <code>ListView</code> is <code>EventSequenceContext</code>. The XAML binding above sets the <code>Path</code> for the <code>ListView</code>'s data binding to the <code>Events</code> property of <code>EventSequenceView</code>. As a result, the <code>EventSequenceView</code>'s <code>ListView</code> displays <code>EventSequenceContext.Events</code>.
 
 <code>EventSequenceContext</code> defines a <code>BindableSelection</code> property:
 
@@ -154,11 +154,11 @@ The second part of the XAML binding refers to this property:
 SelectedItem="{Binding BindableSelection, Converter={StaticResource SelectionConverter}}">
 ```
 
-Setting the binding this way means that when the user selects an event in the list, <code>BindableSelection</code>'s <code>set()</code> method is called, and so we set the <code>ISelectionContext</code>'s selection so it raises all the appropriate ATF selection changed events are raised, and so the other views get updated. Thus the appropriate list shows up in the '''Resources''' window's <code>ListView</code> and the <code>PropertyGrid</code> in the '''Property''' window shows the properties of the selected event.
+Setting the binding this way means that when the user selects an event in the list, <code>BindableSelection</code>'s <code>set()</code> method is called, and so we set the <code>ISelectionContext</code>'s selection so all the appropriate ATF selection changed events are raised, and so the other views get updated. Thus the appropriate list shows up in the '''Resources''' window's <code>ListView</code> and the <code>PropertyGrid</code> in the '''Property''' window shows the properties of the selected event.
 
 <code>ISelectionContext.Selection</code> itself is read-only, so the <code>BindableSelection</code> wrapper property was added to call <code>SetRange()</code> instead.
 
-<code>SelectionConverter</code> is a <code>IValueConverter</code> that just handles the data type conversion between the displayed <code>ListView.SelectedItem</code> and the <code>ISelectionContext.Selection</code>. It is defined in <code>SelectionConverter.cs.</code> and has very basic implementations of <code>Convert()</code> and <code>ConvertBack()</code>.
+<code>SelectionConverter</code> is an <code>IValueConverter</code> that just handles the data type conversion between the displayed <code>ListView.SelectedItem</code> and the <code>ISelectionContext.Selection</code>. It is defined in <code>SelectionConverter.cs.</code> and has very basic implementations of <code>Convert()</code> and <code>ConvertBack()</code>.
 
 Finally, look at the bindings for the cell in the <code>GridView</code> cell that displays the data for a column:
 
@@ -171,7 +171,7 @@ Finally, look at the bindings for the cell in the <code>GridView</code> cell tha
 					<TextBlock Text="{Binding Name}" />
 ```
 
-As previous seen, the <code>EventSequenceView</code>'s <code>ListView</code> displays <code>EventSequenceContext.Events</code> &mdash; which is a list of <code>Event</code> objects. Each row in the <code>ListView</code> displays a single <code>Event</code>. And the binding above is to the <code>Name</code> property of the DOM adapter class <code>Event</code>, so the value of the <code>Event</code>'s <code>Name</code> appears in the cell.
+As previously seen, the <code>EventSequenceView</code>'s <code>ListView</code> displays <code>EventSequenceContext.Events</code> &mdash; which is a list of <code>Event</code> objects. Each row in the <code>ListView</code> displays a single <code>Event</code>. And the binding above is to the <code>Name</code> property of the DOM adapter class <code>Event</code>, so the value of the <code>Event</code>'s <code>Name</code> appears in the cell.
 
 There is a similar binding for the <code>Event.Duration</code> property.
 
