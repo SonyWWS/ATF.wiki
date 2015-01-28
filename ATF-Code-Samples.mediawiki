@@ -153,6 +153,9 @@ editors, sub-document support, how to enable opening multiple documents simultan
 
 paste within and between documents. 
 |-
+| [[ATF Tree List Control Sample|Tree List Control]] 
+| This sample demonstrates the usage of TreeListControl/TreeListItemRenderer classes to display and edit hierarchical data in a tree view with details in columns.
+|-
 | [[ATF Tree List Editor Sample|Tree List Editor]] 
 | This sample editor shows how to create and add entries to various kinds of Tree lists, including a 
 

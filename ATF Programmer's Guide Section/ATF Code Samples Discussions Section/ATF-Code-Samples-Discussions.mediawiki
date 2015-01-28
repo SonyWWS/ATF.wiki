@@ -4,6 +4,7 @@ These samples' complexity varies greatly. Here's a suggested order for studying 
 
 * File Explorer
 * Target Manager
+* Tree List Control
 * Code Editor
 * Tree List Editor
 * Model Viewer

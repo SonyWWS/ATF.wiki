@@ -12,6 +12,7 @@
 * [[ATF State Chart Editor Sample|State Chart Editor]]: Editor for statecharts.
 * [[ATF Target Manager Sample|Target Manager]]: Shows how to use the TargetEnumerationService to discover, add, configure and select targets, which are network endpoints, such as TCP/IP addresses, PS3™ DevKits or PlayStation®Vita DevKits.
 * [[ATF Timeline Editor Sample|Timeline Editor]]: Relatively full-featured timeline editor whose components have been used in real production tools.
+* [[ATF Tree List Control Sample|Tree List Control]]: Demonstrates the usage of TreeListControl/TreeListItemRenderer classes to display and edit hierarchical data in a tree view with details in columns.
 * [[ATF Tree List Editor Sample|Tree List Editor]]: Shows how to create and add entries to various kinds of Tree lists, including a hierarchical list to display selected folders' underlying folders and files.
 * [[ATF Using Direct2D Sample|Using Direct2D]]: Demonstrates how to use Direct2D and ATF classes that support Direct2D.
 * [[ATF Using Dom Sample|Using Dom]]: Simple demo of basic DOM use.
