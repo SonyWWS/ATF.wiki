@@ -118,7 +118,7 @@ Two columns, "Name" and "Duration", are defined.
 ==== Data Binding ====
 
 Because <code>EventSequenceView</code> is a <code>UserControl</code>, it ultimately derives from 
-<code>FrameworkElement</code>. <code>FrameworkElement</code> has the <code>DataContext</code> dependency property that defines the <code>Source</code> for the control.
+<code>FrameworkElement</code>. <code>FrameworkElement</code> has the <code>DataContext</code> dependency property that defines the control's <code>Source</code>, which references the Binding's data source.
 
 <code>EventSequenceContext.OnNodeSet()</code> sets <code>DataContext</code> for the <code>EventSequenceView</code>. Here, <code>m_view</code> holds the <code>EventSequenceView</code> instance:
 
@@ -133,7 +133,7 @@ The XAML also defines data binding for the <code>ListView</code>:
 		  SelectedItem="{Binding BindableSelection, Converter={StaticResource SelectionConverter}}">
 ```
 
-We just saw that the <code>Source</code> for the <code>EventSequenceView</code>'s <code>ListView</code> is <code>EventSequenceContext</code>. The XAML binding above sets the <code>Path</code> for the <code>ListView</code>'s data binding to the <code>Events</code> property of <code>EventSequenceView</code>. As a result, the <code>EventSequenceView</code>'s <code>ListView</code> displays <code>EventSequenceContext.Events</code>.
+We just saw that the <code>Source</code> for the <code>EventSequenceView</code>'s <code>ListView</code> is <code>EventSequenceContext</code>. The XAML binding above sets the <code>Path</code> for the <code>ListView</code>'s data binding to indicate which property on the source object to get and set the bound data value. It sets <code>Path</code> to the <code>Events</code> property of <code>EventSequenceView</code>. As a result, the <code>EventSequenceView</code>'s <code>ListView</code> displays <code>EventSequenceContext.Events</code>.
 
 <code>EventSequenceContext</code> defines a <code>BindableSelection</code> property:
 
@@ -1016,7 +1016,7 @@ private void contextRegistry_ActiveContextChanged(object sender, EventArgs e)
 }
 ```
 
-The <code>UpdateEvent()</code> call updates the <code>ResourceListContext</code> in the Context Registry. It also updates the <code>ResourceListView</code>'s <code>DataContext</code> property and sets the eventContext's View property to the registered m_resourceListView:
+The <code>UpdateEvent()</code> call updates the <code>ResourceListContext</code> in the Context Registry. It also updates the <code>ResourceListView</code>'s <code>DataContext</code> property (so the data source is updated) and sets the eventContext's <code>View</code> property to the registered <code>m_resourceListView</code>:
 
 ```cs
 private void UpdateEvent()
