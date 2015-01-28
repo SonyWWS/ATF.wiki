@@ -121,7 +121,7 @@ ATF offers a variety of controls to augment standard .NET controls. You can use 
 |-
 | 
 | <code>TreeControl</code> 
-| Tree control to display hierarchical data. Handles user input, including editing. Decides the placement of the images, check box, and label of each item. The <code>TreeItemRenderer</code> class decides how to draw the items. The <code>TreeControlAdapter</code> class adapts this tree control to the <code>ITreeView</code> interface. Used in [[ATF File Explorer Sample]]. 
+| Tree control to display hierarchical data. Handles user input, including editing. Decides the placement of the images, check box, and label of each item. The <code>TreeItemRenderer</code> class decides how to draw the items. The <code>TreeControlAdapter</code> class adapts this tree control to the <code>ITreeView</code> interface. Used in [[ATF File Explorer Sample]] and [[ATF Tree List Control Sample]]. 
 |-
 | 
 | <code>TreeControlEditor</code> 
