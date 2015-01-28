@@ -26,4 +26,4 @@
 * [[ATF Documentation|Documentation Files]]
 
 ----
-&copy; Copyright 2015, Sony Computer Entertainment America LLC
+&copy; 2014-2015, Sony Computer Entertainment America LLC
