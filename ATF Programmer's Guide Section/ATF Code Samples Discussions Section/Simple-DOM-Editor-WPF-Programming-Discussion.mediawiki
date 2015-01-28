@@ -575,7 +575,12 @@ Several useful properties are defined:
 As a DOM adapter, <code>ResourceListContext</code>'s <code>OnNodeSet()</code> method subscribes to several events for a <code>DomNode</code>, such as <code>ChildInserted</code>:
 
 ```cs
-DomNode.ChildInserted += DomNode_ChildInserted;
+protected override void OnNodeSet()
+{
+    ...
+    DomNode.ChildInserted += DomNode_ChildInserted;
+    ...
+}
 ...
 private void DomNode_ChildInserted(object sender, ChildEventArgs e)
 {
