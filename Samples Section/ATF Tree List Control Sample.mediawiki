@@ -21,7 +21,7 @@ To learn about the programming of this sample, see [[Tree List Control Programmi
 
 == How to Use TreeListControl ==
 
-In the "Color" column, click on one of the colors to display a color picker in which you can select a new color and click "OK" to display the new color in the main dialog. Drag the slider to change the MSRP value displayed.
+You can edit SUV names under the area nodes, as well as their weights under the "Weight" column. In the "Color" column, click on one of the colors to display a color picker in which you can select a new color and click "OK" to display the new color in the main dialog. Drag the slider to change the MSRP value displayed. Changed values are not saved to the XML file.
 
 == TreeListControl Modules ==
 
