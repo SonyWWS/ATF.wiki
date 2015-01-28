@@ -280,7 +280,7 @@ This is very similar to the <code>ITreeView</code> interface, except that <code>
 
 ===== IItemView Interface =====
 
-This interface's <code>GetInfo</code> property gets a given object's <code>ItemInfo</code>. The <code>ItemInfo</code> class contains numerous properties to access information about an item displayed in a tree node (or list). The implementation of <code>GetInfo()</code> in <code>DataContainer</code> just fills out a few properties:
+This interface's <code>GetInfo()</code> method gets a given object's <code>ItemInfo</code>. The <code>ItemInfo</code> class contains numerous properties to access information about an item displayed in a tree node (or list). The implementation of <code>GetInfo()</code> in <code>DataContainer</code> just fills out a few properties:
 
 ```csharp
 public void GetInfo(object obj, ItemInfo info)
