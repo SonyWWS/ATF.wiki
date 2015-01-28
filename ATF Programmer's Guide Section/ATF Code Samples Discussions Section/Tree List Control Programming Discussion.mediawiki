@@ -1,12 +1,14 @@
 __TOC__
 
-The [[ATF Tree List Control Sample]] demonstrates the usage of the <code>TreeListControl</code> and <code>TreeListItemRenderer</code> classes that can display and edit hierarchical data in a tree view with details in columns.
+The [[ATF Tree List Control Sample]] demonstrates the usage of the <code>TreeListControl</code> and <code>TreeListItemRenderer</code> classes to display and edit hierarchical data in a tree view with details in columns.
 
 == Programming Overview ==
 
-This sample application does not use MEF or the ATF DOM and has no menus or tool buttons.
+This sample application does not use MEF or the ATF DOM, and it has no menus or tool buttons. The UI simply contains one <code>Form</code> object.
 
+The <code>Form</code> constructor loads hierarchical data from an XML file and displays it in a <code>TreeListControl</code>. This constructor creates a <code>TreeControlAdapter</code> that adapts the <code>TreeListControl</code> to <code>TreeView</code>, which provides a tree view of the XML document. It also creates <code>TreeListView.Column</code> objects to display tree data and adds them to the <code>TreeListControl</code>. It constructs a <code>TreeListItemRenderer</code>, which decides how to draw columns in the <code>TreeListControl</code>. The <code>Form</code> also provides a handler for tree data change events.
 
+The sample contains a <code>TreeView</code> class that implements the <code>ITreeView</code> and <code>IItemView</code> interfaces to display items in a tree of XML data. <code>TreeView</code> creates <code>DataEditor</code> objects to encapsulate XML data and uses them to build <code>ItemInfo</code> objects with data for tree nodes.
 
 == Tree List Control Initialization ==
 
@@ -24,13 +26,13 @@ static void Main()
 }   
 ```
 
-The key things to notice are that <code>Form1</code> is constructed and provided to <code>Application.Run()</code>.
+The key thing to notice is that <code>Form1</code> is constructed and provided to <code>Application.Run()</code>.
 
 == LoadHierarchicalXmlData Function ==
 
 The <code>Form1</code> constructor's main task is to call <code>LoadHierarchicalXmlData()</code> to load hierarchical data from an XML file and display it in a <code>TreeListControl</code>. 
 
-The function accomplishes this by creating and configuring the <code>TreeListControl</code>, which starts this way:
+<code>LoadHierarchicalXmlData()</code> accomplishes this by creating and configuring the <code>TreeListControl</code>, which is an ATF <code>TreeControl</code> to display and edit hierarchical data in a tree view with details in columns:
 
 ```csharp
 void LoadHierarchicalXmlData()
@@ -46,9 +48,9 @@ void LoadHierarchicalXmlData()
 	...
 ```
 
-After setting the <code>Dock</code> and <code>ShowRoot</code> properties for docking behavior and to not show the root, it sets <code>LabelEditMode</code> to allow a tree label to be edited by either pressing F2 or clicking the tree node. Finally, it adds the <code>TreeListControl</code> to the list of controls in the Form; the <code>Controls</code> property is a collection of all controls in a <code>Control</code>, which <code>Form</code> ultimately derives from.
+The function sets the <code>Dock</code> and <code>ShowRoot</code> properties to specify docking behavior and to not show the root. Next, it sets <code>LabelEditMode</code> to allow a tree label to be edited by either pressing '''F2''' or clicking the tree node. It subscribes to the <code>NodeDataEdited</code> event to process node data changes; for details on this event handling, see [[Tree List Control Programming Discussion#wiki-Node_Data_Change_Handling|Node Data Change Handling]]. Finally, it adds the <code>TreeListControl</code> to the list of controls in the <code>Form</code>; the <code>Controls</code> property is a collection of all controls in a <code>Control</code>, which <code>Form</code> ultimately derives from.
 
-The next lines get the path of the XML file with the hierarchical SUV data and create a <code>TreeView</code>:
+The next lines in <code>LoadHierarchicalXmlData()</code> get the path of the XML file with the hierarchical SUV data and create a <code>TreeView</code>:
 
 ```csharp
 	Assembly assembly = Assembly.GetExecutingAssembly();
@@ -57,5 +59,204 @@ The next lines get the path of the XML file with the hierarchical SUV data and c
 
 	var treeView = new TreeView(xmlPath, new DataEditorTheme(treeListControl.Font));
 ```
+
+<code>TreeView</code> is a Tree List Control class that provides a tree view of an XML document. In other words, <code>TreeView</code> is the data adapter that maps the XML node tree to the tree control. For more information, see [[Tree List Control Programming Discussion#wiki-TreeView_Class|TreeView Class]].
+
+<code>LoadHierarchicalXmlData()</code> finishes by creating other tree related objects needed:
+
+```csharp
+	var treeControlAdapter = new TreeControlAdapter(treeListControl);
+	treeControlAdapter.TreeView = treeView;
+
+	treeListControl.ItemRenderer = new TreeListItemRenderer(treeView);
+
+	treeListControl.Columns.Add(new TreeListView.Column("MPG",  80));
+	treeListControl.Columns.Add(new TreeListView.Column("Weight", 80));
+	treeListControl.Columns.Add(new TreeListView.Column("Color", 80));
+	treeListControl.Columns.Add(new TreeListView.Column("MSRP", 80));
+	treeListControl.ExpandAll();
+}
+```
+
+<code>TreeControlAdapter</code> is a class to adapt the <code>TreeListControl</code> to a data context that implements <code>ITreeView</code>, which is a <code>TreeView</code> in this sample. Tree List Control uses <code>TreeControlAdapter</code> to populate the hierarchical data in the <code>TreeListControl</code>, and to display the MSRP for a SUV on the right side of the tree control. Note <code>TreeControlAdapter</code> uses <code>TreeView</code> to adapt the data view. Both slider and textbox controls are used to display and edit the MSRP.
+
+The method creates a <code>TreeListItemRenderer</code>, which decides how to draw columns in a <code>TreeListControl</code>, and sets the <code>TreeListControl.ItemRenderer</code> property to this <code>TreeListItemRenderer</code>. 
+
+Finally, <code>LoadHierarchicalXmlData()</code> constructs a <code>TreeListView.Column</code> for each column desired and adds them to the <code>TreeListControl</code>'s <code>Columns</code> collection.
+
+== Node Data Change Handling ==
+
+When the user changes tree node data with a textbox or slider, you need to handle the data edited event to propagate the change back to the application. Here is the node data change event handler in the <code>Form1</code> class:
+
+```csharp
+void treeListControl_NodeDataEdited(object sender, TreeListControl.NodeEditEventArgs e)
+{
+	PrintData(e);
+	var editedElement = e.Node.Tag as XElement;
+	if (e.EditedData.Name == "MSRP")
+	{
+		editedElement.Attribute("msrp").Value = e.EditedData.ToString();
+	}
+	else if (e.EditedData.Name == "Weight")
+	{
+		editedElement.Attribute("weight").Value = e.EditedData.ToString();
+	}
+	else if (e.EditedData.Name == "Color")
+	{
+		editedElement.Attribute("color").Value = e.EditedData.ToString();
+	}
+	e.Node.TreeControl.Invalidate();         
+}
+```
+
+This handler obtains the edited element as a LINQ XML element from the <code>TreeListControl</code> node's <code>Tag</code> property. <code>TreeListControl.NodeEditEventArgs.EditedData</code> contains the current value of the node from user editing. Based on the <code>Name</code> of <code>EditedData</code>, it updates the appropriate <code>Attribute</code> <code>Value</code> with the newly edited value. For example, this handler updates the MSRP value matched by column name, and the XML "suv" element's "msrp" attribute is overwritten with the current value.
+
+Finally, the handler invalidates the <code>TreeControl</code> so it will be refreshed and display the new value.
+
+== XML Data ==
+
+<code>CoolSUVs.xml</code> contains SUV data:
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<cars>
+  <America>
+    <suv name="Devestator" manufacturer="Crysis Group LLC" min ="20295" max ="32795" msrp="20295" mpg="26/19" weight="3818" color="RoyalBlue"/>
+    <suv name="Craterer" manufacturer="General Meteors" min ="42362" max ="63335" msrp="45550" mpg="23/16" weight="5308" color="-55296"/>
+  </America>
+
+  <Asia>
+    <suv name="Outandback" manufacturer="Boomerang Heavy Industries" min ="23407" max ="32995" msrp="24895" mpg="33/25" weight="3593" color="-12560509"/>
+    <suv name="Carbonizer" manufacturer="Atoma Motors" min ="22142" max ="29850" msrp="26350" mpg="31/24" weight="3435" color="-7879179"/>
+  </Asia>
+
+  <Europe>
+    <suv name="Impactor" manufacturer="Mannwagen" min ="24955" max ="39235" msrp="39235" mpg="26/21" weight="3404" color="-12800"/>
+    <suv name="Engorger" manufacturer="Gris Cars" min ="37318" max ="47400" msrp="39700" mpg="25/16" weight="4394" color="-47872"/>
+  </Europe>
+</cars>
+```
+
+The XML has this element hierarchy:
+
+* "cars"
+** "Location" ("America", "Asia", or "Europe")
+*** "suv"
+
+The "suv" element contains attributes defining SUV information.
+
+== TreeView Class ==
+
+Tree List Control provides the <code>TreeView</code> class that implements interfaces to display items in a tree of XML data:
+
+```csharp
+public class TreeView:  ITreeView, IItemView
+```
+
+<code>Form1.LoadHierarchicalXmlData()</code> constructed the <code>TreeView</code> this way:
+
+```csharp
+var treeView = new TreeView(xmlPath, new DataEditorTheme(treeListControl.Font));
+```
+
+The XML path was created from <code>CoolSUVs.xml</code>. <code>DataEditorTheme</code> is a data editing theme, which determines how elements in data editors are rendered. Its constructor provided the font and sets default theme properties, which could also be set through these properties, such as <code>TextBrush</code>.
+
+Here's the constructor:
+
+```csharp
+public TreeView(string xmlFilePath, DataEditorTheme theme)
+	{
+		m_xmlDoc = XDocument.Load(xmlFilePath);// loads the hierarchical data using Linq to XML API
+		m_dataEditorTheme = theme;
+	}
+```
+
+The constructor loads the hierarchical data from the file <code>CoolSUVs.xml</code> into an <code>System.Xml.Linq.XDocument</code> object using the LINQ to XML API in <code>System.Xml.Linq</code>.
+
+=== TreeView ITreeView Implementation ==
+
+The <code>ITreeView</code> interface simply provides access to the tree nodes. <code>Root</code> gets the tree root from the <code>XDocument.Root</code> property:
+
+```csharp
+public object Root
+{
+	get { return m_xmlDoc.Root; }
+}
+```
+
+<code>GetChildren()</code> gets child nodes by casting the parent node to a <code>System.Xml.Linq.XElement</code>:
+
+```csharp
+public IEnumerable<object> GetChildren(object parent)
+{
+	var node = parent as XElement;
+	if (node == null)
+		return Enumerable.Empty<object>();
+	return node.Elements();
+}
+```
+
+=== TreeView IItemView Implementation ==
+
+In an ATF-based application, node data is normally obtained by calling <code>IItemView.GetInfo()</code>, which has a <code>ItemInfo</code> parameter. The <code>ItemInfo</code> class contains numerous properties to access information about an item displayed in a tree node (or list). The implementation of <code>GetInfo()</code> in <code>TreeView</code> basically fills out properties in the <code>ItemInfo</code> from the supplied node so they are ultimately displayed in the tree:
+
+```csharp
+public void GetInfo(object item, ItemInfo info)
+{
+	var node = item as XElement;
+	if (node == null)
+		return;
+	info.IsLeaf = !node.HasElements;
+	if (node.Name.LocalName == "suv")
+	{
+		var attribute = node.Attribute("name");
+		if (attribute != null)
+		{
+			info.Label = (string) attribute;
+
+			var mpg = new StringDataEditor(m_dataEditorTheme)
+			{
+				Owner = item,
+				Value = (string)node.Attribute("mpg"),
+				ReadOnly =  true,
+				Name = "MPG", // (column)name of the data value, should be unique among columns,
+			};
+		...
+		}
+	}
+	else
+		info.Label = node.Name.LocalName;
+}
+
+```
+
+First, the tree <code>item</code> is cast to a <code>XElement</code> node. <code>ItemInfo.IsLeaf</code> is readily set as the complement of the node's <code>XElement.HasElements</code> property.
+
+Next, it checks the node <code>Name.LocalName</code>, which corresponds to the element name in the XML. If it's not "suv", <code>ItemInfo.Label</code> is set to the local name.
+
+Handling the "suv" element name is more involved, because data must be extracted from the element's attributes. This code gets the attribute name (<code>var attribute = node.Attribute("name");</code>) and then tests to make sure it's not <code>null</code>. If not, it casts the name attribute to a string for the <code>ItemInfo.Label</code> value.
+
+For each type of attribute, a <code>DataEditor</code> of the appropriate type is created. In the code above, a <code>StringDataEditor</code> is constructed for the "mpg" attribute. The <code>StringDataEditor</code>'s properties are then set in the following block. For example, <code>ReadOnly</code> is set true, so that item can't be changed in the displayed tree.
+
+Color attributes require special handling:
+
+```csharp
+var color = new ColorDataEditor(m_dataEditorTheme)
+{
+	Owner = item,
+	Name = "Color",
+};
+color.Parse((string) node.Attribute("color"));
+```
+
+Because color can be represented as a standard color name (like "RoyalBlue") or a number (like "-55296"), the <code>ColorDataEditor.Parse()</code> method is needed to parse the given string representation and set the color data value.
+
+After all the <code>DataEditor</code> objects are created, they are placed in an array that becomes the value of <code>ItemInfo.Properties</code>:
+
+```csharp
+info.Properties = new object[] { mpg, weight, color, msrp };
+```
+
+The <code>TreeListItemRenderer.DrawData()</code> method extracts the node details from <code>ItemInfo.Properties</code>, and then displays these details on the right side of the tree control.
 
 == Topics in this section ==
