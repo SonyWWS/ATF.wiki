@@ -565,7 +565,7 @@ The ancestor classes of <code>EditingContext</code> also implement some useful i
 
 Several useful properties are defined:
 
-* <code>View</code>: Get the <code>ResourceListView</code> object.
+* <code>View</code>: Get and set the <code>ResourceListView</code> object.
 * <code>Items</code>: Get a list of the event's <code>Resource</code> objects.
 * <code>Resources</code>: Get <code>IEnumerable<Resource></code> for the event's resources.
 * <code>BindableSelection</code>: Gets and sets the selection. It exposes the selection for two way data binding and is needed because the <code>ISelectionContext.Selection</code> property is read-only. This property is bound to the <code>SelectedItem</code> in <code>ResourceListView.xaml</code>.
@@ -575,7 +575,7 @@ Several useful properties are defined:
 As a DOM adapter, <code>ResourceListContext</code>'s <code>OnNodeSet()</code> method subscribes to several events for a <code>DomNode</code>, such as <code>ChildInserted</code>:
 
 ```cs
-DomNode.ChildInserted += new EventHandler<ChildEventArgs>(DomNode_ChildInserted);
+DomNode.ChildInserted += DomNode_ChildInserted;
 ...
 private void DomNode_ChildInserted(object sender, ChildEventArgs e)
 {
@@ -600,14 +600,6 @@ private void OnPropertyChanged()
 If this handler can adapt the child <code>DomNode</code> <code>e.Child</code> to the <code>Resource</code> DOM adapter, it raises the <code>ItemInserted</code> event, which is defined in the <code>IObservableContext</code> interface.
 
 The other event handlers defined deal with <code>Resource</code> objects, too, in a similar way.
-
-A very important thing <code>OnNodeSet()</code> does is this:
-
-```cs
-m_view.DataContext = this;
-```
-
-The field <code>m_view</code> contains the <code>ResourceListView</code>. Setting its <code>DataContext</code> dependency property to <code>this</code>, i.e., the <code>ResourceListContext</code>, means that the <code>Source</code> dependency property for the <code>ResourceListView</code> is the <code>ResourceListContext</code> object.
 
 ==== ResourceListContext INotifyPropertyChanged Interface ====
 
@@ -721,11 +713,11 @@ public void Delete()
 
 <code>EventSequenceContext</code> handles the logic of document related events and passes them on to the <code>EventSequenceView</code>, which lists a sequence of events.
 
-<code>EventSequenceContext</code> has many similarities to <code>ResourceListContext</code>, including its derivation ancestry from <code>EditingContext</code>. One of the differences is that <code>EventSequenceContext</code>'s constructor creates an <code>EventSequenceView</code> instance used to display events, while <code>ResourceListContext</code>'s constructor creates a <code>ResourceListView</code>.
+<code>EventSequenceContext</code> has many similarities to <code>ResourceListContext</code>, including its derivation ancestry from <code>EditingContext</code>. One of the differences is that <code>EventSequenceContext</code>'s constructor creates an <code>EventSequenceView</code> instance used to display events, while <code>ResourceListContext</code> uses the <code>ResourceListView</code> defined in <code>ResourceListEditor</code>. This is because there can be multiple <code>EventSequenceDocument</code>s open, each requiring its own <code>EventSequenceView</code>, but there is only ever one <code>ResourceListEditor</code> open, so it can maintain a single <code>ResourceListView</code>.
 
 <code>EventSequenceContext</code> implements all the interfaces that <code>ResourceListContext</code> does. Their implementations are very similar, but <code>Resource</code> objects are replaced by <code>Event</code> objects in <code>EventSequenceContext</code>. The <code>IInstancingContext</code> implementations look identical except for that substitution, for example.
 
-Similarly to <code>ResourceListContext</code>, <code>EventSequenceContext</code>'s <code>OnNodeSet()</code> method does this:
+One other important difference from <code>ResourceListContext</code> is that <code>EventSequenceContext</code>'s <code>OnNodeSet()</code> method does this:
 
 ```cs
 m_view.DataContext = this;
