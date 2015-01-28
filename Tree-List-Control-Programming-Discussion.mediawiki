@@ -32,7 +32,7 @@ The key thing to notice is that <code>Form1</code> is constructed and provided t
 
 The <code>Form1</code> constructor's main task is to call <code>LoadHierarchicalXmlData()</code> to load hierarchical data from an XML file and display it in a <code>TreeListControl</code>. 
 
-<code>LoadHierarchicalXmlData()</code> accomplishes this by creating and configuring the <code>TreeListControl</code>, which is an ATF <code>TreeControl</code> to display and edit hierarchical data in a tree view with details in columns:
+<code>LoadHierarchicalXmlData()</code> accomplishes this by creating and configuring the <code>TreeListControl</code>, which derives from an ATF <code>TreeControl</code> to display and edit hierarchical data in a tree view with details in columns:
 
 ```csharp
 void LoadHierarchicalXmlData()
@@ -173,7 +173,7 @@ public TreeView(string xmlFilePath, DataEditorTheme theme)
 
 The constructor loads the hierarchical data from the file <code>CoolSUVs.xml</code> into an <code>System.Xml.Linq.XDocument</code> object using the LINQ to XML API in <code>System.Xml.Linq</code>.
 
-=== TreeView ITreeView Implementation ==
+=== TreeView ITreeView Implementation ===
 
 The <code>ITreeView</code> interface simply provides access to the tree nodes. <code>Root</code> gets the tree root from the <code>XDocument.Root</code> property:
 
@@ -196,9 +196,9 @@ public IEnumerable<object> GetChildren(object parent)
 }
 ```
 
-=== TreeView IItemView Implementation ==
+=== TreeView IItemView Implementation ===
 
-In an ATF-based application, node data is normally obtained by calling <code>IItemView.GetInfo()</code>, which has a <code>ItemInfo</code> parameter. The <code>ItemInfo</code> class contains numerous properties to access information about an item displayed in a tree node (or list). The implementation of <code>GetInfo()</code> in <code>TreeView</code> basically fills out properties in the <code>ItemInfo</code> from the supplied node so they are ultimately displayed in the tree:
+In an ATF-based application, node data is normally obtained by calling <code>IItemView.GetInfo()</code>, which has an <code>ItemInfo</code> parameter. The <code>ItemInfo</code> class contains numerous properties to access information about an item displayed in a tree node (or list). The implementation of <code>GetInfo()</code> in <code>TreeView</code> basically fills out properties in the <code>ItemInfo</code> from the supplied node so they are ultimately displayed in the tree:
 
 ```csharp
 public void GetInfo(object item, ItemInfo info)
@@ -230,9 +230,9 @@ public void GetInfo(object item, ItemInfo info)
 
 ```
 
-First, the tree <code>item</code> is cast to a <code>XElement</code> node. <code>ItemInfo.IsLeaf</code> is readily set as the complement of the node's <code>XElement.HasElements</code> property.
+First, the tree <code>item</code> is cast to an <code>XElement</code> node. <code>ItemInfo.IsLeaf</code> is readily set as the complement of the node's <code>XElement.HasElements</code> property.
 
-Next, it checks the node <code>Name.LocalName</code>, which corresponds to the element name in the XML. If it's not "suv", <code>ItemInfo.Label</code> is set to the local name.
+Next, it checks the node <code>Name.LocalName</code>, which corresponds to the element name in the XML. If it's not "suv" and hence one of the ancestor nodes in the tree, <code>ItemInfo.Label</code> is set to the local name.
 
 Handling the "suv" element name is more involved, because data must be extracted from the element's attributes. This code gets the attribute name (<code>var attribute = node.Attribute("name");</code>) and then tests to make sure it's not <code>null</code>. If not, it casts the name attribute to a string for the <code>ItemInfo.Label</code> value.
 
