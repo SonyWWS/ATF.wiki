@@ -543,7 +543,7 @@ This section illustrates how contexts control and facilitate editing operations 
 
 === ResourceListContext Class ===
 
-<code>ResourceListContext</code> provides the editing context for the <code>ResourceListView</code> in the '''Resources'''  window, manages DOM events, and handles resources belonging to the selected event. This class adapts the application data to a list and uses contexts to enable data editing as well as undoing and redoing data changes. In this respect, it is similar to the <code>EventContext</code> class in the Simple Dom Editor sample.
+<code>ResourceListContext </code> provides the editing context for the <code>ResourceListView</code> in the Resources window, manages DOM events, and handles resources belonging to the selected event. This class adapts the application data to a list and uses contexts to enable data editing as well as undoing and redoing data changes. In this respect, it is similar to the <code>EventContext</code> class in the Simple Dom Editor sample.
 
 <code>ResourceListContext</code> has this derivation ancestry: <code>EditingContext</code>, <code>HistoryContext</code>, <code>TransactionContext</code>, and finally <code>DomNodeAdapter</code>, so all these context classes are DOM adapters. <code>EditingContext</code> is a history context with a selection, providing a basic self-contained editing context. Several samples, such as [[ATF Fsm Editor Sample]] and [[ATF State Chart Editor Sample]] have context classes that extend <code>EditingContext</code>. For more information about this context, see [[Context Classes#wiki-General_Purpose_EditingContext_Class|General Purpose EditingContext Class]].
 
@@ -978,7 +978,7 @@ bool IControlHostClient.Close(Control control)
 
 The <code>ResourceListEditor</code> component creates the <code>ResourceListView</code> and registers it with the <code>ControlHostService</code>, and handles <code>IControlHostClient</code> events and context changed events. It handles displaying resources in the <code>ResourceListView</code>. Resources are edited by either dragging and dropping them from the palette onto a <code>ListView</code> or deleting them from the <code>ResourceListView</code>. You can also edit resources with context menus in the <code>ResourceListView</code>. Resource attributes can also be edited, but that falls under property editing, which is all performed by the <code>PropertyEditor</code> component.
 
-Drag and drop behavior is governed by the <code>InstancingDropTargetBehavior</code> WPF behavior class. Context menus by the <code>ContextMenuBehavior</code> WPF behavior class. These functions are not handled in <code>ResourceListEditor</code>.
+Drag and drop behavior is governed by the <code>InstancingDropTargetBehavior</code> WPF behavior class, and context menus by the <code>ContextMenuBehavior</code> WPF behavior class. These functions are not handled in <code>ResourceListEditor</code>.
 
 === ResourceListEditor Constructor ===
 
@@ -1016,7 +1016,7 @@ private void contextRegistry_ActiveContextChanged(object sender, EventArgs e)
 }
 ```
 
-The <code>UpdateEvent()</code> call updates the <code>ResourceListContext</code> in the Context Registry. It also updates the <code>ResourceListView</code>'s <code>DataContext</code> property:
+The <code>UpdateEvent()</code> call updates the <code>ResourceListContext</code> in the Context Registry. It also updates the <code>ResourceListView</code>'s <code>DataContext</code> property and sets the eventContext's View property to the registered m_resourceListView:
 
 ```cs
 private void UpdateEvent()
@@ -1036,7 +1036,10 @@ private void UpdateEvent()
         // get next event's editing context and bind to resources list view
         ResourceListContext eventContext = null;
         if (nextEvent != null)
+        {
             eventContext = nextEvent.Cast<ResourceListContext>();
+            eventContext.View = m_resourceListView;
+        }
 
         m_resourceListView.DataContext = eventContext;
     }
@@ -1068,7 +1071,10 @@ Finally, the last selected event, <code>nextEvent</code>, is adapted to <code>Re
 
 ```cs
 if (nextEvent != null)
+{
     eventContext = nextEvent.Cast<ResourceListContext>();
+    eventContext.View = m_resourceListView;
+}
 
 m_resourceListView.DataContext = eventContext;
 ```
