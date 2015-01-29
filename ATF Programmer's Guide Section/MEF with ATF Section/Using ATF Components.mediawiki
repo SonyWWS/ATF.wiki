@@ -12,7 +12,7 @@ For guidance in choosing components, see [[Important ATF Components]] and [[Find
 
 == Set Up MEF Infrastructure ==
 
-The section [[How MEF is Used in ATF#wiki-MEF_Composition|MEF Composition]] shows how most ATF samples provide the code that MEF requires. You can adapt this to your own application. To see how the [[ATF Win Forms App Sample]] does it, [https://github.com/SonyWWS/ATF/blob/master/Samples/WinGui/WinFormsApp/Program.cs#L68-96 link to the sample source].
+The section [[How MEF is Used in ATF#wiki-MEF_Composition|MEF Composition]] shows how most ATF samples provide the code that MEF requires. You can adapt this to your own application. To see how the [[ATF Simple DOM Editor Sample]] does it, [https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Program.cs#L42-120 link to the sample source].
 
 Note that if you are using any component that requires initialization that its constructor can't do, you must call the <code>InitializeAll()</code> extension method of <code>CompositionContainer</code>, as seen in these lines from <code>Program.cs</code> of [[ATF Simple DOM Editor Sample]]; most samples that use MEF have code like this ([https://github.com/SonyWWS/ATF/blob/master/Samples/SimpleDomEditor/Program.cs#L109-113 link to source]):
 

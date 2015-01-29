@@ -110,21 +110,26 @@ Briefly, this code block creates a <code>TypeCatalog</code> listing all the ATF 
 
 == MainForm Creation and Running the Application ==
 
-The previous code sample showed creating the <code>MainForm</code> as well as MEF manipulation. Here is a similar segment from the [[ATF Win Forms App Sample]], focusing on the application rather than MEF:
+The previous code sample showed creating the <code>MainForm</code> as well as MEF manipulation. Here is a similar segment from the [[ATF Code Editor Sample]] that does additional things:
 
 
 ```cs
-// Create the main form, give it a toolstrip
-ToolStripContainer toolStripContainer = new ToolStripContainer();
+var container = new CompositionContainer(catalog);
+
+var toolStripContainer = new ToolStripContainer();
 toolStripContainer.Dock = DockStyle.Fill;
-MainForm mainForm = new MainForm(toolStripContainer);
-mainForm.Text = Localizer.Localize("Sample Application");
 
-// Create an MEF composable part from the main form, and add into container
-CompositionBatch batch = new CompositionBatch();
-AttributedModelServices.AddPart(batch, mainForm);
+var mainForm = new MainForm(toolStripContainer);
+var image = GdiUtil.GetImage("CodeEditor.Resources.File_edit.ico");
+mainForm.Icon = GdiUtil.CreateIcon(image, 32, true);
+
+mainForm.Text = "Code Editor".Localize();
+
+var batch = new CompositionBatch();
+batch.AddPart(mainForm);
+batch.AddPart(new WebHelpCommands("https://github.com/SonyWWS/ATF/wiki/ATF-Code-Editor-Sample".Localize()));
 container.Compose(batch);
-
+...
 // Initialize components that require it. Initialization often can't be done in the constructor,
 //  or even after imports have been satisfied by MEF, since we allow circular dependencies between
 //  components, via the System.Lazy class. IInitializable allows components to defer some operations
@@ -134,14 +139,16 @@ container.InitializeAll();
 // Show the main form and start message handling. The main Form Load event provides a final chance
 //  for components to perform initialization and configuration.
 Application.Run(mainForm);
+
+container.Dispose();
 ```
 
 A <code>System.Windows.Forms.ToolStripContainer</code> is created and its docking style is set.
 
-A new <code>MainForm</code> is constructed with the <code>ToolStripContainer</code> and the <code>MainForm</code> object's <code>Text</code> property is set.
+A new <code>MainForm</code> is constructed with the <code>ToolStripContainer</code> and the <code>MainForm</code> object's <code>Icon</code> and <code>Text</code> properties are set.
 
 <code>MainForm</code> is also a MEF component, so it can be added to the <code>CompositionBatch</code> by <code>AttributedModelServices.AddPart()</code>.
 
-The final operation needed is to call <code>Application.Run()</code> with the <code>MainForm</code> object to run the application.
+The final operation needed is to call <code>Application.Run()</code> with the <code>MainForm</code> object to run the application. After the application terminates, <code>container</code> is disposed of.
 
 == Topics in this section ==
