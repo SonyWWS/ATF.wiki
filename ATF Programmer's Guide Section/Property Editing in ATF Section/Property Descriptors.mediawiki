@@ -103,16 +103,16 @@ public AttributePropertyDescriptor(
     object editor);
 ```
 
-This constructor form is used in this example from the schema type loader in the [[ATF Win Forms App Sample]] to specify an editor object <code>BoolEditor()</code> for a Boolean editor:
+This constructor form is used in this example from the schema type loader in the [[ATF Simple DOM Editor Sample]] to specify an editor object <code>BoolEditor()</code> for a Boolean editor:
 
 ```cs
 new AttributePropertyDescriptor(
-    Localizer.Localize("Compressed"),
-    Schema.animationResourceType.compressedAttribute,
-    null,
-    Localizer.Localize("Whether or not animation is compressed"),
-    false,
-    new BoolEditor())
+	"Compressed".Localize(),
+	Schema.animationResourceType.compressedAttribute,
+	null,
+	"Whether or not animation is compressed".Localize(),
+	false,
+	new BoolEditor()),
 ```
 
 Finally, the <code>AttributePropertyDescriptor</code> constructor can also specify the value type converter:

@@ -28,7 +28,7 @@ public class StandardInteropParts
 }
 ```
 
-This catalog can be included in an <code>AggregateCatalog</code>, as in this line from the [[ATF Wpf App Sample]]:
+This catalog can be included in an <code>AggregateCatalog</code>, as in this line from the [[ATF Simple DOM Editor WPF Sample]] <code>App.xaml.cs</code> file:
 
 ```cs
 return new AggregateCatalog(typeCatalog, StandardInteropParts.Catalog, StandardViewModels.Catalog);

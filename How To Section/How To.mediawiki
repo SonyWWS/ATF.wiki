@@ -232,6 +232,7 @@ WinForms application
 * [[WinForms Application|Create WinForms application.]]
 WPF application
 * [[WPF Application|Create WPF application.]]
+* [[Simple DOM Editor WPF Programming Discussion|Discussion of programming in Simple DOM Editor WPF sample.]]
 
 == X ==
 XML schema

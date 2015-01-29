@@ -1,6 +1,5 @@
 __TOC__
 
-
 WinForms and WPF applications use ATF in similar ways. This section discusses their differences in basic application structure. The other sections in [[ATF Application Basics and Services]] also mention similarities and differences between WinForms and WPF.
 
 For an example of a WPF ATF application, see the [[ATF Simple DOM Editor WPF Sample]]. For a WinForms application that is very similar to this WPF sample and helps clarify the similarities and differences between the two, see the [[ATF Simple DOM Editor Sample]].
@@ -42,8 +41,6 @@ public AtfApp()
 
 Much of <code>AtfApp</code> is dedicated to composing components with MEF, which is discussed next in [[WPF Application#wiki-MEF_Setup|MEF Setup]].
 
-
-
 == MEF Setup ==
 
 If a WPF application uses MEF, it needs to specify the components it uses. This section discusses a way to do this using <code>AtfApp</code>.
@@ -75,41 +72,28 @@ protected override void OnStartup(StartupEventArgs e)
 
 <code>OnStartup()</code> calls the <code>Compose()</code> method to compose the MEF components. In turn, <code>Compose()</code> calls the abstract method <code>GetCatalog()</code>, which actually sets up the MEF catalog. <code>OnStartup()</code> also initializes all the MEF components using the ATF <code>IInitializable.Initialize()</code> method.
 
-The ATF application should provide a <code>GetCatalog()</code> implementation that sets up the MEF catalog. Here's how the [[ATF Wpf App Sample]] does it in <code>App.xaml.cs</code>, defined in the partial class <code>App</code>:
+The ATF application should provide a <code>GetCatalog()</code> implementation that sets up the MEF catalog. Here's how the [[ATF Simple DOM Editor WPF Sample]] does it in <code>App.xaml.cs</code>, defined in the partial class <code>App</code>:
 
 ```cs
 public partial class App : AtfApp
 {
-    protected override AggregateCatalog GetCatalog()
-    {
-        var typeCatalog = new TypeCatalog(
-            typeof(SettingsService),                // persistent settings and user preferences dialog
-            typeof(CommandService),                 // handles commands in menus and toolbars
-            typeof(ControlHostService),             // docking control host
-            typeof(AtfUsageLogger),                 // logs computer info to an ATF server
-            typeof(CrashLogger),                    // logs unhandled exceptions to an ATF server
-            typeof(UnhandledExceptionService),      // catches unhandled exceptions, displays info, and gives user a chance to save
-            typeof(ContextRegistry),                // central context registry with change notification
-            typeof(StandardFileExitCommand),        // standard File exit menu command
-            typeof(FileDialogService),              // standard Windows file dialogs
-            typeof(DocumentRegistry),               // central document registry with change notification
-            typeof(StandardFileCommands),           // standard File menu commands for New, Open, Save, SaveAs, Close
-            typeof(AutoDocumentService),            // opens documents from last session, or creates a new document, on startup
-            typeof(RecentDocumentCommands),         // standard recent document commands in File menu
-            typeof(MainWindowTitleService),         // tracks document changes and updates main form title
-            typeof(WindowLayoutService),            // service to allow multiple window layouts
-            typeof(WindowLayoutServiceCommands),    // command layer to allow easy switching between and managing of window layouts
-            typeof(SchemaLoader),                   // loads schema and extends types
-            typeof(MainWindow),                     // main app window (analog to 'MainForm' in WinFormsApp)
-            typeof(Editor),                         // Sample editor class that creates and saves application documents
-            typeof(PythonService),                  // scripting service for automated tests
-            typeof(ScriptConsole),                  // provides a dockable command console for entering Python commands
-            typeof(AtfScriptVariables),             // exposes common ATF services as script variables
-            typeof(AutomationService)              // provides facilities to run an automated script using the .NET remoting service
-        );
+	/// <summary>
+	/// Gets MEF AggregateCatalog for application</summary>
+	protected override AggregateCatalog GetCatalog()
+	{
+		var typeCatalog = new TypeCatalog(
+			typeof(ControlHostService),             // Docking framework
+			typeof(MainWindow),                     // Application's main window
+			...
+			typeof(BasicPythonService),             // Scripting service for automated tests
+			typeof(AtfScriptVariables),             // Exposes common ATF services as script variables
+			typeof(AutomationService)               // Provides facilities to run an automated script using the .NET remoting service
 
-        return new AggregateCatalog(typeCatalog, StandardInteropParts.Catalog, StandardViewModels.Catalog);
-    }
+			);
+
+		return new AggregateCatalog(typeCatalog, StandardInteropParts.Catalog, StandardViewModels.Catalog);
+	}
+	...
 }
 ```
 

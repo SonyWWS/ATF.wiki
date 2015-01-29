@@ -4,8 +4,6 @@ ATF offers a variety of standard dialogs for WinForms applications, described in
 
 For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using Dialogs]] below.
 
-
-
 == WinForms Dialogs ==
 
 {|
@@ -196,8 +194,6 @@ For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using 
 |ATF Circuit Editor Sample]<br/> <br/>[[ATF Circuit Editor Sample]]. 
 |}
 
-
-
 == WPF Dialogs ==
 
 {|
@@ -234,22 +230,17 @@ For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using 
 | Unhandled exception dialog. Used in the WPF <code>UnhandledExceptionService</code> component. 
 |}
 
-
-
 == Using Dialogs ==
 
 You can use dialogs in two ways: indirectly through a component or directly by constructing the dialog class.
-
 
 === Component Dialogs ===
 
 Some ATF components do all the dialog handling for you. For instance, the <code>FileDialogService</code> component creates and displays the <code>CustomOpenFileDialog</code>, <code>CustomSaveFileDialog</code>, and <code>ConfirmationDialog</code> dialogs, as directed by the <code>StandardFileCommands</code> component in response to a user selecting '''File''' menu commands. Similarly, <code>UnhandledExceptionDialog</code> is used by the <code>UnhandledExceptionService</code> component to inform the user when an unhandled exception occurs. Simply use these components in your application to employ the dialogs.
 
-
 === Directly Using Dialogs ===
 
 You can also manage dialogs by creating dialog objects yourself with dialog constructors and their parameters. For example, <code>FindFileDialog()</code> takes a <code>string</code> for the path to the original (missing) file.
-
 
 Dialogs also have properties appropriate for the dialog. For instance, <code>FindFileDialog</code> has an <code>Action</code> property of type <code>FindFileAction</code> indicating the action the user took, such as accepting the suggested file name found, based on which button the user pressed on the dialog.
 

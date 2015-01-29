@@ -64,7 +64,7 @@ To find what you need in various functional areas, see the namespaces and framew
 | WPF 
 | <code>Sce.Atf.Wpf</code> and its child namespaces
 | 
-| [[WPF Application]], [[WPF Support]], [[ATF Wpf App Sample]] 
+| [[WPF Application]], [[WPF Support]], [[ATF Simple DOM Editor WPF Sample]] 
 |}
 
 == Topics in this section ==

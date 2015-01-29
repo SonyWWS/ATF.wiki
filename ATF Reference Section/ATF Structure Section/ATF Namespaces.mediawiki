@@ -20,7 +20,7 @@ For a survey of representative and useful ATF classes, grouped by namespace, see
 * <code>Sce.Atf.Rendering</code>: Facilities for rendering 3D graphics.
 ** <code>Sce.Atf.Rendering.Dom</code>: Classes that render data typically stored in a DOM, such as a 3D Scene. For an example of usage, see the [[ATF Model Viewer Sample]] and [[Model Viewer Programming Discussion]].
 * *<code>Sce.Atf.Wpf</code>: This and its nested namespaces provide WPF facilities.
-** <code>Sce.Atf.Wpf.Applications</code>: Variety of classes, components, and utilities for WPF. This namespace provides the Application Shell framework components used for WPF and is the WPF analog to <code>Sce.Atf.Applications</code>. For a sample WPF application using ATF, see [[ATF Wpf App Sample]].
+** <code>Sce.Atf.Wpf.Applications</code>: Variety of classes, components, and utilities for WPF. This namespace provides the Application Shell framework components used for WPF and is the WPF analog to <code>Sce.Atf.Applications</code>. For a sample WPF application using ATF, see [[ATF Simple DOM Editor WPF Sample]].
 ** <code>Sce.Atf.Wpf.Behaviors</code>: Classes to adapt WPF behavior to ATF.
 ** <code>Sce.Atf.Wpf.Controls</code>: Provide various WPF controls. 
 ** <code>Sce.Atf.Wpf.Controls.PropertyEditing</code>: Similarly to <code>Sce.Atf.Controls.PropertyEditing</code>, these classes provide property editors, value editors, and associated classes for various kinds of data. For details on property editing, see [[Property Editing in ATF]].

@@ -1033,7 +1033,7 @@ This namespace contains WPF utilities.
 '''VisualTreeExtensions''': Extension methods for visual trees.
 
 == Sce.Atf.Wpf.Applications ==
-This namespace provides a variety of utilities and components. It is the WPF analog to <code>Sce.Atf.Applications</code>. For a sample WPF application using ATF, see [[ATF Wpf App Sample]].
+This namespace provides a variety of utilities and components. It is the WPF analog to <code>Sce.Atf.Applications</code>. For a sample WPF application using ATF, see [[ATF Simple DOM Editor WPF Sample]].
 
 '''AtfApp ''': Base ATF WPF application class. Derive WPF applications from this class to avoid rewriting boilerplate code.
 
