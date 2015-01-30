@@ -1,14 +1,14 @@
 __TOC__
 
-The [[ATF Tree List Control Sample]] demonstrates the usage of the <code>TreeListControl</code> and <code>TreeListItemRenderer</code> classes to display and edit hierarchical data in a tree view with details in columns.
+The [[ATF Tree List Control Sample]] demonstrates the usage of the <code>TreeListControl</code> and <code>DataEditor</code> classes to display and edit hierarchical data in a tree view with details in columns.
 
 == Programming Overview ==
 
 This sample application does not use MEF or the ATF DOM, and it has no menus or tool buttons. The UI simply contains one <code>Form</code> object.
 
-The <code>Form</code> constructor loads hierarchical data from an XML file and displays it in a <code>TreeListControl</code>. This constructor creates a <code>TreeControlAdapter</code> that adapts the <code>TreeListControl</code> to <code>TreeView</code>, which provides a tree view of the XML document. It also creates <code>TreeListView.Column</code> objects to display tree data and adds them to the <code>TreeListControl</code>. It constructs a <code>TreeListItemRenderer</code>, which decides how to draw columns in the <code>TreeListControl</code>. The <code>Form</code> also provides a handler for tree data change events.
+The <code>Form</code> constructor loads hierarchical data from an XML file (<code>CoolSUVs.xml</code>) and displays it in a <code>TreeListControl</code>. A <code>TreeControlAdapter</code> is used to adapt the <code>TreeListControl</code> to <code>TreeView</code>, which provides a tree view of the XML document. It also creates four columns (<code>TreeListView.Column</code> objects) to display data details in the <code>TreeListControl</code>. It sets a <code>TreeListItemRenderer</code>, which decides how to draw columns in the <code>TreeListControl</code>. The <code>Form</code> also provides a handler for tree data change events, which updates the data source after users edit values in the UI.
 
-The sample contains a <code>TreeView</code> class that implements the <code>ITreeView</code> and <code>IItemView</code> interfaces to display items in a tree of XML data. <code>TreeView</code> creates <code>DataEditor</code> objects to encapsulate XML data and uses them to build <code>ItemInfo</code> objects with data for tree nodes.
+The sample contains a <code>TreeView</code> class that implements the <code>ITreeView</code> and <code>IItemView</code> interfaces to display items in a tree of XML data. <code>TreeView</code> maps tree node details to various <code>DataEditor</code> objects based on the type of values for each detail (column). These <code>DataEditor</code>s are responsible for display and editing the values in the <code>TreeListControl</code>.
 
 == Tree List Control Initialization ==
 
@@ -26,7 +26,7 @@ static void Main()
 }   
 ```
 
-The key thing to notice is that <code>Form1</code> is constructed and provided to <code>Application.Run()</code>.
+This is standard code to start a WinForms application. The <code>AutomationSetup()</code> call is for internal ATF automated testing, so applications do not need this.
 
 == LoadHierarchicalXmlData Function ==
 
@@ -48,7 +48,7 @@ void LoadHierarchicalXmlData()
 	...
 ```
 
-The function sets the <code>Dock</code> and <code>ShowRoot</code> properties to specify docking behavior and to not show the root. Next, it sets <code>LabelEditMode</code> to allow a tree label to be edited by either pressing '''F2''' or clicking the tree node. It subscribes to the <code>NodeDataEdited</code> event to process node data changes; for details on this event handling, see [[Tree List Control Programming Discussion#wiki-Node_Data_Change_Handling|Node Data Change Handling]]. Finally, it adds the <code>TreeListControl</code> to the list of controls in the <code>Form</code>; the <code>Controls</code> property is a collection of all controls in a <code>Control</code>, which <code>Form</code> ultimately derives from.
+The function sets the <code>Dock</code> and <code>ShowRoot</code> properties to specify docking behavior and to not show the root. Next, it sets <code>LabelEditMode</code> to allow a tree label to be edited by either pressing '''F2''' or clicking the tree node. It subscribes to the <code>NodeDataEdited</code> event to process node data changes; for details on this event handling, see [[Tree List Control Programming Discussion#wiki-Node_Data_Change_Handling|Node Data Change Handling]]. Finally, it adds the <code>TreeListControl</code> to the list of controls in the <code>Form</code>.
 
 The next lines in <code>LoadHierarchicalXmlData()</code> get the path of the XML file with the hierarchical SUV data and create a <code>TreeView</code>:
 
@@ -82,7 +82,7 @@ The next lines in <code>LoadHierarchicalXmlData()</code> get the path of the XML
 
 The method creates a <code>TreeListItemRenderer</code>, which decides how to draw columns in a <code>TreeListControl</code>, and sets the <code>TreeListControl.ItemRenderer</code> property to this <code>TreeListItemRenderer</code>. 
 
-Finally, <code>LoadHierarchicalXmlData()</code> constructs a <code>TreeListView.Column</code> for each column desired and adds them to the <code>TreeListControl</code>'s <code>Columns</code> collection.
+Finally, <code>LoadHierarchicalXmlData()</code> constructs a <code>TreeListView.Column</code> for each node detail desired and adds them to the <code>TreeListControl</code>'s <code>Columns</code> collection.
 
 == Node Data Change Handling ==
 
@@ -147,7 +147,7 @@ The "suv" element contains attributes defining SUV information.
 
 == TreeView Class ==
 
-Tree List Control provides the <code>TreeView</code> class that implements interfaces to display items in a tree of XML data:
+This sample application provides the <code>TreeView</code> class that implements interfaces to display items in a tree of XML data:
 
 ```csharp
 public class TreeView:  ITreeView, IItemView
@@ -159,7 +159,7 @@ public class TreeView:  ITreeView, IItemView
 var treeView = new TreeView(xmlPath, new DataEditorTheme(treeListControl.Font));
 ```
 
-The XML path was created from <code>CoolSUVs.xml</code>. <code>DataEditorTheme</code> is a data editing theme, which determines how elements in data editors are rendered. Its constructor provided the font and sets default theme properties, which could also be set through these properties, such as <code>TextBrush</code>.
+The XML file path was created for <code>CoolSUVs.xml</code>. <code>DataEditorTheme</code> is a data editing theme, which determines how elements in data editors are rendered. Its constructor provided the font and sets default theme properties, which could also be set through these properties, such as <code>TextBrush</code>.
 
 Here's the constructor:
 
@@ -230,7 +230,7 @@ public void GetInfo(object item, ItemInfo info)
 
 ```
 
-First, the tree <code>item</code> is cast to an <code>XElement</code> node. <code>ItemInfo.IsLeaf</code> is readily set as the complement of the node's <code>XElement.HasElements</code> property.
+First, the tree <code>item</code> is cast to an <code>XElement</code> node (because <code>XElement</code> objects are returned for nodes in the <code>ITreeView</code> implementation). <code>ItemInfo.IsLeaf</code> is readily set as the complement of the node's <code>XElement.HasElements</code> property.
 
 Next, it checks the node <code>Name.LocalName</code>, which corresponds to the element name in the XML. If it's not "suv" and hence one of the ancestor nodes in the tree, <code>ItemInfo.Label</code> is set to the local name.
 
