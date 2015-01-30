@@ -1,5 +1,11 @@
 ﻿<a href="Roadmap_j"><img src="images/view_in_jp.gif"/></a>
 
+'''ATF 3.9''' was released on Thursday, January 29, 2015. ([[Authoring Tools Framework 3.9 RELEASED|Release notes]].)
+* Added SimpleDomEditorWpf, a new WPF sample app that demonstrates WPF commands, docking, document handling, property editing, and a palette. See our  [[ATF-Simple-DOM-Editor-WPF-Sample|overview]] and [[Simple-DOM-Editor-WPF-Programming-Discussion|programming discussion]] for more information.
+* ICommandClient implementors can now avoid being continually polled by the WinForms CommandService if they wish. This can be a large performance boost if the ICommandClient's CanDoCommand() method is expensive. Many of ATF's components now support this non-polling mechanism. See CommandInfo's EnableCheckCanDoEvent and OnCheckCanDo() methods.
+* TreeListControl: New very simple sample app that demonstrates the new TreeListControl, which combines a TreeControl with data editing and multiple columns. See our  [[ATF-Tree-List-Control-Sample|overview]] and  [[Tree-List-Control-Programming-Discussion|programming discussion]] for more information.
+* Circuit Editor: Can now hide unconnected pins on any circuit element or circuit group! There is a new “eye” toggle in the upper-right corner. 
+
 '''ATF 3.8''' was released on Thursday, July 31, 2014. ([[Authoring Tools Framework 3.8 RELEASED|Release notes]].)
 * Integrated a huge amount of Windows Presentation Foundation (WPF) support from a client.
 * Added a Skin Editor that allows you to edit the current skin and create new skin files. Try it out in the Timeline Editor sample app, by using the View -> Edit Skin command.
