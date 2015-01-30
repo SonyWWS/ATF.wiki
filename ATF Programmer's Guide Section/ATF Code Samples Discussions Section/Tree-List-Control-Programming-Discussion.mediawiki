@@ -259,4 +259,18 @@ info.Properties = new object[] { mpg, weight, color, msrp };
 
 The <code>TreeListItemRenderer.DrawData()</code> method extracts the node details from <code>ItemInfo.Properties</code>, and then displays these details on the right side of the tree control.
 
+== DataEditor Classes ==
+
+<code>DataEditor</code> is an abstract base class that can provide a user interface (UI) for representing and editing values of objects of supported data types.
+	
+<code>TreeListControl</code> uses several <code>DataEditor</code>-derived objects to hold, display, and edit data values of a tree item. Currently ATF provides only three <code>DataEditor</code>s: <code>StringDataEditor</code>, <code>FloatDataEditor</code>, and <code>ColorDataEditor</code>. 
+
+It should be straightforward to add your own data editors by subclassing <code>DataEditor</code> for different data types or a customized UI. To implement a custom data editor, you must perform the following tasks at least:
+
+* Define a class that derives from <code>DataEditor</code>.
+* Override the <code>Measure()</code> method to inform the parent control how much screen space it would like to have.
+* Override the <code>PaintValue()</code> method to implement the display of the value's representation.
+
+More data editors may be added in future releases.
+
 == Topics in this section ==
