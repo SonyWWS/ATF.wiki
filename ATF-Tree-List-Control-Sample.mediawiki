@@ -8,9 +8,12 @@ To learn about the programming of this sample, see [[Tree List Control Programmi
 
 == ATF Features Demonstrated by TreeListControl ==
 
-* Load hierarchical data from CoolSUVs.xml using the Linq to XML API.
-* Use TreeControlAdapter to populate the hierarchical data to the TreeListControl and display data on the right side of the tree control.
-* Use both slider and textbox controls to display and edit data.
+* Demonstrate using ATF's TreeListControl, which is a tree view on the left side; the right side has multiple columns to display data details for each tree item.
+* Use TreeControlAdapter to populate hierarchical data to the TreeListControl.
+* Open and load the CoolSUVs.xml file containing hierarchical SUV data by using the LINQ to XML API.
+* Use StringDataEditor to display and edit string values.
+* Use FloatDataEditor to display and edit float values (with optional slider support).
+* Use ColorDataEditor to showcase editing data values using an external, arbitrary control to pick colors.
 
 == Run TreeListControl ==
 
