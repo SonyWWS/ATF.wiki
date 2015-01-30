@@ -2,8 +2,11 @@ __NOTOC__
 
 == ATF ==<a href="ATF-News_j"><img src="images/view_in_jp.gif"/></a>
 
+==== Thursday, Jan. 29, 2015 ''ATF 3.9 Release''
+The Authoring Tools Framework (ATF) 3.9 Release has many improvements and bug fixes, reflecting six months of work and client contributions. There are several major feature additions and some breaking changes. For details, see the [[Authoring Tools Framework 3.9 RELEASED|Release notes]].
+
 ==== Thursday, Nov. 6, 2014 ''ATF Google Group'' ====
-ATF now has its own [https://groups.google.com/forum/?hl=en#!forum/authoring-tools-framework Google Group]  that you can join to participate in the ATF community.
+ATF now has its own [https://groups.google.com/forum/?hl=en#!forum/authoring-tools-framework Google Group] that you can join to participate in the ATF community.
 
 ==== Thursday, Oct. 30, 2014 ''Develop'' James Batchelor ====
 [http://www.develop-online.net/tools-and-tech/sharing-sony-s-tech-a-look-inside-the-authoring-tools-framework/0199425 Sharing Sony's tech: A look inside the Authoring Tools Framework]
