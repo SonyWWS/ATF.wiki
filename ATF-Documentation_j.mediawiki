@@ -20,8 +20,8 @@ ATF のドキュメントのほとんどがウィキベースです。次のも�
 ! 説明 
 |-
 | <a href="../tree/master/Docs/ATF_API-Reference.chm">ATF API Reference</a> 
-| 3.8
-| 2014/8/15
+| 3.9
+| 2015/1/29
 | ATF API リファレンス (CHM)
 |-
 | <a href="files/ATF Tech Talk.pptx">ATF Tech Talk PowerPoint</a> 
