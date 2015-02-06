@@ -1,5 +1,5 @@
 == ATF Simple DOM Editor WPF サンプル ==
-<a href="https://github.com/SonyWWS/ATF/wiki/ATF-Simple-DOM-Editor-WPF-Sample"><img src="images/view_in_en.gif"/></a>
+<a href="ATF-Simple-DOM-Editor-WPF-Sample"><img src="images/view_in_en.gif"/></a>
 __TOC__
 
 == 説明 ==
