@@ -126,6 +126,10 @@ ATF offers a variety of controls to augment standard .NET controls. You can use 
 | Base class for tree editors. It is a component and is not abstract so it can be used as a generic tree editor. It is built from a <code>TreeControl</code>. Used in [[ATF DOM Tree Editor Sample]]. 
 |-
 | 
+| <code>TreeListControl</code> 
+| <code>TreeControl</code> to display and edit hierarchical data in a tree view with details in columns. The <code>TreeListItemRenderer</code> decides how to draw its columns. Used in [[ATF Tree List Control Sample]]. 
+|-
+| 
 | <code>TreeListView</code> 
 | Provide a tree <code>ListView</code>. Used in [[ATF Tree List Editor Sample]]. 
 |-
