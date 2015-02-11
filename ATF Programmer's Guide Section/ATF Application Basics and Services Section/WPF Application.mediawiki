@@ -4,7 +4,7 @@ WinForms and WPF applications use ATF in similar ways. This section discusses th
 
 For an example of a WPF ATF application, see the [[ATF Simple DOM Editor WPF Sample]]. For a WinForms application that is very similar to this WPF sample and helps clarify the similarities and differences between the two, see the [[ATF Simple DOM Editor Sample]].
 
-== App XAML File ==
+== App XAML ==
 
 At a bare minimum, to display a window using ATF and WPF, you can create a WPF application project, add references to <code>Atf.Core.dll</code>, <code>Atf.Gui.Wpf.dll</code>, and <code>System.ComponentModel.Composition</code>. Then include the following for <code>App.xaml</code>, which is the XAML file in which the WPF application is set up:
 
