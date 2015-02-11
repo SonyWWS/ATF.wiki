@@ -1,0 +1,72 @@
+The WinForms sample application [[ATF Simple DOM Editor Sample]] was converted to WPF to produce the [[ATF Simple DOM Editor WPF Sample]], so comparing these two samples shows how to make this conversion for an ATF application.
+
+This section compares the similarities and contrasts the differences.
+
+== Basic Application Structure ==
+
+WinForms and WPF applications are structured very differently. The [[WinForms Application]] and [[WPF Application]] topics discuss the basic structure of such applications in ATF.
+
+Because there is very little overlap in how these application types are put together, build a WPF application by starting with the basic <code>App.xaml</code> and <code>App.xaml.cs</code> files discussed in [[WPF Application#wiki-App_XAML|App XAML]].
+
+The main common element is setting up the MEF <code>TypeCatalog</code>. This is moved from the <code>Main()</code> function in WinForms to the <code>App.GetCatalog()</code> method in the <code>App.xaml.cs</code> in WPF, as shown in [[WPF Application#wiki-App_XAML|App XAML]].
+
+In addition, the WinForms sample added a <code>AdapterCreator</code> to enable metadata driven property editing for events and resources in its <code>Main()</code> function. However, the WPF version moves this to its <code>SchemaLoader</code> component's <code>OnSchemaSetLoaded()</code> method:
+
+```cs
+// Enable metadata driven property editing for events and resources
+var creator = new AdapterCreator<CustomTypeDescriptorNodeAdapter>();
+Schema.eventType.Type.AddAdapterCreator(creator);
+Schema.resourceType.Type.AddAdapterCreator(creator);
+```
+
+== Controls ==
+
+WinForms and WPF create controls completely differently. WinForms constructs individual control instances; WPF defines them in XAML files.
+
+For example, Simple DOM Editor's <code>EventSequenceContext</code> class's constructor creates and initializes a <code>ListView</code> object in which it lists event sequences, as noted in [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]]:
+
+```cs
+m_listView = new ListView();
+m_listView.SmallImageList = ResourceUtil.GetImageList16();
+m_listView.AllowDrop = true;
+m_listView.MultiSelect = true;
+m_listView.AllowColumnReorder = true;
+m_listView.LabelEdit = true;
+m_listView.Dock = DockStyle.Fill;
+```
+
+By contrast, Simple DOM Editor WPF displays event sequences in a <code>EventSequenceView</code> control, which is defined in <code>EventSequenceView.xaml</code>, as seen in [[Simple DOM Editor WPF Programming Discussion#wiki-EventSequenceView_Control|EventSequenceView Control]]:
+
+```xml
+<UserControl x:Class="SimpleDomEditorWpfSample.EventSequenceView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             ...>
+	...
+    <Grid>
+        <ListView ...>
+            <ListView.View>
+                <GridView AllowsColumnReorder="False">
+                    <GridViewColumn Header="Name">
+					...
+                    <GridViewColumn Header="Duration">
+					...
+```
+
+Define a control in a XAML file for every control the WinForm application constructs.
+
+=== Control Data Binding ===
+
+Populating controls with data also differs in WinForms and WPF.
+
+In WinForms, you can use a <code>ListViewAdapter</code> to adapt data to a <code>ListView</code> control. <code>ListViewAdapter</code> adapts a <code>System.Windows.Forms.ListView</code> control to an <code>IListView</code>. Simple DOM Editor's <code>EventSequenceContext</code> class's <code>OnNodeSet()</code> method creates a <code>ListViewAdapter</code>:
+
+```cs
+protected override void OnNodeSet()
+{
+	...
+	m_listViewAdapter = new ListViewAdapter(m_listView);
+	m_listViewAdapter.AllowSorting = true;
+	m_listViewAdapter.ListView = this;
+```
+
+For more information, see [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]].
