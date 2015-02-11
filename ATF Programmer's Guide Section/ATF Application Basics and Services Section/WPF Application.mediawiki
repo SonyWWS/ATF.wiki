@@ -6,17 +6,46 @@ For an example of a WPF ATF application, see the [[ATF Simple DOM Editor WPF Sam
 
 == App.xaml ==
 
-<code>App.xaml</code> is the XAML file in which the WPF application is set up:
+At a bare minimum, to display a window using ATF and WPF, you can create a WPF application project, add references to <code>Atf.Core.dll</code>, <code>Atf.Gui.Wpf.dll</code>, and <code>System.ComponentModel.Composition</code>. Then include the following for <code>App.xaml</code>, which is the XAML file in which the WPF application is set up:
 
 ```xml
 <atf:AtfApp x:Class="WpfApp.App"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:atf="http://www.sce.net/Atf.Gui.Wpf">
+	 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+	 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	 xmlns:atf="http://www.sce.net/Atf.Gui.Wpf">
 </atf:AtfApp>
 ```
 
-This partially defines the class <code>WpfApp.App</code>, which is derived from the ATF class <code>AtfApp</code>. The rest of the <code>WpfApp.App</code> class definition is in the C# file <code>App.xaml.cs</code>, which sets up the MEF catalog, as discussed in [[WPF Application#wiki-MEF_Setup|MEF Setup]].
+This partially defines the class <code>WpfApp.App</code>. The rest of the <code>WpfApp.App</code> class definition is in the code behind file <code>App.xaml.cs</code>, which derives <code>App</code> from <code>Sce.Atf.Gui.Wpf.Applications.AtfApp</code>. <code>App.xaml.cs</code> handles all the other initialization for you, and provides a <code>MainFormAdapter</code>, which is a <code>System.Window</code> with some decoration to allow interoperation with ATF's WinForms components. <code>App.xaml.cs</code> also handles all the MEF composition, as discussed in [[WPF Application#wiki-MEF_Setup|MEF Setup]].
+
+Here is a minimal <code>App.xaml.cs</code>:
+
+```cs
+using System.ComponentModel.Composition.Hosting;
+using Sce.Atf.Wpf.Applications;
+using Sce.Atf.Wpf.Controls;
+using Sce.Atf.Wpf.Interop;
+using Sce.Atf.Wpf.Models;
+
+namespace WpfApp
+{
+    public partial class App : AtfApp
+    {
+        /// <summary>
+        /// Gets MEF AggregateCatalog for application</summary>
+        protected override AggregateCatalog GetCatalog()
+        {
+            var typeCatalog = new TypeCatalog(
+                typeof(MainWindow)             // Application's main window
+                );
+
+            return new AggregateCatalog(typeCatalog, StandardInteropParts.Catalog, StandardViewModels.Catalog);
+        }
+    }
+}
+```
+
+This is all the code necessary to display a simple empty window. From this start, you can build up the rest of the application. For example, you can add more MEF components.
 
 == AtfApp Class ==
 
@@ -41,7 +70,7 @@ public AtfApp()
 
 Much of <code>AtfApp</code> is dedicated to composing components with MEF, which is discussed next in [[WPF Application#wiki-MEF_Setup|MEF Setup]].
 
-== MEF Setup ==
+=== MEF Setup ===
 
 If a WPF application uses MEF, it needs to specify the components it uses. This section discusses a way to do this using <code>AtfApp</code>.
 
@@ -99,7 +128,7 @@ public partial class App : AtfApp
 
 The <code>GetCatalog()</code> method returns an <code>AggregateCatalog</code>, which contains the <code>TypeCatalog</code> with the components the sample application uses &mdash; as well as a couple of <code>ComposablePartCatalog</code> objects containing WPF versions of ATF components that are generally useful for WPF applications: <code>StandardInteropParts.Catalog</code> and <code>StandardViewModels.Catalog</code>. For more information on <code>StandardInteropParts</code>, see [[Using WinForms Controls in WPF]].
 
-== Application Exit ==
+=== Application Exit ===
 
 <code>AtfApp</code> also provides a <code>OnExit()</code> called when the WPF application exits. <code>OnExit()</code> disposes of MEF components' resources. You can override it to perform additional clean up. Here is the base method:
 

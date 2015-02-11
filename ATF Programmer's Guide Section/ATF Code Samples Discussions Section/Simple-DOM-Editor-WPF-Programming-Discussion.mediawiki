@@ -34,48 +34,9 @@ using NodeTypePaletteItem = Sce.Atf.Wpf.Models.NodeTypePaletteItem;
 
 == Application Basics ==
 
-<code>App.xaml.cs</code> derives <code>App</code> from <code>Sce.Atf.Gui.Wpf.Applications.AtfApp</code>. This handles all the MEF composition and other initialization for you, and provides a <code>MainFormAdapter</code>, which is a <code>System.Window</code> with some decoration to allow interoperation with ATF's WinForms components.
+Simple DOM Editor WPF's initialization is typical for a WPF application, as described in [[WPF Application]] in the [[ATF Application Basics and Services]] section. In particular, Simple DOM Editor WPF includes <code>App.xaml</code> and <code>App.xaml.cs</code> files. For more details, see [[WPF Application#wiki-App.xaml|App.xaml]]. From the basic application described there, this sample builds up its functionality as follows.
 
-At a bare minimum, to display a window using ATF and WPF, you can create a WPF application project, add references to Atf.Core.dll, Atf.Gui.Wpf.dll, and System.ComponentModel.Composition. Then include the following for App.xaml:
-
-```x
-<atf:AtfApp x:Class="SimpleDomEditorWpfSample.App"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:atf="http://www.sce.net/Atf.Gui.Wpf">
-</atf:AtfApp>
-```
-
-And finally the contents of App.xaml.cs:
-
-```cs
-using System.ComponentModel.Composition.Hosting;
-using Sce.Atf.Wpf.Applications;
-using Sce.Atf.Wpf.Controls;
-using Sce.Atf.Wpf.Interop;
-using Sce.Atf.Wpf.Models;
-
-namespace SimpleDomEditorWpfSample
-{
-    public partial class App : AtfApp
-    {
-        /// <summary>
-        /// Gets MEF AggregateCatalog for application</summary>
-        protected override AggregateCatalog GetCatalog()
-        {
-            var typeCatalog = new TypeCatalog(
-                typeof(MainWindow)             // Application's main window
-                );
-
-            return new AggregateCatalog(typeCatalog, StandardInteropParts.Catalog, StandardViewModels.Catalog);
-        }
-    }
-}
-```
-
-This is all the code necessary to display a simple empty window. From there we can build up the functionality as follows.
-
-Simple DOM Editor WPF's initialization is typical for a WPF application, as described in [[WPF Application]] in the [[ATF Application Basics and Services]] section. Its MEF <code>TypeCatalog</code> contains components in the application shell framework, such as <code>SettingsService</code>, <code>FileDialogService</code>, <code>CommandService</code>, and <code>ControlHostService</code>. The WPF <code>MainWindow</code> component handles the application's main window. Simple DOM Editor WPF uses components to handle documents: <code>DocumentRegistry</code>, <code>RecentDocumentCommands</code>, <code>StandardFileCommands</code>, <code>StandardFileExitCommand</code>, and <code>MainWindowTitleService</code>. Editing and context management are handled by <code>ContextRegistry</code>, <code>StandardEditCommands</code>, and <code>StandardEditHistoryCommands</code>. How these common components function is discussed elsewhere in this Guide, such as [[Documents in ATF]] and [[ATF Contexts]]. Such components as <code>SettingsService</code>, <code>RecentDocumentCommands</code>, <code>MainWindowTitleService</code> can simply be added to the <code>TypeCatalog</code>, requiring no other modifications: they should "just work".
+<code>App.xaml.cs</code> adds MEF components. Its <code>TypeCatalog</code> contains basic components in the application shell framework, such as <code>SettingsService</code>, <code>FileDialogService</code>, <code>CommandService</code>, and <code>ControlHostService</code>. The WPF <code>MainWindow</code> component handles the application's main window. Simple DOM Editor WPF uses components to handle documents: <code>DocumentRegistry</code>, <code>RecentDocumentCommands</code>, <code>StandardFileCommands</code>, <code>StandardFileExitCommand</code>, and <code>MainWindowTitleService</code>. Editing and context management are handled by <code>ContextRegistry</code>, <code>StandardEditCommands</code>, and <code>StandardEditHistoryCommands</code>. How these common components function is discussed elsewhere in this Guide, such as [[Documents in ATF]] and [[ATF Contexts]]. Such components as <code>SettingsService</code>, <code>RecentDocumentCommands</code>, <code>MainWindowTitleService</code> can simply be added to the <code>TypeCatalog</code>, requiring no other modifications: they should "just work".
 
 The <code>PropertyEditor</code> component handles property editing. This is well integrated with the ATF DOM, so the application only needs to include this component to be able to edit properties of the application's data. For details on property editing, see [[Property Editing in ATF]].
 
