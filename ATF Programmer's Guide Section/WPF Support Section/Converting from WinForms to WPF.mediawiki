@@ -2,6 +2,8 @@ The WinForms sample application [[ATF Simple DOM Editor Sample]] was converted t
 
 This section compares the similarities and contrasts the differences.
 
+Keep in mind that these samples display a sequence of data events, which is distinct from a programming event. The meaning should be clear from the context.
+
 == Basic Application Structure ==
 
 WinForms and WPF applications are structured very differently. The [[WinForms Application]] and [[WPF Application]] topics discuss the basic structure of these applications in ATF.
@@ -52,6 +54,14 @@ By contrast, Simple DOM Editor WPF displays event sequences in a <code>EventSequ
 					...
 ```
 
+In the WPF sample, the <code>EventSequenceContext</code> constructor simply creates a new <code>EventSequenceView</code>:
+
+```cs
+m_view = new EventSequenceView();
+```
+
+The <code>ResourceListEditor</code> component has a similar change in the two samples. The WinForms version also constructs a <code>ListView</code> and a <code>ListViewAdapter</code>. The WPF version has a <code>ResourceListView.xaml</code> file that defines a <code>ResourceListView</code> control that is constructed in <code>ResourceListEditor</code>.
+
 You need to define a control in a XAML file for every control the WinForm application constructs.
 
 === Control Data Binding ===
@@ -78,7 +88,7 @@ In WPF, you can set up a data binding between the control and a data source. As 
 	SelectedItem="{Binding BindableSelection, Converter={StaticResource SelectionConverter}}">
 ```
 
-For a fuller description of this data binding, see [[Simple DOM Editor Programming Discussion#wiki-Data_Binding|Data Binding]].
+For a fuller description of this data binding, see [[Simple DOM Editor Programming WPF Discussion#wiki-Data_Binding|Data Binding]].
 
 In general, you replace the data population with ATF adapters by WPF data binding, as in this example.
 
@@ -112,13 +122,149 @@ public IEnumerable<object> BindableSelection
 }
 ```
 
-<code>EventSequenceContext</code> implements the WPF interface <code>INotifyPropertyChanged</code> to notify clients when a property value has changed and contains the <code>PropertyChanged</code> event. The <code>IInstancingContext.Insert()</code> method calls <code>OnPropertyChanged()</code> which raises the <code>PropertyChanged</code> event. This event is raised by all the DOM change handlers.
+==== Event Handling ====
+
+You need to handle some events differently in WPF than in WinForms.
+
+For example, in the event sequence control, suppose the user changes the selected event's property. <code>EventSequenceContext</code> implements the WPF interface <code>INotifyPropertyChanged</code> to notify clients when a property value has changed and contains the <code>PropertyChanged</code> event. The <code>IInstancingContext.Insert()</code> method calls <code>OnPropertyChanged()</code> which raises the <code>PropertyChanged</code> event. This event is raised by all the DOM change handlers.
+
+Now consider the resource list for a selected event in the event sequence control. The resource list needs to be updated each time a new event is selected. This updating is handled in the <code>ResourceListEditor</code> component in both samples, and in both, the <code>ResourceListEditor</code> constructor subscribes to the ActiveContextChanged event:
+
+```cs
+m_contextRegistry.ActiveContextChanged += contextRegistry_ActiveContextChanged;
+...
+
+private void contextRegistry_ActiveContextChanged(object sender, EventArgs e)
+{
+	// make sure we're always tracking the most recently active EventSequenceContext
+	EventSequenceContext context = m_contextRegistry.GetMostRecentContext<EventSequenceContext>();
+	if (m_eventSequenceContext != context)
+	{
+		if (m_eventSequenceContext != null)
+		{
+			m_eventSequenceContext.SelectionChanged -= eventSequenceContext_SelectionChanged;
+		}
+
+		m_eventSequenceContext = context;
+
+		if (m_eventSequenceContext != null)
+		{
+			// track the most recently active EventSequenceContext's selection to get the most recently
+			//  selected event.
+			m_eventSequenceContext.SelectionChanged += eventSequenceContext_SelectionChanged;
+		}
+
+		UpdateEvent();
+	}
+}
+...
+private void eventSequenceContext_SelectionChanged(object sender, EventArgs e)
+{
+	UpdateEvent();
+}
+```
+
+In both samples, the result is that whenever a new event is selected in the event sequence, <code>UpdateEvent()</code> is called to update the resource list.
+
+Here's <code>UpdateEvent()</code> for WinForms:
+
+```cs
+private void UpdateEvent()
+{
+	Event nextEvent = null;
+	if (m_eventSequenceContext != null)
+		nextEvent = m_eventSequenceContext.Selection.GetLastSelected<Event>();
+
+	if (m_event != nextEvent)
+	{
+		// remove last event's editing context in case it was activated
+		if (m_event != null)
+			m_contextRegistry.RemoveContext(m_event.Cast<EventContext>());
+
+		m_event = nextEvent;
+
+		// get next event's editing context and bind to resources list view
+		EventContext eventContext = null;
+		if (nextEvent != null)
+			eventContext = nextEvent.Cast<EventContext>();
+
+		m_resourcesListViewAdapter.ListView = eventContext;
+	}
+}
+```
+
+And here's the WPF version:
+
+```cs
+private void UpdateEvent()
+{
+	Event nextEvent = null;
+	if (m_eventSequenceContext != null)
+		nextEvent = m_eventSequenceContext.Selection.GetLastSelected<Event>();
+
+	if (m_event != nextEvent)
+	{
+		// remove last event's editing context in case it was activated
+		if (m_event != null)
+			m_contextRegistry.RemoveContext(m_event.Cast<ResourceListContext>());
+
+		m_event = nextEvent;
+
+		// get next event's editing context and bind to resources list view
+		ResourceListContext eventContext = null;
+		if (nextEvent != null)
+		{
+			eventContext = nextEvent.Cast<ResourceListContext>();
+			eventContext.View = m_resourceListView;
+		}
+
+		m_resourceListView.DataContext = eventContext;
+	}
+}
+```
+
+In the WPF sample, <code>ResourceListContext</code> corresponds to <code>EventContext</code> in the WinForms sample. Both provide an editing context for the resource list. So the real difference in <code>UpdateEvent()</code> is only at the end.
+
+The WinForms ending is:
+
+```cs
+if (nextEvent != null)
+	eventContext = nextEvent.Cast<EventContext>();
+
+m_resourcesListViewAdapter.ListView = eventContext;
+```
+
+It adapts <code>nextEvent</code> to <code>EventContext</code> and then sets the <code>ListView</code> property of the <code>ListViewAdapter</code> to the <code>EventContext</code>.
+
+Here's the corresponding section in the WPF sample:
+
+```cs
+if (nextEvent != null)
+{
+	eventContext = nextEvent.Cast<ResourceListContext>();
+	eventContext.View = m_resourceListView;
+}
+
+m_resourceListView.DataContext = eventContext;
+```
+
+The first part is essentially the same: it adapts <code>nextEvent</code> to <code>ResourceListContext</code>. It then updates the <code>ResourceListContext</code>'s <code>View</code> property to the <code>ResourceListView</code> control. Finally, it sets the <code>ResourceListView</code> <code>DataContext</code> property to this <code>ResourceListContext</code>. The <code>DataContext</code> dependency property defines the <code>ResourceListView</code> control's <code>Source</code>. This means that the resource list is populated from the correct event's resources so that the data binding works properly.
 
 === Miscellaneous Control Changes ===
 
 Not using WinForms controls means you have to make some other changes as well.
 
-For instance, consider <code>Editor.cs</code>'s implementations of <code>IDocumentClient</code> in the two samples. One difference is where the <code>Open()</code> method stores the <code>EventSequenceDocument</code> object. In WinForms, <code>Open()</code> does this:
+For instance, using WPF controls also means that some of the handlers that apply to WinForms controls are not needed. For instance, <code>ResourceListEditor</code>'s <code>IInitializable.Initialize()</code> method constructs a <code>ListViewAdapter</code> for the <code>ListView</code> and defines an event handler for it:
+
+```cs
+m_resourcesListViewAdapter = new ListViewAdapter(m_resourcesListView);
+m_resourcesListViewAdapter.LabelEdited +=
+	resourcesListViewAdapter_LabelEdited;
+```
+
+This is unnecessary in WPF.
+
+For another example, consider <code>Editor.cs</code>'s implementations of <code>IDocumentClient</code> in the two samples. One difference is where the <code>Open()</code> method stores the <code>EventSequenceDocument</code> object. In WinForms, <code>Open()</code> does this:
 
 ```cs
 context.ListView.Tag = document;
@@ -228,6 +374,13 @@ ControlInfo controlInfo = new ControlInfo(Path.Combine(filePath, fileName),
 	StandardControlGroup.Center,
 	new DockContent(null, null), this);
 ```
+
+== Behaviors ==
+
+Behaviors are defined for the WPF controls:
+
+
+
 
 == Namespaces Used ==
 
