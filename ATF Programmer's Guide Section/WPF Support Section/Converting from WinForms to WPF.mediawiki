@@ -1,14 +1,14 @@
-The WinForms sample application [[ATF Simple DOM Editor Sample]] was converted to WPF to produce the [[ATF Simple DOM Editor WPF Sample]], so comparing these two samples shows how to make this conversion for an ATF application.
+The WinForms sample application [[ATF Simple DOM Editor Sample]] was converted to WPF to produce the [[ATF Simple DOM Editor WPF Sample]], so comparing these two samples shows how to make this conversion for an ATF application. Diffing files in the two projects helps highlight the differences&mdash;and similarities.
 
 This section compares the similarities and contrasts the differences.
 
 == Basic Application Structure ==
 
-WinForms and WPF applications are structured very differently. The [[WinForms Application]] and [[WPF Application]] topics discuss the basic structure of such applications in ATF.
+WinForms and WPF applications are structured very differently. The [[WinForms Application]] and [[WPF Application]] topics discuss the basic structure of these applications in ATF.
 
 Because there is very little overlap in how these application types are put together, build a WPF application by starting with the basic <code>App.xaml</code> and <code>App.xaml.cs</code> files discussed in [[WPF Application#wiki-App_XAML|App XAML]].
 
-The main common element is setting up the MEF <code>TypeCatalog</code>. This is moved from the <code>Main()</code> function in WinForms to the <code>App.GetCatalog()</code> method in the <code>App.xaml.cs</code> in WPF, as shown in [[WPF Application#wiki-App_XAML|App XAML]].
+MEF is used similarly in WinForms and WPF, so the main common element to setting up the application is the MEF <code>TypeCatalog</code>. This is moved from the <code>Main()</code> function in WinForms to the <code>App.GetCatalog()</code> method in the <code>App.xaml.cs</code> in WPF, as shown in [[WPF Application#wiki-App_XAML|App XAML]].
 
 In addition, the WinForms sample added a <code>AdapterCreator</code> to enable metadata driven property editing for events and resources in its <code>Main()</code> function. However, the WPF version moves this to its <code>SchemaLoader</code> component's <code>OnSchemaSetLoaded()</code> method:
 
@@ -52,7 +52,7 @@ By contrast, Simple DOM Editor WPF displays event sequences in a <code>EventSequ
 					...
 ```
 
-Define a control in a XAML file for every control the WinForm application constructs.
+You need to define a control in a XAML file for every control the WinForm application constructs.
 
 === Control Data Binding ===
 
@@ -70,3 +70,182 @@ protected override void OnNodeSet()
 ```
 
 For more information, see [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]].
+
+In WPF, you can set up a data binding between the control and a data source. As well as defining the <code>EventSequenceView</code> control, the <code>EventSequenceView.xaml</code> file defines a data binding for it:
+
+```xml
+<ListView x:Name="m_listView" ItemsSource="{Binding Events}" 
+	SelectedItem="{Binding BindableSelection, Converter={StaticResource SelectionConverter}}">
+```
+
+For a fuller description of this data binding, see [[Simple DOM Editor Programming Discussion#wiki-Data_Binding|Data Binding]].
+
+In general, you replace the data population with ATF adapters by WPF data binding, as in this example.
+
+Because data binding is handled this way in WPF, the <code>EventSequenceContext</code> class is simpler in WPF than in WinForms. <code>EventSequenceContext</code> doesn't have to implement either <code>IListView</code> or <code>IItemView</code>, because these handle a <code>ListView</code> and items in it, although it does implement <code>IObservableContext</code> and <code>IInstancingContext</code> identically to the WinForms sample. Nor does <code>EventSequenceContext</code> need to construct a <code>ListView</code> or <code>ListViewAdapter</code> and hence doesn't need properties to access their instances, instead it has a <code>View</code> property for its <code>EventSequenceView</code> instance. The WPF version does add an <code>Events</code> property:
+
+```cs
+/// <summary>
+/// Converts Items to Event objects for easy data binding</summary>
+public IEnumerable<Event> Events
+{
+	get
+	{
+		foreach (object item in Items)
+		{
+			yield return item.As<Event>();
+		}
+	}
+}
+```
+
+The WPF version of <code>EventSequenceContext</code> also has a <code>BindableSelection</code> property for control two way data binding on selections:
+
+```cs
+/// <summary>
+/// Exposes the Selection for two way data binding. Needed because the ISelectionContext.Selection
+/// property is read-only.</summary>
+public IEnumerable<object> BindableSelection
+{
+	get { return this.As<ISelectionContext>().Selection; }
+	set { this.As<ISelectionContext>().SetRange(value); }
+}
+```
+
+<code>EventSequenceContext</code> implements the WPF interface <code>INotifyPropertyChanged</code> to notify clients when a property value has changed and contains the <code>PropertyChanged</code> event. The <code>IInstancingContext.Insert()</code> method calls <code>OnPropertyChanged()</code> which raises the <code>PropertyChanged</code> event. This event is raised by all the DOM change handlers.
+
+=== Miscellaneous Control Changes ===
+
+Not using WinForms controls means you have to make some other changes as well.
+
+For instance, consider <code>Editor.cs</code>'s implementations of <code>IDocumentClient</code> in the two samples. One difference is where the <code>Open()</code> method stores the <code>EventSequenceDocument</code> object. In WinForms, <code>Open()</code> does this:
+
+```cs
+context.ListView.Tag = document;
+```
+
+whereas in WPF:
+
+```cs
+context.Document = document;
+```
+
+This has to change, because WPF doesn't use a <code>ListView</code>. In both cases, <code>context</code> is a <code>EventSequenceContext</code>. The WPF version simply defines a <code>Document</code> property for the <code>EventSequenceDocument</code>.
+
+== ATF DOM ==
+
+This is one area that needs almost no change, because the DOM is independent of WinForms and WPF. For this reason, the <code>eventSequence.xsd</code> files are identical and the <code>Schema.cs</code> files differ only in their namespace.
+
+Similarly, the DOM adapters are essentially the same.
+
+Handlers for DOM events are much the same in both samples.
+
+== Document Handling ==
+
+This changes little for WinForms and WPF. The <code>EventSequenceDocument</code> implementation is very similar. ATF has only one <code>IDocumentClient</code> and its implementation differs little in the samples.
+
+<code>ISearchableContext</code> is not implemented in the WPF sample, because there is no node search.
+
+== Palette Handling ==
+
+Palette handling differs somewhat, because there are WinForms and WPF versions of <code>IPaletteService</code> and the <code>PaletteService</code> component. The WPF <code>IPaletteService</code> actually derives from the WinForms version, adding a <code>Convert()</code> method to convert from palette items to actual items.
+
+There are also two versions of <code>NodeTypePaletteItem</code> with different constructors. The WPF version also uses properties rather than fields. This is the main source of the differences in the two <code>PaletteClient</code> implementations.
+
+The <code>IPaletteClient</code> methods behave a little differently. Here's <code>IPaletteClient.GetInfo()</code> for WinForms: 
+
+```cs
+void IPaletteClient.GetInfo(object item, ItemInfo info)
+{
+	DomNodeType nodeType = (DomNodeType)item;
+	NodeTypePaletteItem paletteItem = nodeType.GetTag<NodeTypePaletteItem>();
+	if (paletteItem != null)
+	{
+		info.Label = paletteItem.Name;
+		info.Description = paletteItem.Description;
+		info.ImageIndex = info.GetImageList().Images.IndexOfKey(paletteItem.ImageName);
+	}
+}
+```
+
+And for WPF:
+
+```cs
+void IPaletteClient.GetInfo(object item, ItemInfo info)
+{
+	NodeTypePaletteItem paletteItem = item.As<NodeTypePaletteItem>();
+	if (paletteItem != null)
+	{
+		info.Label = paletteItem.Name;
+		info.Description = paletteItem.Description;
+	}
+}
+```
+
+Note that the WPF version is simpler in that the <code>ItemInfo</code> can be adapted directly to a <code>NodeTypePaletteItem</code>.
+
+== Differences in Class and Component Implementations ==
+
+ATF implements different versions of some classes and components in WinForms and WPF. Sometimes this change is transparent, but not always.
+
+Upfront, the WPF <code>Editor.cs</code> makes clear which version it's using, along with a few other WPF classes:
+
+```cs
+using IControlHostClient = Sce.Atf.Wpf.Applications.IControlHostClient;
+using IControlHostService = Sce.Atf.Wpf.Applications.IControlHostService;
+using ControlInfo = Sce.Atf.Wpf.Applications.ControlInfo;
+```
+
+For example, <code>IControlHostService</code> and so the <code>ControlHostService</code> component are not the same for WinForms and WPF. The <code>IControlHostService.RegisterControl()</code> differs, so WinForms calls it this way:
+
+```cs
+m_controlHostService.RegisterControl(context.ListView, controlInfo, this);
+```
+
+But WPF calls it this way:
+
+```cs
+m_controlHostService.RegisterControl(context.View,
+	fileName, 
+	"Event sequence document", 
+	StandardControlGroup.Center, 
+	Path.Combine(filePath, fileName), 
+	this);
+```
+
+In addition, the common application shell components <code>CommandService</code>, <code>StatusService</code>, and <code>SettingsService</code> have WinForms and WPF versions.
+
+<code>ControlInfo</code>, which holds information about controls hosted by <code>IControlHostService</code>, also has WinForms and WPF versions. The <code>ControlInfo</code> constructors for WinForms and WPF differ, so <code>Editor.cs</code> has to create their instances differently. In WinForms:
+
+```cs
+ControlInfo controlInfo = new ControlInfo(fileName, filePath, StandardControlGroup.Center);
+```
+
+And in WPF:
+
+```cs
+ControlInfo controlInfo = new ControlInfo(Path.Combine(filePath, fileName),
+	StandardControlGroup.Center,
+	new DockContent(null, null), this);
+```
+
+== Namespaces Used ==
+
+The WPF version of <code>Editor.cs</code> adds these namespaces:
+
+```cs
+using Sce.Atf.Wpf.Applications;
+using Sce.Atf.Wpf.Docking;
+```
+
+== Miscellaneous Changes ==
+
+In WPF, <code>Editor.cs</code> has this section in its <code>IInitializable.Initialize()</code> method to convert an image format:
+
+```cs
+// Set the application icon. We need to convert the resource from
+// System.Drawing.Image to System.Windows.Media.ImageSource.
+System.Drawing.Image atfIcon = Sce.Atf.ResourceUtil.GetImage(Sce.Atf.Resources.AtfIconImage);
+System.Windows.Application.Current.MainWindow.Icon = Sce.Atf.Wpf.ResourceUtil.ConvertWinFormsImage(atfIcon);
+```
+
