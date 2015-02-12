@@ -402,3 +402,6 @@ System.Drawing.Image atfIcon = Sce.Atf.ResourceUtil.GetImage(Sce.Atf.Resources.A
 System.Windows.Application.Current.MainWindow.Icon = Sce.Atf.Wpf.ResourceUtil.ConvertWinFormsImage(atfIcon);
 ```
 
+
+
+== Topics in this section ==
