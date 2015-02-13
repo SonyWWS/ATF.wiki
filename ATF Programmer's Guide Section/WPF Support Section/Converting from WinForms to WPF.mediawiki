@@ -330,6 +330,29 @@ void IPaletteClient.GetInfo(object item, ItemInfo info)
 
 Note that the WPF version is simpler in that the <code>ItemInfo</code> can be adapted directly to a <code>NodeTypePaletteItem</code>.
 
+The difference in <code>NodeTypePaletteItem</code> also affects the <code>SchemaLoader</code> class, because it creates <code>NodeTypePaletteItem</code> objects for the palette and places them in the tags. For instance, here's a tag set from the WinForms sample:
+
+```cs
+Schema.eventType.Type.SetTag(
+	new NodeTypePaletteItem(
+		Schema.eventType.Type,
+		(string)Schema.eventType.nameAttribute.DefaultValue,
+		"Event in a sequence".Localize(),
+		Resources.EventImage));
+ ```
+ 
+ Here's setting the same tag for WPF:
+ 
+ ```cs
+ Schema.eventType.Type.SetTag(
+	new NodeTypePaletteItem(
+		Schema.eventType.Type,
+		"Event".Localize(),
+		"Event in a sequence".Localize(),
+		"Events".Localize(),
+		Resources.EventImage));
+ ```
+
 == Differences in Class and Component Implementations ==
 
 ATF implements different versions of some classes and components in WinForms and WPF. Sometimes this change is transparent, but not always.
@@ -375,16 +398,69 @@ ControlInfo controlInfo = new ControlInfo(Path.Combine(filePath, fileName),
 	new DockContent(null, null), this);
 ```
 
+== Additional WPF Classes ==
+
+WPF provides classes you can use instead of WinForms ones. For example, it offers a set of property editing classes, such as <code>SliderEditor</code> with a slider control and <code>StandardValuesEditor</code> for enumerations.
+
+As a result, <code>SchemaLoader</code> sets up attribute editors a little differently in one case. Here's the WinForms version:
+
+```cs
+new AttributePropertyDescriptor(
+	"Primitive Kind".Localize(),
+	Schema.geometryResourceType.primitiveTypeAttribute,
+	null,
+	"Kind of primitives in geometry".Localize(),
+	false,
+	new EnumUITypeEditor(primitiveKinds),
+	new EnumTypeConverter(primitiveKinds)),
+```
+
+And for WPF:
+
+```cs
+new AttributePropertyDescriptor(
+	"Primitive Kind".Localize(),
+	Schema.geometryResourceType.primitiveTypeAttribute,
+	null,
+	"Kind of primitives in geometry".Localize(),
+	false,
+	StandardValuesEditor.Instance,
+	null,
+	new Attribute[] { new StandardValuesAttribute(primitiveKinds)})
+```
+
+The WPF version uses a different form of the <code>AttributePropertyDescriptor</code> constructor, uses the property editor <code>StandardValuesEditor</code> instead of <code>EnumUITypeEditor</code>, and uses no converter. It doesn't need to construct the <code>StandardValuesEditor</code> either, using a static instance of it from the <code>Instance</code> property.
+
 == Behaviors ==
 
-Behaviors are defined for the WPF controls:
+The same behaviors are defined for both WPF controls in their XAML for their <code>ListView</code>:
 
+```xml
+<ListView x:Name="m_listView" ItemsSource="{Binding Resources}"
+		SelectedItem="{Binding BindableSelection, Converter={StaticResource SelectionConverter}}">
+	<i:Interaction.Behaviors>
+		<behaviors:InstancingDropTargetBehavior/>
+		<behaviors:ContextMenuBehavior/>
+	</i:Interaction.Behaviors>
+```
+			
+This eliminates the need for the application to provide additional code for context menus or for drag and drop.
 
+For instance, the WinForms <code>ResourceListContext</code> component subscribes to mouse events on its <code>ListView</code> to handle drag and drop in its <code>IInitializable.Initialize()</code>:
 
+```cs
+m_resourcesListView.DragOver += resourcesListView_DragOver;
+m_resourcesListView.DragDrop += resourcesListView_DragDrop;
+m_resourcesListView.MouseUp += resourcesListView_MouseUp;
+```
+
+The equivalent of this in WPF is the behavior definition in the XAML above.
+
+For more information, see [[Simple DOM Editor WPF Programming Discussion#wiki-Behaviors|Behaviors]].
 
 == Namespaces Used ==
 
-The WPF version of <code>Editor.cs</code> adds these namespaces:
+You need to add WPF the namespaces you use. For example, the WPF version of <code>Editor.cs</code> adds these namespaces:
 
 ```cs
 using Sce.Atf.Wpf.Applications;
@@ -404,4 +480,4 @@ System.Windows.Application.Current.MainWindow.Icon = Sce.Atf.Wpf.ResourceUtil.Co
 
 
 
-== Topics in this section ==
+== Topics in this Section ==

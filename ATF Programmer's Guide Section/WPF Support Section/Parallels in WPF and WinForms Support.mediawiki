@@ -2,7 +2,7 @@ This section shows similarities in WinForms and WPF platforms in application sup
 
 == Namespace Contents ==
 
-Comparing the contents of similarly named namespaces in namespaces that begin with <code>Sce.Atf</code> and <code>Sce.Atf.Wpf</code>, such as <code>Sce.Atf.Applications</code> and <code>Sce.Atf.Wpf.Applications</code>, reveals they have similar or identically named classes and interfaces &mdash; with similar capabilities. For example, the previously mentioned namespaces both have <code>CommandId</code>, <code>ErrorDialogService</code>, <code>LayoutContexts</code>, and <code>StandardEditCommands</code> classes. Both have <code>IControlHostClient</code>, <code>ILayoutContext</code>, and <code>IViewingContext</code> interfaces.
+Comparing the contents of similarly named namespaces for those that begin with <code>Sce.Atf</code> and <code>Sce.Atf.Wpf</code>, such as <code>Sce.Atf.Applications</code> and <code>Sce.Atf.Wpf.Applications</code>, reveals they have similar or identically named classes and interfaces&mdash;with similar capabilities. For example, the previously mentioned namespaces both have <code>CommandId</code>, <code>ErrorDialogService</code>, <code>LayoutContexts</code>, and <code>StandardEditCommands</code> classes. Both have <code>IControlHostClient</code>, <code>ILayoutContext</code>, and <code>IViewingContext</code> interfaces.
 
 In general, to get the same functionality, your WPF application would use or implement the WPF version of the class or interface.
 
@@ -10,12 +10,15 @@ In general, to get the same functionality, your WPF application would use or imp
 
 <code>ICommandService</code> is the same on both platforms. Although each has their own <code>CommandService</code> class that implements <code>ICommandService</code>, both inherit from <code>Sce.Atf.Applications.CommandServiceBase</code>.
 
-DOM support is largely platform agnostic, too. The main difference is that WPF has its own <code>DomRecorder</code> component, since this is a UI related component.
+DOM support is largely platform agnostic, too. The main difference is that WPF has its own <code>DomRecorder</code> component, since <code>DomRecorder</code> has a UI.
 
 == Similar Capabilities ==
 
 Some features are similar in both platforms, but provided in a different way.
 
-For example, both platforms offer window docking. A WinForms ATF application uses <code>WindowLayoutService</code> to implement a dock, but WPF's docking support is in the namespace <code>Sce.Atf.Wpf.Docking</code>. Both platforms implement a distinct <code>WindowLayoutServiceCommands</code> component, but both derive from the common <code>Sce.Atf.Applications.WindowLayoutServiceCommandsBase</code>.
+For example, both platforms offer window docking. A WinForms ATF application uses <code>WindowLayoutService</code> to implement a dock, but WPF's docking support is in the namespace <code>Sce.Atf.Wpf.Docking</code>. Both use <code>IWindowLayoutService</code>.
 
-== Topics in this section ==
+Both platforms implement a distinct <code>WindowLayoutServiceCommands</code> component, but both derive from the common <code>Sce.Atf.Applications.WindowLayoutServiceCommandsBase</code>.
+
+== Topics in this Section ==
+
