@@ -16,7 +16,9 @@ At a bare minimum, to display a window using ATF and WPF, you can create a WPF a
 </atf:AtfApp>
 ```
 
-This partially defines the class <code>WpfApp.App</code>. The rest of the <code>WpfApp.App</code> class definition is in the code behind file <code>App.xaml.cs</code>, which derives <code>App</code> from <code>Sce.Atf.Gui.Wpf.Applications.AtfApp</code>. <code>App.xaml.cs</code> handles all the other initialization for you, and provides a <code>MainFormAdapter</code>, which is a <code>System.Window</code> with some decoration to allow interoperation with ATF's WinForms components. <code>App.xaml.cs</code> also handles all the MEF composition, as discussed in [[WPF Application#wiki-MEF_Setup|MEF Setup]].
+This partially defines the class <code>WpfApp.App</code>. The rest of the <code>WpfApp.App</code> class definition is in the code behind file <code>App.xaml.cs</code>, which derives <code>App</code> from <code>Sce.Atf.Gui.Wpf.Applications.AtfApp</code>. For more about this class, see [[WPF Application#wiki-AtfApp_Class|AtfApp Class]].
+
+<code>App.xaml.cs</code> handles all the other initialization for you, and provides a <code>MainFormAdapter</code>, which is a <code>System.Window</code> with some decoration to allow interoperation with ATF's WinForms components. <code>App.xaml.cs</code> also handles all the MEF composition, as discussed in [[WPF Application#wiki-MEF_Setup|MEF Setup]].
 
 Here is a minimal <code>App.xaml.cs</code>:
 
