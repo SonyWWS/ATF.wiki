@@ -1,18 +1,20 @@
 The WinForms sample application [[ATF Simple DOM Editor Sample]] was converted to WPF to produce the [[ATF Simple DOM Editor WPF Sample]], so comparing these two samples shows how to make this conversion for an ATF application. Diffing files in the two projects helps highlight the differences&mdash;and similarities.
 
+These two applications are discussed in detail in [[Simple DOM Editor Programming Discussion]] and [[Simple DOM Editor WPF Programming Discussion]].
+
 This section compares the similarities and contrasts the differences.
 
-Keep in mind that these samples display a sequence of data events, which is distinct from a programming event. The meaning should be clear from the context.
+Keep in mind that these sample applications both display a sequence of events in a list. This "event" is simply data and is distinct from a "programming event". This topic uses the word in both ways. The meaning of the word "event" here should be clear from the context.
 
 == Basic Application Structure ==
 
 WinForms and WPF applications are structured very differently. The [[WinForms Application]] and [[WPF Application]] topics discuss the basic structure of these applications in ATF.
 
-Because there is very little overlap in how these application types are put together, build a WPF application by starting with the basic <code>App.xaml</code> and <code>App.xaml.cs</code> files discussed in [[WPF Application#wiki-App_XAML|App XAML]].
+Because there is little overlap in how these two kinds of applications are put together, build a WPF application by starting with the basic <code>App.xaml</code> and <code>App.xaml.cs</code> files discussed in [[WPF Application#wiki-App_XAML|App XAML]].
 
-MEF is used similarly in WinForms and WPF, so the main common element to setting up the application is the MEF <code>TypeCatalog</code>. This is moved from the <code>Main()</code> function in WinForms to the <code>App.GetCatalog()</code> method in the <code>App.xaml.cs</code> in WPF, as shown in [[WPF Application#wiki-App_XAML|App XAML]].
+MEF is used similarly in WinForms and WPF, so the main common element in setting up the application is the MEF <code>TypeCatalog</code>. This is moved from the <code>Main()</code> function in WinForms to the <code>App.GetCatalog()</code> method in <code>App.xaml.cs</code> in WPF, as shown in [[WPF Application#wiki-App_XAML|App XAML]].
 
-In addition, the WinForms sample added a <code>AdapterCreator</code> to enable metadata driven property editing for events and resources in its <code>Main()</code> function. However, the WPF version moves this to its <code>SchemaLoader</code> component's <code>OnSchemaSetLoaded()</code> method:
+In addition, the WinForms sample added a <code>AdapterCreator</code> to enable metadata driven property editing for events and resources in its <code>Main()</code> function. The WPF version moves this to its <code>SchemaLoader</code> component's <code>OnSchemaSetLoaded()</code> method:
 
 ```cs
 // Enable metadata driven property editing for events and resources
@@ -23,9 +25,9 @@ Schema.resourceType.Type.AddAdapterCreator(creator);
 
 == Controls ==
 
-WinForms and WPF create controls completely differently. WinForms constructs individual control instances; WPF defines them in XAML files.
+WinForms and WPF create controls completely differently. WinForms constructs individual control instances; WPF can define them in XAML files.
 
-For example, Simple DOM Editor's <code>EventSequenceContext</code> class's constructor creates and initializes a <code>ListView</code> object in which it lists event sequences, as noted in [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]]:
+For example, Simple DOM Editor's <code>EventSequenceContext</code> class's constructor creates and initializes a <code>ListView</code> instance in which it lists event sequences, as noted in [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]]:
 
 ```cs
 m_listView = new ListView();
@@ -60,9 +62,9 @@ In the WPF sample, the <code>EventSequenceContext</code> constructor simply crea
 m_view = new EventSequenceView();
 ```
 
-The <code>ResourceListEditor</code> component has a similar change in the two samples. The WinForms version also constructs a <code>ListView</code> and a <code>ListViewAdapter</code>. The WPF version has a <code>ResourceListView.xaml</code> file that defines a <code>ResourceListView</code> control that is constructed in <code>ResourceListEditor</code>.
+The <code>ResourceListEditor</code> component has a similar change in the two samples. The WinForms version constructs a <code>ListView</code> as well as a <code>ListViewAdapter</code>. The WPF version has a <code>ResourceListView.xaml</code> file that defines a <code>ResourceListView</code> control that is constructed in <code>ResourceListEditor</code>.
 
-You need to define a control in a XAML file for every control the WinForm application constructs.
+You can define a control in a XAML file for every control the WinForm application uses.
 
 === Control Data Binding ===
 
@@ -79,20 +81,18 @@ protected override void OnNodeSet()
 	m_listViewAdapter.ListView = this;
 ```
 
-For more information, see [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]].
-
-In WPF, you can set up a data binding between the control and a data source. As well as defining the <code>EventSequenceView</code> control, the <code>EventSequenceView.xaml</code> file defines a data binding for it:
+In WPF, you can set up a data binding between the control and a data source. As well as defining the <code>EventSequenceView</code> control, the <code>EventSequenceView.xaml</code> file defines a data binding for its <code>ListView</code>:
 
 ```xml
 <ListView x:Name="m_listView" ItemsSource="{Binding Events}" 
 	SelectedItem="{Binding BindableSelection, Converter={StaticResource SelectionConverter}}">
 ```
 
-For a fuller description of this data binding, see [[Simple DOM Editor Programming WPF Discussion#wiki-Data_Binding|Data Binding]].
+For a description of this data binding, see [[Simple DOM Editor WPF Programming Discussion#wiki-Data_Binding|Data Binding]].
 
-In general, you replace the data population with ATF adapters by WPF data binding, as in this example.
+In general, you can replace data population by ATF adapters with WPF data binding, as in this example.
 
-Because data binding is handled this way in WPF, the <code>EventSequenceContext</code> class is simpler in WPF than in WinForms. <code>EventSequenceContext</code> doesn't have to implement either <code>IListView</code> or <code>IItemView</code>, because these handle a <code>ListView</code> and items in it, although it does implement <code>IObservableContext</code> and <code>IInstancingContext</code> identically to the WinForms sample. Nor does <code>EventSequenceContext</code> need to construct a <code>ListView</code> or <code>ListViewAdapter</code> and hence doesn't need properties to access their instances, instead it has a <code>View</code> property for its <code>EventSequenceView</code> instance. The WPF version does add an <code>Events</code> property:
+Because data binding is handled this way in WPF, the <code>EventSequenceContext</code> class is simpler in WPF than in WinForms. <code>EventSequenceContext</code> doesn't have to implement either <code>IListView</code> or <code>IItemView</code>, because these handle a <code>ListView</code> and items in it. (<code>EventSequenceContext</code> does implement <code>IObservableContext</code> and <code>IInstancingContext</code> identically to the WinForms sample.) Nor does <code>EventSequenceContext</code> need to construct a <code>ListView</code> or <code>ListViewAdapter</code>, and hence it doesn't need properties to access their instances. Instead it has a <code>View</code> property for its <code>EventSequenceView</code> instance. The WPF version also adds an <code>Events</code> property:
 
 ```cs
 /// <summary>
@@ -109,7 +109,7 @@ public IEnumerable<Event> Events
 }
 ```
 
-The WPF version of <code>EventSequenceContext</code> also has a <code>BindableSelection</code> property for control two way data binding on selections:
+The WPF version of <code>EventSequenceContext</code> also has a <code>BindableSelection</code> property for two way data binding on selections:
 
 ```cs
 /// <summary>
@@ -126,9 +126,9 @@ public IEnumerable<object> BindableSelection
 
 You need to handle some events differently in WPF than in WinForms.
 
-For example, in the event sequence control, suppose the user changes the selected event's property. <code>EventSequenceContext</code> implements the WPF interface <code>INotifyPropertyChanged</code> to notify clients when a property value has changed and contains the <code>PropertyChanged</code> event. The <code>IInstancingContext.Insert()</code> method calls <code>OnPropertyChanged()</code> which raises the <code>PropertyChanged</code> event. This event is raised by all the DOM change handlers.
+For example, suppose the user changes a property of the selected event in the event sequence control. <code>EventSequenceContext</code> implements the WPF interface <code>INotifyPropertyChanged</code> to notify clients when a property value has changed and contains the <code>PropertyChanged</code> event. The <code>PropertyChanged</code> event is raised by all the DOM change event handlers.
 
-Now consider the resource list for a selected event in the event sequence control. The resource list needs to be updated each time a new event is selected. This updating is handled in the <code>ResourceListEditor</code> component in both samples, and in both, the <code>ResourceListEditor</code> constructor subscribes to the ActiveContextChanged event:
+The resource list also needs to be updated each time a new event is selected to display its resources. This updating is handled in the <code>ResourceListEditor</code> component in both samples, and in both, the <code>ResourceListEditor</code> constructor subscribes to the ActiveContextChanged event:
 
 ```cs
 m_contextRegistry.ActiveContextChanged += contextRegistry_ActiveContextChanged;
@@ -223,7 +223,7 @@ private void UpdateEvent()
 }
 ```
 
-In the WPF sample, <code>ResourceListContext</code> corresponds to <code>EventContext</code> in the WinForms sample. Both provide an editing context for the resource list. So the real difference in <code>UpdateEvent()</code> is only at the end.
+In the WPF sample, <code>ResourceListContext</code> corresponds to <code>EventContext</code> in the WinForms sample. Both provide an editing context for the resource list. So the real difference in <code>UpdateEvent()</code> in the two samples is only at the end.
 
 The WinForms ending is:
 
@@ -248,13 +248,13 @@ if (nextEvent != null)
 m_resourceListView.DataContext = eventContext;
 ```
 
-The first part is essentially the same: it adapts <code>nextEvent</code> to <code>ResourceListContext</code>. It then updates the <code>ResourceListContext</code>'s <code>View</code> property to the <code>ResourceListView</code> control. Finally, it sets the <code>ResourceListView</code> <code>DataContext</code> property to this <code>ResourceListContext</code>. The <code>DataContext</code> dependency property defines the <code>ResourceListView</code> control's <code>Source</code>. This means that the resource list is populated from the correct event's resources so that the data binding works properly.
+The first part is essentially the same: it adapts <code>nextEvent</code> to <code>ResourceListContext</code>. It then updates the <code>ResourceListContext</code>'s <code>View</code> property to the <code>ResourceListView</code> control. Finally, it sets the <code>ResourceListView</code> <code>DataContext</code> property to this <code>ResourceListContext</code>. The <code>DataContext</code> dependency property defines the <code>ResourceListView</code> control's <code>Source</code>. This means that the resource list is populated from the correct event's resources so that the data binding works properly. For more details on using <code>DataContext</code> in WPF data binding, see [[Simple DOM Editor WPF Programming Discussion#wiki-Data_Binding|Data Binding]].
 
 === Miscellaneous Control Changes ===
 
 Not using WinForms controls means you have to make some other changes as well.
 
-For instance, using WPF controls also means that some of the handlers that apply to WinForms controls are not needed. For instance, <code>ResourceListEditor</code>'s <code>IInitializable.Initialize()</code> method constructs a <code>ListViewAdapter</code> for the <code>ListView</code> and defines an event handler for it:
+For instance, using WPF controls also means that some of the handlers that apply to WinForms control events are not needed. For instance, <code>ResourceListEditor</code>'s <code>IInitializable.Initialize()</code> method constructs a <code>ListViewAdapter</code> for the <code>ListView</code> and defines an event handler for its <code>LabelEdited</code> event:
 
 ```cs
 m_resourcesListViewAdapter = new ListViewAdapter(m_resourcesListView);
@@ -262,7 +262,7 @@ m_resourcesListViewAdapter.LabelEdited +=
 	resourcesListViewAdapter_LabelEdited;
 ```
 
-This is unnecessary in WPF.
+This is unnecessary in the WPF sample, because it doesn't use a <code>ListViewAdapter</code>.
 
 For another example, consider <code>Editor.cs</code>'s implementations of <code>IDocumentClient</code> in the two samples. One difference is where the <code>Open()</code> method stores the <code>EventSequenceDocument</code> object. In WinForms, <code>Open()</code> does this:
 
@@ -280,11 +280,11 @@ This has to change, because WPF doesn't use a <code>ListView</code>. In both cas
 
 == ATF DOM ==
 
-This is one area that needs almost no change, because the DOM is independent of WinForms and WPF. For this reason, the <code>eventSequence.xsd</code> files are identical and the <code>Schema.cs</code> files differ only in their namespace.
+This is one area that needs almost no change, because the DOM is almost entirely independent of WinForms and WPF. For this reason, the <code>eventSequence.xsd</code> files are identical and the <code>Schema.cs</code> files differ only in their namespaces.
 
 Similarly, the DOM adapters are essentially the same.
 
-Handlers for DOM events are much the same in both samples.
+Handlers for DOM related events are much the same in both samples.
 
 == Document Handling ==
 
@@ -296,9 +296,9 @@ This changes little for WinForms and WPF. The <code>EventSequenceDocument</code>
 
 Palette handling differs somewhat, because there are WinForms and WPF versions of <code>IPaletteService</code> and the <code>PaletteService</code> component. The WPF <code>IPaletteService</code> actually derives from the WinForms version, adding a <code>Convert()</code> method to convert from palette items to actual items.
 
-There are also two versions of <code>NodeTypePaletteItem</code> with different constructors. The WPF version also uses properties rather than fields. This is the main source of the differences in the two <code>PaletteClient</code> implementations.
+There are also two versions of <code>NodeTypePaletteItem</code> with different constructors. The WPF version also uses properties rather than fields. <code>NodeTypePaletteItem</code> differences are the main source of differences between the <code>PaletteClient</code> implementations.
 
-The <code>IPaletteClient</code> methods behave a little differently. Here's <code>IPaletteClient.GetInfo()</code> for WinForms: 
+The <code>IPaletteClient</code> methods behave a little differently. Here is <code>IPaletteClient.GetInfo()</code> for WinForms: 
 
 ```cs
 void IPaletteClient.GetInfo(object item, ItemInfo info)
@@ -328,9 +328,9 @@ void IPaletteClient.GetInfo(object item, ItemInfo info)
 }
 ```
 
-Note that the WPF version is simpler in that the <code>ItemInfo</code> can be adapted directly to a <code>NodeTypePaletteItem</code>.
+Note that the WPF version is simpler in that the <code>ItemInfo</code> can be adapted directly to a <code>NodeTypePaletteItem</code>. (The WPF version does not implement setting an image for the palette item.)
 
-The difference in <code>NodeTypePaletteItem</code> also affects the <code>SchemaLoader</code> class, because it creates <code>NodeTypePaletteItem</code> objects for the palette and places them in the tags. For instance, here's a tag set from the WinForms sample:
+The difference in <code>NodeTypePaletteItem</code> also affects the <code>SchemaLoader</code> class, because it creates <code>NodeTypePaletteItem</code> objects for the palette and places them in the tags. For instance, here is a tag being set in the WinForms sample:
 
 ```cs
 Schema.eventType.Type.SetTag(
@@ -339,25 +339,25 @@ Schema.eventType.Type.SetTag(
 		(string)Schema.eventType.nameAttribute.DefaultValue,
 		"Event in a sequence".Localize(),
 		Resources.EventImage));
- ```
- 
- Here's setting the same tag for WPF:
- 
- ```cs
- Schema.eventType.Type.SetTag(
+```
+
+Here is setting the same tag in the WPF sample:
+
+```cs
+Schema.eventType.Type.SetTag(
 	new NodeTypePaletteItem(
 		Schema.eventType.Type,
 		"Event".Localize(),
 		"Event in a sequence".Localize(),
 		"Events".Localize(),
 		Resources.EventImage));
- ```
+```
 
 == Differences in Class and Component Implementations ==
 
 ATF implements different versions of some classes and components in WinForms and WPF. Sometimes this change is transparent, but not always.
 
-Upfront, the WPF <code>Editor.cs</code> makes clear which version it's using, along with a few other WPF classes:
+Upfront, the WPF <code>Editor.cs</code> makes clear which version it's using, along with a few other WPF versions:
 
 ```cs
 using IControlHostClient = Sce.Atf.Wpf.Applications.IControlHostClient;
@@ -365,7 +365,7 @@ using IControlHostService = Sce.Atf.Wpf.Applications.IControlHostService;
 using ControlInfo = Sce.Atf.Wpf.Applications.ControlInfo;
 ```
 
-For example, <code>IControlHostService</code> and so the <code>ControlHostService</code> component are not the same for WinForms and WPF. The <code>IControlHostService.RegisterControl()</code> differs, so WinForms calls it this way:
+For example, <code>IControlHostService</code> and thus the <code>ControlHostService</code> component are not the same for WinForms and WPF. The <code>IControlHostService.RegisterControl()</code> differs, and WinForms calls it this way:
 
 ```cs
 m_controlHostService.RegisterControl(context.ListView, controlInfo, this);
@@ -384,7 +384,7 @@ m_controlHostService.RegisterControl(context.View,
 
 In addition, the common application shell components <code>CommandService</code>, <code>StatusService</code>, and <code>SettingsService</code> have WinForms and WPF versions.
 
-<code>ControlInfo</code>, which holds information about controls hosted by <code>IControlHostService</code>, also has WinForms and WPF versions. The <code>ControlInfo</code> constructors for WinForms and WPF differ, so <code>Editor.cs</code> has to create their instances differently. In WinForms:
+<code>ControlInfo</code>, which holds information about controls hosted by <code>IControlHostService</code>, also has WinForms and WPF versions. The <code>ControlInfo</code> constructors for WinForms and WPF differ, so the <code>Editor.cs</code> in each version creates their instances differently. In WinForms:
 
 ```cs
 ControlInfo controlInfo = new ControlInfo(fileName, filePath, StandardControlGroup.Center);
@@ -397,6 +397,8 @@ ControlInfo controlInfo = new ControlInfo(Path.Combine(filePath, fileName),
 	StandardControlGroup.Center,
 	new DockContent(null, null), this);
 ```
+
+<code>DockContent</code> is a WPF class that represents content to be docked in the docking framework.
 
 == Additional WPF Classes ==
 
@@ -444,7 +446,7 @@ The same behaviors are defined for both WPF controls in their XAML for their <co
 	</i:Interaction.Behaviors>
 ```
 			
-This eliminates the need for the application to provide additional code for context menus or for drag and drop.
+<code>InstancingDropTargetBehavior</code> and <code>ContextMenuBehavior</code> are WPF behavior classes defined in ATF. This eliminates the need for the application to provide additional code for context menus or for drag and drop.
 
 For instance, the WinForms <code>ResourceListContext</code> component subscribes to mouse events on its <code>ListView</code> to handle drag and drop in its <code>IInitializable.Initialize()</code>:
 
@@ -456,11 +458,11 @@ m_resourcesListView.MouseUp += resourcesListView_MouseUp;
 
 The WPF equivalent is the behavior definition in the XAML shown above.
 
-For more information, see [[Simple DOM Editor WPF Programming Discussion#wiki-Behaviors|Behaviors]].
+For more information on how behaviors are used in the WPF sample, see [[Simple DOM Editor WPF Programming Discussion#wiki-Behaviors|Behaviors]].
 
 == Namespaces Used ==
 
-You need to add WPF the namespaces you use. For example, the WPF version of <code>Editor.cs</code> adds these namespaces:
+You need to add WPF the namespaces you use to files where they are referenced. For example, the WPF version of <code>Editor.cs</code> adds these namespaces:
 
 ```cs
 using Sce.Atf.Wpf.Applications;
@@ -469,7 +471,7 @@ using Sce.Atf.Wpf.Docking;
 
 == Miscellaneous Changes ==
 
-In WPF, <code>Editor.cs</code> has this section in its <code>IInitializable.Initialize()</code> method to convert an image format:
+In WPF, <code>Editor.cs</code> has this section in its <code>IInitializable.Initialize()</code> method to convert an image format for WPF:
 
 ```cs
 // Set the application icon. We need to convert the resource from
@@ -477,7 +479,5 @@ In WPF, <code>Editor.cs</code> has this section in its <code>IInitializable.Init
 System.Drawing.Image atfIcon = Sce.Atf.ResourceUtil.GetImage(Sce.Atf.Resources.AtfIconImage);
 System.Windows.Application.Current.MainWindow.Icon = Sce.Atf.Wpf.ResourceUtil.ConvertWinFormsImage(atfIcon);
 ```
-
-
 
 == Topics in this Section ==
