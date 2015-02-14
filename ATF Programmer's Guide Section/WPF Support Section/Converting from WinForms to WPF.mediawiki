@@ -454,7 +454,7 @@ m_resourcesListView.DragDrop += resourcesListView_DragDrop;
 m_resourcesListView.MouseUp += resourcesListView_MouseUp;
 ```
 
-The equivalent of this in WPF is the behavior definition in the XAML above.
+The WPF equivalent is the behavior definition in the XAML shown above.
 
 For more information, see [[Simple DOM Editor WPF Programming Discussion#wiki-Behaviors|Behaviors]].
 

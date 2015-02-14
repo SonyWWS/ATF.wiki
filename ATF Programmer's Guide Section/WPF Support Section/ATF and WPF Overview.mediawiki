@@ -2,7 +2,7 @@ __TOC__
 
 ATF provides support for common WPF features. Some of these are essentially WPF "flavors" of capabilities in WinForms, such as docking. Other features are WPF only, such as behaviors.
 
-Note that many ATF features can be used as is in WPF applications. For example, all of the DOM except for UI items like <code>DomRecorder</code>, can be used in a WPF application.
+Note that many ATF features can be used as is in WPF applications. For example, all of the DOM except for <code>DomRecorder</code> that has a WPF UI, can be used in a WPF application as is.
 
 == Namespaces ==
 
@@ -13,6 +13,7 @@ Here are the main WPF namespaces:
 * <code>Sce.Atf.Wpf.Behaviors</code>: behaviors, typically with various controls.
 * <code>Sce.Atf.Wpf.Controls</code>, <code>Sce.Atf.Wpf.Controls.Adaptable</code>: various controls, many of which correspond to WinForms controls such as <code>TreeListView</code>.
 * <code>Sce.Atf.Wpf.Controls.PropertyEditing</code>: property editors.
+* <code>Sce.Atf.Wpf.Docking: content, docking, floating window, sidebars, and tab handling.
 * <code>Sce.Atf.Wpf.Interop</code>: facilities to allow WinForms-based applications to run in a WPF-based application.
 * <code>Sce.Atf.Wpf.Markup</code>: markup extensions.
 * <code>Sce.Atf.Wpf.Models</code>: view models.
@@ -22,6 +23,12 @@ This list is not comprehensive.
 
 == Basic Application Support ==
 
-<code>AtfApp</code> is the ATF WPF application class that you should derive WPF applications from. For details on using <code>AtfApp</code>, see the [[ATF Simple DOM Editor WPF Sample]] sample and [[WPF Application]].
+<code>AtfApp</code> is the ATF WPF application class that you should derive WPF applications from. 
+
+For details on <code>AtfApp</code>, see [[WPF Application#wiki-AtfApp_Class|AtfApp Class]]. For a discussion of using  <code>AtfApp</code> in XAML, see [[WPF Application#wiki-App_XAML|App XAML]]. For an example of using <code>AtfApp</code> in the [[ATF Simple DOM Editor WPF Sample]], see [[Simple DOM Editor WPF Programming Discussion#wiki-Application_Basics|Application Basics]].
+
+== WPF Sample ==
+
+For an example of using WPF with an ATF application, see the [[ATF Simple DOM Editor WPF Sample]]. For details of its implementation, see [[Simple DOM Editor WPF Programming Discussion]]. This sample was derived from the [[ATF Simple DOM Editor Sample]]. For a discussion of how the sample was adapted to WPF, see [[Converting from WinForms to WPF]].
 
 == Topics in this section ==

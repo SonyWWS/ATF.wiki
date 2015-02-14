@@ -1,4 +1,4 @@
-This section shows similarities in WinForms and WPF platforms in application support.
+This section shows similarities in WinForms and WPF platforms in application support. For a practical view of this, see [[Converting from WinForms to WPF]].
 
 == Namespace Contents ==
 
@@ -10,7 +10,7 @@ In general, to get the same functionality, your WPF application would use or imp
 
 <code>ICommandService</code> is the same on both platforms. Although each has their own <code>CommandService</code> class that implements <code>ICommandService</code>, both inherit from <code>Sce.Atf.Applications.CommandServiceBase</code>.
 
-DOM support is largely platform agnostic, too. The main difference is that WPF has its own <code>DomRecorder</code> component, since <code>DomRecorder</code> has a UI.
+DOM support is largely platform agnostic, too. The main difference is that WPF has its own <code>DomRecorder</code> component, because <code>DomRecorder</code> has a UI.
 
 == Similar Capabilities ==
 
