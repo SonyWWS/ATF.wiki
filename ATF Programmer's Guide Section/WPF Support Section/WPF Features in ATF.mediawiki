@@ -1,1 +1,51 @@
-Some features WPF offers have no WinForms analogs.
+Some WPF features have no WinForms analogs.
+
+== WPF Behaviors ==
+
+
+
+== WPF Markup ==
+
+Markup extensions allow you to return an object as an attribute value in XAML. A markup extension derives from the <code>MarkupExtension</code> class. The constructors for the class can take whatever parameters are needed. The <code>ProvideValue()</code> method returns the object for the attribute value, so the class has complete flexibility in computing the value.
+
+=== Markup Extensions ===
+
+ATF provides a variety of markup extensions. Here are several with a description of what the <code>ProvideValue()</code> method provides.
+
+* <code>CommandServiceExtension</code>: <code>ICommandItem</code> representing a command.
+* <code>ConverterMarkupExtension<T></code>: Newly constructed converter object for a given type. ATF has many WPF converters that derive from this class.
+* <code>EnumValuesExtension</code>: Array of enumeration members representing the enum values of the given enumeration type.
+* <code>GenericExtension</code>: Concrete object of a given generic type.
+* <code>LocExtension</code>: Localized version of a given string.
+* <code>MultiConverterMarkupExtension<T></code>: Newly constructed multiconverter object for a given type for multibinding. ATF has several WPF multiconverters that derive from this class.
+* <code>ResourceKeyBinding</code>: Data binding for a given resource key.
+* <code>TypeConverterExtension</code>: Type converter from one type to another, specifying source and target types.
+
+=== LocExtension Example ===
+
+<code>LocExtension</code> provides an example of how an extension can provide localization services. Its main constructor takes a string to be localized:
+
+```csharp
+public LocExtension(string key)
+```
+
+Its <code>ProvideValue()</code> method is very simple:
+
+```csharp
+public override object ProvideValue(IServiceProvider serviceProvider)
+{
+	if (string.IsNullOrEmpty(Key))
+		return string.Empty;
+
+	return string.IsNullOrEmpty(Format) ? Key.Localize() : string.Format(Format, Key.Localize());
+}
+```
+
+Numerous XAML files in ATF use this markup extension. For instance, here are some lines from <code>OutputView.xaml</code> for dialogs that display text output to a user:
+
+```xml
+<MenuItem Header="{m:Loc Copy to Clipboard}" Command="ApplicationCommands.Copy"/>
+<MenuItem Header="{m:Loc Clear All}" Command="{StaticResource ClearAllRef}"/>
+```
+
+== WPF Models ==
