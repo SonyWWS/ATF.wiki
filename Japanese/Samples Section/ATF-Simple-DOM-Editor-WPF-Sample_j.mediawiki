@@ -54,7 +54,7 @@ SimpleDomEditorWpf には以下のウィンドウがあります。
 * App.xaml.cs: 部分クラス App を含みます。このモジュールは、使用されている ATF コンポーネントおよび内部 MEF コンポーネントをリストした TypeCatalog を作成します。
 * EventSequenceView.xaml: イベントシーケンスの表示を管理する EventSequenceView を定義します。
 * ResourceListView.xaml: リソースの表示を管理する ResourceListView を定義します。
-* Editor.cs: IDocumentClient を実装し、ドキュメントフレームワークを使用して [File] メニューのコマンドを実装します。
+* Editor.cs: IDocumentClient を実装し、ドキュメントフレームワークを使用して [ファイル] メニューのコマンドを実装します。
 * PaletteClient.cs: IPaletteClient を実装し、IPaletteService を使用して UI パーツパレットを作成します。
 * ResourceListEditor.cs: 直近に選択されたイベントのリソースを表示します。
 * EventSequenceContext.cs: ATF インターフェイスである IInstancingContext および ISelectionContext を実装し、ATF コマンドコンポーネントを使用して EventSequenceView で、元に戻す/やり直し、切り取り/貼り付け、および選択のコマンドを取得できるようにイベントデータを適合させます。
