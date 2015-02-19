@@ -1,6 +1,9 @@
 __NOTOC__
 
-== ATF ==<a href="ATF-News_j"><img src="images/view_in_jp.gif"/></a>
+== Sony Open Source Meet-up at GDC ==
+Please join our party and meet-up at Game Developers Conference in San Francisco, on the 36th floor of the Grand Hyatt, on Thursday, March 5, 2015, from 6:30pm to 9pm. See our [http://www.meetup.com/San-Francisco-Game-Design-Meetup/events/220589729/ Meetup] invitation for details and to RSVP. We'll have representatives attending from Authoring Tools Framework and other Sony open source projects.
+
+== ATF 3.9 ==<a href="ATF-News_j"><img src="images/view_in_jp.gif"/></a>
 
 ==== Thursday, Jan. 29, 2015 ''ATF 3.9 Release''
 The Authoring Tools Framework (ATF) 3.9 Release has many improvements and bug fixes, reflecting six months of work and client contributions. There are several major feature additions and some breaking changes. For details, see the [[Authoring Tools Framework 3.9 RELEASED|Release notes]].
