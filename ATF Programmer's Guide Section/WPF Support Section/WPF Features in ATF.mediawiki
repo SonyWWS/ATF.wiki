@@ -6,20 +6,7 @@ Some WPF features have no WinForms analogs.
 
 == WPF Markup ==
 
-Markup extensions allow you to return an object as an attribute value in XAML. A markup extension derives from the <code>MarkupExtension</code> class. The constructors for the class can take whatever parameters are needed. The <code>ProvideValue()</code> method returns the object for the attribute value, so the class has complete flexibility in computing the value.
-
-=== Markup Extensions ===
-
-ATF provides a variety of markup extensions. Here are several with a description of what the <code>ProvideValue()</code> method provides.
-
-* <code>CommandServiceExtension</code>: <code>ICommandItem</code> representing a command.
-* <code>ConverterMarkupExtension<T></code>: Newly constructed converter object for a given type. ATF has many WPF converters that derive from this class.
-* <code>EnumValuesExtension</code>: Array of enumeration members representing the enum values of the given enumeration type.
-* <code>GenericExtension</code>: Concrete object of a given generic type.
-* <code>LocExtension</code>: Localized version of a given string.
-* <code>MultiConverterMarkupExtension<T></code>: Newly constructed multiconverter object for a given type for multibinding. ATF has several WPF multiconverters that derive from this class.
-* <code>ResourceKeyBinding</code>: Data binding for a given resource key.
-* <code>TypeConverterExtension</code>: Type converter from one type to another, specifying source and target types.
+Markup extensions allow you to return an object as an attribute value in XAML. A markup extension derives from the <code>System.Windows.Markup.MarkupExtension</code> class. The constructors for the class can take whatever parameters are needed. The <code>ProvideValue()</code> method returns the object for the attribute value, so the markup extension class has complete flexibility in computing the value.
 
 === LocExtension Example ===
 
@@ -41,11 +28,46 @@ public override object ProvideValue(IServiceProvider serviceProvider)
 }
 ```
 
-Numerous XAML files in ATF use this markup extension. For instance, here are some lines from <code>OutputView.xaml</code> for dialogs that display text output to a user:
+Using <code>LocExtension</code> allows you to localize text in the XAML file, and numerous XAML files in ATF use this markup extension. For instance, here are some lines from <code>OutputView.xaml</code> for dialogs that display text output to a user:
 
 ```xml
 <MenuItem Header="{m:Loc Copy to Clipboard}" Command="ApplicationCommands.Copy"/>
 <MenuItem Header="{m:Loc Clear All}" Command="{StaticResource ClearAllRef}"/>
 ```
 
-== WPF Models ==
+=== ATF Markup Extensions ===
+
+ATF provides a variety of markup extensions. Here are several with a description of what the <code>ProvideValue()</code> method provides.
+
+* <code>CommandServiceExtension</code>: <code>ICommandItem</code> representing a command.
+* <code>ConverterMarkupExtension<T></code>: Newly constructed converter object for a given type. ATF has many WPF converters that derive from this class.
+* <code>EnumValuesExtension</code>: Array of enumeration members representing the enum values of the given enumeration type.
+* <code>GenericExtension</code>: Concrete object of a given generic type.
+* <code>LocExtension</code>: Localized version of a given string.
+* <code>MultiConverterMarkupExtension<T></code>: Newly constructed multiconverter object for a given type for multibinding. ATF has several WPF multiconverters that derive from this class.
+* <code>ResourceKeyBinding</code>: Data binding for a given resource key.
+* <code>TypeConverterExtension</code>: Type converter from one type to another, specifying source and target types.
+
+== WPF ViewModels ==
+
+ATF supports WPF's Model-View-ViewModel (MVVM) pattern.
+
+In MVVM, the view's data context is set to the view model. 
+
+The view model implements properties and commands to which the view can data bind and notifies the view of any state changes through change notification events.
+
+From "Implementing the MVVM Pattern Using the Prism Library 5.0 for WPF" at https://msdn.microsoft.com/en-us/library/gg405484%28v=pandp.40%29.aspx.
+
+=== Important ATF ViewModel Classes ===
+
+<code>NotifyPropertyChangedBase</code> is the base class for all view models. It implements <code>INotifyPropertyChanged</code>.
+
+<code>DialogViewModelBase</code> is the base class for dialog view models. It derives from <code>NotifyPropertyChangedBase</code> and implements <code>IDialogViewModel</code>. It implements commands and logic for OK/Cancel and validation.
+
+=== AboutDialog Example ===
+
+The <code>AboutDialog</code> class simply illustrates how ATF uses MVVM. 
+
+<code>AboutDialog</code>, defined in <code>AboutDialog.xaml</code>, is the view part. It derives from <code>CommonDialog</code> which ultimately derives from <code>Control</code>.
+
+AboutDialogViewModel is the view model.
