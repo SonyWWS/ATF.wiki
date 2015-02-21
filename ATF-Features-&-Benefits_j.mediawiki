@@ -1,8 +1,6 @@
 <a href="ATF Features & Benefits"><img src="images/view_in_en.gif"/></a>
 
-Authoring Tools Framework の多くの機能と利点を以下に概説します。また、[[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]には、さまざまな
-
-テクノロジーや ATF の機能を知るにはどのサンプルを参照すればよいかが示されています。
+Authoring Tools Framework の多くの機能と利点を以下に概説します。また、[[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]には、さまざまなテクノロジーや ATF の機能を知るにはどのサンプルを参照すればよいかが示されています。
 
 {|
 ! style="text-align:left;"| '''機能'''
