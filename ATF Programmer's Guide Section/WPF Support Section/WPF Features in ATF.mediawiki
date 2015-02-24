@@ -131,7 +131,7 @@ private void Button_Click(object sender, System.Windows.RoutedEventArgs e)
 }
 ```
 
-The first line references the <code>DataContext</code> dependency property of <code>AboutDialog</code>. Note that it is cast to <code>AboutDialogViewModel</code>, the view model for <code>AboutDialog</code>, because that's what resides in <code>DataContext</code>. When the '''About''' dialog displays, <code>AboutDialog</code> is set to a <code>AboutDialogViewModel</code> instance by the <code>DialogUtils</code> method mentioned in [[WPF Features in ATF.mediawiki#wiki-View_Model_Basics|View Model Basics]].
+The first line references the <code>DataContext</code> dependency property of <code>AboutDialog</code>. Note that it is cast to <code>AboutDialogViewModel</code>, the view model for <code>AboutDialog</code>, because that's what resides in <code>DataContext</code>. When the '''About''' dialog displays, <code>AboutDialog</code> is set to a <code>AboutDialogViewModel</code> instance by the <code>DialogUtils</code> method mentioned in [[WPF Features in ATF#wiki-View_Model_Basics|View Model Basics]].
 
 ==== AboutDialogViewModel ====
 
