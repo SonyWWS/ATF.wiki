@@ -7,7 +7,7 @@ The Authoring Tools Framework (ATF) 3.9 Release has many improvements and bug fi
 * ICommandClient implementors can now avoid being continually polled by the WinForms CommandService if they wish. This can be a large performance boost if the ICommandClient's CanDoCommand() method is expensive. Many of ATF's components now support this non-polling mechanism. See CommandInfo's EnableCheckCanDoEvent and OnCheckCanDo() methods.
 * TreeListControl: New very simple sample app that demonstrates the new TreeListControl, which combines a TreeControl with data editing and multiple columns. See  [https://github.com/SonyWWS/ATF/wiki/ATF-Tree-List-Control-Sample overview] and  [https://github.com/SonyWWS/ATF/wiki/Tree-List-Control-Programming-Discussion programming discussion] for more information.
 [[/images/TreeListControlSample.jpg]]
-* Circuit Editor: Can now hide unconnected pins on any circuit element or circuit group! There is a new “eye” toggle in the upper-right corner.
+* CircuitEditor: Can now hide unconnected pins on any circuit element or circuit group! There is a new “eye” toggle in the upper-right corner.
 
 === Compatibility with Windows 8 and 8.1 ===
 
@@ -18,7 +18,7 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * Fixed misspelled function name in Atf.Gui.Wpf/Controls/PropertyEditing/PropertyGrid.cs: RebuildPopertyNodesImpl is now RebuildPropertyNodesImpl.
 * Renamed ISourceControlService.UpdateFileInfoCache() to UpdateCachedStatuses().
 * Added new DisplayName property to ICurve interface. DisplayName can be displayed for the curve in the list view in CurveEditor instead of Name. Users need to implement the DisplayName property. When DisplayName is not needed, the user must return null or empty string.
-* We made the SubCircuit, SubCircuitInstance, and CircuitDocument.SubCircuits obsolete, because they were only useful for the master sub-circuit feature. We did this because the master sub-circuit feature was never fully developed and was made obsolete by circuit groups and circuit group references. The Circuit Editor sample app will continue to load and save documents that have master sub-circuits, but editing and creating master sub-circuits is no longer possible. In a future release, we intend to demonstrate the use of LINQ-to-XML to transform a XML document, to convert old circuit editor documents. Using XLST files is another way to update XML documents from one version to another. Note that you can use a #pragma to disable warnings about using obsolete code as follows:
+* We made the SubCircuit, SubCircuitInstance, and CircuitDocument.SubCircuits obsolete, because they were only useful for the master sub-circuit feature. We did this because the master sub-circuit feature was never fully developed and was made obsolete by circuit groups and circuit group references. The CircuitEditor sample app will continue to load and save documents that have master sub-circuits, but editing and creating master sub-circuits is no longer possible. In a future release, we intend to demonstrate the use of LINQ-to-XML to transform a XML document, to convert old CircuitEditor documents. Using XLST files is another way to update XML documents from one version to another. Note that you can use a #pragma to disable warnings about using obsolete code as follows:
 
 ```csharp
 #pragma warning disable 618 //mastered sub-circuits are obsolete
@@ -38,10 +38,10 @@ Changes that have previously been pushed to GitHub are in ''italics''.
 * DomRecorder: Fixed the online help URL to go to GitHub.
 
 '''Changes imported from GitHub:'''
-* ''Removed unused variables and fields, by integrating a GitHub pull request. Changed the corresponding ReSharper settings to errors, to help us identify these problems in the future. These kinds of warnings break this user's Mono version of ATF on Linux.'' [https://github.com/SonyWWS/ATF/pull/30]
+* ''Removed unused variables and fields, by integrating a GitHub pull request. Changed the corresponding ReSharper settings to errors, to help us identify these problems in the future. These compiler warnings break this user's Mono version of ATF on Linux.'' [https://github.com/SonyWWS/ATF/pull/30]
 
 '''Circuits:'''
-* Fixed a problem where selection of nodes in expanded groups didn't refresh immediately.
+* Fixed a problem where selecting nodes in expanded groups didn't refresh immediately.
 * Added support for selecting wires inside an expanded group.
 * D2dCircuitRenderer: Changed GetPen() accessibility from private to protected virtual; added ElementTypeCache protected property.
 * Fixed a problem where the highlight color on a group would not appear when the group was selected.
@@ -58,36 +58,36 @@ Changes that have previously been pushed to GitHub are in ''italics''.
 * ''Improved estimation for empty-content node height. This addresses the issue that when a node only has one input/output pin but no image, the line separating the title and content is still drawn.'' [https://github.com/SonyWWS/ATF/issues/19]
 * ''Added support in CircuitEditor to drag and drop onto a group.'' [https://github.com/SonyWWS/ATF/issues/23]
 * CreateGroup() adjusts internal pin indices for all group pins, not just the visible ones for parent groups.
-* Circuit editor: Fixed a minor problem where connecting to input pins could happen from the output side of the circuit element because the picking rectangle was too large for the input pins when dragging wires.
+* CircuitEditor: Fixed a minor problem where connecting to input pins could happen from the output side of the circuit element because the picking rectangle was too large for the input pins when dragging wires.
 * D2dGraphEdgeEditAdapter: Changed the cursor icons when connecting wires to have a more consistent hotspot and to be clearer. The cross/plus-sign cursor is used to start a wire and the pan-west and pan-east cursors are used to finish a wire connection. These suggestions came from Santa Monica Studio.
 * Circuit render performance improvements: Share element type cache for elements that differ only in title, but adjust element width and output pin x-offsets when the cache is queried. Note: This performance issue was reported in Creature Editor where many elements share the type, but use names as their titles
 * ''ModulePlugin: Made Initialize() virtual; added SchemaLoader property.'' [https://github.com/SonyWWS/ATF/issues/19]
 * Circuit Render draws outline first to avoid selection highlight on the border being drawn on top of the pins.
 * Allow pasting a template instance into a different document only when that document already has the template listed in its template library. If the template referenced by the template instance does not appear in the template library, disallow pasting.
-* Refactored circuit template reference code for easier client adoption, moved the core implementation from Circuit Editor Sample to Framework:
+* Refactored circuit template reference code for easier client adoption, moved the core implementation from CircuitEditor to Framework:
 ** Framework: Added GroupReference and ElementReference for the core template reference instance support.
-** Circuit Editor Sample: Replaced ModuleInstance with ModuleReference, GroupInstance with GroupReference.
+** CircuitEditor: Replaced ModuleInstance with ModuleReference, GroupInstance with GroupReference.
 ** Deleted ProxyGroup class and ported its functionality into Framework's GroupReference.
 * CircuitEditingContext: Allowed for customization of the logic of which types of pins can be connected to each other by wires. Previously, the type of the pin, as a string, had to match.
-* Circuit Editor sample app: Added a user setting to specify a starting directory every time the user opens a file in the Circuit Editor. This tests the IFileDialogService's ForcedInitialDirectory.
+* CircuitEditor sample app: Added a user setting to specify a starting directory every time the user opens a file in the CircuitEditor. This tests the IFileDialogService's ForcedInitialDirectory.
 * Circuit grouping commands are now available in DiagramEditor.
 * Disallow resizing group references.
 * On-canvas annotations:
 ** Added foreColor attribute so it can be edited in the Property Editor.
-** Caret improvements at the boundary cases: When a caret is already at the top line of the visible text, pressing the UP key will scroll down one line of text if more text lines are available; otherwise keep the current caret position to prevent it from moving out of the view. Similarly, when a caret is already at the bottom line of the visible text. Pressing the DOWN key will scroll down one line of text if more text lines are available; otherwise it will keep the current caret position.
+** Caret improvements at the boundary cases: When a caret is already at the top line of the visible text, pressing the UP key will scroll up one line of text if more text lines are available; otherwise keep the current caret position to prevent it from moving out of the view. Similarly, when a caret is already at the bottom line of the visible text. Pressing the DOWN key will scroll down one line of text if more text lines are available; otherwise it will keep the current caret position.
 ** Copy/paste: The standard copy/paste commands (including keyboard shortcuts Ctrl+C/V) now distinguish two cases: if an annotation node is selected, but there is no text selection inside the selected annotation node, copy/paste command will copy the annotation node itself; if there is a text selection inside the selected annotation node, copy/paste command will copy the selected text of the annotation node instead.
 * Don't activate AutoTranslateAdapter when dragging the scrollbar of an annotation. Note that scrolling annotation text is a local interaction, but AutoTranslateAdapter is a global viewing transformation when the user drags out of the control's client area.
 * D2dAnnotationAdapter now avoids rare type-convert exceptions during dragging by using As<> instead of Cast<>. 
 * D2dDiagramTheme: Added RegisterFillTitleBrush() method to customize title background fill brush.
 * Minor consistency improvements of default brush for circuit render.
-* ''Circuit editor: Fixed a crash when a pin on a group-within-a-group is connected to another circuit element.'' 
+* ''CircuitEditor: Fixed a crash when a pin on a group-within-a-group is connected to another circuit element.'' 
 * Circuit groups: Fixed a problem where renaming a circuit element that was inside a group would not rename the group's pins.
-* Circuit Editor: Fixed various problems with how the scrollbars are calculated, so that scrolling to negative coordinates is supported. WinFormsUtil.UpdateScrollbars(VScrollBar, HScrollBar, Rectangle, Rectangle) now supports negative coordinates and doesn't try to set the Value property for scrollbars. Added unit tests for WinFormsUtil.UpdateScrollbars().
-* Circuit Editor: ElementType.Set() sorts input/output pins by index value before they are  assigned as element pins. This addressed the issue that pin index value is not observed as display order at the element type specification stage.
+* CircuitEditor: Fixed various problems with how the scrollbars are calculated, so that scrolling to negative coordinates is supported. WinFormsUtil.UpdateScrollbars(VScrollBar, HScrollBar, Rectangle, Rectangle) now supports negative coordinates and doesn't try to set the Value property for scrollbars. Added unit tests for WinFormsUtil.UpdateScrollbars().
+* CircuitEditor: ElementType.Set() sorts input/output pins by index value before they are  assigned as element pins. This addressed the issue that pin index value is not observed as display order at the element type specification stage.
 * First experiment to transform/upgrade in-memory XML document using Linq to XML API:
 ** Circuit.xsd: Added "version" attribute to circuit document root element type circuitDocumentType.
 ** CircuitReader: a) Added TransformXmlIfNeeded() method to conditionally upgrade in-memory XML stream based on document version; b) Added UpgradeXmlFromV1ToV2() experimental method to test the case where the AndType's first two input pin indexes are swapped from V1 to V2, where the method tries to update the connections from the old documents by remapping pin indexes.
-* Circuit Editor: Added a toggle on circuit elements and circuit groups that allows unconnected pins to be made visible or not. Added two additional types of circuit elements to the Circuit Editor sample app that contain many more pins. Clients must override Element.ShowUnconnectedPinsAttribute to support undo/redo and save/load of this setting.
+* CircuitEditor: Added a toggle on circuit elements and circuit groups that allows unconnected pins to be made visible or not. Added two additional types of circuit elements to the CircuitEditor sample app that contain many more pins. Clients must override Element.ShowUnconnectedPinsAttribute to support undo/redo and save/load of this setting.
 * CircuitDefaultStyle: Made ShowExpandedGroupPins false by default. This makes new pin visibility more consistent, whether selected elements are used to form a new group or whether an element is dropped into a group.
 * Made SubCircuit, SubCircuitInstance, and CircuitDocument.SubCircuits obsolete. See the Breaking Changes section for more information.
 * Fixed an issue where making new wires in a nested group did not observe the pin's fan in/out constraints.
@@ -99,13 +99,13 @@ Changes that have previously been pushed to GitHub are in ''italics''.
 ** Insert(object insertingObject)
 ** CanDelete()
 ** Delete()
-* Circuit Editor: Fixed an issue where a group reference would not offset its subnodes properly during drawing after editing the group by moving around its subnodes.
+* CircuitEditor: Fixed an issue where a group reference would not offset its subnodes properly during drawing after editing the group by moving around its subnodes.
 
 '''Curve Editing:'''
 * Changed x and y labels for sample curves to be more informative.
-* Draw axis labels for the last selected and visible Curve.
+* Draw axis labels for the last selected and visible curve.
 * Display the curves in the curve list in the same order they are specified instead of sorting them.
-* Curve picking change: Clicking overlapped control points will only select the single control point for the topmost visible Curve. Previously all the control points were selected.
+* Curve picking change: Clicking overlapped control points will only select the single control point for the topmost visible curve. Previously all the control points were selected.
 * Added validator to keep control points within curve limits. Removed curve limit enforcement in ControlPoint.cs; it is not required with the new validator.
 * Added new bool property "AllowResizeCurveLimits" for enabling and disabling resizing curve limits.
 * Validate newly added control points against curve limits.
