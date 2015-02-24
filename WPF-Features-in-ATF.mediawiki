@@ -56,11 +56,11 @@ ATF supports WPF's Model-View-ViewModel (MVVM) pattern.
 
 The article [https://msdn.microsoft.com/en-us/library/gg405484(v=pandp.40).aspx Implementing the MVVM Pattern Using the Prism Library 5.0 for WPF] contains some interesting WPF model insights:
 
- The view model implements properties and commands to which the view can data bind and notifies the view of any state changes through change notification events.
+: The view model implements properties and commands to which the view can data bind and notifies the view of any state changes through change notification events.
 
 Here's another observation, this one regarding data binding:
  
- In MVVM, the view's data context is set to the view model. 
+: In MVVM, the view's data context is set to the view model. 
 
 For example, the view can be a control, which as a <code>FrameworkElement</code>, has a <code>DataContext</code> dependency property. This property is set the a view model. The <code>DialogUtils</code> class has several methods that set <code>DataContext</code> when the dialog is instantiated and displayed, as in <code>ShowDialogWithViewModel<TDialog, TViewModel>()</code>:
 
