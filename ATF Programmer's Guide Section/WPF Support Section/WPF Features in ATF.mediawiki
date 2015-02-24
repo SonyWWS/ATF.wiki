@@ -52,22 +52,112 @@ ATF provides a variety of markup extensions. Here are several with a description
 
 ATF supports WPF's Model-View-ViewModel (MVVM) pattern.
 
-In MVVM, the view's data context is set to the view model. 
+=== View Model Basics ===
 
-The view model implements properties and commands to which the view can data bind and notifies the view of any state changes through change notification events.
+The article [https://msdn.microsoft.com/en-us/library/gg405484(v=pandp.40).aspx Implementing the MVVM Pattern Using the Prism Library 5.0 for WPF] contains some interesting WPF model insights:
 
-From "Implementing the MVVM Pattern Using the Prism Library 5.0 for WPF" at https://msdn.microsoft.com/en-us/library/gg405484%28v=pandp.40%29.aspx.
+ The view model implements properties and commands to which the view can data bind and notifies the view of any state changes through change notification events.
 
-=== Important ATF ViewModel Classes ===
+Here's another observation, this one regarding data binding:
+ 
+ In MVVM, the view's data context is set to the view model. 
 
-<code>NotifyPropertyChangedBase</code> is the base class for all view models. It implements <code>INotifyPropertyChanged</code>.
+For example, the view can be a control, which as a <code>FrameworkElement</code>, has a <code>DataContext</code> dependency property. This property is set the a view model. The <code>DialogUtils</code> class has several methods that set <code>DataContext</code> when the dialog is instantiated and displayed, as in <code>ShowDialogWithViewModel<TDialog, TViewModel>()</code>:
 
-<code>DialogViewModelBase</code> is the base class for dialog view models. It derives from <code>NotifyPropertyChangedBase</code> and implements <code>IDialogViewModel</code>. It implements commands and logic for OK/Cancel and validation.
+```cs
+public static bool? ShowDialogWithViewModel<TDialog, TViewModel>()
+	where TDialog : Window
+{
+	TDialog dialog = Activator.CreateInstance<TDialog>();
+	dialog.DataContext = Activator.CreateInstance<TViewModel>();
+	return dialog.ShowParentedDialog();
+}
+```
+
+For more information on using <code>DataContext</code>, see [[Simple DOM Editor WPF Programming Discussion#wiki-Data_Binding|Data Binding]].
+
+=== ATF Base ViewModel Support ===
+
+<code>NotifyPropertyChangedBase</code> is the base class for all view model classes in ATF. It implements <code>INotifyPropertyChanged</code>. This class revolves around managing the <code>INotifyPropertyChanged.PropertyChanged</code> event.
+
+<code>DialogViewModelBase</code> is the base class for dialog view model classes. It derives from <code>NotifyPropertyChangedBase</code> and implements <code>IDialogViewModel</code>. It implements commands and logic for '''OK''' and '''Cancel''' buttons and validation.
+
+<code>IDialogViewModel</code> is the base interface for dialog view models. It defines properties commonly used in dialogs: <code>Title</code>, <code>System.Windows.Input.ICommand</code>s for OK and Cancel commands, and the <code>CloseDialog</code> event.
 
 === AboutDialog Example ===
 
-The <code>AboutDialog</code> class simply illustrates how ATF uses MVVM. 
+The <code>AboutDialog</code> class provides a simple example of how ATF uses MVVM in WPF. This class represents an application's '''About''' dialog.
 
-<code>AboutDialog</code>, defined in <code>AboutDialog.xaml</code>, is the view part. It derives from <code>CommonDialog</code> which ultimately derives from <code>Control</code>.
+==== AboutDialog Class ====
 
-AboutDialogViewModel is the view model.
+<code>AboutDialog</code>, defined in <code>AboutDialog.xaml</code>, is the view class part. It derives from <code>Sce.Atf.Wpf.Controls.CommonDialog</code>, a normal common dialog which deals with view model binding directly. <code>CommonDialog</code> ultimately derives from <code>System.Windows.Controls.Control</code>.
+
+<code>AboutDialog.xaml</code> sets up several data bindings, as in the section describing the <code>StackPanel</code>:
+
+```cs
+...
+<StackPanel>
+	<StackPanel>
+		<Image Source="{Binding Banner, Mode=OneTime}" Margin="0,0,0,4"/>
+		<StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+			<Label Content="{l:Loc Version:}" Margin="0,0,4,0"/>
+			<Label Content="{Binding Mode=OneTime, Path=Version}" />
+			<Label Content="{l:Loc Build:}" Margin="4,0,4,0"/>
+			<Label Content="{Binding Mode=OneTime, Path=FileVersion}" />
+		</StackPanel>
+		<Label Content="{Binding Mode=OneTime, Path=Copyright}"  />
+		<Label Content="{Binding Mode=OneTime, Path=Company}" />
+		...
+```
+
+For example, the path for am image comes from the binding to the <code>Banner</code> property. Similarly, data for labels comes from the <code>Version</code> and <code>FileVersion</code> properties.
+
+In <code>AboutDialog.xaml.cs</code>, the <code>Button_Click()</code> method specifies the action when the '''Copy Info''' button is clicked on the '''About''' dialog:
+
+```cs
+private void Button_Click(object sender, System.Windows.RoutedEventArgs e)
+{
+	var vm = DataContext as AboutDialogViewModel;
+	if (vm != null)
+	{
+		var sb = new StringBuilder();
+		sb.AppendLine(vm.ProductTitle);
+		sb.AppendLine(vm.Version);
+		foreach (var assembly in vm.Assemblies)
+			sb.AppendLine(assembly);
+		
+		Clipboard.SetDataObject(sb.ToString());
+	}
+}
+```
+
+The first line references the <code>DataContext</code> dependency property of <code>AboutDialog</code>. Note that it is cast to <code>AboutDialogViewModel</code>, the view model for <code>AboutDialog</code>, because that's what resides in <code>DataContext</code>. When the '''About''' dialog displays, <code>AboutDialog</code> is set to a <code>AboutDialogViewModel</code> instance by the <code>DialogUtils</code> method mentioned in [[WPF Features in ATF.mediawiki#wiki-View_Model_Basics|View Model Basics]].
+
+==== AboutDialogViewModel ====
+
+<code>AboutDialogViewModel</code> is the view model class and derives from <code>DialogViewModelBase</code>.
+
+<code>AboutDialogViewModel</code> defines a set of properties that <code>AboutDialog</code> binds to, allowing it to display its information about the application.
+
+In this simple model illustration, <code>AboutDialogViewModel</code> also serves as the Model part of the MVVM. Instead of getting its data from a model class, <code>AboutDialogViewModel</code> obtains data from internal sources, as in the <code>Version</code> property:
+
+```cs
+public string Version
+{
+	get
+	{
+		return AtfVersion.GetVersion().ToString();
+	}
+}
+```
+
+Note that the <code>Version</code> property was referenced in a binding, as seen in the <code>AboutDialog.xaml</code> above.
+
+And here is <code>Description</code>:
+
+```cs
+public string Description
+{
+	get { return CalculatePropertyValue<AssemblyDescriptionAttribute>(m_propertyNameDescription, m_xPathDescription); }
+}
+```
