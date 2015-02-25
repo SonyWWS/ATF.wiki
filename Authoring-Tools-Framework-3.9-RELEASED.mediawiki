@@ -221,7 +221,7 @@ Changes that have previously been pushed to GitHub are in ''italics''.
 ** ''Disabled arrow keys, as undo/redo already have shortcuts.''
 ** ''Don’t do any special rendering for the selected item. Item selection doesn't make sense in this context.''
 ** ''Bug fix: A single undo action was undoing the two most recent operations.''
-** Added < Clean State > as the first item to allow undoing the first command.
+** Added &lt; Clean State > as the first item to allow undoing the first command.
 ** Use virtual mode instead of storing items locally.
 ** Removed Max command count (this is no longer needed).
 * ''DomNode: Added IsAttributeSet(AttributeInfo).'' [https://github.com/SonyWWS/ATF/issues/15]
