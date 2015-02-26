@@ -1,4 +1,4 @@
-Some WPF features have no WinForms analogs.
+Some WPF features have no WinForms analogs are discussed in this topic.
 
 == WPF Behaviors ==
 
@@ -35,9 +35,9 @@ Using <code>LocExtension</code> allows you to localize text in the XAML file, an
 <MenuItem Header="{m:Loc Clear All}" Command="{StaticResource ClearAllRef}"/>
 ```
 
-=== ATF Markup Extensions ===
+=== ATF Markup Extension Classes ===
 
-ATF provides a variety of markup extensions. Here are several with a description of what the <code>ProvideValue()</code> method provides.
+ATF provides a variety of markup extensions in the <code>Sce.Atf.Wpf.Markup</code> namespace. Here are several with a description of what the <code>ProvideValue()</code> method provides.
 
 * <code>CommandServiceExtension</code>: <code>ICommandItem</code> representing a command.
 * <code>ConverterMarkupExtension<T></code>: Newly constructed converter object for a given type. ATF has many WPF converters that derive from this class.
@@ -74,7 +74,7 @@ public static bool? ShowDialogWithViewModel<TDialog, TViewModel>()
 }
 ```
 
-For more information on using <code>DataContext</code>, see [[Simple DOM Editor WPF Programming Discussion#wiki-Data_Binding|Data Binding]].
+For more information on using the <code>DataContext</code> dependency property, see [[Simple DOM Editor WPF Programming Discussion#wiki-Data_Binding|Data Binding]].
 
 === ATF Base ViewModel Support ===
 
@@ -137,9 +137,9 @@ The first line references the <code>DataContext</code> dependency property of <c
 
 <code>AboutDialogViewModel</code> is the view model class and derives from <code>DialogViewModelBase</code>.
 
-<code>AboutDialogViewModel</code> defines a set of properties that <code>AboutDialog</code> binds to, allowing it to display its information about the application.
+The main purpose of <code>AboutDialogViewModel</code> is to define a set of properties that <code>AboutDialog</code> can bind to, as shown in the <code>AboutDialog.xaml</code> file seen in [[WPF Features in ATF#wiki-AboutDialog_Class|AboutDialog Class]]. This allows <code>AboutDialog</code> to display information about the application.
 
-In this simple model illustration, <code>AboutDialogViewModel</code> also serves as the Model part of the MVVM. Instead of getting its data from a model class, <code>AboutDialogViewModel</code> obtains data from internal sources, as in the <code>Version</code> property:
+In this simple MVVM illustration, <code>AboutDialogViewModel</code> also serves as the Model part of the MVVM. Instead of getting data from a model class, <code>AboutDialogViewModel</code> obtains data from internal sources, as in the <code>Version</code> property:
 
 ```cs
 public string Version
@@ -161,3 +161,32 @@ public string Description
 	get { return CalculatePropertyValue<AssemblyDescriptionAttribute>(m_propertyNameDescription, m_xPathDescription); }
 }
 ```
+
+<code>CalculatePropertyValue()</code> is a private <code>AboutDialogViewModel</code> utility function that gets the specified property value either from a specific attribute, or from a resource dictionary.
+
+=== ATF ViewModel Classes ===
+
+ATF has ViewModel classes to provide for a variety of common application needs in the <code>Sce.Atf.Wpf.Models</code> namespace. Here are typical ones, many of which are used with ATF's WPF controls.
+
+* <code>AboutDialogViewModel</code>: About dialog, used in <code>AboutDialog</code>.
+* <code>AdaptableViewModelCollection<T, U></code>: Wraps an <code>IObservableCollection</code> of one type to implement <code>IObservableCollection</code> of another type. Useful for WPF MVVM situations where a collection must be adapted to a new collection of unique view models rather than shared view models.
+* <code>BindingAdapterObjectBase</code>: Base class for binding adapter objects, analogous to <code>Sce.Atf.Adaptation.BindingAdapterObjectBase</code>. It provides a customised set of property descriptors for WPF binding.
+* <code>ConfirmationDialogViewModel</code>: Interaction logic for <code>ConfirmationDialog</code>.
+* <code>DialogViewModelBase</code>: Base class for dialog view models.
+* <code>FindFileDialogViewModel</code>: Interaction logic for the <code>FindFileDialog</code> that resolves missing files.
+* <code>FindTargetsViewModel</code>: Interaction logic for the <code>FindTargetsDialog</code> that finds targets.
+* <code>MainMenuViewModel</code>: View model for an application's menus.
+* <code>MenuModel</code>: Menu View Model. Used for sub menus and as a base class for root menus.
+* <code>Node</code>: View model for a node in <code>TreeViewModel</code>.
+* <code>NotifyPropertyChangedBase</code>: Base class for all view models.
+* <code>OutputItemVm</code>: View model for items in an output window.
+* <code>OutputVm</code>: View model for an output window.
+* <code>ProgressViewModel</code>: View model used for both progress dialog and for progress status item.
+* <code>StatusBarViewModel</code>: View model used for status bar.
+* <code>TargetDialogViewModel</code>: View model for <code>TargetDialog</code>.
+* <code>TargetViewModel</code>: ViewModel for a Target. Used with <code>TargetDialog</code>.
+* <code>TcpIpTargetEditDialogViewModel</code>: View model class for the <code>TcpIpTargetEditDialog</code>.
+* <code>ToolBarViewModel</code>: View model for an application's tool bars. Used by <code>MainWindow</code>.
+* <code>TreeViewModel</code>: View model for a TreeView. Used in <code>SettingsDialog</code>. 
+
+== Topics in this Section ==
