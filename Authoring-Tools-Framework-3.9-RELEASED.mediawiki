@@ -288,13 +288,13 @@ Changes that have previously been pushed to GitHub are in ''italics''.
 <a name="japanese">
 == Authoring Tools Framework 3.9 をリリース ==
 
-Authoring Tools Framework (ATF) 3.9 リリースには、6 か月間の作業とクライアントからの協力により、多くの改良およびバグ修正が含まれています。数件の主要な機能追加および互換性に影響のある変更点が含まれます。詳細は、以下を参照してください。
+Authoring Tools Framework (ATF) 3.9 リリースには、6 か月間の作業とクライアントからの協力による、多くの改良およびバグ修正が含まれています。数件の主要な機能追加および互換性に影響のある変更点が含まれます。詳細は、以下を参照してください。
 
 === 主要な新機能 ===
 
 * WPF サンプルアプリケーション、SimpleDomEditorWpf を追加。WPF コマンド、ドッキング、ドキュメント処理、プロパティ編集、およびパレットの実例を示します。詳細は、[https://github.com/SonyWWS/ATF/wiki/ATF-Simple-DOM-Editor-WPF-Sample_j 概要]および[https://github.com/SonyWWS/ATF/wiki/Simple-DOM-Editor-WPF-Programming-Discussion プログラミングディスカッション]を参照してください。
-[[/images/SimpleDomEditorWpf.jpg]]
-* WinForms CommandService から ICommandClient 実装へのポーリングは、必要に応じて連続的なポーリングを回避できるようになりました。この結果、ICommandClient's CanDoCommand() メソッドが高価な場合に、パフォーマンスが大幅に向上します。ATF コンポーネントの多くが、このポーリング回避機構対応になりました。CommandInfo の EnableCheckCanDoEvent メソッドおよび OnCheckCanDo() メソッドを参照してください。
+[[/images/SimpleDomEditorWpf_j.jpg]]
+* WinForms CommandService から ICommandClient 実装へのポーリングは、必要に応じて連続的なポーリングを回避できるようになりました。この結果、ICommandClient の CanDoCommand() メソッドが高価な場合に、パフォーマンスが大幅に向上します。ATF コンポーネントの多くが、このポーリング回避機構対応になりました。CommandInfo の EnableCheckCanDoEvent メソッドおよび OnCheckCanDo() メソッドを参照してください。
 * TreeListControl: 非常に単純な、新規のサンプルアプリケーションです。TreeControl にデータ編集と複数列を結合した、新しい TreeListControl の実例を示します。詳細は、[https://github.com/SonyWWS/ATF/wiki/ATF%20Tree%20List%20Control%20Sample_j 概要]および[https://github.com/SonyWWS/ATF/wiki/Tree-List-Control-Programming-Discussion プログラミングディスカッション]を参照してください。
 [[/images/TreeListControlSample.jpg]]
 * CircuitEditor: 任意の回路要素や回路グループの、接続されていないピンを非表示にできるようになりました。右上の目のアイコンをクリックして、表示/非表示を切り替えられます。
@@ -307,7 +307,7 @@ Authoring Tools Framework (ATF) 3.9 リリースには、6 か月間の作業と
 
 * Atf.Gui.Wpf/Controls/PropertyEditing/PropertyGrid.cs のスペルミスを修正しました。RebuildPopertyNodesImpl は RebuildPropertyNodesImpl に修正されました。
 * ISourceControlService.UpdateFileInfoCache() の名前を UpdateCachedStatuses() に変更しました。
-* ICurve インターフェースに新たに DisplayName プロパティを追加しました。CurveEditor のリストビューの曲線に、Name の代わりに DisplayName を表示できます。ユーザーは DisplayName を正しく実装する必要があります。DisplayName が不要の場合には、null もしくは空の文字列を返す必要があります。
+* ICurve インターフェイスに新たに DisplayName プロパティを追加しました。CurveEditor のリストビューの曲線に、Name の代わりに DisplayName を表示できます。ユーザーは DisplayName を正しく実装する必要があります。DisplayName が不要の場合には、null もしくは空の文字列を返す必要があります。
 * SubCircuit、SubCircuitInstance、CircuitDocument.SubCircuits は、マスターサブ回路機能以外には有用ではなかったため、廃止しました。マスターサブ回路機能は開発完了に至らず、代わりによりよい回路グループおよび回路グループ参照機能ができたことにより、古くなったことが理由です。CircuitEditor のサンプルアプリケーションでは、引き続きマスターサブ回路のあるドキュメントの読み込みと保存が可能ですが、今後は編集および新規作成はできません。将来的なリリースでは、古い CircuitEditor のドキュメントを新しいバージョンに変換するために、LINQ-to-XML を使用した XML ドキュメントの例を含める予定です。XML ドキュメントのバージョンを更新するもう 1 つの方法として、XLST ファイルを使用することもできます。なお、以下に示すように #pragma を使用して、古いコードの使用に関する警告を無効にすることが可能です。
 
 ```csharp
@@ -315,7 +315,7 @@ Authoring Tools Framework (ATF) 3.9 リリースには、6 か月間の作業と
 private HashSet<Sce.Atf.Controls.Adaptable.Graphs.SubCircuit> m_usedSubCircuits;
 #pragma warning restore 618
 ```
-* ICircuitElement に CircuitElementInfo オブジェクトを取得する新規プロパティを追加しました。CircuitElementInfo オブジェクトにより、今後は互換性に影響する変更を加えずに ICircuitElement に設定を追加することが可能です。今まで ICircuitElement インターフェイスを独自に実装したクライアントはいないものと想定しています。ATF の Element クラスを使用せずに ICircuitElement を独自に実装した場合には、単純に CircuitElementInfo オブジェクトを返す ElementInfo プロパティを実装する必要があります。
+* ICircuitElement に CircuitElementInfo オブジェクトを取得する新規プロパティを追加しました。CircuitElementInfo オブジェクトにより、今後は互換性に影響する変更を加えずに ICircuitElement に設定を追加することが可能です。今まで ICircuitElement インターフェイスを独自に実装したクライアントはいないものと想定しています。ATF の Element クラスを使用せずに ICircuitElement を独自に実装した場合には、CircuitElementInfo オブジェクトを返すのみの ElementInfo プロパティを実装する必要があります。
 * WpfApp および WinFormsApp の、2 つのサンプルアプリケーションを削除しました。WpfApp よりも、新しい SimpleDomEditorWpf の方が優れた WPF サンプルアプリケーションであり、WinFormsApp 以外のすべてのサンプルも WinForms を使用しているため有用ではないと判断しました。
 
 === カテゴリ別の詳細変更リスト ===
@@ -328,7 +328,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * DomRecorder: オンラインヘルプの URL を GitHub の正しいリンクに修正しました。
 
 '''GitHub から取り入れた変更'''
-* ''GitHub のプル要求を統合することにより、使用しない変数やフィールドを削除しました。今後未使用の変数やフィールドを認識しやすくなるよう、対応する ReSharper の設定をエラーに変更しました。このようなコンパイラの警告は、Mono および Linux 上で使用する場合に ATF を破損します。''[https://github.com/SonyWWS/ATF/pull/30]
+* ''GitHub のプル要求を統合することにより、使用しない変数やフィールドを削除しました。今後未使用の変数やフィールドが認識しやすくなるよう、対応する ReSharper の設定をエラーに変更しました。Linux 上での使用時にこのようなコンパイラの警告が発生すると、Mono 版の ATF プロジェクトが破損します。''[https://github.com/SonyWWS/ATF/pull/30]
 
 '''回路:'''
 * 展開したグループ内でノードを選択しても、即座に更新されない問題を修正しました。
@@ -339,16 +339,16 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * LabelEditAdapter: ラベルの位置でラベルを編集中に、テキストボックスを配置に従った場所に表示します。これにより、テキストボックスが元のラベルよりも大きくなる場合でも、適切な方向に拡大されます。
 * ノードの境界が完全にエッジの境界を隠していない場合、ノードよりもエッジを優先的に選択します。なお、ノードで隠されたワイヤーの選択は避けてください。以前の実装ではグループノードの選択がエッジの選択をオーバーライドしていたため、展開したグループの子回路要素を、外部回路要素に接続するワイヤーを選択することができませんでしたが、この変更により問題が解決されます。
 * D2dGraphEdgeEditAdapter: ExistingEdge から DraggingContext (DragFromNode/FromRoute、DragToNode/ToRoute) を設定するコードを不要と判断し、削除しました。1 つの出力のみを持つことができ、その出力が接続済みのピンを選択すると、その接続を表すワイヤーが再描画され、その反対側の端が以前に選択した接続先のピンに接続した状態で表示される問題がありました。この問題は、前述のコードセグメントの削除により修正されました。
-* ''ネストされた回路グループを手動でリサイズする際の問題を修正しました。''[https://github.com/SonyWWS/ATF/issues/17]
+* ''ネストされた回路グループを手動でサイズ変更する際の問題を修正しました。''[https://github.com/SonyWWS/ATF/issues/17]
 * ''要素にコンテンツがない場合は、タイトルとコンテンツの間を区切る線を描画しません。''[https://github.com/SonyWWS/ATF/issues/19]
 * ''DefineModuleType() から回路型メタデータの作成を、新規メソッド DefineCircuitType() に抽出し、null の画像名や、Schema.moduleType.Type 以外の基底型の使用を可能にしました。''[https://github.com/SonyWWS/ATF/issues/19]
 * ''DefineModuleType() を private から protected に変更しました。''
 * ''CircuitEditor は ILayoutContext の要素の境界の制約に従うようになりました。''[https://github.com/SonyWWS/ATF/issues/20]
 * ''要素に名前がない場合には、要素のサイズ計算にラベルの高さを含めなくなりました。この修正により、マウスを下から移動する時に、要素を早すぎる段階で選択してしまう問題が解消されました。''[https://github.com/SonyWWS/ATF/issues/21]
-* ''コンテンツが空のノードの高さに関する見積もりを改善しました。これにより、ノードに 1 つの入力、出力ピンのみがあり、画像がなく、タイトルとコンテンツを区切る線がまだ描画中の場合の問題が解消されます。[https://github.com/SonyWWS/ATF/issues/19]
+* ''コンテンツが空のノードの高さに関する見積もりを改善しました。これにより、入力/出力ピンが 1 つのみのノードに画像がない場合でも、タイトルとコンテンツを区切る線が描画される問題が解消されます。[https://github.com/SonyWWS/ATF/issues/19]
 * ''CircuitEditor に、グループへのドラッグアンドドロップの対応を追加しました。''[https://github.com/SonyWWS/ATF/issues/23]
 * CreateGroup() は、親グループの表示されているピンだけではなく、すべてのグループピンの内部ピンのインデックスを調整します。
-* CircuitEditor: 回路要素の出力側から入力ピンに接続できてしまう細かい問題を修正しました。ワイヤーをドラッグしている場合に、長方形の選択が大き過ぎたためです。
+* CircuitEditor: 回路要素の出力側から入力ピンに接続できてしまう軽微な問題を修正しました。この問題はワイヤーをドラッグする際の、入力ピンの選択矩形が大き過ぎたために発生していました。
 * D2dGraphEdgeEditAdapter: ワイヤー接続時のカーソルアイコンのホットスポットの一貫性を改善し、より分かりやすく変更しました。プラス印 (+) のカーソルはワイヤーの開始を表し、PanWest (黒い丸と左向きの三角形) カーソルおよび PanEast (黒い丸と右向きの三角形) カーソルがワイヤー接続の完了を表します。これは Santa Monica Studio の提案による変更です。
 * 回路レンダリングのパフォーマンス向上: タイトルのみが異なる要素の要素型キャッシュを共有します。ただし、そのキャッシュがクエリされた場合には、要素の幅と出力ピンの X 座標のオフセットを調整します。なお、このパフォーマンスに関する問題は、多くの要素が型を共有するものの、タイトルとして名前を使用する Creature Editor で報告されました。
 * ''ModulePlugin: Initialize() を virtual にし、SchemaLoader プロパティを追加しました。''[https://github.com/SonyWWS/ATF/issues/19]
@@ -361,7 +361,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * CircuitEditingContext: ワイヤーで接続可能なピンのタイプの組み合わせロジックを、カスタム化できます。以前は、ピンのタイプが文字列として一致する必要がありました。
 * CircuitEditor サンプルアプリケーション: ユーザーが CircuitEditor でファイルを開くたびに、開始ディレクトリを指定するユーザー設定を追加しました。これにより IFileDialogService の ForcedInitialDirectory がテストされます。
 * DiagramEditor で回路のグループ化コマンドが使用可能になりました。
-* グループの参照をリサイズできなくなりました。
+* グループ参照をサイズ変更できなくなりました。
 * キャンバス上の注釈機能: 
 ** プロパティエディターで編集できるよう、foreColor 属性を追加しました。
 ** 境界におけるキャレットの改善: 表示されたテキストの一番上の行にキャレットが位置する場合に上方向キーを押下すると、下の行がある場合には 1 つ下の行にスクロールアップします。下の行がない場合には、表示範囲外にキャレットが移動しないように現在のキャレット位置に留まります。キャレットが一番下の行にある場合も同様です。下方向キーを押下すると、下に行がある場合には 1 行下にスクロールダウンしますが、ない場合には現在のキャレット位置を保持します。
@@ -397,7 +397,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * 曲線をソートせず、指定された順に曲線リストに表示します。
 * 曲線の選択に関する変更: 重ねて表示されている制御点をクリックした場合、一番上に表示された曲線の制御点 1 つのみを選択します。以前は、すべての制御点が選択されていました。
 * 制御点が曲線境界内に保たれるよう、検証規則を追加しました。新しい検証規則ができたため不要になった ControlPoint.cs の曲線境界の強制を削除しました。
-* 曲線境界のリサイズの有効および無効を設定する、新規のブール型プロパティ AllowResizeCurveLimits を追加しました。
+* 曲線境界のサイズ変更の有効および無効を設定する、新規のブール型プロパティ AllowResizeCurveLimits を追加しました。
 * 曲線境界に対して新しく追加する制御点を検証します。
 * CurveUtils: 浮動小数点のエラーを減らすために、s_epsilone の値を 0.0001 から 0.001 に変更しました。
 * HermiteCurveEvaluator および LinearCurveEvaluator に浮動小数点のエラーを防ぐガードを追加しました。
