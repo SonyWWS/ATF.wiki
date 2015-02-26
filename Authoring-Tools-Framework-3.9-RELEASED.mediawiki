@@ -290,7 +290,6 @@ Changes that have previously been pushed to GitHub are in ''italics''.
 
 Authoring Tools Framework (ATF) 3.9 リリースには、6 か月間の作業とクライアントからの協力により、多くの改良およびバグ修正が含まれています。数件の主要な機能追加および互換性に影響のある変更点が含まれます。詳細は、以下を参照してください。
 
-<a name="Features_j">
 === 主要な新機能 ===
 
 * WPF サンプルアプリケーション、SimpleDomEditorWpf を追加。WPF コマンド、ドッキング、ドキュメント処理、プロパティ編集、およびパレットの実例を示します。詳細は、[https://github.com/SonyWWS/ATF/wiki/ATF-Simple-DOM-Editor-WPF-Sample_j 概要]および[https://github.com/SonyWWS/ATF/wiki/Simple-DOM-Editor-WPF-Programming-Discussion プログラミングディスカッション]を参照してください。
