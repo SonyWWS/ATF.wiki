@@ -1,6 +1,6 @@
 __TOC__
 
-WinForms and WPF applications use ATF in similar ways. This section discusses their differences in basic application structure. The other sections in [[ATF Application Basics and Services]] also mention similarities and differences between WinForms and WPF.
+This section discusses WPF application structure. WinForms and WPF applications use ATF in similar ways. For information on similarities between WinForms and WPF, see [[Parallels in WPF and WinForms Support]]. For details on comparing and contrasting WinForms and WPF applications, see [[Converting from WinForms to WPF]].
 
 For an example of a WPF ATF application, see the [[ATF Simple DOM Editor WPF Sample]]. For a WinForms application that is very similar to this WPF sample and helps clarify the similarities and differences between the two, see the [[ATF Simple DOM Editor Sample]].
 
