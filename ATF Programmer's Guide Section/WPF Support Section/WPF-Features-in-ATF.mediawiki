@@ -1,4 +1,4 @@
-Some WPF features have no WinForms analogs are discussed in this topic.
+Some WPF features that have no WinForms analogs are discussed in this topic.
 
 == WPF Behaviors ==
 
