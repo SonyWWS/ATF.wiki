@@ -168,7 +168,7 @@ public string Description
 
 ATF has ViewModel classes to provide for a variety of common application needs in the <code>Sce.Atf.Wpf.Models</code> namespace. Here are typical ones, many of which are used with ATF's WPF controls.
 
-* <code>AboutDialogViewModel</code>: About dialog, used in <code>AboutDialog</code>.
+* <code>AboutDialogViewModel</code>: About dialog, used in <code>AboutDialog</code>. For a detailed discussion, see [[WPF Features in ATF#wiki-AboutDialog_Example|AboutDialog Example]].
 * <code>AdaptableViewModelCollection<T, U></code>: Wraps an <code>IObservableCollection</code> of one type to implement <code>IObservableCollection</code> of another type. Useful for WPF MVVM situations where a collection must be adapted to a new collection of unique view models rather than shared view models.
 * <code>BindingAdapterObjectBase</code>: Base class for binding adapter objects, analogous to <code>Sce.Atf.Adaptation.BindingAdapterObjectBase</code>. It provides a customised set of property descriptors for WPF binding.
 * <code>ConfirmationDialogViewModel</code>: Interaction logic for <code>ConfirmationDialog</code>.
