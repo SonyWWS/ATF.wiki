@@ -267,7 +267,7 @@ if (context != null && clickedData != null)
 }
 ```
 
-<code>GetExportedValueOrDefault<T>()</code> sets service to an <code>Sce.Atf.Wpf.Interop.ContextMenuService</code> object. Then <code>GetExportedValues<>()</code> obtains a list of context menu providers: <code>Sce.Atf.Wpf.Applications.StandardEditCommands</code> and <code>Sce.Atf.Wpf.Applications.HelpCommands</code>. 
+<code>GetExportedValueOrDefault<T>()</code> sets <code>service</code> to an <code>Sce.Atf.Wpf.Interop.ContextMenuService</code> object. Then <code>GetExportedValues<>()</code> obtains a list of context menu providers: <code>Sce.Atf.Wpf.Applications.StandardEditCommands</code> and <code>Sce.Atf.Wpf.Applications.HelpCommands</code>. 
 
 <code>Atf.Applications.ContextMenuCommandProvider.GetCommands()</code> uses the list of providers to get an enumeration of commands for the context menu. Note that it takes the target's <code>context</code> and target item (<code>clickedData</code>) as parameters. In this context, <code>HelpCommands</code> doesn't apply, so only commands from <code>StandardEditCommands</code> are added to the enumeration.
 
