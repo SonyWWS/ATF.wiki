@@ -290,7 +290,7 @@ Changes that have previously been pushed to GitHub are in ''italics''.
 
 Authoring Tools Framework (ATF) 3.9 リリースには、6 か月間の作業とクライアントからの協力による、多くの改良およびバグ修正が含まれています。数件の主要な機能追加および互換性に影響のある変更点が含まれます。詳細は、以下を参照してください。
 
-=== 主要な新機能 ===
+=== 主要な新機能. ===
 
 * WPF サンプルアプリケーション、SimpleDomEditorWpf を追加。WPF コマンド、ドッキング、ドキュメント処理、プロパティ編集、およびパレットの実例を示します。詳細は、[https://github.com/SonyWWS/ATF/wiki/ATF-Simple-DOM-Editor-WPF-Sample_j 概要]および[https://github.com/SonyWWS/ATF/wiki/Simple-DOM-Editor-WPF-Programming-Discussion プログラミングディスカッション]を参照してください。
 [[/images/SimpleDomEditorWpf_j.jpg]]
@@ -299,8 +299,8 @@ Authoring Tools Framework (ATF) 3.9 リリースには、6 か月間の作業と
 [[/images/TreeListControlSample.jpg]]
 * CircuitEditor: 任意の回路要素や回路グループの、接続されていないピンを非表示にできるようになりました。右上の目のアイコンをクリックして、表示/非表示を切り替えられます。
 
-=== あ ===
-Windows 8 および Windows 8.1 との互換性
+=== Windows 8 および Windows 8.1 との互換性 ===
+
 
 サンプルアプリケーションはすべて、Windows 8 および Windows 8.1 上で正常に動作します。唯一、Direct2D のパフォーマンスが Windows 7 上に比べて大抵の場合遅く、ばらつきがあるという問題点があります。Windows 8 に比べると Windows 8.1 上の方が、全体的によいパフォーマンスが出ています。これは、新しいドライバーのリリースを重ねるにしたがい、改善して行くことが期待されます。また、自動化された機能テストに断続的なエラーが起きるようになりました。自動化サービスの例外が発生し、テストの実行がハングします。この問題は Windows 8 および 8.1 でのみ発生します。サンプルアプリケーションはすべて、手動で問題なく実行できます。
 
