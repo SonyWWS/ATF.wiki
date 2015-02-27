@@ -286,17 +286,18 @@ Changes that have previously been pushed to GitHub are in ''italics''.
 * Code Editor sample app: Fixed a bug where unsaved changes to a document would be lost if the user checked in the file or reverted the file in another Perforce app.
 
 <a name="japanese">
+== Authoring Tools Framework 3.9 をリリース ==
 
-Authoring Tools Framework (ATF) 3.9 リリースには、6 か月間の作業とクライアントからの協力により、多くの改良およびバグ修正が含まれています。数件の主要な機能追加および互換性に影響のある変更点が含まれます。詳細は、以下を参照してください。
+Authoring Tools Framework (ATF) 3.9 リリースには、6 か月間の作業とクライアントからの協力による、多くの改良およびバグ修正が含まれています。数件の主要な機能追加および互換性に影響のある変更点が含まれます。詳細は、以下を参照してください。
 
 === 主要な新機能 ===
 
-* WPF サンプルアプリケーション、SimpleDomEditorWpf を追加。WPF コマンド、ドッキング、ドキュメント処理、プロパティ編集、およびパレットの実例を示します。詳細は、  [https://github.com/SonyWWS/ATF/wiki/ATF-Simple-DOM-Editor-WPF-Sample_j] および  [https://github.com/SonyWWS/ATF/wiki/Simple-DOM-Editor-WPF-Programming-Discussion] を参照してください。
-[[/images/SimpleDomEditorWpf.jpg]]
-* WinForms CommandService から ICommandClient 実装へのポーリングは、必要に応じて連続的なポーリングを回避できるようになりました。この結果、ICommandClient's CanDoCommand() メソッドが高価な場合に、パフォーマンスが大幅に向上します。ATF コンポーネントの多くが、このポーリング回避機構対応になりました。CommandInfo の EnableCheckCanDoEvent メソッドおよび OnCheckCanDo() メソッドを参照してください。
-* TreeListControl:非常に単純な、新規のサンプルアプリケーションです。TreeControl にデータ編集と複数列を結合した、新しい TreeListControl の実例を示します。詳細は、  [https://github.com/SonyWWS/ATF/wiki/ATF%20Tree%20List%20Control%20Sample_j] および  [https://github.com/SonyWWS/ATF/wiki/Tree-List-Control-Programming-Discussion] を参照してください。
+* WPF サンプルアプリケーション、SimpleDomEditorWpf を追加。WPF コマンド、ドッキング、ドキュメント処理、プロパティ編集、およびパレットの実例を示します。詳細は、[https://github.com/SonyWWS/ATF/wiki/ATF-Simple-DOM-Editor-WPF-Sample_j 概要]および[https://github.com/SonyWWS/ATF/wiki/Simple-DOM-Editor-WPF-Programming-Discussion プログラミングディスカッション]を参照してください。
+[[/images/SimpleDomEditorWpf_j.jpg]]
+* WinForms CommandService から ICommandClient 実装へのポーリングは、必要に応じて連続的なポーリングを回避できるようになりました。この結果、ICommandClient の CanDoCommand() メソッドが高価な場合に、パフォーマンスが大幅に向上します。ATF コンポーネントの多くが、このポーリング回避機構対応になりました。CommandInfo の EnableCheckCanDoEvent メソッドおよび OnCheckCanDo() メソッドを参照してください。
+* TreeListControl: 非常に単純な、新規のサンプルアプリケーションです。TreeControl にデータ編集と複数列を結合した、新しい TreeListControl の実例を示します。詳細は、[https://github.com/SonyWWS/ATF/wiki/ATF%20Tree%20List%20Control%20Sample_j 概要]および[https://github.com/SonyWWS/ATF/wiki/Tree-List-Control-Programming-Discussion プログラミングディスカッション]を参照してください。
 [[/images/TreeListControlSample.jpg]]
-* Circuit Editor:任意の回路要素や回路グループの、接続されていないピンを非表示にできるようになりました。右上の目のアイコンをクリックして、表示/非表示を切り替えられます。
+* CircuitEditor: 任意の回路要素や回路グループの、接続されていないピンを非表示にできるようになりました。右上の目のアイコンをクリックして、表示/非表示を切り替えられます。
 
 === Windows 8 および Windows 8.1 との互換性 ===
 
@@ -306,15 +307,15 @@ Authoring Tools Framework (ATF) 3.9 リリースには、6 か月間の作業と
 
 * Atf.Gui.Wpf/Controls/PropertyEditing/PropertyGrid.cs のスペルミスを修正しました。RebuildPopertyNodesImpl は RebuildPropertyNodesImpl に修正されました。
 * ISourceControlService.UpdateFileInfoCache() の名前を UpdateCachedStatuses() に変更しました。
-* ICurve インターフェースに新たに DisplayName プロパティを追加しました。CurveEditor のリストビューの曲線に、Name の代わりに DisplayName を表示できます。ユーザーは DisplayName を正しく実装する必要があります。DisplayName が不要の場合には、null もしくは空の文字列を返す必要があります。
-* SubCircuit、SubCircuitInstance、CircuitDocument.SubCircuits は、マスターサブ回路機能以外には有用ではなかったため、廃止しました。マスターサブ回路機能は開発完了に至らず、代わりにより良い回路グループおよび回路グループ参照機能ができたことにより、古くなったことが理由です。Circuit Editor のサンプルアプリケーションでは、引き続きマスターサブ回路のあるドキュメントの読み込みと保存が可能ですが、今後は編集および新規作成はできません。将来的なリリースでは、古い Circuit Editor のドキュメントを新しいバージョンに変換するために、LINQ-to-XML を使用した XML ドキュメントの例を含める予定です。XML ドキュメントのバージョンを更新するもう 1 つの方法として、XLST ファイルを使用することもできます。なお、以下に示すように #pragma を使用して、古いコードの使用に関する警告を無効にすることが可能です。
+* ICurve インターフェイスに新たに DisplayName プロパティを追加しました。CurveEditor のリストビューの曲線に、Name の代わりに DisplayName を表示できます。ユーザーは DisplayName を正しく実装する必要があります。DisplayName が不要の場合には、null もしくは空の文字列を返す必要があります。
+* SubCircuit、SubCircuitInstance、CircuitDocument.SubCircuits は、マスターサブ回路機能以外には有用ではなかったため、廃止しました。マスターサブ回路機能は開発完了に至らず、代わりによりよい回路グループおよび回路グループ参照機能ができたことにより、古くなったことが理由です。CircuitEditor のサンプルアプリケーションでは、引き続きマスターサブ回路のあるドキュメントの読み込みと保存が可能ですが、今後は編集および新規作成はできません。将来的なリリースでは、古い CircuitEditor のドキュメントを新しいバージョンに変換するために、LINQ-to-XML を使用した XML ドキュメントの例を含める予定です。XML ドキュメントのバージョンを更新するもう 1 つの方法として、XLST ファイルを使用することもできます。なお、以下に示すように #pragma を使用して、古いコードの使用に関する警告を無効にすることが可能です。
 
 ```csharp
 #pragma warning disable 618 //mastered sub-circuits are obsolete
 private HashSet<Sce.Atf.Controls.Adaptable.Graphs.SubCircuit> m_usedSubCircuits;
 #pragma warning restore 618
 ```
-* ICircuitElement に CircuitElementInfo オブジェクトを取得する新規プロパティを追加しました。CircuitElementInfo オブジェクトにより、今後は互換性に影響する変更を加えずに ICircuitElement に設定を追加することが可能です。今まで ICircuitElement インターフェイスを独自に実装したクライアントはいないものと想定しています。ATF の Element クラスを使用せずに ICircuitElement を独自に実装した場合には、単純に CircuitElementInfo オブジェクトを返す ElementInfo プロパティを実装する必要があります。
+* ICircuitElement に CircuitElementInfo オブジェクトを取得する新規プロパティを追加しました。CircuitElementInfo オブジェクトにより、今後は互換性に影響する変更を加えずに ICircuitElement に設定を追加することが可能です。今まで ICircuitElement インターフェイスを独自に実装したクライアントはいないものと想定しています。ATF の Element クラスを使用せずに ICircuitElement を独自に実装した場合には、CircuitElementInfo オブジェクトを返すのみの ElementInfo プロパティを実装する必要があります。
 * WpfApp および WinFormsApp の、2 つのサンプルアプリケーションを削除しました。WpfApp よりも、新しい SimpleDomEditorWpf の方が優れた WPF サンプルアプリケーションであり、WinFormsApp 以外のすべてのサンプルも WinForms を使用しているため有用ではないと判断しました。
 
 === カテゴリ別の詳細変更リスト ===
@@ -324,63 +325,63 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * 多くの新しいパブリック型およびメンバに必要であったソースコードコメントを追加し、ATF_API-Reference.chm を最新の内容に更新しました。
 * ''既存のドキュメントに ATF Programmer's Guide ウィキへのリンクを追加して更新し、ATF Programmer's Guide ウィキへのリンクを含む新しい ATF_Programmer_Guide.doc を追加しました。''
 * ATF Programmer's Guide のさまざまなコンポーネントの画像を更新しました。
-* DomRecorder:オンラインヘルプの URL を GitHub の正しいリンクに修正しました。
+* DomRecorder: オンラインヘルプの URL を GitHub の正しいリンクに修正しました。
 
 '''GitHub から取り入れた変更'''
-* ''GitHub のプル要求を統合することにより、使用しない変数やフィールドを削除しました。今後未使用の変数やフィールドを認識しやすくなるよう、対応する ReSharper の設定をエラーに変更しました。このようなコンパイラの警告は、Mono および Linux 上で使用する場合に ATF を破損します。''[https://github.com/SonyWWS/ATF/pull/30]
+* ''GitHub のプル要求を統合することにより、使用しない変数やフィールドを削除しました。今後未使用の変数やフィールドが認識しやすくなるよう、対応する ReSharper の設定をエラーに変更しました。Linux 上での使用時にこのようなコンパイラの警告が発生すると、Mono 版の ATF プロジェクトが破損します。''[https://github.com/SonyWWS/ATF/pull/30]
 
 '''回路:'''
 * 展開したグループ内でノードを選択しても、即座に更新されない問題を修正しました。
 * 展開したグループ内でのワイヤー選択に対応しました。
-* D2dCircuitRenderer:GetPen() のアクセスを private から protected virtual に変更し、protected プロパティ ElementTypeCache を追加しました。
+* D2dCircuitRenderer: GetPen() のアクセスを private から protected virtual に変更し、protected プロパティ ElementTypeCache を追加しました。
 * 選択中のグループにハイライト色が表示されない問題を修正しました。
 * ElementType コンストラクターが Pin 型ではなく ICircuitPin 型として、入力ピンおよび出力ピンを取得するようになりました。Pin は ICircuitPin から派生するため、この変更は互換性に影響しません。
-* LabelEditAdapter:ラベルの位置でラベルを編集中に、テキストボックスを配置に従った場所に表示します。これにより、テキストボックスが元のラベルよりも大きくなる場合でも、適切な方向に拡大されます。
-* ノードの境界が完全にエッジの境界を隠していない場合、ノードよりもエッジを優先的に選択します。(ノードで隠されたワイヤーの選択は避けてください。)以前の実装ではグループノードの選択がエッジの選択をオーバーライドしていたため、展開したグループの子回路要素を外部回路要素に接続するワイヤーを選択することができませんでしたが、この変更により問題が解決されます。
-* D2dGraphEdgeEditAdapter:ExistingEdge から DraggingContext (DragFromNode/FromRoute、DragToNode/ToRoute) を設定するコードを不要と判断し、削除しました。1 つの出力のみを持つことができ、その出力が接続済みのピンを選択すると、その接続を表すワイヤーが再描画され、その反対側の端が以前に選択した接続先のピンに接続した状態で表示される問題がありました。この問題は、前述のコードセグメントの削除により修正されました。
-* ''ネストされた回路グループを手動でリサイズする際の問題を修正しました。''[https://github.com/SonyWWS/ATF/issues/17]
+* LabelEditAdapter: ラベルの位置でラベルを編集中に、テキストボックスを配置に従った場所に表示します。これにより、テキストボックスが元のラベルよりも大きくなる場合でも、適切な方向に拡大されます。
+* ノードの境界が完全にエッジの境界を隠していない場合、ノードよりもエッジを優先的に選択します。なお、ノードで隠されたワイヤーの選択は避けてください。以前の実装ではグループノードの選択がエッジの選択をオーバーライドしていたため、展開したグループの子回路要素を、外部回路要素に接続するワイヤーを選択することができませんでしたが、この変更により問題が解決されます。
+* D2dGraphEdgeEditAdapter: ExistingEdge から DraggingContext (DragFromNode/FromRoute、DragToNode/ToRoute) を設定するコードを不要と判断し、削除しました。1 つの出力のみを持つことができ、その出力が接続済みのピンを選択すると、その接続を表すワイヤーが再描画され、その反対側の端が以前に選択した接続先のピンに接続した状態で表示される問題がありました。この問題は、前述のコードセグメントの削除により修正されました。
+* ''ネストされた回路グループを手動でサイズ変更する際の問題を修正しました。''[https://github.com/SonyWWS/ATF/issues/17]
 * ''要素にコンテンツがない場合は、タイトルとコンテンツの間を区切る線を描画しません。''[https://github.com/SonyWWS/ATF/issues/19]
 * ''DefineModuleType() から回路型メタデータの作成を、新規メソッド DefineCircuitType() に抽出し、null の画像名や、Schema.moduleType.Type 以外の基底型の使用を可能にしました。''[https://github.com/SonyWWS/ATF/issues/19]
 * ''DefineModuleType() を private から protected に変更しました。''
 * ''CircuitEditor は ILayoutContext の要素の境界の制約に従うようになりました。''[https://github.com/SonyWWS/ATF/issues/20]
 * ''要素に名前がない場合には、要素のサイズ計算にラベルの高さを含めなくなりました。この修正により、マウスを下から移動する時に、要素を早すぎる段階で選択してしまう問題が解消されました。''[https://github.com/SonyWWS/ATF/issues/21]
-* ''コンテンツが空のノードの高さに関する見積もりを改善しました。これにより、ノードに 1 つの入力、出力ピンのみがあり、画像がなく、タイトルとコンテンツを区切る線がまだ描画中の場合の問題が解消されます。[https://github.com/SonyWWS/ATF/issues/19]
+* ''コンテンツが空のノードの高さに関する見積もりを改善しました。これにより、入力/出力ピンが 1 つのみのノードに画像がない場合でも、タイトルとコンテンツを区切る線が描画される問題が解消されます。[https://github.com/SonyWWS/ATF/issues/19]
 * ''CircuitEditor に、グループへのドラッグアンドドロップの対応を追加しました。''[https://github.com/SonyWWS/ATF/issues/23]
 * CreateGroup() は、親グループの表示されているピンだけではなく、すべてのグループピンの内部ピンのインデックスを調整します。
-* CircuitEditor:回路要素の出力側から入力ピンに接続できてしまう細かい問題を修正しました。ワイヤーをドラッグしている場合に、長方形の選択が大き過ぎたためです。
-* D2dGraphEdgeEditAdapter:ワイヤー接続時のカーソルアイコンのホットスポットの一貫性を改善し、より分かりやすく変更しました。プラス印 (+) のカーソルはワイヤーの開始を表し、PanWest (黒い丸と左向きの三角形) カーソルおよび PanEast (黒い丸と右向きの三角形) カーソルがワイヤー接続の完了を表します。これは Santa Monica Studio の提案による変更です。
-* 回路レンダリングのパフォーマンス向上:タイトルのみが異なる要素の要素型キャッシュを共有します。ただし、そのキャッシュがクエリされた場合には、要素の幅と出力ピンの X 座標のオフセットを調整します。注意:このパフォーマンスに関する問題は、多くの要素が型を共有するものの、タイトルとして名前を使用する Creature Editor で報告されました。
-* ''ModulePlugin:Initialize() を virtual にし、SchemaLoader プロパティを追加しました。''[https://github.com/SonyWWS/ATF/issues/19]
+* CircuitEditor: 回路要素の出力側から入力ピンに接続できてしまう軽微な問題を修正しました。この問題はワイヤーをドラッグする際の、入力ピンの選択矩形が大き過ぎたために発生していました。
+* D2dGraphEdgeEditAdapter: ワイヤー接続時のカーソルアイコンのホットスポットの一貫性を改善し、より分かりやすく変更しました。プラス印 (+) のカーソルはワイヤーの開始を表し、PanWest (黒い丸と左向きの三角形) カーソルおよび PanEast (黒い丸と右向きの三角形) カーソルがワイヤー接続の完了を表します。これは Santa Monica Studio の提案による変更です。
+* 回路レンダリングのパフォーマンス向上: タイトルのみが異なる要素の要素型キャッシュを共有します。ただし、そのキャッシュがクエリされた場合には、要素の幅と出力ピンの X 座標のオフセットを調整します。なお、このパフォーマンスに関する問題は、多くの要素が型を共有するものの、タイトルとして名前を使用する Creature Editor で報告されました。
+* ''ModulePlugin: Initialize() を virtual にし、SchemaLoader プロパティを追加しました。''[https://github.com/SonyWWS/ATF/issues/19]
 * 回路レンダリングは、ピンの上部に描画中の境界が、選択ハイライトされないように、アウトラインを最初に描画します。
 * ドキュメントにテンプレートライブラリにリストされているテンプレートがある場合にのみ、その異なるドキュメントへのテンプレートインスタンスの貼り付けが可能です。テンプレートライブラリに、テンプレートインスタンスが参照するテンプレートがない場合には、貼り付けはできません。
-* クライアントの導入を容易にするために、回路テンプレートの参照コードをリファクタリングし、中核となる実装を Circuit Editor サンプルから Framework に移動しました。
-** Framework:テンプレートの参照インスタンスの中核的なサポートとして、GroupReference および ElementReference を追加しました。
-** CircuitEditor サンプル:ModuleInstance を ModuleReference に、GroupInstance を GroupReference に置き換えました。
+* クライアントの導入を容易にするために、回路テンプレートの参照コードをリファクタリングし、中核となる実装を CircuitEditor サンプルから Framework に移動しました。
+** Framework: テンプレートの参照インスタンスの中核的なサポートとして、GroupReference および ElementReference を追加しました。
+** CircuitEditor サンプル: ModuleInstance を ModuleReference に、GroupInstance を GroupReference に置き換えました。
 ** ProxyGroup クラスを削除し、その機能を Framework の GroupReference に移植しました。
-* CircuitEditingContext:ワイヤーで接続可能なピンのタイプの組み合わせロジックを、カスタム化できます。以前は、ピンのタイプが文字列として一致する必要がありました。
-* Circuit Editor サンプルアプリケーション:ユーザーが Circuit Editor でファイルを開くたびに、開始ディレクトリを指定するユーザー設定を追加しました。これにより IFileDialogService の ForcedInitialDirectory がテストされます。
+* CircuitEditingContext: ワイヤーで接続可能なピンのタイプの組み合わせロジックを、カスタム化できます。以前は、ピンのタイプが文字列として一致する必要がありました。
+* CircuitEditor サンプルアプリケーション: ユーザーが CircuitEditor でファイルを開くたびに、開始ディレクトリを指定するユーザー設定を追加しました。これにより IFileDialogService の ForcedInitialDirectory がテストされます。
 * DiagramEditor で回路のグループ化コマンドが使用可能になりました。
-* グループの参照をリサイズできなくなりました。
-* キャンバス上の注釈機能:
+* グループ参照をサイズ変更できなくなりました。
+* キャンバス上の注釈機能: 
 ** プロパティエディターで編集できるよう、foreColor 属性を追加しました。
-** 境界におけるキャレットを改善しました:表示されたテキストの一番上の行にキャレットが位置する場合に上方向キーを押下すると、下の行がある場合には 1 つ下の行にスクロールアップします。下の行がない場合には、表示範囲外にキャレットが移動しないように現在のキャレット位置に留まります。キャレットが一番下の行にある場合も同様です。下方向キーを押下すると、下に行がある場合には 1 行下にスクロールダウンしますが、ない場合には現在のキャレット位置を保持します。
-** コピー/ペースト:Ctrl + C および Ctrl +V のショートカットを含む標準的なコピーおよびペーストのコマンドが、次の 2 つの場合を区別するようになりました。注釈ノードが選択されていて、その注釈ノード内でテキストが選択されていない場合には、注釈ノード自体がコピーもしくはペーストされます。選択された注釈ノード内でテキストが選択されている場合には、そのテキストがコピーもしくはペーストされます。
+** 境界におけるキャレットの改善: 表示されたテキストの一番上の行にキャレットが位置する場合に上方向キーを押下すると、下の行がある場合には 1 つ下の行にスクロールアップします。下の行がない場合には、表示範囲外にキャレットが移動しないように現在のキャレット位置に留まります。キャレットが一番下の行にある場合も同様です。下方向キーを押下すると、下に行がある場合には 1 行下にスクロールダウンしますが、ない場合には現在のキャレット位置を保持します。
+** コピー/ペースト: Ctrl + C および Ctrl +V のショートカットを含む標準的なコピーおよびペーストのコマンドが、次の 2 つの場合を区別するようになりました。注釈ノードが選択されていて、その注釈ノード内でテキストが選択されていない場合には、注釈ノード自体がコピーもしくはペーストされます。選択された注釈ノード内でテキストが選択されている場合には、そのテキストがコピーもしくはペーストされます。
 * 注釈のスクロールバーをドラッグする場合に、AutoTranslateAdapter をアクティブ化しません。注釈のテキストはローカルの相互作用であり、AutoTranslateAdapter はユーザーのドラッグがコントロールのクライアントの範囲を超えるグローバルな表示の変換です。
 * D2dAnnotationAdapter は Cast<> ではなく As<> を使用することにより、ドラッグ中のまれな型変換の例外を防ぎます。 
-* D2dDiagramTheme:タイトル背景を塗りつぶすブラシをカスタム化する RegisterFillTitleBrush() メソッドを追加しました。
+* D2dDiagramTheme: タイトル背景を塗りつぶすブラシをカスタム化する RegisterFillTitleBrush() メソッドを追加しました。
 * 回路レンダリングのデフォルトブラシの一貫性を改善する、細かい修正を加えました。
-* ''Circuit Editor:グループ内のグループ上のピンが、ほかの回路要素に接続された場合のクラッシュを修正しました。'' 
-* 回路グループ:グループ内にある回路要素の名前を変更しても、グループのピンの名前が変更されない問題を修正しました。
-* Circuit Editor:マイナス座標のスクロールに対応するよう、スクロールバーの計算方法に関するさまざまな問題を修正しました。WinFormsUtil.UpdateScrollbars (VScrollBar、HScrollBar、Rectangle、Rectangle) がマイナス座標に対応するようになり、スクロールバーに Value プロパティを設定しなくなりました。WinFormsUtil.UpdateScrollbars() のユニットテストを追加しました。
-* Circuit Editor:ElementType.Set() は、入力および出力ピンが要素ピンとして割り当てられる前に、インデックス値によりソートします。これにより、要素型を指定する段階で、ピンのインデックス値順に表示されない問題が解決します。
+* ''CircuitEditor: グループ内のグループ上のピンが、ほかの回路要素に接続された場合のクラッシュを修正しました。'' 
+* 回路グループ: グループ内にある回路要素の名前を変更しても、グループのピンの名前が変更されない問題を修正しました。
+* CircuitEditor: マイナス座標のスクロールに対応するよう、スクロールバーの計算方法に関するさまざまな問題を修正しました。WinFormsUtil.UpdateScrollbars (VScrollBar、HScrollBar、Rectangle、Rectangle) がマイナス座標に対応するようになり、スクロールバーに Value プロパティを設定しなくなりました。WinFormsUtil.UpdateScrollbars() のユニットテストを追加しました。
+* CircuitEditor: ElementType.Set() は、入力および出力ピンが要素ピンとして割り当てられる前に、インデックス値によりソートします。これにより、要素型を指定する段階で、ピンのインデックス値順に表示されない問題が解決します。
 * Linq to XML の API を使用してインメモリ XML ドキュメントを変換、更新する最初の試行を加えました。
-** Circuit.xsd:回路ドキュメントのルート要素型 circuitDocumentType に version 属性を追加しました。
-** CircuitReader: a) ドキュメントのバージョンに基づき、条件付きでインメモリ XML ストリームを更新する TransformXmlIfNeeded() メソッドを追加しました。b) 試験的な UpgradeXmlFromV1ToV2() メソッドを追加しました。これにより、AndType の最初の 2 つの入力ピンインデックスが V1 から V2 に入れ替えられ、メソッドが、ピンインデックスを再マッピングすることにより、古いドキュメントからの接続を更新しようとするケースを、テストできるようになります。
-* Circuit Editor:回路要素および回路グループで、接続されていないピンの表示、非表示を切り替える機能を追加しました。Circuit Editor のサンプルアプリケーションに、より多くのピンを含む 2 つのタイプの回路要素を追加しました。この設定の、元に戻す/やり直しおよび、保存/読み込みに対応するには、Element.ShowUnconnectedPinsAttribute をオーバーライドする必要があります。
-* CircuitDefaultStyle:ShowExpandedGroupPins のデフォルトを false にしました。これにより、選択した要素が新規グループの作成に使用されるのかどうか、もしくは要素がグループに挿入されたのかどうか、など異なる場合におけるピンの表示の一貫性が改善されます。
+** Circuit.xsd: 回路ドキュメントのルート要素型 circuitDocumentType に version 属性を追加しました。
+** CircuitReader: 1) ドキュメントのバージョンに基づき、条件付きでインメモリ XML ストリームを更新する TransformXmlIfNeeded() メソッドを追加しました。2) 試験的な UpgradeXmlFromV1ToV2() メソッドを追加しました。これにより、AndType の最初の 2 つの入力ピンインデックスが V1 から V2 に入れ替えられ、メソッドが、ピンインデックスを再マッピングすることにより、古いドキュメントからの接続を更新しようとするケースを、テストできるようになります。
+* CircuitEditor: 回路要素および回路グループで、接続されていないピンの表示、非表示を切り替える機能を追加しました。CircuitEditor のサンプルアプリケーションに、より多くのピンを含む 2 つのタイプの回路要素を追加しました。この設定の、元に戻す/やり直しおよび、保存/読み込みに対応するには、Element.ShowUnconnectedPinsAttribute をオーバーライドする必要があります。
+* CircuitDefaultStyle: ShowExpandedGroupPins のデフォルトを false にしました。これにより、選択した要素が新規グループの作成に使用されるのかどうか、もしくは要素がグループに挿入されたのかどうか、など異なる場合におけるピンの表示の一貫性が改善されます。
 * SubCircuit、SubCircuitInstance、および CircuitDocument.SubCircuits を廃止しました。詳細は「互換性に影響する変更点」のセクションを参照してください。
 * ネストされたグループ内に新規ワイヤーを作成する場合に、ピンのファンインおよびファンアウトの制約が守られない問題を修正しました。
-* D2dGraphAdapter:GetStyle() メソッドを public から virtual に変更しました。
+* D2dGraphAdapter: GetStyle() メソッドを public から virtual に変更しました。
 * CircuitEditingContext の以下のメソッドを vistual に変更しました:
 ** CanCopy()
 ** Copy()
@@ -388,39 +389,39 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** Insert(object insertingObject)
 ** CanDelete()
 ** Delete()
-* Circuit Editor:グループのサブノードを動かして編集した後の描画中に、グループの参照がサブノードを正しくオフセットしない問題を修正しました。
+* CircuitEditor: グループのサブノードを動かして編集した後の描画中に、グループの参照がサブノードを正しくオフセットしない問題を修正しました。
 
 '''曲線の編集:'''
 * サンプル曲線の x ラベルおよび y ラベルを、より分かりやすくしました。
 * 最後に選択した、表示される曲線の軸ラベルを描画します。
 * 曲線をソートせず、指定された順に曲線リストに表示します。
-* 曲線の選択に関する変更:重ねて表示されている制御点をクリックした場合、一番上に表示された曲線の制御点 1 つのみを選択します。以前は、すべての制御点が選択されていました。
+* 曲線の選択に関する変更: 重ねて表示されている制御点をクリックした場合、一番上に表示された曲線の制御点 1 つのみを選択します。以前は、すべての制御点が選択されていました。
 * 制御点が曲線境界内に保たれるよう、検証規則を追加しました。新しい検証規則ができたため不要になった ControlPoint.cs の曲線境界の強制を削除しました。
-* 曲線境界のリサイズの有効および無効を設定する、新規のブール型プロパティ AllowResizeCurveLimits を追加しました。
+* 曲線境界のサイズ変更の有効および無効を設定する、新規のブール型プロパティ AllowResizeCurveLimits を追加しました。
 * 曲線境界に対して新しく追加する制御点を検証します。
-* CurveUtils:浮動小数点のエラーを減らすために、s_epsilone の値を 0.0001 から 0.001 に変更しました。
+* CurveUtils: 浮動小数点のエラーを減らすために、s_epsilone の値を 0.0001 から 0.001 に変更しました。
 * HermiteCurveEvaluator および LinearCurveEvaluator に浮動小数点のエラーを防ぐガードを追加しました。
-* バグ修正:曲線境界が強制されている場合に、空の曲線に制御点を追加するとクラッシュする問題を修正しました。
+* バグ修正: 曲線境界が強制されている場合に、空の曲線に制御点を追加するとクラッシュする問題を修正しました。
 * 選択された曲線をより太いペンで描画します。 
-* CurveRenderer.DrawCurve:太さのパラメーターがオプションになりました。
+* CurveRenderer.DrawCurve: 太さのパラメーターがオプションになりました。
 * 選択的な曲線編集を有効もしくは無効にする、新しい OnlyEditSelectedCurves プロパティを CurveCanvas に追加しました。この機能が有効の場合は、曲線の ListView 内で選択された曲線のみが編集可能です。デフォルト値は true です。
 * ICurve インターフェースに、新しく DisplayName プロパティを追加しました。このプロパティを使用すると、ユーザーは曲線の表示名を指定できます。DisplayName が null 以外の場合には、曲線の Name の代わりに使用されます。
-* CurveCanvas: 
+* CurveCanvas:  
 ** マウスを右クリックしながらドラッグしてズームインもしくは、ズームアウトした場合の、よりスムーズなズーム表示を実装しました。
 ** 曲線キャンバスで選択された曲線に加え、曲線の ListView で選択された曲線にも制御点を追加、挿入しました。
 ** 曲線 ListView および曲線キャンバス内の選択された曲線に、プリインフィニティおよびポストインフィニティを適用します。
 ** 挿入ポイントのインジケーターを、中抜きの長方形から塗りつぶしの長方形に変更しました。
 ** AutoComputeCurveLimitsEnabled のデフォルトを false にしました。
-* CircuitEditingContext:派生クラスがデフォルトの空の Pick() メソッドをオーバーライドしない場合、キャンバスにパレットのアイテムをドラッグアンドドロップする機能が壊れる問題を修正しました。今後は、パレットのアイテムをグループにドラッグアンドドロップする機能を独自のコードで直接対応する場合にのみ、このメソッドをオーバーライドする必要があります。
+* CircuitEditingContext: 派生クラスがデフォルトの空の Pick() メソッドをオーバーライドしない場合、キャンバスにパレットのアイテムをドラッグアンドドロップする機能が壊れる問題を修正しました。今後は、パレットのアイテムをグループにドラッグアンドドロップする機能を独自のコードで直接対応する場合にのみ、このメソッドをオーバーライドする必要があります。
 
 '''Direct2D:'''
-* ''D2dUtil:MakeRectangle() を public に変更しました。''
+* ''D2dUtil: MakeRectangle() を public に変更しました。''
 * ''レンダーターゲットが再度作成された場合、D2dBitmapGraphics から返された D2dBitmap を破棄します。''
 * D2dGraphics で PUSH と POP の数が不一致の場合に対応するようになりました。
-* D2dUtil:目のアイコンの描画メソッドを追加しました。
+* D2dUtil: 目のアイコンの描画メソッドを追加しました。
 
 '''プロパティ編集:'''
-* PropertyGridView: 
+* PropertyGridView:  
 ** ''SelectProperty() を internal から public に変更しました。''[https://github.com/SonyWWS/ATF/issues/12]
 ** ''Pick() を private から public に変更しました。''[https://github.com/SonyWWS/ATF/issues/12]
 ** ''マウスの左ボタンによってのみ、カテゴリおよび子プロパティを展開、折りたたみできるようにしました。''[https://github.com/SonyWWS/ATF/issues/24]
@@ -430,70 +431,70 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** 2 列からなるプロパティエディターで、プロパティの説明を読み取れるよう、読み込み専用プロパティの選択を可能にしました。
 * ''プロパティ編集時に、元に戻す/やり直しコマンドの名前にプロパティ名が含まれるようになりました。''[https://github.com/SonyWWS/ATF/issues/13]
 * ''プロパティの更新に関する数件の問題を修正しました。''
-* EmbeddedCollectionEditor: 
+* EmbeddedCollectionEditor:  
 ** 親 (通常は PropertyGridView) が選択を変更した場合、EmbeddedCollectionEditor の子の PropertyGridView の選択がクリアされるようになりました。これにより、複数の子プロパティが選択されているように見える問題が修正されます。
 ** 子プロパティを選択すると、その親である 2 列からなるプロパティエディター (PropertyGrid) に、プロパティの説明が表示されるようになりました。 
-* ''PropertyEditor および GridPropertyEditor:上記 2 つのプロパティエディターで設定された現在の選択に使用する、プロパティ記述子を、クライアントコードでカスタム化できるように DefaultPropertyEditingContext プロパティを追加しました。''[https://github.com/SonyWWS/ATF/issues/28]
-* ''PropertyEditor:Configure() メソッドを、コンストラクターからではなく、 Initialize() から呼び出すように変更しました。この変更により、派生クラスがコンストラクターからのパラメーターを Configure() のオーバーライドで使用できるようになります。''[https://github.com/SonyWWS/ATF/issues/29]
-* バグ修正:FileUriEditor が IAnnotatedParams から渡されたカンマを含む文字列フィルターに対応していなかった問題を修正しました。
-* NumericMatrixControl:表示のちらつきとレイアウトの問題を修正しました。
-* NumericTupleControl:細かいクリーンアップを行いました。
+* ''PropertyEditor および GridPropertyEditor: 上記 2 つのプロパティエディターで設定された現在の選択に使用する、プロパティ記述子をクライアントコードでカスタム化できるように DefaultPropertyEditingContext プロパティを追加しました。''[https://github.com/SonyWWS/ATF/issues/28]
+* ''PropertyEditor: Configure() メソッドを、コンストラクターからではなく、 Initialize() から呼び出すように変更しました。この変更により、派生クラスがコンストラクターからのパラメーターを Configure() のオーバーライドで使用できるようになります。''[https://github.com/SonyWWS/ATF/issues/29]
+* バグ修正: FileUriEditor が IAnnotatedParams から渡されたカンマを含む文字列フィルターに対応していなかった問題を修正しました。
+* NumericMatrixControl: 表示のちらつきとレイアウトの問題を修正しました。
+* NumericTupleControl: 細かいクリーンアップを行いました。
 * FolderBrowserDialogUITypeEditor が、新しい値を設定する前にダイアログの結果を確認するようになりました。
 
 '''スキニング:'''
 * PropertyView でユーザーが太字に対応しないフォントを選択した場合に、クラッシュが起きるバグを修正しました。
 * スキンアイテムの名前を ATF3DockStyle から DockStyle に変更しました。
 * ユーザーが Font ダイアログからのフォントの選択をキャンセルした時に、アクティブなフォントの破棄によりクラッシュが起きるバグを修正しました。
-* SkinService の細かいバグを修正しました:スキンファイルに TitleBarStyle 要素がない場合、タイトルバーのレンダリングを無効にします。
+* SkinService の細かいバグ修正: スキンファイルに TitleBarStyle 要素がない場合、タイトルバーのレンダリングを無効にします。
 * ''文字列をオブジェクトに変換する場合、CultureInfo.InvariantCulture を使用します。''
 * スキニングされたアプリケーションを閉じるには、X ボタンを 2 回クリックする必要があったバグを修正しました。
-* バグ修正:スキニングされたアプリケーションで ToolStripContainer レイアウトが正しい復元されないことのある問題を修正しました。MainMenu がほかの ToolStrips の下に配置される問題を修正しました。
-* WinFormsPropertyUtils:リストボックス内で選択されていないアイテムに使用されるブラシの、スキンに関する細かい問題を修正しました。
+* バグ修正: スキニングされたアプリケーションで ToolStripContainer レイアウトが正しい復元されないことのある問題を修正しました。MainMenu がほかの ToolStrips の下に配置される問題を修正しました。
+* WinFormsPropertyUtils: リストボックス内で選択されていないアイテムに使用されるブラシの、スキンに関する細かい問題を修正しました。
 
 '''ソース管理:'''
 * SubversionService: 
 ** RunCommand() に渡されるすべてのパスに関する引数は、それぞれ実際のパスの文字列を引用符で囲みます。これにより、スペースを含むパスが正しく解釈されます。ただし、SVN コマンドでは「\\」もしくは 「/」のスラッシュ記号で終わるパスを処理できなくなります。GetCanonicalPath() を呼び出す場合は、URI の最後のスラッシュ記号を削除してください。
 ** ディレクトリの URI およびパスの書式に一貫性を持たせ、人的ミスを最小限に抑えるため、URI パスの内部編集操作を以下の 2 つの集中的なメソッドに統合しました:
-*** GetFolderStatusRecursive():新しいディレクトリの InfoCache エントリーに、バックスラッシュで終わる URI を作成させます。一貫性の向上に加え、URI もしくはパスがディレクトリかどうかの判断も容易になります。
-*** ParseStatus():特定のパスと、対応するファイルステータスのエントリーに一致させる際に、最後のスラッシュおよびバックスラッシュを無視します。これにより、クライアントのコードが指定したパスが、常に正しいパスに確実に一致するようになります。
+*** GetFolderStatusRecursive(): 新しいディレクトリの InfoCache エントリーに、バックスラッシュで終わる URI を作成させます。一貫性の向上に加え、URI もしくはパスがディレクトリかどうかの判断も容易になります。
+*** ParseStatus(): 特定のパスと、対応するファイルステータスのエントリーに一致させる際に、最後のスラッシュおよびバックスラッシュを無視します。これにより、クライアントのコードが指定したパスが、常に正しいパスに確実に一致するようになります。
 ** 削除マークの付いたアイテムを元に戻すことができます。
-** 最適化:オプションのプロパティ ValidationContext を追加しました。このプロパティが設定された場合、検証中に要求された SVN サーバーファイルのクエリは、検証終了後まで延期されます。延期されたクエリは SVN サーバーへの単一のバッチ呼び出しとして処理され、各クエリ対象の URI の StatusChanged イベントをトリガーします。プロパティは MEF 経由で自動設定が可能ですが、public であるためクライアントコードで管理することも可能です。
-** SubversionService.ParseStatus():エラーログが警告 W155007 への参照を含む場合は、指定されたファイルは制御されていないため、そのステータスタイプを返します。
+** 最適化: オプションのプロパティ ValidationContext を追加しました。このプロパティが設定された場合、検証中に要求された SVN サーバーファイルのクエリは、検証終了後まで延期されます。延期されたクエリは SVN サーバーへの単一のバッチ呼び出しとして処理され、各クエリ対象の URI の StatusChanged イベントをトリガーします。プロパティは MEF 経由で自動設定が可能ですが、public であるためクライアントコードで管理することも可能です。
+** SubversionService.ParseStatus(): エラーログが警告 W155007 への参照を含む場合は、指定されたファイルは制御されていないため、そのステータスタイプを返します。
 ** FileInfo および SubversionService.m_fileInfoCache クラスを protected に変更しました。これにより、派生クラスはクライアントアプリケーションに特化した方法でファイルにアクセスし、操作できるようになります。
 * リポジトリステータスの大きなサブツリーを先にキャッシュし、ソース管理サービスへのクエリを最小限にする ISourceControlService.UpdateFileInfoCache() を追加しました。現時点でこの関数が呼び出された時に動作するのは、SubversionService.UpdateFileInfoCache() のみです。 
 * 指定されたすべての URI に StatusChanged イベントを送信する ISourceControlService.BroadcastStatuses() を追加しました。現時点では SubversionService.BroadcastStatuses() のみが、すべての URI にキャッシュされた値をブロードキャストし、残りの URI に一括で RefreshInfo() を実行します。この方法により、SVN サーバーには単一のクエリのみが送られます。
-* ''Perforce サービス:Perforce サーバーで多くのプロセスが実行されたままになるというバグ報告がありました。	この問題は Windows 版の Perforce サーバーで再現しませんでした。[https://github.com/SonyWWS/ATF/issues/31]
-** ''次のバグフィックスを含めるため、Perforce からの P4API.NET ライブラリを 2014.1.83.7625 から 2014.2.96.821 に更新しました:Perforce のバグ #960568 (バグ #75389, #75997)。.NET API で作成したクライアントアプリケーションでクラッシュを起こす可能性のあった、メモリリークを修正しました。コマンド実行終了後に、サーバー側で接続が正常に終了するようになりました。''(詳細は [http://www.perforce.com/perforce/doc.current/user/p4api.netnotes.txt] を参照してください。)
+* ''Perforce サービス: Perforce サーバーで多くのプロセスが実行されたままになるというバグ報告がありました。	この問題は Windows 版の Perforce サーバーで再現しませんでした。[https://github.com/SonyWWS/ATF/issues/31]
+** ''次のバグフィックスを含めるため、Perforce からの P4API.NET ライブラリを 2014.1.83.7625 から 2014.2.96.821 に更新しました: Perforce のバグ #960568 (バグ #75389, #75997)。.NET API で作成したクライアントアプリケーションでクラッシュを起こす可能性のあった、メモリリークを修正しました。コマンド実行終了後に、サーバー側で接続が正常に終了するようになりました。''(詳細は [http://www.perforce.com/perforce/doc.current/user/p4api.netnotes.txt] を参照してください。)
 ** ''Perforce 関連のオブジェクトが正常に破棄されるようにしました。以前はコマンドオブジェクトが破棄されなかったため、アプリケーションの終了時に接続オブジェクトが破棄されませんでした。''
 ** ''PerforceService に ApplicationName プロパティを追加し、Perforce への接続に適切な名前が付けられるようにしました。デフォルトでは、アプリケーションのファイル名が付けられます。''
 ** ''細かいクリーンアップやリファクタリングを行いました。''
-* SourceControlCommands:ソース管理の接続が無効の場合でも、Add ボタンが有効になる問題を修正しました。
-* ConnectionManager:ユーザーのパスワード変更などにより、現在のソース管理の構成が無効になった場合に起きる可能性のあるクラッシュを修正しました。
-* PerforceService:現在のソース管理の構成が無効である場合でも、ソース管理の構成ダイアログボックスが使用可能になりました。これにより、ユーザーが構成の問題を修正し、ソース管理の接続を有効にすることが可能になりました。　
-* Atf.Subversion:いくつかのファイルステータスアイコンおよび、それらにアクセスする SubversionService.GetSourceControlStatusIcons を追加しました。
-* SourceControlCommands:
+* SourceControlCommands: ソース管理の接続が無効の場合でも、Add ボタンが有効になる問題を修正しました。
+* ConnectionManager: ユーザーのパスワード変更などにより、現在のソース管理の構成が無効になった場合に起きる可能性のあるクラッシュを修正しました。
+* PerforceService: 現在のソース管理の構成が無効である場合でも、ソース管理の構成ダイアログボックスが使用可能になりました。これにより、ユーザーが構成の問題を修正し、ソース管理の接続を有効にすることが可能になりました。　
+* Atf.Subversion: いくつかのファイルステータスアイコンおよび、それらにアクセスする SubversionService.GetSourceControlStatusIcons を追加しました。
+* SourceControlCommands: 
 ** 通常 SVN は編集および保存作業の前のチェックアウトを必要としないため、ブール型プロパティ RefreshStatusOnSave を追加しました。
 ** ソース管理が無効の場合の、Refresh Status コマンドを無効にしました。
 ** ソース管理が無効の場合の、Checkout コマンドを無効にしました。
-* Atf.Subversion.vs2010.csproj:プロジェクトの対象を「Any CPU」プラットフォームとし、ネイティブコードの依存性がなくなったため、x86 および x64 プラットフォームを削除しました。ほかの「Any CPU」プロジェクトと同様になるように、Release および Debug 構成の出力ディレクトリを調整しました。
+* Atf.Subversion.vs2010.csproj: プロジェクトの対象を「Any CPU」プラットフォームとし、ネイティブコードの依存性がなくなったため、x86 および x64 プラットフォームを削除しました。ほかの「Any CPU」プロジェクトと同様になるように、Release および Debug 構成の出力ディレクトリを調整しました。
 
 '''WPF:'''
 * DockedWindow の IconVisibility が IconVisibility.Header に設定されている場合に表示されないバグを修正しました。
 * StandardInteropParts MEF カタログから DialogService および ControlHostServiceAdapter のコメントを解除しました。
 * 内部クラス DocklingsWindow を、目的をより正確に表わす DockIconsLayer に名称変更しました。
 * WPF ドッキングに関する細かいクリーンアップや改善を行いました。 
-* ATG からの最近の変更を追加しました:
-** CollectionAdapter/ListAdapter:読み込み専用リストに対応しました。
-** EmbeddedResourceStringLocalizer:動的に読み込まれたアセンブリの、起動後のリソース読み込みに対応しました。
-** StatusText:データバインディングに影響するため、フォアグラウンドのブラシの初期化を削除しました。
-** ToolBarViewModel:ツールバーの区切りの対応を追加しました。
-** DomXmlReader/DomXmlWriter/XmlSchemaTypeLoader:代入グループへの対応を改善しました。
-** FlagsTypeConverter:ビットフラグに対応するよう、int と uint の間の変換機能を追加しました。
+* ATG から取得した最近の変更:
+** CollectionAdapter/ListAdapter: 読み込み専用リストに対応しました。
+** EmbeddedResourceStringLocalizer: 動的に読み込まれたアセンブリの、起動後のリソース読み込みに対応しました。
+** StatusText: データバインディングに影響するため、フォアグラウンドのブラシの初期化を削除しました。
+** ToolBarViewModel: ツールバーの区切りの対応を追加しました。
+** DomXmlReader/DomXmlWriter/XmlSchemaTypeLoader: 代入グループへの対応を改善しました。
+** FlagsTypeConverter: ビットフラグに対応するよう、int と uint の間の変換機能を追加しました。
 ** ATG の最新の WPF CommonDialog の変更を追加しました。これにより、ダイアログのコンテンツを、Window もしくはその他のブラウザなどの中に表示することが可能になります。
 * 新しい WPF サンプルアプリケーション SimpleDomEditorWPF を追加しました。このサンプルアプリケーションは、パレット、プロパティグリッド、ドキュメント編集などの例を示します。
 * WPF アプリケーションに PropertyGrid コントロールを簡単に含めることができるよう、PropertyEditor コンポーネントを追加しました。
-* アイコン:レガシーの WinForms 画像をアイコンとして使用できるよう対応しました。
-* InstancingDropTargetBehavior:CanInsert() が false を返した場合に OnDragOver() が禁止を示すアイコン (丸に斜めの線) を表示するように修正しました。 
+* アイコン: レガシーの WinForms 画像をアイコンとして使用できるよう対応しました。
+* InstancingDropTargetBehavior: CanInsert() が false を返した場合に OnDragOver() が禁止を示すアイコン (丸に斜めの線) を表示するように修正しました。 
 * WPF 版の AtfScriptVariables を追加しました。これは WinForms 版と同じものですが、使用可能な場合には WPF 版の型を解決します。
 * StandardEditCommands で標準の ATF 編集アイコンを使用します。
 * AboutDialog に標準の ATF バージョン番号が表示されるよう修正しました。
@@ -501,22 +502,22 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 '''その他:'''
 * ObservableDomNodeListAdapter から重複する GetEnumerator の実装を削除しました。 
 * Everything.vs2010.sln 用に ReSharper チームの設定ファイルを追加しました。いくつかの基本的なコードスタイルのガイドラインおよび、LINQ のパフォーマンスチェックが含まれます。
-* ローカライゼーション:同一の英語に複数の翻訳があり、内容が異なる場合には、最初の翻訳が使われるようになりました。以前は、どの翻訳も使われませんでした。
-* ローカライゼーション:日本語の翻訳を更新しました。
-* バグ修正:URI が渡された時に、AttributeType.Convert() は Uri.EscapeDataString() に渡す前に、まずエスケープ処理されていた uri.ToString() を元に戻します。これは、スペース文字を含む元の URI が、Uri.MakeRelativeUri() によって作られた相対 URI として渡された場合などの、少なくとも 1 つの実例で Uri.ToString() がエスケープされた文字を含んでいた可能性があるためです。
+* ローカライゼーション: 同一の英語に複数の翻訳があり、内容が異なる場合には、最初の翻訳が使われるようになりました。以前は、どの翻訳も使われませんでした。
+* ローカライゼーション: 日本語の翻訳を更新しました。
+* バグ修正: URI が渡された時に、AttributeType.Convert() は Uri.EscapeDataString() に渡す前に、まずエスケープ処理されていた uri.ToString() を元に戻します。これは、スペース文字を含む元の URI が、Uri.MakeRelativeUri() によって作られた相対 URI として渡された場合などの、少なくとも 1 つの実例で Uri.ToString() がエスケープされた文字を含んでいた可能性があるためです。
 * ブール型プロパティ Reloaded を ItemChangedEventArgs に追加しました。デフォルトは false です。IObservableContext.ItemChanged イベントに対し true に設定された場合は、TreeControlAdapter (WinForms) もしくは TreeViewModel (WPF) が、変更されたアイテムに関連のあるノードのサブツリーを再構築します。
 * HistoryLister の変更:
-** ''バグ修正:ユーザーがリストの最初のコマンドを、元に戻せない問題を修正しました。''
+** ''バグ修正: ユーザーがリストの最初のコマンドを、元に戻せない問題を修正しました。''
 ** ''元に戻す/やり直しに既存のショートカットがあるため、矢印キーを無効にしました。''
 ** ''選択したアイテムに特別なレンダリングをしません。このコンテキストではアイテムの選択に意味がないためです。
-** ''バグ修正:元に戻すを 1 度実行すると、最近の 2 つの操作が元に戻される問題を修正しました。''
-** 最初のアイテムとして操作されていない状態を表す \[Clean State\] を追加し、最初のコマンドを元に戻せるようにしました。
+** ''バグ修正: 元に戻すを 1 度実行すると、最近の 2 つの操作が元に戻される問題を修正しました。''
+** 最初のアイテムとして操作されていない状態を表す &lt;Clean State> を追加し、最初のコマンドを元に戻せるようにしました。
 ** アイテムをローカルに格納するのではなく、仮想モードを使用します。
 ** 不要になった Max コマンドカウントを削除しました。
-* ''DomNode:IsAttributeSet(AttributeInfo) を追加しました。''[https://github.com/SonyWWS/ATF/issues/15]
+* ''DomNode: IsAttributeSet(AttributeInfo) を追加しました。''[https://github.com/SonyWWS/ATF/issues/15]
 * TreeItemRenderer の CheckBox の、中間的な状態を描画する機能を追加しました。
-* バグ修正:SetZoom(Point at, float xs, float ys) は、Cartesian2dCanvas.cs の「at」の位置ではなく、中心からズームします。
-* Cartesian2dCanvas:細かいクリーンアップを行い、以下の public プロパティを追加しました。
+* バグ修正: SetZoom(Point at, float xs, float ys) は、Cartesian2dCanvas.cs の「at」の位置ではなく、中心からズームします。
+* Cartesian2dCanvas: 細かいクリーンアップを行い、以下の public プロパティを追加しました。
 ** public Brush ScaleTextBrush
 ** public Font ScaleTextFont
 ** public Pen MajorGridlinePen
@@ -524,36 +525,36 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** public Pen AxisPen
 ** public Font AxisLabelFont
 * ドキュメントのウィンドウが浮動の場合に、ドッキングステートが正しく保持されない問題を修正しました。
-* バグ修正:ResourceUtil.Register(Type type, string resourcePath) が、ローカル変数 name3 に不正な値を割り当ていた問題を修正しました。
+* バグ修正: ResourceUtil.Register(Type type, string resourcePath) が、ローカル変数 name3 に不正な値を割り当ていた問題を修正しました。
 * ユーザーがドキュメントウィンドウを横、上、下のパネルにドッキングした場合、ドキュメントウィンドウのレイアウトが保持されない問題を修正しました。
-* ''Multimap:空のリストが値として保持されるバグを修正しました。このバグは、重複する値を追加した後に削除することが原因でした。''
-* ''Multimap:各キーの値の保存に常に List を使用するよう、クラスを単純化しました。キーが値の型である場合に動作しないため、null 引数のチェックを削除しました。ユニットテストを追加しました。''
+* ''Multimap: 空のリストが値として保持されるバグを修正しました。このバグは、重複する値を追加した後に削除することが原因でした。''
+* ''Multimap: 各キーの値の保存に常に List を使用するよう、クラスを単純化しました。キーが値の型である場合に動作しないため、null 引数のチェックを削除しました。ユニットテストを追加しました。''
 * ATF3 のサンプルから、廃止された DiagramTheme の使用を削除しました。なお、DiagramTheme は D2dDiagramTheme に置き換わりました。
 * D2dAnnotationAdapter は WM_IME_CHAR メッセージ下で入力文字をスキップします。WM_CHAR メッセージ下でのみ入力文字を受け取ります。この修正により、注釈ボックスに日本語の文字が入力された場合に、2 回表示されるの問題が解消されます。
-* DomPropertyEditor/SchemaLoader.cs:プロパティエディターをカスタム化するコードブロックを OnSchemaSetLoaded(...) から IInitializable.Initialize() に移動しました。このサンプルは、最近の PropertyEditor への変更が原因でクラッシュする問題がありました。
-* CommandService および CommandInfo:ユーザーがコマンドを実行できるかどうかをコマンドサービスに通知する、新しいイベント CheckCanDo に対応しました。以前は、CommandService のポーリングで繰り返し CanDoCommand() を呼び出すのが、コマンドの有効なステータスを変更する唯一の方法でした。この機能を使用するには、CommandInfo の SupportsCheckCanDo プロパティを true に設定し、必要に応じて CommandInfo の OnCheckCanDo() を呼び出します。。StandardFileCommands、StandardSelectionCommands、およびその他の ATF コンポーネントは、CommandInfo の CheckCanDo イベントに対応するようになりました。
-* OutputService:標準的な選択コマンドおよび編集コマンドを処理するようになりました。以前は、Ctrl+C は OutputService で動作し、Ctrl+X および Delete キーは、ほかのアクティブではないエディターに送信されることもありました。
+* DomPropertyEditor/SchemaLoader.cs: プロパティエディターをカスタム化するコードブロックを OnSchemaSetLoaded(...) から IInitializable.Initialize() に移動しました。このサンプルは、最近の PropertyEditor への変更が原因でクラッシュする問題がありました。
+* CommandService および CommandInfo: ユーザーがコマンドを実行できるかどうかをコマンドサービスに通知する、新しいイベント CheckCanDo に対応しました。以前は、CommandService のポーリングで繰り返し CanDoCommand() を呼び出すのが、コマンドの有効なステータスを変更する唯一の方法でした。この機能を使用するには、CommandInfo の SupportsCheckCanDo プロパティを true に設定し、必要に応じて CommandInfo の OnCheckCanDo() を呼び出します。。StandardFileCommands、StandardSelectionCommands、およびその他の ATF コンポーネントは、CommandInfo の CheckCanDo イベントに対応するようになりました。
+* OutputService: 標準的な選択コマンドおよび編集コマンドを処理するようになりました。以前は、Ctrl+C は OutputService で動作し、Ctrl+X および Delete キーは、ほかのアクティブではないエディターに送信されることもありました。
 * IncrementMenuCommandCount でカウントが重複するコマンドタグで増分するものの、対応する減分のない古いバグを修正しました。このバグが原因で、すべての対応するコマンドが登録解除された場合にも、メニューアイテムが削除されないという問題がありました。
 * 機能テストで ASCII 文字列ではなく Unicode 文字列を使用できるようにしました。これにより、日本語を使用したテストが可能になります。
-* QuadPanelControl:各パネルの Name プロパティがデフォルトで設定されるようになりました。
+* QuadPanelControl: 各パネルの Name プロパティがデフォルトで設定されるようになりました。
 * MainForm およびその派生クラスを Visual Studio のデザイナーで編集する場合に、エラーが発生するバグを修正しました。
-* SettingsService:空の文字列を値として持つ設定が、保持されるようになりました。これは、デフォルト値が空でないプロパティ値もあり、設定値が空の文字列であっても特別ではないため、重要な変更です。 
-* WindowLayoutService:PersistedSettings プロパティのゲッターは殻の文字列を返せますが、セッターは空の文字列を受け取ることは不可能でした。この問題は修正されました。セッターが空の文字列を受け取ることが可能になりました。
-* PaletteService:設定のブロック ID を完全な型名に変更しました。以前は、GUID として格納されていました。
-* UniqueNamer:Parse() メソッドを public にしました。これにより、以前に作られた一意の名前を、ルート名とサフィックスに分解できるようになりました。
-* ''ControlHostService:メインのフォームを終了するイベントが前のリスナーから取り消された場合、ドキュメントは終了しなくなり、取り消しを元に戻すことができなくなりました。''[https://github.com/SonyWWS/ATF/issues/14]
+* SettingsService: 空の文字列を値として持つ設定が、保持されるようになりました。これは、デフォルト値が空でないプロパティ値もあり、設定値が空の文字列であっても特別ではないため、重要な変更です。 
+* WindowLayoutService: PersistedSettings プロパティのゲッターは殻の文字列を返せますが、セッターは空の文字列を受け取ることは不可能でした。この問題は修正されました。セッターが空の文字列を受け取ることが可能になりました。
+* PaletteService: 設定のブロック ID を完全な型名に変更しました。以前は、GUID として格納されていました。
+* UniqueNamer: Parse() メソッドを public にしました。これにより、以前に作られた一意の名前を、ルート名とサフィックスに分解できるようになりました。
+* ''ControlHostService: メインのフォームを終了するイベントが前のリスナーから取り消された場合、ドキュメントは終了しなくなり、取り消しを元に戻すことができなくなりました。''[https://github.com/SonyWWS/ATF/issues/14]
 * DomTreeEditor:
 ** TreeView に曲線を表示します。
 ** Animation ノード間で、曲線のコピー、切り取り、貼り付けが可能です。
 * DomTreeEditor の機能テストを修正しました。以前はスクリプトは Anim オブジェクトは子を持てないことを前提としていましたが、最近のチェックインにより子を持つことが可能になりました。
-* Localizable String Extractor:出力 XML ファイルのサイズを抑えるために、このツールは重複する文字列リテラルを無視するようになりました。
+* Localizable String Extractor: 出力 XML ファイルのサイズを抑えるために、このツールは重複する文字列リテラルを無視するようになりました。
 詳細を列に含むツリービューで、階層的なデータを表示、編集可能な TreeListControl および TreeListItemRenderer を追加しました。これは Santa Monica Studio のリクエストによる変更で、Santa Monica Studio のコードベースに統合済みです。使用方法を実演する TreeListControl サンプルアプリケーションを追加しました。
 * SettingsService: 
 ** 設定ディレクトリがなくなった後に設定を保存すると起きる、ハンドルされない例外を修正しました。 
 ** アプリケーションがクラッシュしないよう、設定の保存中に起きるすべての例外のキャッチを追加し、ユーザーがデータを失わずに問題を修正できる可能性を向上しました。
-* StandardFileCommands:クライアントが新しい一意のドキュメントファイル名の作成方法を指定できるよう、カスタム化ポイントを追加しました。DocumentClientInfo の DefaultExtension が使用されていなかった問題を修正しました。
-* Simple DOM Editor サンプルアプリケーション:DocumentClientInfo の DefaultExtension プロパティを使用して、新規ドキュメントが作成された際に、ユーザーに新しいファイル名の選択を求めないようにしました。
-* DocumentClientInfo:コメントを分かりやすくし、いくつかのプロパティを自動プロパティに変換してコードの行数を減らしました。
+* StandardFileCommands: クライアントが新しい一意のドキュメントファイル名の作成方法を指定できるよう、カスタム化ポイントを追加しました。DocumentClientInfo の DefaultExtension が使用されていなかった問題を修正しました。
+* Simple DOM Editor サンプルアプリケーション: DocumentClientInfo の DefaultExtension プロパティを使用して、新規ドキュメントが作成された際に、ユーザーに新しいファイル名の選択を求めないようにしました。
+* DocumentClientInfo: コメントを分かりやすくし、いくつかのプロパティを自動プロパティに変換してコードの行数を減らしました。
 * ReSharper を使用してコードのクリーンアップを行いました:
 ** 可能な場合には拡張メソッド構文を使用します。
 ** 冗長なデリゲートコンストラクター呼び出しを削除しました。
@@ -562,7 +563,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** 可能な場合には IEnumerable<T>.Count() を Array.Length もしくは ICollection<T>.Count に置き換えるなど、LINQ の使用方法を数箇所で最適化しました。
 ** 書き込まれることがあっても、読み取られることがなかった、いくつかのローカル変数を削除しました。
 ** 古い前処理シンボルであった「CS_4」の使用を削除しました。
-** UsingDirect2D サンプルアプリケーション:コードおよびコメントのクリーンアップを行いました。
+** UsingDirect2D サンプルアプリケーション:  コードおよびコメントのクリーンアップを行いました。
 * 次のサンプルアプリケーションで、プロパティエディターのデフォルト値にリセットするコマンドが期待どおりに動作するよう、デフォルトプロパティ値を正しく設定しました:
 ** Timeline Editor
 ** Statechart Editor
@@ -570,4 +571,4 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** Simple DOM No XML Editor
 ** FSM Editor
 * SubversionService を CodeEditor サンプルアプリケーションに条件付きで統合しました。デフォルトで Perforce プラグインが使用されるよう、CodeEditor\Program.cs に #define PERFORCE_VERSION_CONTROL を追加しました。SubversionService に切り替えるには #define の行をコメントアウトします。
-* Code Editor サンプルアプリケーション:ユーザーがほかの Perforce アプリケーションでファイルをチェックインもしくは元に戻した場合に、ドキュメントの未保存の変更が失われるバグを修正しました。
+* Code Editor サンプルアプリケーション: ユーザーがほかの Perforce アプリケーションでファイルをチェックインもしくは元に戻した場合に、ドキュメントの未保存の変更が失われるバグを修正しました。

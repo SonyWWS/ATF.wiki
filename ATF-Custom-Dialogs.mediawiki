@@ -4,6 +4,8 @@ ATF offers a variety of standard dialogs for WinForms applications, described in
 
 For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using Dialogs]] below.
 
+To see the full size image, right click on an image and choose "Open image in new tab" (in Chrome) or "View image" (in Firefox). 
+
 == WinForms Dialogs ==
 
 {|

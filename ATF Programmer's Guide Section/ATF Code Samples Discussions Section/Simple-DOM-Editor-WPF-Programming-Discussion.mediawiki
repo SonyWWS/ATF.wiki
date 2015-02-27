@@ -160,7 +160,7 @@ There is a similar binding for the <code>Event.Duration</code> property.
 
 ==== Behaviors ====
 
-Behaviors are also defined for the <code>ListView</code>. Note that the namespace <code>i</code> is defined xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity":
+Behaviors are also defined for the <code>ListView</code>. Note that the namespace <code>i</code> is defined <code>xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"</code> at the beginning of the XAML file:
 
 ```xml
 <ListView x:Name="m_listView" ItemsSource="{Binding Events}" 
