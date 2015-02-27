@@ -46,7 +46,7 @@ Simple DOM Editor WPF adds a few custom components of its own:
 
 * <code>PaletteClient</code>: populate the palette with the basic DOM types, with help from the WPF ATF component <code>PaletteService</code>. For details, see [[Simple DOM Editor WPF Programming Discussion#wiki-Using_a_Palette|Using a Palette]].
 * <code>Editor</code>: create and save event sequence documents. See [[Simple DOM Editor WPF Programming Discussion#wiki-Document_Handling|Document Handling]].
-* <code>SchemaLoader</code>: load the XML Schema for the data model as well as define property descriptors and palette items. See [[Simple DOM Editor WPF Programming Discussion#wiki-Data_Model|Data Model]].
+* <code>SchemaLoader</code>: load the XML Schema for the data model as well as define property descriptors and palette items. See [[Simple DOM Editor WPF Programming Discussion#wiki-Application_Data_Model|Application Data Model]].
 * <code>EventSequenceContext</code>: track event sequence contexts and controls that display event sequences. See [[Simple DOM Editor WPF Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
 * <code>ResourceListContext</code>: track resource contexts and controls that display resource lists. See [[Simple DOM Editor WPF Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
 * <code>ResourceListEditor</code>: display resources that belong to the most recently selected event. See [[Simple DOM Editor WPF Programming Discussion#wiki-ResourceListEditor_Component|ResourceListEditor Component]].
@@ -173,11 +173,111 @@ Behaviors are also defined for the <code>ListView</code>. Note that the namespac
 
 <code>Interaction.Behaviors</code> is an attached property holding a list of attached behaviors: <code>InstancingDropTargetBehavior</code> and <code>ContextMenuBehavior</code>, which are defined in ATF to handle drag and drop and context menu behaviors. For instance, <code>InstancingDropTargetBehavior</code> implements <code>IDataObject</code> to handle setting data after a drag and drop. <code>InstancingDropTargetBehavior</code> derives from the ATF class <code>DropTargetBehavior<T></code>, which defines basic drag and drop functions and itself derives from <code>Behavior<T></code>. Simple DOM Editor WPF differs from Simple DOM Editor by relying on WPF to handle drag and drop behavior, instead of implementing drag and drop directly.
 
+===== ContextMenuBehavior Class Operation =====
+
+This section follows through how <code>ContextMenuBehavior</code> operates for this sample.
+
+After the sample application starts, <code>OnAttached()</code> is called. This method overrides the method in <code>System.Windows.Interactivity.Behavior</code> and is called when <code>InitializeComponent()</code> is called for the WPF controls:
+
+```cs
+protected override void OnAttached()
+{
+	base.OnAttached();
+	AssociatedObject.MouseRightButtonUp += Element_MouseRightButtonUp;
+}
+```
+
+<code>AssociatedObject</code> here is a <code>System.Windows.Controls.ListView</code>, so <code>Element_MouseRightButtonUp()</code> is called on <code>MouseRightButtonUp</code> events in the <code>ListView</code>.
+
+<code>OnAttached()</code> is called twice: first for the <code>ListView</code> in the <code>ResourceListView</code>, and second for the <code>ListView</code> in the <code>EventSequenceView</code> control when this control is created to display an event sequence.
+
+A user right-clicking in the <code>ListView</code> triggers the <code>Element_MouseRightButtonUp()</code> call:
+
+```cs
+private void Element_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+{
+	object context = GetCommandContext(sender, e);
+	object clickedData = GetCommandTarget(sender, e);
+	
+	if (context != null && clickedData != null)
+	{
+	...
+	}
+}
+```
+
+This method first gets a context for the event with <code>GetCommandContext()</code>:
+
+```cs
+protected virtual object GetCommandContext(object sender, MouseButtonEventArgs e)
+{
+	var senderFwe = (FrameworkElement)sender;
+	object context = Context;
+	if (context == null)
+		context = senderFwe.DataContext;
+	return context;
+}
+```
+
+The variable <code>sender</code> holds the <code>ListView</code> clicked on in the <code>EventSequenceView</code> control. <code>Context</code> is the <code>DependencyProperty</code> for <code>ContextMenuBehavior</code> and is <code>null</code> in this case. The returned context is the <code>DataContext</code> for <code>EventSequenceView</code>, which is <code>EventSequenceContext</code>, as noted in [[Simple-DOM-Editor-WPF-Programming-Discussion#wiki-Data_Binding|Data Binding]].
+
+Next, the event handler calls <code>GetCommandTarget()</code> to obtain the target item that was right-clicked:
+
+```cs
+protected virtual object GetCommandTarget(object sender, MouseButtonEventArgs e)
+{
+	// Default behavior to find command target is to just take the data context 
+	// of the clicked element
+	object clickedData = null;
+
+	var originalSource = e.OriginalSource as DependencyObject;
+	if (originalSource != null)
+	{
+		var fwe = originalSource.FindAncestor<FrameworkElement>();
+		if (fwe != null)
+			clickedData = fwe.DataContext;
+	}
+
+	return clickedData;
+}
+```
+
+<code>OriginalSource</code> is a <code>System.Windows.Controls.TextBlock</code> here and this is also returned as the ancestor by <code>FindAncestor<T>()</code>. Its <code>DataContext</code> is <code>SimpleDomEditorWpfSample.Event</code>, the DOM adapter for event objects.
+
+Because both <code>context</code> and <code>clickedData</code> are non-<code>null</code>, the next block of <code>Element_MouseRightButtonUp()</code> is executed:
+
+```cs
+if (context != null && clickedData != null)
+{
+	var service = Composer.Current.Container.GetExportedValueOrDefault<IContextMenuService>();
+	if (service != null)
+	{
+		var providers = Composer.Current.Container.GetExportedValues<Atf.Applications.IContextMenuCommandProvider>();
+		
+		IEnumerable<object> commands =
+		   Atf.Applications.ContextMenuCommandProvider.GetCommands(
+			   providers,
+			   context,
+			   clickedData);
+
+		service.RunContextMenu(commands, (FrameworkElement)sender, e.GetPosition((FrameworkElement)sender));
+
+		e.Handled = true;
+	}
+}
+```
+
+<code>GetExportedValueOrDefault<T>()</code> sets service to an <code>Sce.Atf.Wpf.Interop.ContextMenuService</code> object. Then <code>GetExportedValues<>()</code> obtains a list of context menu providers: <code>Sce.Atf.Wpf.Applications.StandardEditCommands</code> and <code>Sce.Atf.Wpf.Applications.HelpCommands</code>. 
+
+<code>Atf.Applications.ContextMenuCommandProvider.GetCommands()</code> uses the list of providers to get an enumeration of commands for the context menu. Note that it takes the target's <code>context</code> and target item (<code>clickedData</code>) as parameters. In this context, <code>HelpCommands</code> doesn't apply, so only commands from <code>StandardEditCommands</code> are added to the enumeration.
+
+Finally, the event handler uses the <code>ContextMenuService</code> to call <code>RunContextMenu()</code>, which displays a context menu listing menu items from the command enumeration.
+
 === ResourceListView Control ===
 
 The <code>ResourceListView</code> control displays a list of resources associated with an event. <code>ResourceListView</code> is almost identical to <code>EventSequenceView</code>. The XAML files differ only in the names of the control and the column names.
 
-== Data Model ==
+== Application Data Model ==
 
 === Type Definition ===
 
