@@ -2,9 +2,9 @@ Some WPF features that have no WinForms analogs are discussed in this topic.
 
 == WPF Behaviors ==
 
-''Behaviors'' encapsulate capabilities into reusable modules, which can be attached to an element to give it additional behaviors.
+''Behaviors'' encapsulate capabilities into reusable modules, which can be attached to an element to give it additional capabilities.
 
-ATF comes with a variety of behaviors you can use in your ATF applications. For an example of how one of these works in an application, see [[Simple DOM Editor WPF Programming Discussion#wiki-ContextMenuBehavior_Class_Operation|ContextMenuBehavior Class Operation]]. <code>ContextMenuBehavior</code> is used in the [[ATF Simple DOM Editor WPF Sample]], which is discussed in [[Simple DOM Editor WPF Programming Discussion#wiki-Behaviors|Behaviors]].
+ATF comes with a variety of behaviors you can use in your ATF applications. For an example of how one of these works in an application, see [[Simple DOM Editor WPF Programming Discussion#wiki-ContextMenuBehavior_Class_Operation|ContextMenuBehavior Class Operation]]. <code>ContextMenuBehavior</code> is used in the [[ATF Simple DOM Editor WPF Sample]] and is discussed in [[Simple DOM Editor WPF Programming Discussion#wiki-Behaviors|Behaviors]].
 
 === ATF Behaviors Classes ===
 
@@ -27,7 +27,7 @@ ATF offers behaviors classes for a variety of application needs in the <code>Sce
 * <code>InsertionAdorner</code>: Adorner class for object being dragged over.
 * <code>InstancingDropTargetBehavior</code>: Drag and drop target that creates a new instance of the object on drop.
 * <code>ItemsControlContextMenuBehavior</code>: Behavior for <code>ItemsControl</code> that context menu is associated with. Used with <code>ContextMenuBehavior</code>.
-* <code>ItemsControlDoubleClickBehavior</code>: <code>Selector</code> double click behavior that calls a bound ViewModel command when the user double clicks the <code>Selector</code>.
+* <code>ItemsControlDoubleClickBehavior</code>: <code>Selector</code> double-click behavior that calls a bound ViewModel command when the user double clicks the <code>Selector</code>.
 * <code>ItemsControlDragSourceBehavior</code>: Items control drag source behavior that only deals with the single item under the mouse, not selection or multi-selection.
 * <code>ItemsControlDropTargetBehavior</code>: Drop target behavior for items control to accept drag and drop operations.
 * <code>ItemsControlIndexedDropTargetBehavior</code>: Items control indexed drop target behavior.
@@ -39,7 +39,7 @@ ATF offers behaviors classes for a variety of application needs in the <code>Sce
 * <code>SelectorLastHitAwareBehavior</code>: Behavior for last item hit in <code>Selector</code>.
 * <code>SelectorSelectFirstBehavior</code>: Behavior for items such as ComboBoxes, which do not select the first item in the list when the <code>ItemsSource</code> changes and the control has previously been disabled.
 * <code>SelectorSelectionBehavior</code>: Behavior for selection in a <code>Selector</code>.
-* <code>StyleBehaviors</code>: allow setting <code>System.Windows.Interactivity.Behaviors</code> with style setters.
+* <code>StyleBehaviors</code>: Allow setting <code>System.Windows.Interactivity.Behaviors</code> with style setters.
 * <code>TextBoxNumericBehavior</code>: Behaviors for numeric entry in a <code>TextBox</code>, including minimum and maximum value, and whether to allow integer or decimal numbers.
 * <code>TextBoxSelectAllBehavior</code>: Select all text in a <code>TextBox</code> when it receives focus.
 * <code>ThemeStyleBehavior</code>: Attached property which allows a style that uses <code>BasedOn=""</code> to be re-based when the application theme is dynamically changed. Normally, if the <code>BasedOn</code> property of a style is set, once the application is loaded, changing the target style has no effect&mdash;the derived style remains based on the original style. This behavior works around this by cloning the style when a theme change occurs.
