@@ -79,13 +79,13 @@ private void Button_Click(object sender, System.Windows.RoutedEventArgs e)
 }
 ```
 
-The first line references the <code>DataContext</code> dependency property of <code>AboutDialog</code>. Note that it is cast to <code>AboutDialogViewModel</code>, the view model for <code>AboutDialog</code>, because that's what resides in <code>DataContext</code>. When the '''About''' dialog displays, <code>AboutDialog</code> is set to a <code>AboutDialogViewModel</code> instance by the <code>DialogUtils</code> method mentioned in [[WPF Features in ATF#wiki-View_Model_Basics|View Model Basics]].
+The first line references the <code>DataContext</code> dependency property of <code>AboutDialog</code>. Note that it is cast to <code>AboutDialogViewModel</code>, the view model for <code>AboutDialog</code>, because that's what resides in <code>DataContext</code>. When the '''About''' dialog displays, <code>AboutDialog</code> is set to a <code>AboutDialogViewModel</code> instance by the <code>DialogUtils</code> method mentioned in [[WPF ViewModels in ATF#wiki-View_Model_Basics|View Model Basics]].
 
 === AboutDialogViewModel ===
 
 <code>AboutDialogViewModel</code> is the view model class and derives from <code>DialogViewModelBase</code>.
 
-The main purpose of <code>AboutDialogViewModel</code> is to define a set of properties that <code>AboutDialog</code> can bind to, as shown in the <code>AboutDialog.xaml</code> file seen in [[WPF Features in ATF#wiki-AboutDialog_Class|AboutDialog Class]]. This allows <code>AboutDialog</code> to display information about the application.
+The main purpose of <code>AboutDialogViewModel</code> is to define a set of properties that <code>AboutDialog</code> can bind to, as shown in the <code>AboutDialog.xaml</code> file seen in [[WPF ViewModels in ATF#wiki-AboutDialog_Class|AboutDialog Class]]. This allows <code>AboutDialog</code> to display information about the application.
 
 In this simple MVVM illustration, <code>AboutDialogViewModel</code> also serves as the Model part of the MVVM. Instead of getting data from a model class, <code>AboutDialogViewModel</code> obtains data from internal sources, as in the <code>Version</code> property:
 
@@ -116,7 +116,7 @@ public string Description
 
 ATF has ViewModel classes to provide for a variety of common application needs in the <code>Sce.Atf.Wpf.Models</code> namespace. Here are typical ones, many of which are used with ATF's WPF controls.
 
-* <code>AboutDialogViewModel</code>: About dialog, used in <code>AboutDialog</code>. For a detailed discussion, see [[WPF Features in ATF#wiki-AboutDialog_Example|AboutDialog Example]].
+* <code>AboutDialogViewModel</code>: About dialog, used in <code>AboutDialog</code>. For a detailed discussion, see [[WPF ViewModels in ATF#wiki-AboutDialog_Example|AboutDialog Example]].
 * <code>AdaptableViewModelCollection<T, U></code>: Wraps an <code>IObservableCollection</code> of one type to implement <code>IObservableCollection</code> of another type. Useful for WPF MVVM situations where a collection must be adapted to a new collection of unique view models rather than shared view models.
 * <code>BindingAdapterObjectBase</code>: Base class for binding adapter objects, analogous to <code>Sce.Atf.Adaptation.BindingAdapterObjectBase</code>. It provides a customised set of property descriptors for WPF binding.
 * <code>ConfirmationDialogViewModel</code>: Interaction logic for <code>ConfirmationDialog</code>.
