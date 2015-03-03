@@ -21,6 +21,8 @@ Here are the main WPF namespaces:
 
 This list is not comprehensive.
 
+For information on the classes in these namespaces, see the WPF namespaces in [[Class Survey]].
+
 == Basic Application Support ==
 
 <code>AtfApp</code> is the ATF WPF application class that you should derive WPF applications from. 
