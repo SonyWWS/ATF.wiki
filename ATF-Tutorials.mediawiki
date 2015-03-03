@@ -8,5 +8,5 @@ Before doing these tutorials, look at topics in:
 == Tutorials ==
 
 * [[Creating an Application from an ATF Sample]]: Starting with an ATF sample, shows how to develop a new application.
-
 * [[Creating an Editor Application]]: Shows how to create an editor application using the facilities ATF offers. This highlights developing an editor, referencing other sections for details.
+* [[Converting from WinForms to WPF]]: Tells how to convert a WinForms ATF-based application to WPF.
