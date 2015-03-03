@@ -2,6 +2,7 @@
 * [[ATF and WPF Overview]]: Overview of what ATF offers for WPF.
 * [[WPF Application]]: Discuss how WPF applications differ from WinForms ones in basic application structure.
 * [[Parallels in WPF and WinForms Support]]: Discusses features WPF offers that are similar to WinForms.
+* [[WPF Dialogs in ATF]]: WPF dialogs you can use.
 * [[WPF Behaviors in ATF]]: ATF support for WPF behaviors.
 * [[WPF Markup Extensions in ATF]]: ATF support for WPF Markup extensions.
 * [[WPF ViewModels in ATF]]: Discuss WPF ViewModel support in ATF.
