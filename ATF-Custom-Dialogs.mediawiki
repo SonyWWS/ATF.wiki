@@ -1,6 +1,6 @@
 __TOC__
 
-ATF offers a variety of standard dialogs for WinForms applications, described in the following table. You can use WinForms dialogs in WPF applications; for more information, see [[Using WinForms Controls in WPF]]. WPF has dialogs of its own, described in [[ATF Custom Dialogs#wiki-WPF_Dialogs|WPF Dialogs]].
+ATF offers a variety of standard dialogs for WinForms applications, described in the following table. You can use WinForms dialogs in WPF applications; for more information, see [[Using WinForms Controls in WPF]]. WPF has dialogs of its own, described in [[WPF Dialogs in ATF]].
 
 For details on using dialogs, see [[ATF Custom Dialogs#wiki-Using_Dialogs|Using Dialogs]] below.
 
@@ -194,42 +194,6 @@ To see the full size image, right click on an image and choose "Open image in ne
 | [[/images/WindowLayoutNewDialog.jpg|width=216px]] 
 | New window layout dialog. Used by the <br/><code>WindowLayoutServiceCommands</code> component, which is<br/> imported by numerous samples, such as the [
 |ATF Circuit Editor Sample]<br/> <br/>[[ATF Circuit Editor Sample]]. 
-|}
-
-== WPF Dialogs ==
-
-{|
-! style="text-align:left;"| Dialog Class 
-! Appearance 
-! Description 
-|-
-| <code>AboutDialog</code> 
-| [[/images/WPFAboutDialog.jpg|width=216px]] 
-| About dialog. 
-|-
-| <code>CommonDialog</code> 
-| None 
-| Base class for WPF dialogs. 
-|-
-| <code>ErrorDialog</code> 
-| [[/images/WPFErrorDialog.jpg|width=216px]] 
-| Error dialog. 
-|-
-| <code>MessageBoxDialog</code> 
-| [[/images/WPFMessageBoxDialog.jpg|width=216px]] 
-| Message boxes. An alternative to the native Win32 message box if WPF styling is required. 
-|-
-| <code>OutputView</code> 
-| [[/images/WPFOutputView.jpg|width=216px]] 
-| Dialog for text output to user. Used in the WPF <code>OutputService</code> component. 
-|-
-| <code>ProgressDialog</code> 
-| [[/images/WPFProgressDialog.jpg|width=216px]] 
-| Dialog to show progress of a task. 
-|-
-| <code>UnhandledExceptionDialog</code> 
-| [[/images/WPFUnhandledExceptionDialog.jpg|width=216px]] 
-| Unhandled exception dialog. Used in the WPF <code>UnhandledExceptionService</code> component. 
 |}
 
 == Using Dialogs ==
