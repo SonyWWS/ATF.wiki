@@ -1,0 +1,37 @@
+ATF offers a variety of WPF dialogs, described in the following table. Note that you can also use WinForms dialogs in WPF applications; for more information, see [[Using WinForms Controls in WPF]].
+
+To see the full size image, right click on an image and choose "Open image in new tab" (in Chrome) or "View image" (in Firefox).
+
+{|
+! style="text-align:left;"| Dialog Class 
+! Appearance 
+! Description 
+|-
+| <code>AboutDialog</code> 
+| [[/images/WPFAboutDialog.jpg|width=216px]] 
+| About dialog. 
+|-
+| <code>CommonDialog</code> 
+| None 
+| Base class for WPF dialogs. 
+|-
+| <code>ErrorDialog</code> 
+| [[/images/WPFErrorDialog.jpg|width=216px]] 
+| Error dialog. 
+|-
+| <code>MessageBoxDialog</code> 
+| [[/images/WPFMessageBoxDialog.jpg|width=216px]] 
+| Message boxes. An alternative to the native Win32 message box if WPF styling is required. 
+|-
+| <code>OutputView</code> 
+| [[/images/WPFOutputView.jpg|width=216px]] 
+| Dialog for text output to user. Used in the WPF <code>OutputService</code> component. 
+|-
+| <code>ProgressDialog</code> 
+| [[/images/WPFProgressDialog.jpg|width=216px]] 
+| Dialog to show progress of a task. 
+|-
+| <code>UnhandledExceptionDialog</code> 
+| [[/images/WPFUnhandledExceptionDialog.jpg|width=216px]] 
+| Unhandled exception dialog. Used in the WPF <code>UnhandledExceptionService</code> component. 
+|}
