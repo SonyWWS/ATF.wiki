@@ -6,6 +6,8 @@ This application's data consist of sequences of events, which can contain resour
 
 Note that "event" in this context means application data, not an event that is processed by an event handler. Both meanings of the term are used in this discussion, and the meaning of "event" should be clear from the context.
 
+For information about WPF support in ATF, see [[WPF Support]].
+
 == Programming Overview ==
 
 The files <code>EventSequenceView.xaml</code> and <code>ResourceListView.xaml</code> define the <code>EventSequenceView</code> and <code>ResourceListView</code> controls. The contain the XAML and code behind for WPF controls that display the lists of events and resources associated with an event sequence. These also define behaviors and data bindings between the controls and application data.
