@@ -232,7 +232,7 @@ WinForms application
 * [[WinForms Application|Create WinForms application.]]
 WPF application
 * [[WPF Application|Create WPF application.]]
-* [[Simple DOM Editor WPF Programming Discussion|Discussion of programming in Simple DOM Editor WPF sample.]]
+* [[Simple DOM Editor WPF Programming Discussion|Program Simple DOM Editor WPF sample.]]
 * [[Converting from WinForms to WPF|How to convert a WinForms ATF-based application to WPF.]]
 
 == X ==
