@@ -1,5 +1,7 @@
 ATF offers a variety of WPF dialogs, described in the following table. Note that you can also use WinForms dialogs in WPF applications; for more information, see [[Using WinForms Controls in WPF]].
 
+Most of these dialogs have an associated <code>ViewModel</code> class, which is given with the description.
+
 To see the full size image, right click on an image and choose "Open image in new tab" (in Chrome) or "View image" (in Firefox).
 
 {|
@@ -9,29 +11,77 @@ To see the full size image, right click on an image and choose "Open image in ne
 |-
 | <code>AboutDialog</code> 
 | [[/images/WPFAboutDialog.jpg|width=216px]] 
-| About dialog. 
+| About dialog to display information about the application. ViewModel: <code>AboutDialogViewModel</code>.
+|-
+| <code>CheckInDialog</code> 
+| [[/images/WPFCheckInDialog.jpg|width=216px]]  
+| Dialog to check in files under source control. ViewModel: <code>CheckInViewModel</code>.
 |-
 | <code>CommonDialog</code> 
 | None 
-| Base class for WPF dialogs. 
+| Base class for WPF dialogs. No ViewModel.
+|-
+| <code>ConfirmationDialog</code> 
+| [[/images/WPFConfirmationDialog.jpg|width=216px]] 
+| Confirmation dialog for some action. ViewModel: <code>ConfirmationDialogViewModel</code>.
 |-
 | <code>ErrorDialog</code> 
 | [[/images/WPFErrorDialog.jpg|width=216px]] 
-| Error dialog. 
+| Error dialog. ViewModel: <code>ErrorDialogViewModel</code>.
+|-
+| <code>FeedbackForm</code> 
+| [[/images/WPFFeedbackForm.jpg|width=216px]] 
+| Find file dialog. ViewModel: <code>FeedbackFormViewModel</code>.
+|-
+| <code>FindFileDialog</code> 
+| [[/images/WPFFindFileDialog.jpg|width=216px]] 
+| Find file dialog. ViewModel: <code>FindFileDialogViewModel</code>.
+|-
+| <code>FindTargetsDialog</code> 
+| [[/images/WPFFindTargetsDialog.jpg|width=216px]] 
+| Find targets dialog. ViewModel: <code>FindTargetsViewModel</code>.
 |-
 | <code>MessageBoxDialog</code> 
 | [[/images/WPFMessageBoxDialog.jpg|width=216px]] 
-| Message boxes. An alternative to the native Win32 message box if WPF styling is required. 
-|-
-| <code>OutputView</code> 
-| [[/images/WPFOutputView.jpg|width=216px]] 
-| Dialog for text output to user. Used in the WPF <code>OutputService</code> component. 
+| Message box dialog. An alternative to the native Win32 message box if WPF styling is required. No ViewModel.
 |-
 | <code>ProgressDialog</code> 
 | [[/images/WPFProgressDialog.jpg|width=216px]] 
-| Dialog to show progress of a task. 
+| Dialog to show progress of a task. ViewModel: <code>ProgressViewModel</code>.
+|-
+| <code>ReconcileDialog</code> 
+| [[/images/WPFReconcileDialog.jpg|width=216px]] 
+| Dialog to reconcile files under source control. ViewModel: <code>ReconcileViewModel</code>.
+|-
+| <code>SettingsDialog</code> 
+| [[/images/WPFSettingsDialog.jpg|width=216px]] 
+| Dialog to view settings. ViewModel: <code>SettingsDialogViewModel</code>.
+|-
+| <code>SettingsLoadSaveDialog</code> 
+| [[/images/WPFSettingsLoadSaveDialog.jpg|width=216px]] 
+| Dialog to load or save settings. ViewModel: <code>SettingsLoadSaveViewModel</code>.
+|-
+| <code>SwitchToDialog</code> 
+| [[/images/WPFSwitchToDialog.jpg|width=216px]] 
+| Dialog to allow Control+Tabbing between content. No ViewModel.
+|-
+| <code>TargetDialog</code> 
+| [[/images/WPFTargetDialog.jpg|width=216px]] 
+| Target dialog. Used in the WPF <code>FindTargetsViewModel</code>. ViewModel: <code>TargetDialogViewModel</code>.
+|-
+| <code>TcpIpTargetEditDialog</code> 
+| [[/images/WPFTcpIpTargetEditDialog.jpg|width=216px]] 
+| Dialog to edit a TcpIp target. ViewModel: <code>TcpIpTargetEditDialogViewModel</code>.
 |-
 | <code>UnhandledExceptionDialog</code> 
 | [[/images/WPFUnhandledExceptionDialog.jpg|width=216px]] 
-| Unhandled exception dialog. Used in the WPF <code>UnhandledExceptionService</code> component. 
+| Unhandled exception dialog. Used in the WPF <code>UnhandledExceptionService</code> component. ViewModel: <code>UnhandledExceptionViewModel</code>.
+|-
+| <code>WindowLayoutNewDialog</code> 
+| [[/images/WPFWindowLayoutNewDialog.jpg|width=216px]] 
+| "Save Layout As" dialog. ViewModel: <code>UnhandledExceptionViewModel</code>.
+|-
+| <code>WindowLayoutManageDialog</code> 
+| [[/images/WPFWindowLayoutManageDialog.jpg|width=216px]] 
+| "Manage Layouts" dialog. ViewModel: <code>ManageWindowLayoutsDialogViewModel</code>.
 |}
