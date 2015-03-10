@@ -125,7 +125,7 @@ The following table describes the DOM adapter for each type. Most of these DOM a
 | <code>HistoryState</code> 
 | <code>StateBase</code> 
 | <code>Type</code> 
-| A history pseudostate, which may be shallow or deep. History determines which states become active in a destination state's child state machines when the transition is taken to this destination. For a discussion of how history works in the StateMachine application built from ATF, see [[http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/State+Machine+History| State Machine History]]. 
+| A history pseudostate, which may be shallow or deep. History determines which states become active in a destination state's child state machines when the transition is taken to this destination. For a discussion of how history works in the StateMachine application built from ATF, see [[http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/State+Machine+History State Machine History]]. 
 |-
 | prototypeFolderType 
 | <code>PrototypeFolder</code> 
@@ -167,7 +167,7 @@ The following table describes the DOM adapter for each type. Most of these DOM a
 | <code>Transition</code> 
 | <code>Reaction</code>, <code>IGraphEdge<StateBase, BoundaryRoute></code> 
 | <code>FromPosition</code>, <code>FromState</code>, <code>ToPosition</code>, <code>ToState</code> 
-| Transition from a state to a state. For details, see [[State Chart Editor Programming Discussion#wiki-Transition_DOM_Adapter|Transition DOM Adapter]]. Also, <code>Transition</code> is similar to <code>Transition</code> in [[ATF Fsm Editor Sample]]; for details, see [[FSM Editor Programming Discussion#wiki-Transition__DOM_Adapter|Transition  DOM Adapter]] in [[FSM Editor Programming Discussion]]. 
+| Transition from a state to a state. For details, see [[State Chart Editor Programming Discussion#wiki-Transition_DOM_Adapter|Transition DOM Adapter]]. Also, <code>Transition</code> is similar to <code>Transition</code> in [[ATF Fsm Editor Sample]]; for details, see [[FSM Editor Programming Discussion#wiki-Transition_DOM_Adapter|Transition DOM Adapter]] in [[FSM Editor Programming Discussion]]. 
 |-
 | N/A 
 | <code>StateBase</code> 
