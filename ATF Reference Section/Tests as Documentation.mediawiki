@@ -123,7 +123,7 @@ public void TestAsAll()
     Assert.True(test.AdaptCalled);
 
     // If the adaptee can be adapted to the adapter, we want to make sure that
-    //  GetDecorators() doesn't return two identical decorators. http://tracker.ship.scea.com/jira/browse/WWSATF-1483
+    //  GetDecorators() doesn't return two identical decorators.
     var decoratableAdaptee = new DecoratableAdaptee();
     var decoratingAdapter = new DecoratingAdapter(decoratableAdaptee);
     var adapters = new List<DecoratingAdapter>(decoratingAdapter.AsAll<DecoratingAdapter>());
