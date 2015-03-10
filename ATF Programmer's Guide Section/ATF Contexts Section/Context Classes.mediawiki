@@ -6,7 +6,6 @@ Note that many of these classes are DOM adapters. The samples often define these
 
 Because <code>Sce.Atf.Dom.EditingContext</code> is widely used in the samples, it merits special mention.
 
-
 == Context Classes ==
 
 This table describes classes that provide services for a context.

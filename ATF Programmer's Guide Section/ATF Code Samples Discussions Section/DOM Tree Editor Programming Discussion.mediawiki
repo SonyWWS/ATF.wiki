@@ -17,19 +17,19 @@ Over half the classes in this sample are DOM adapters, most for the various data
 The sample uses its <code>TreeLister</code> and <code>TreeView</code> component and class to display and edit its data. The <code>EditingContext</code> class provides the context for editing data, as in drag and drop operations from the UI element palette. The palette's implementation closely resembles other samples.
 
 
-== DOM Tree Editor Data Model ==
+== DOMTreeEditor Data Model ==
 
 The data model uses the ATF DOM. It also defines property descriptors for its data types' attributes, so the attributes appear properly in property editors. The <code>GenSchemaDef.bat</code> command file runs DomGen to generate the <code>UISchema.cs</code> file containing the <code>UISchema</code> class with its metadata classes.
 
-=== DOM Tree Editor Data Definition ===
+=== DOMTreeEditor Data Definition ===
 
-DOM Tree Editor defines its types in an XML Schema type definition file <code>UISchema.xsd</code> for UI element types. This file includes <code>CurveSchema.xsd</code>, which defines the control point and curve types for curves in the <code>CurveEditor</code> window.
+DOMTreeEditor defines its types in an XML Schema type definition file <code>UISchema.xsd</code> for UI element types. This file includes <code>CurveSchema.xsd</code>, which defines the control point and curve types for curves in the <code>CurveEditor</code> window.
 
 The base type is "UIObjectType" representing UI elements; most of the other types are based on "UIObjectType", including the root type "UIType". The root type is the type of the root <code>DomNode</code> in the tree. Most of the objects, such as animations and textures, are of "UIObjectType". A couple types, "UISpriteType" and "UITextItemType", are of type "UIControlType" &mdash; also based on "UIObjectType". This figure from the Visual Studio XML Schema Explorer shows the type base relations:
 
 [[/images/DOMTreeEditorDataTypes.jpg]]
 
-This figure also shows the containment relationships: all the object types that can contain objects of other types have their nodes opened to show their child types. For instance, the root type "UIType" can contain an object of "UIPackageType", which can contain objects of types "UIFormType", "UIShaderType", "UITextureType", and "UIFontType". These relationships are enforced by the DOM Tree Editor when you drag objects from the palette onto other objects, as described in [[DOM Tree Editor Programming Discussion#wiki-Context_Handling|Context Handling]]. The first object you can drag onto the editing window is a package, for example, because the root type "UIType" only contains "UIPackageType".
+This figure also shows the containment relationships: all the object types that can contain objects of other types have their nodes opened to show their child types. For instance, the root type "UIType" can contain an object of "UIPackageType", which can contain objects of types "UIFormType", "UIShaderType", "UITextureType", and "UIFontType". These relationships are enforced by DOMTreeEditor when you drag objects from the palette onto other objects, as described in [[DOM Tree Editor Programming Discussion#wiki-Context_Handling|Context Handling]]. The first object you can drag onto the editing window is a package, for example, because the root type "UIType" only contains "UIPackageType".
 
 ==== Property Descriptor Annotations ====
 
@@ -75,7 +75,7 @@ This application's schema loader is similar to other samples. As usual, it deriv
 Its <code>OnSchemaSetLoaded()</code> method performs these typical functions after the schema is loaded:
 
 * Initialize <code>UISchema</code>'s meta data classes with <code>UISchema.Initialize(typeCollection);</code>.
-* Define DOM adapters, as described in [[DOM Tree Editor Programming Discussion#wiki-DOM_Tree_Editor_DOM_Adapters|DOM Tree Editor DOM Adapters]].
+* Define DOM adapters, as described in [[DOM Tree Editor Programming Discussion#wiki-DOMTreeEditor_DOM_Adapters|DOMTreeEditor DOM Adapters]].
 * Tag the UI types that appear in the object palette with information in a <code>NodeTypePaletteItem</code> object. Palette objects types are set the same way as in the [[ATF Simple DOM Editor Sample]], described in [[Simple DOM Editor Programming Discussion#wiki-Add_Palette_Items|Add Palette Items]].
 * Tag types to define property descriptors for type attributes. For details, see [[DOM Tree Editor Programming Discussion#wiki-Type_Tag_Property_Descriptors|Type Tag Property Descriptors]].
 
@@ -133,13 +133,13 @@ This descriptor definition also contains the associated value converter <code>Fl
 
 Although the attribute "ScaleAttribute" also has the type "vector3Type", it uses a different value editor <code>UniformArrayEditor</code>. This editor also handles an array of numbers, but only one value is exposed in the value editing control and all the array's numbers are set to this value. This forces the scaling of all three dimensions to be identical for this property. This demonstrates that while an attribute must use a value editor appropriate for its value type, it is not limited to only one choice.
 
-For further discussion of these two ways of specifying property descriptors and what is required, see [[DOM Tree Editor Programming Discussion#wiki-Property_Descriptors_in_DOM_Tree_Editor|Property Descriptors in DOM Tree Editor]].
+For further discussion of these two ways of specifying property descriptors and what is required, see [[DOM Tree Editor Programming Discussion#wiki-Property_Descriptors_in_DOMTreeEditor|Property Descriptors in DOMTreeEditor]].
 
 
 
-=== DOM Tree Editor DOM Adapters ===
+=== DOMTreeEditor DOM Adapters ===
 
-The classes whose names begin with "UI" &mdash; almost half the classes in DOM Tree Editor &mdash; are DOM adapters. Most are very simple, merely providing properties for their attributes. For instance, the base class <code>UIObject</code> only describes a <code>Name</code> property:
+The classes whose names begin with "UI" &mdash; almost half the classes in DOMTreeEditor &mdash; are DOM adapters. Most are very simple, merely providing properties for their attributes. For instance, the base class <code>UIObject</code> only describes a <code>Name</code> property:
 
 
 ```csharp
@@ -219,7 +219,7 @@ transform.SetAttribute(UISchema.UITransformType.ScaleAttribute, new float[] { 1.
 
 Because of this, whenever a control object, Sprite or Text, is dragged onto the editor window, it already has its scale values set.
 
-The other two DOM adapters are <code>ControlPoint</code> and <code>Curve</code>. These adapters are primarily devoted to implementing <code>IControlPoint</code> and <code>ICurve</code> respectively. <code>IControlPoint</code> is used by <code>ICurve</code>, and the <code>CurveEditor</code> component manipulates <code>ICurve</code> objects, which represent curves. Inside DOM Tree Editor, <code>Curve</code> is used by <code>UIAnimation</code> whose <code>OnNodeSet()</code> method creates a set of curves that are displayed in the '''Curve Editor''' window when an Animation object is selected.
+The other two DOM adapters are <code>ControlPoint</code> and <code>Curve</code>. These adapters are primarily devoted to implementing <code>IControlPoint</code> and <code>ICurve</code> respectively. <code>IControlPoint</code> is used by <code>ICurve</code>, and the <code>CurveEditor</code> component manipulates <code>ICurve</code> objects, which represent curves. Inside DOMTreeEditor, <code>Curve</code> is used by <code>UIAnimation</code> whose <code>OnNodeSet()</code> method creates a set of curves that are displayed in the '''Curve Editor''' window when an Animation object is selected.
 
 The <code>SchemaLoader</code> defines DOM adapters for their corresponding types:
 
@@ -241,7 +241,7 @@ UISchema.controlPointType.Type.Define(new ExtensionInfo<ControlPoint>());
 
 == Palette Implementation ==
 
-DOM Tree Editor creates and uses a palette with its <code>PaletteClient</code> class and palette data set up, described in [[DOM Tree Editor Programming Discussion#wiki-Schema_Loader|Schema Loader]]. Palette implementation is very similar to the [[ATF Simple DOM Editor Sample]]. For details on setting up a palette, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]] in [[Simple DOM Editor Programming Discussion]].
+DOMTreeEditor creates and uses a palette with its <code>PaletteClient</code> class and palette data set up, described in [[DOM Tree Editor Programming Discussion#wiki-Schema_Loader|Schema Loader]]. Palette implementation is very similar to the [[ATF Simple DOM Editor Sample]]. For details on setting up a palette, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]] in [[Simple DOM Editor Programming Discussion]].
 
 
 == Document Handling ==
@@ -291,7 +291,7 @@ UISchema.UIType.Type.Define(new ExtensionInfo<EditingContext>());
 
 <code>EditingContext</code>'s main job is implementing <code>IInstancingContext</code> to create UI element instances when items are dragged from the palette onto the tree control. Its methods are called during instancing operations &mdash; dragging and dropping of palette items onto the tree. For a discussion of instancing, see [[Instancing In ATF]].
 
-<code>EditingContext</code> must enforce the parenting relationships discussed in [[DOM Tree Editor Programming Discussion#wiki-DOM_Tree_Editor_Data_Definition|DOM Tree Editor Data Definition]]. Several types of objects have child objects, but only of certain types.
+<code>EditingContext</code> must enforce the parenting relationships discussed in [[DOM Tree Editor Programming Discussion#wiki-DOMTreeEditor_Data_Definition|DOMTreeEditor Data Definition]]. Several types of objects have child objects, but only of certain types.
 
 Here, the key method is <code>IInstancingContext.CanInsert()</code>, which is called when a palette item is dragged over an object in the tree and the mouse button released. <code>CanInsert()</code> determines whether the item can be inserted at the insertion point, which is the last object the item was dragged over and the mouse button released. This insertion point is set by <code>SetInsertionParent()</code>, which was called by <code>TreeLister.OnLastHitChanged()</code>. <code>CanInsert()</code> checks whether the insertion object is suitable by calling <code>CanParent()</code>:
 
@@ -334,13 +334,13 @@ private bool CanReference(EmptyRef emptyRef, DomNodeType childType)
 Finally, the <code>IInstancingContext.Insert()</code> method performs the actual insertion: creating new <code>DomNode</code>s, initializing their extensions (DOM adapters), and adding them as children to the parent <code>DomNode</code>. It must also handle references appropriately for Sprite and Text parents.
 
 
-== Validation in DOM Tree Editor ==
+== Validation in DOMTreeEditor ==
 
 This sample uses several validators to ensure the integrity of the application data by examining the <code>DomNode</code> tree is response to various events.
 
-The <code>Validator</code> class is particular to DOM Tree Editor and checks that resources that are referenced are available in the same package, responding to <code>DomNode</code>s being inserted in the tree. <code>Validator</code> derives from <code>Sce.Atf.Dom.Validator</code>, the abstract base class for validators that need to track all validation events in a subtree.
+The <code>Validator</code> class is particular to DOMTreeEditor and checks that resources that are referenced are available in the same package, responding to <code>DomNode</code>s being inserted in the tree. <code>Validator</code> derives from <code>Sce.Atf.Dom.Validator</code>, the abstract base class for validators that need to track all validation events in a subtree.
 
-DOM Tree Editor employs a couple other general purpose validators to maintain <code>DomNode</code> tree integrity, and these are all defined for the type of the root <code>DomNode</code> "UIType", so the entire tree is checked:
+DOMTreeEditor employs a couple other general purpose validators to maintain <code>DomNode</code> tree integrity, and these are all defined for the type of the root <code>DomNode</code> "UIType", so the entire tree is checked:
 
 ```csharp
 UISchema.UIType.Type.Define(new ExtensionInfo<Validator>()); // makes sure referenced resources are in package
@@ -356,11 +356,11 @@ The other validators do the following:
 
 For a general discussion of validators, see the ''ATF Programmer's Guide: Document Object Model (DOM)''.
 
-== Property Descriptors in DOM Tree Editor ==
+== Property Descriptors in DOMTreeEditor ==
 
 To display property attributes of application data in property editors, you must specify a property descriptor for every attribute you want to view and edit. Property descriptors hold such information as the property metadata attribute, the user interface name, and a value editor to display the value in its associated value editing control. For details on specifying properties, see [[Property Editing in ATF]].
 
-DOM Tree Editor offers a rich variety of types in its data model to demonstrate the various value editors and their controls. For instance, this figure shows texture properties, its attributes taking on several different types:
+DOMTreeEditor offers a rich variety of types in its data model to demonstrate the various value editors and their controls. For instance, this figure shows texture properties, its attributes taking on several different types:
 
 [[/images/ValueEditorsDOMTreeEditor.jpg]]
 
@@ -375,7 +375,7 @@ For a description and illustrations of all ATF value editors, see [[Value Editor
 
 === Specifying Property Descriptors ===
 
-As previously mentioned, you can describe property descriptors two ways in ATF: by an XML Schema annotation or by a property descriptor constructor, usually in the schema loader. DOM Tree Editor employs both methods.
+As previously mentioned, you can describe property descriptors two ways in ATF: by an XML Schema annotation or by a property descriptor constructor, usually in the schema loader. DOMTreeEditor employs both methods.
 
 
 ==== XML Schema Annotation Property Descriptors ====

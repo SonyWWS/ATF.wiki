@@ -10,7 +10,7 @@ The <code>Form</code> constructor loads hierarchical data from an XML file (<cod
 
 The sample contains a <code>TreeView</code> class that implements the <code>ITreeView</code> and <code>IItemView</code> interfaces to display items in a tree of XML data. <code>TreeView</code> maps tree node details to various <code>DataEditor</code> objects based on the type of values for each detail (column). These <code>DataEditor</code>s are responsible for display and editing the values in the <code>TreeListControl</code>.
 
-== Tree List Control Initialization ==
+== TreeListControl Initialization ==
 
 The Main() function is very simple:
 
@@ -60,7 +60,7 @@ The next lines in <code>LoadHierarchicalXmlData()</code> get the path of the XML
 	var treeView = new TreeView(xmlPath, new DataEditorTheme(treeListControl.Font));
 ```
 
-<code>TreeView</code> is a Tree List Control class that provides a tree view of an XML document. In other words, <code>TreeView</code> is the data adapter that maps the XML node tree to the tree control. For more information, see [[Tree List Control Programming Discussion#wiki-TreeView_Class|TreeView Class]].
+<code>TreeView</code> is a TreeListControl class that provides a tree view of an XML document. In other words, <code>TreeView</code> is the data adapter that maps the XML node tree to the tree control. For more information, see [[Tree List Control Programming Discussion#wiki-TreeView_Class|TreeView Class]].
 
 <code>LoadHierarchicalXmlData()</code> finishes by creating other tree related objects needed:
 
@@ -78,7 +78,7 @@ The next lines in <code>LoadHierarchicalXmlData()</code> get the path of the XML
 }
 ```
 
-<code>TreeControlAdapter</code> is a class to adapt the <code>TreeListControl</code> to a data context that implements <code>ITreeView</code>, which is a <code>TreeView</code> in this sample. Tree List Control uses <code>TreeControlAdapter</code> to populate the hierarchical data in the <code>TreeListControl</code>, and to display the MSRP for a SUV on the right side of the tree control. Note <code>TreeControlAdapter</code> uses <code>TreeView</code> to adapt the data view. Both slider and textbox controls are used to display and edit the MSRP.
+<code>TreeControlAdapter</code> is a class to adapt the <code>TreeListControl</code> to a data context that implements <code>ITreeView</code>, which is a <code>TreeView</code> in this sample. TreeListControl uses <code>TreeControlAdapter</code> to populate the hierarchical data in the <code>TreeListControl</code>, and to display the MSRP for a SUV on the right side of the tree control. Note <code>TreeControlAdapter</code> uses <code>TreeView</code> to adapt the data view. Both slider and textbox controls are used to display and edit the MSRP.
 
 The method creates a <code>TreeListItemRenderer</code>, which decides how to draw columns in a <code>TreeListControl</code>, and sets the <code>TreeListControl.ItemRenderer</code> property to this <code>TreeListItemRenderer</code>. 
 

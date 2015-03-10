@@ -11,7 +11,7 @@ In addition to these adapters, the "Package" node contains a "Form" child node (
 
 The right pane of DOM explorer contains a property editor that enables you to view the <code>DomNode</code> type's attributes and their types, if any. The property grid is for information only; you cannot edit attribute values. In the figure, the selected "Transform" node has three attributes: "Rotate", "Scale", and "Translate", all arrays of type <code>Single</code>.
 
-To learn more about the DOM Tree Editor sample and its DOM adapters, see [[DOM Tree Editor Programming Discussion]].
+To learn more about the DOMTreeEditor sample and its DOM adapters, see [[DOM Tree Editor Programming Discussion]].
 
 You can add DOM Explorer to an application by adding the <code>DomExplorer</code> component to the <code>TypeCatalog</code> of the application, as you would any other MEF component.
 

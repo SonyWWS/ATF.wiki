@@ -8,7 +8,7 @@ The [[ATF Simple DOM No XML Editor Sample]] is almost exactly the same as the [[
 
 Other than this, the samples have exactly the same kind of data: sequences of events with the same attributes, including resources. When running, the applications look alike.
 
-The key difference is not using XML, so this sample demonstrates two things different from Simple DOM Editor:
+The key difference is not using XML, so this sample demonstrates two things different from SimpleDOMEditor:
 
 * Defining data types without an XML schema.
 * Saving and reading document data from a non-XML file.
@@ -21,9 +21,9 @@ Other than these differences, both samples' source is very similar, some files b
 
 == Programming Overview ==
 
-Instead of an XML Schema, this sample's <code>DomTypes</code> class defines its types. Its data model is exactly the same as [[ATF Simple DOM Editor Sample]], so it defines the same data types using its own metadata classes, and <code>DomTypes</code> somewhat resembles the <code>Schema</code> class in Simple DOM Editor. Simple DOM No XML Editor uses the same DOM adapters as the Simple DOM Editor sample, and they are defined in almost the same way in <code>DomTypes</code>'s constructor. The <code>DomTypes</code> constructor also calls <code>NamedMetadata.SetTag()</code> to add information to the type metadata objects for palette types and property descriptors.
+Instead of an XML Schema, this sample's <code>DomTypes</code> class defines its types. Its data model is exactly the same as [[ATF Simple DOM Editor Sample]], so it defines the same data types using its own metadata classes, and <code>DomTypes</code> somewhat resembles the <code>Schema</code> class in SimpleDOMEditor. SimpleDOMNoXMLEditor uses the same DOM adapters as the SimpleDOMEditor sample, and they are defined in almost the same way in <code>DomTypes</code>'s constructor. The <code>DomTypes</code> constructor also calls <code>NamedMetadata.SetTag()</code> to add information to the type metadata objects for palette types and property descriptors.
 
-Simple DOM No XML Editor uses a simple format to store application data in a text file. Its <code>EventSequenceDocument</code> class contains methods to read and write these text files, which parse and format strings. The <code>Editor</code> class reads and saves event sequence documents using these read and write methods.
+SimpleDOMNoXMLEditor uses a simple format to store application data in a text file. Its <code>EventSequenceDocument</code> class contains methods to read and write these text files, which parse and format strings. The <code>Editor</code> class reads and saves event sequence documents using these read and write methods.
 
 == Defining Data Model Without an XML Schema ==
 
@@ -33,12 +33,12 @@ This sample defines a data model without an XML Schema, doing all the work that 
 
 If you use an XML Schema, you define your data model's types in the XML Schema Definition (XSD) language. You can then use the ATF utility DomGen to create a <code>Schema</code> class that defines metadata classes for all the types. Without this facility, you have to create all these type definitions some other way.
 
-Although this sample does not use an XML Schema, it does use the ATF DOM and defines metadata classes for all its types and attributes &mdash; very similarly to how it is done in the <code>Schema</code> class in the Simple DOM Editor sample. And both applications deal with exactly the same event sequence data, so their data model is the same, even though it's realized differently.
+Although this sample does not use an XML Schema, it does use the ATF DOM and defines metadata classes for all its types and attributes &mdash; very similarly to how it is done in the <code>Schema</code> class in the SimpleDOMEditor sample. And both applications deal with exactly the same event sequence data, so their data model is the same, even though it's realized differently.
 
 
 Consider how to define the "Event" type. It has the attributes "Name", "Time", and "Duration", and can have any number of "Resource" type children.
 
-Simple DOM No XML Editor creates a <code>DomTypes</code> class for all its type definitions. Here's its definition of the "Event" type, starting with a comment containing the XML Schema definition of the type from the Simple DOM Editor sample's XML Schema:
+SimpleDOMNoXMLEditor creates a <code>DomTypes</code> class for all its type definitions. Here's its definition of the "Event" type, starting with a comment containing the XML Schema definition of the type from the SimpleDOMEditor sample's XML Schema:
 
 ```cs
 //Schema equivalent:
@@ -112,7 +112,7 @@ As the constructor for <code>ChildInfo</code> indicates, the event's resources a
 public ChildInfo(string name, DomNodeType type, bool isList)
 ```
 
-Here's the corresponding class for the "Event" type from the Simple DOM Editor sample's <code>Schema</code> file:
+Here's the corresponding class for the "Event" type from the SimpleDOMEditor sample's <code>Schema</code> file:
 
 ```cs
 public static class eventType
@@ -127,7 +127,7 @@ public static class eventType
 
 The <code>eventType</code> classes in the two samples have exactly the same fields of the same metadata types: both have a <code>Type</code> member that's a <code>DomNodeType</code>, and so forth.
 
-Here's how the class for events is initialized in <code>Schema.Initialize()</code> in Simple DOM Editor:
+Here's how the class for events is initialized in <code>Schema.Initialize()</code> in SimpleDOMEditor:
 
 
 ```cs
@@ -164,7 +164,7 @@ public ChildCountRule(int min, int max)
 
 === Defining DOM Adapters ===
 
-Simple DOM No XML Editor uses the same DOM adapters as the Simple DOM Editor sample, and they are defined in almost the same way. In Simple DOM Editor, DOM adapters are defined in <code>SchemaLoader</code>; in Simple DOM No XML Editor, they are defined in <code>DomTypes</code>'s constructor:
+SimpleDOMNoXMLEditor uses the same DOM adapters as the SimpleDOMEditor sample, and they are defined in almost the same way. In SimpleDOMEditor, DOM adapters are defined in <code>SchemaLoader</code>; in SimpleDOMNoXMLEditor, they are defined in <code>DomTypes</code>'s constructor:
 
 ```cs
 static DomTypes()
@@ -192,14 +192,14 @@ static DomTypes()
 
 The only difference between these definitions and the ones in <code>SchemaLoader</code> are the type names, since these types are defined in <code>DomTypes</code> rather than <code>Schema</code>.
 
-An <code>AdapterCreator</code> is used here just as in Simple DOM Editor for the same reason: to make the property editors conform to the data in the property descriptors, defined next.
+An <code>AdapterCreator</code> is used here just as in SimpleDOMEditor for the same reason: to make the property editors conform to the data in the property descriptors, defined next.
 
 === Adding Type Metadata Information ===
 
-The <code>DomTypes</code> constructor carries out another task that the <code>SchemaLoader</code> in Simple DOM Editor did: calling <code>NamedMetadata.SetTag()</code> to add information to the type metadata objects. This information is used later for palette types and property descriptors.
+The <code>DomTypes</code> constructor carries out another task that the <code>SchemaLoader</code> in SimpleDOMEditor did: calling <code>NamedMetadata.SetTag()</code> to add information to the type metadata objects. This information is used later for palette types and property descriptors.
 
 
-This sample adds the same kind of information that Simple DOM Editor did. First, for palette types:
+This sample adds the same kind of information that SimpleDOMEditor did. First, for palette types:
 
 ```cs
 eventType.Type.SetTag(
@@ -230,7 +230,7 @@ Again, these statements are almost identical to the equivalent ones in <code>Sch
 
 == Persisting Data ==
 
-Simple DOM No XML Editor uses a very simple format to store application data in a text file with the extension <code>.SimpleDomTxt</code>. Consider the following data, with two events, as displayed in the application:
+SimpleDOMNoXMLEditor uses a very simple format to store application data in a text file with the extension <code>.SimpleDomTxt</code>. Consider the following data, with two events, as displayed in the application:
 
 [[/images/SimpleDOMNoXMLEditorData.jpg]]
 
@@ -293,22 +293,22 @@ The <code>EventSequenceDocument.Read()</code> method functions similarly, readin
 
 === Editor Class Open and Save Methods ===
 
-The <code>Editor</code> class for both the Simple DOM Editor and Simple DOM No XML Editor samples create and save event sequence documents in practically the same way.
+The <code>Editor</code> class for both the SimpleDOMEditor and SimpleDOMNoXMLEditor samples create and save event sequence documents in practically the same way.
 
-The <code>Open()</code> method of Simple DOM Editor reads application data from a stream this way:
+The <code>Open()</code> method of SimpleDOMEditor reads application data from a stream this way:
 
 ```cs
 DomXmlReader reader = new DomXmlReader(m_schemaLoader);
 node = reader.Read(stream, uri);
 ```
 
-and Simple DOM No XML Editor does this:
+and SimpleDOMNoXMLEditor does this:
 
 ```cs
 node = EventSequenceDocument.Read(stream).DomNode;
 ```
 
-Similarly, for saving a document in the <code>Save()</code> method, here's Simple DOM Editor's way:
+Similarly, for saving a document in the <code>Save()</code> method, here's SimpleDOMEditor's way:
 
 ```cs
 DomXmlWriter writer = new DomXmlWriter(m_schemaLoader.TypeCollection);
@@ -316,7 +316,7 @@ EventSequenceDocument eventSequenceDocument = (EventSequenceDocument)document;
 writer.Write(eventSequenceDocument.DomNode, stream, uri);
 ```
 
-and Simple DOM No XML Editor:
+and SimpleDOMNoXMLEditor:
 
 ```cs
 EventSequenceDocument eventSequenceDocument = (EventSequenceDocument)document;

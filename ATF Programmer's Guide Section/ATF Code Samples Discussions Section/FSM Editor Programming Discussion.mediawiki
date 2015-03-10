@@ -6,15 +6,15 @@ A fully functional state machine tool based on ATF has been developed.
 
 == Programming Overview ==
 
-FSM Editor is a graph editor, so it employs the various ATF graph handling mechanisms; for details see [[Graphs in ATF]]. ATF does not offer special support for the simple graphs that FSM Editor uses, so see [[General Graph Support]] as well.
+FsmEditor is a graph editor, so it employs the various ATF graph handling mechanisms; for details see [[Graphs in ATF]]. ATF does not offer special support for the simple graphs that FsmEditor uses, so see [[General Graph Support]] as well.
 
 The data model is quite simple with no extension of data types and only a few data types to describe the limited number of state machine items.
 
-Most of the classes in FSM Editor are DOM adapters, and they handle graph adaptation, documents, contexts, and graph validation.
+Most of the classes in FsmEditor are DOM adapters, and they handle graph adaptation, documents, contexts, and graph validation.
 
 The <code>Editor</code> component provides state machine display and editing, setting up the <code>D2dAdaptableControl</code> in which the state machine appears. It sets up control adapters for the <code>D2dAdaptableControl</code> in a very similar fashion to the [[ATF Circuit Editor Sample]]. You can also print state machines from the canvas, handled by the <code>PrintableDocument</code> class.
 
-Contexts in FSM Editor handle editing contexts in the canvas as well as the '''Prototypes''' window. Prototypes are handled almost identically to the [[ATF Circuit Editor Sample]]. The <code>ViewingContext</code> provides viewing functions for the finite state machine on the canvas and also enables printing it.
+Contexts in FsmEditor handle editing contexts in the canvas as well as the '''Prototypes''' window. Prototypes are handled almost identically to the [[ATF Circuit Editor Sample]]. The <code>ViewingContext</code> provides viewing functions for the finite state machine on the canvas and also enables printing it.
 
 Validation of the state machine is primarily to ensure than transition arrows between the same pairs of states don't overlap and is handled by <code>TransitionRouter</code>.
 
@@ -37,7 +37,7 @@ where the elements are:
 * <code>IGraphEdge<TNode, TEdgeRoute></code>: Interface for routed edges that connect nodes and have a defined source and destination route from and to the nodes.
 * <code>IEdgeRoute</code>: Interface for edge routes, which act as sources and destinations for graph edges.
 
-The FSM Editor's <code>Fsm</code> class, derived from <code>DomNodeAdapter</code>, uses its own <code>IGraph</code> variant:
+The FsmEditor's <code>Fsm</code> class, derived from <code>DomNodeAdapter</code>, uses its own <code>IGraph</code> variant:
 
 ```csharp
 public class Fsm : DomNodeAdapter, IGraph<State, Transition, NumberedRoute>, IAnnotatedDiagram
@@ -51,8 +51,7 @@ The parameters in the <code>IGraph<State, Transition, NumberedRoute></code> inte
 
 For more information about <code>IGraph</code> and other graph interfaces, see [[ATF Graph Interfaces]]. For details on the <code>Fsm</code> class, see [[FSM Editor Programming Discussion#wiki-Fsm_Class_Graph_Adapter|Fsm Class Graph Adapter]].
 
-
-== FSM Editor Data Model ==
+== FsmEditor Data Model ==
 
 Like most of the samples, this one defines a data model using an XML Schema. The main design is in the file <code>FSM.xsd</code>, which defines these types:
 
@@ -69,31 +68,28 @@ This schema is simple; no types are based on other types. Some types can have ch
 
 [[/images/FSMEditorDataModel.jpg]]
 
-FSM Editor uses the <code>GenSchemaDef.bat</code> command file for DomGen to create the <code>Schema</code> class (containing type metadata classes) from the XML Schema files.
+FsmEditor uses the <code>GenSchemaDef.bat</code> command file for DomGen to create the <code>Schema</code> class (containing type metadata classes) from the XML Schema files.
 
-FSM Editor has a <code>SchemaLoader</code> class derived from <code>XmlSchemaTypeLoader</code> as usual. Its overridden <code>OnSchemaSetLoaded()</code> also performs the typical tasks of associating data with the <code>Schema</code> class's metadata classes:
+FsmEditor has a <code>SchemaLoader</code> class derived from <code>XmlSchemaTypeLoader</code> as usual. Its overridden <code>OnSchemaSetLoaded()</code> also performs the typical tasks of associating data with the <code>Schema</code> class's metadata classes:
 
-* Defining DOM adapters on types. For details, see [[FSM Editor Programming Discussion#wiki-FSM_Editor_DOM_Adapters|FSM Editor DOM Adapters]].
+* Defining DOM adapters on types. For details, see [[FSM Editor Programming Discussion#wiki-FsmEditor_DOM_Adapters|FsmEditor DOM Adapters]].
 * Adding <code>NodeTypePaletteItem</code> objects for palette items. This implementation is very similar to others in the samples, such as the one in [[ATF Simple DOM Editor Sample]]. For details, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]].
 * Defining property descriptors for type attributes. Again, these descriptors are defined very similarly to ones in other samples. For an example, see [[Simple DOM Editor Programming Discussion#wiki-Create_Property_Descriptors|Create Property Descriptors]].
 
+== FsmEditor DOM Adapters ==
 
-
-
-== FSM Editor DOM Adapters ==
-
-Many of the classes in FSM Editor are DOM adapters, and they perform a wide variety of functions, including handling basic types, providing contexts, and displaying and editing state machines.
+Many of the classes in FsmEditor are DOM adapters, and they perform a wide variety of functions, including handling basic types, providing contexts, and displaying and editing state machines.
 
 === FsmType DOM Adapters ===
 
 Most of the DOM adapters are defined for the "fsmType" type, which represents the whole state machine. The root element of the <code>DomNode</code> tree is of "fsmType". Such adapters fall in these general categories:
 
 * Graph handler. For more information, see [[FSM Editor Programming Discussion#wiki-Fsm_Class_Graph_Adapter|Fsm Class Graph Adapter]].
-* Document handling. For more information, see [[FSM Editor Programming Discussion#wiki-FSM_Editor_Documents|FSM Editor Documents]].
-* Context handling. For details, see [[FSM Editor Programming Discussion#wiki-FSM_Editor_Contexts|FSM Editor Contexts]].
+* Document handling. For more information, see [[FSM Editor Programming Discussion#wiki-FsmEditor_Documents|FsmEditor Documents]].
+* Context handling. For details, see [[FSM Editor Programming Discussion#wiki-FsmEditor_Contexts|FsmEditor Contexts]].
 * Validation. For details, see [[FSM Editor Programming Discussion#wiki-Validating_State_Machines|Validating State Machines]].
 
-=== FSM Editor Types DOM Adapters ===
+=== FsmEditor Types DOM Adapters ===
 
 Each of the types in the data model, such as "stateType" and "transitionType", has a DOM adapter defined for it.
 
@@ -147,9 +143,6 @@ A transition connects states directionally, so it is a graph edge, and thus <cod
 
 <code>IGraphEdge<State, NumberedRoute></code> has properties for the routes' "from" and "to" states <code>FromRoute</code> and <code>ToRoute</code>, which both get the same <code>NumberedRoute</code> object.
 
-
-
-
 == Fsm Class Graph Adapter ==
 
 The <code>Fsm</code> class is a DOM adapter for the entire state machine and adapts the state machine to a graph. It is defined on "fsmType", which is the type of the root <code>DomNode</code> of the tree representing the state machine. As previously mentioned, it implements <code>IGraph<State, Transition, NumberedRoute></code> and <code>IAnnotatedDiagram</code>.
@@ -160,12 +153,9 @@ The <code>Fsm</code> class is a DOM adapter for the entire state machine and ada
 
 For more information about <code>IGraph</code> and other graph interfaces, see [[ATF Graph Interfaces]].
 
+== FsmEditor Documents ==
 
-
-
-== FSM Editor Documents ==
-
-FSM Editor implements both document and document client interfaces. For a general discussion of documents, see [[Implementing a Document and Its Client]].
+FsmEditor implements both document and document client interfaces. For a general discussion of documents, see [[Implementing a Document and Its Client]].
 
 === Document Class ===
 
@@ -233,7 +223,7 @@ public D2dDiagramTheme(string fontFamilyName, float fontSize)
 
 Getting back to the control adapters, <code>D2dGraphAdapter</code> adapts a control to displaying a graph. For more information on this adapter, see [[General Graph Support#wiki-D2dGraphAdapter_Class|D2dGraphAdapter Class]] and [[Control Adapters]].
 
-<code>D2dGraphNodeEditAdapter</code> adds graph node dragging capabilities to an adapted control. In FSM Editor, this allows you to reposition states on the canvas by dragging them. For more details on this adapter, see [[General Graph Support#wiki-D2dGraphNodeEditAdapter_Class|D2dGraphNodeEditAdapter Class]] and [[Control Adapters]].
+<code>D2dGraphNodeEditAdapter</code> adds graph node dragging capabilities to an adapted control. In FsmEditor, this allows you to reposition states on the canvas by dragging them. For more details on this adapter, see [[General Graph Support#wiki-D2dGraphNodeEditAdapter_Class|D2dGraphNodeEditAdapter Class]] and [[Control Adapters]].
 
 <code>D2dGraphEdgeEditAdapter</code> provides graph edge dragging capabilities to an adapted control. For more details on this adapter, see [[General Graph Support#wiki-D2dGraphEdgeEditAdapter_Class|D2dGraphEdgeEditAdapter Class]] and [[Control Adapters]].
 
@@ -311,16 +301,11 @@ protected override void Render(RectangleF sourceBounds, Matrix transform, Graphi
 }
 ```
 
-The printing operation is done by the <code>ViewingContext</code> (in <code>m_viewingContext</code>) that is adapted to an <code>IPrintingAdapter</code>, which has a <code>Print()</code> method to render the canvas to a GDI <code>Graphics</code> object. For the discussion of FSM Editor's <code>ViewingContext</code>, see [[FSM Editor Programming Discussion#wiki-ViewingContext_Class|ViewingContext Class]].
+The printing operation is done by the <code>ViewingContext</code> (in <code>m_viewingContext</code>) that is adapted to an <code>IPrintingAdapter</code>, which has a <code>Print()</code> method to render the canvas to a GDI <code>Graphics</code> object. For the discussion of FsmEditor's <code>ViewingContext</code>, see [[FSM Editor Programming Discussion#wiki-ViewingContext_Class|ViewingContext Class]].
 
+== FsmEditor Contexts ==
 
-
-
-== FSM Editor Contexts ==
-
-FMS Editor context classes provide several different kinds of capabilities.
-
-
+FMSEditor context classes provide several different kinds of capabilities.
 
 === EditingContext Class ===
 
@@ -371,8 +356,6 @@ Transition IEditableGraph<State, Transition, NumberedRoute>.Connect(
 
 Note that the new <code>Transition</code> object, a <code>DomNode</code> adapted to <code>Transition</code>, has its <code>FromState</code> and <code>ToState</code> properties set to the appropriate <code>DomNode</code>s adapted to <code>State</code>.
 
-
-
 === PrototypingContext Class ===
 
 This context is for editing the '''Protoypes''' window's prototype list, which is created by the <code>PrototypeLister</code> component. This component requires an <code>IPrototypingContext</code> to be viewed and edited by the user, so <code>PrototypingContext</code> implements <code>IPrototypingContext</code>.
@@ -384,8 +367,6 @@ Like <code>EditingContext</code>, <code>PrototypingContext</code> derives from <
 Because <code>PrototypingContext</code> is a separate context from <code>EditingContext</code> and also that the <code>MultipleHistoryContext</code> DOM adapter for multiple history contexts is defined for the root type "fsmType", the undo/redo history stacks for these two contexts is distinct. That is, you can undo and redo on the main canvas and the '''Prototypes''' window separately.
 
 This context is almost identical to <code>Sce.Atf.Controls.Adaptable.Graphs.PrototypingContext</code>. For more information, see [[Circuit Graph Support#wiki-PrototypingContext_Class|PrototypingContext Class]].
-
-
 
 === ViewingContext Class ===
 
@@ -424,9 +405,6 @@ BoundsSpecified ILayoutContext.GetBounds(object item, out Rectangle bounds)
 A <code>Transition</code> is not bounded, per se, because a transition's location is determined by its "from" and "to" states. Drawing it requires no bounds information.
 
 Both the <code>IViewingContext</code> and <code>ILayoutContext</code> interfaces are discussed further in [[Context Interfaces]].
-
-
-
 
 == Validating State Machines ==
 
@@ -510,6 +488,6 @@ This allows the <code>NumberedRoute</code>s to be set up so the transition arrow
 
 == Palette Operations ==
 
-FSM Editor creates and uses a palette with its <code>PaletteClient</code> class and palette data set up, described in [[FSM Editor Programming Discussion#wiki-FSM_Editor_Data_Model|FSM Editor Data Model]]. Palette implementation is very similar to the [[ATF Simple DOM Editor Sample]]. For details on setting up a palette, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]] in [[Simple DOM Editor Programming Discussion]].
+FsmEditor creates and uses a palette with its <code>PaletteClient</code> class and palette data set up, described in [[FSM Editor Programming Discussion#wiki-FsmEditor_Data_Model|FsmEditor Data Model]]. Palette implementation is very similar to the [[ATF Simple DOM Editor Sample]]. For details on setting up a palette, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]] in [[Simple DOM Editor Programming Discussion]].
 
 == Topics in this section ==

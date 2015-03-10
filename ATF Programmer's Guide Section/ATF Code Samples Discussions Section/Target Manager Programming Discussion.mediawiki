@@ -4,14 +4,14 @@ The [[ATF Target Manager Sample]] uses <code>TargetEnumerationService</code> and
 
 Target providers, such as <code>TcpIpTargetProvider</code>, discover and report targets of their specific type and these targets' parameters. Once found, you can edit and, in some cases, add and remove, targets, of that type with the provider. <code>TargetEnumerationService</code> enumerates all available target providers, combining the targets' information into a list view for displaying and editing.
 
-Target Manager has very little code of its own, and relies on interfaces and classes in the <code>Sce.Atf.Applications.NetworkTargetServices</code> namespace for its operation. However, Target Manager does not use all of the interfaces and classes in this namespace. This namespace also supports creating and servicing targets, which Target Manager does not do. This article focuses on the items used by Target Manager in this namespace.
+TargetManager has very little code of its own, and relies on interfaces and classes in the <code>Sce.Atf.Applications.NetworkTargetServices</code> namespace for its operation. However, TargetManager does not use all of the interfaces and classes in this namespace. This namespace also supports creating and servicing targets, which TargetManager does not do. This article focuses on the items used by TargetManager in this namespace.
 
-Several applications based on ATF create their own Target Managers similar to the Target Manager sample. These applications include the StateMachine and Scream tools.
+Several applications based on ATF create their own target managers similar to the TargetManager sample. These applications include the StateMachine and Scream tools.
 
 
 == Programming Overview ==
 
-Target Manager simply imports target related components to build the application. These components reside in the <code>Sce.Atf.Applications.NetworkTargetServices</code> namespace, which also contains an interface and classes that serve building targets.
+TargetManager simply imports target related components to build the application. These components reside in the <code>Sce.Atf.Applications.NetworkTargetServices</code> namespace, which also contains an interface and classes that serve building targets.
 
 Targets are classified by the type of the communication protocol used to communicate with the target. There are two protocols: TCP for x86, PS3&trade;, and PS4&trade; targets, and Deci4p for PlayStation&reg;Vita DevKits, and these describe the two types.
 
@@ -146,10 +146,10 @@ This section discusses the target provider components and their auxiliary classe
 * <code>Platform</code>: Type of platform the target can run on, such as as "Ps3" or "Vita".
 * <code>Endpoint</code>: Network endpoint in string format; an IP address for TCP.
 * <code>Protocol</code>: Type of protocol the target can use. Currently, this is either "Tcp" or "Deci4p".
-* <code>Scope</code>: <code>TargetScope</code> enumeration indicating how the target is persisted for applications that use Target Manager:
-** <code>PerApp</code>: Save target data for the current application. All users on this computer see this target when they run this application. Other applications that use Target Manager do not see this target. This is the default value for TCP targets.
-** <code>PerUser</code>: Save target data for the current user. Other applications that use the Target Manager can see this target for this user; other users won't see this target in any application.
-** <code>AllUsers</code>: Save the target data for all users and applications, so this target is visible for all users in any application that uses the Target Manager framework.
+* <code>Scope</code>: <code>TargetScope</code> enumeration indicating how the target is persisted for applications that use TargetManager:
+** <code>PerApp</code>: Save target data for the current application. All users on this computer see this target when they run this application. Other applications that use TargetManager do not see this target. This is the default value for TCP targets.
+** <code>PerUser</code>: Save target data for the current user. Other applications that use the TargetManager can see this target for this user; other users won't see this target in any application.
+** <code>AllUsers</code>: Save the target data for all users and applications, so this target is visible for all users in any application that uses the TargetManager framework.
 
 <code>TargetInfo</code> implements <code>INotifyPropertyChanged</code>, which contains one event, <code>PropertyChanged</code>. It has the method <code>OnPropertyChanged()</code> that simply raises this event.
 
@@ -183,7 +183,7 @@ public Ps3TargetInfo()
 
 === TcpIpTargetProvider Component ===
 
-Target Manager imports the <code>TcpIpTargetProvider</code> component, which is one of the two providers implementing <code>ITargetProvider</code>.
+TargetManager imports the <code>TcpIpTargetProvider</code> component, which is one of the two providers implementing <code>ITargetProvider</code>.
 
 TCP targets are not found; they are added by users. The list of targets is persisted using the Setting Service to save the list between sessions. This requires using the Setting Service to set the saved values when a target changes and to read the saved values when the application starts. The <code>PersistedTargets</code> property gets and sets the persisted targets list.
 
@@ -266,7 +266,7 @@ public class Ps3TargetProvider : TcpIpTargetProvider
 
 === Deci4pTargetProvider Component ===
 
-Target Manager also imports the <code>Deci4pTargetProvider</code> component, one of the two providers implementing <code>ITargetProvider</code>. This supports only the PlayStation&reg;Vita platform.
+TargetManager also imports the <code>Deci4pTargetProvider</code> component, one of the two providers implementing <code>ITargetProvider</code>. This supports only the PlayStation&reg;Vita platform.
 
 Unlike TCP targets, you can't create targets &mdash; PlayStation&reg;Vita targets can only be discovered. Its <code>IInitializable.Initialize()</code> method starts a background task in another thread to attempt to find these targets with its <code>FindTargets()</code> method, adding them to a list as they are found. <code>FindTargets()</code> only works if you have installed the PlayStation&reg;Vita SDK on your local computer.
 
@@ -396,7 +396,7 @@ IEnumerable<object> IContextMenuCommandProvider.GetCommands(object context, obje
 
 The commands are available only for the target list control provided by <code>TargetEnumerationService</code>, the only implementer of <code>ITargetConsumer</code>, so the method first checks that the given context can be adapted to <code>ITargetConsumer</code>. If so, it proceeds and saves this context adapted to <code>ITargetConsumer</code> in <code>m_targetConsumer</code>, where it is used later to test whether a command can be performed.
 
-Next, the selected objects are adapted to <code>IEnumerable<TargetInfo></code> and saved in the field <code>m_selectedTargets</code>, which is used to test whether commands can be performed and to perform commands. Targets are treated as <code>TargetInfo</code> objects in Target Manager, so this adaptation works.
+Next, the selected objects are adapted to <code>IEnumerable<TargetInfo></code> and saved in the field <code>m_selectedTargets</code>, which is used to test whether commands can be performed and to perform commands. Targets are treated as <code>TargetInfo</code> objects in TargetManager, so this adaptation works.
 
 
 Finally, <code>GetCommands()</code> iterates through the lists <code>m_addTargetsCmdTags</code> and <code>m_removeTargetsCmdTags</code> of commands created in <code>Initialize()</code>. Remove commands are only returned when there are targets selected, hence the <code>m_selectedTargets \!= null && m_selectedTargets.Any()</code> test.

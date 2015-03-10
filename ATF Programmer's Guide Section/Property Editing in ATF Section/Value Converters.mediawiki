@@ -6,7 +6,6 @@ For instance, a value converter for an integer value in a value editor would con
 
 Similarly to a value editor, a value converter is specified in the property descriptor with the <code>Converter</code> property. A given value editor usually has an associated value converter. The value converter must also work for the value editing control the value editor uses.
 
-
 == TypeConverter Class ==
 
 The <code>System.ComponentModel.TypeConverter</code> class provides a unified way of converting types of values to other types. ATF value converters derive from <code>TypeConverter</code>. <code>TypeConverter</code> contains a large variety of methods, but it is not necessary to implement all of them in a value converter. The most useful methods indicate whether a conversion is possible to or from a given type in a given context &mdash; and perform such a conversion.

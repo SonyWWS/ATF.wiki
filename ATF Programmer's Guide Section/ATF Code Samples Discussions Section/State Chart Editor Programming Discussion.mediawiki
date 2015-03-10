@@ -10,20 +10,18 @@ Statechart concepts are described in the paper by David Harel ''A Visual Formali
 
 == Programming Overview ==
 
-State Chart Editor is, in several ways, a little more complex version of the [[ATF Fsm Editor Sample]], and the two samples have much in common. You can learn about that sample's internals in [[FSM Editor Programming Discussion]]; this topic often references sections in this discussion.
+StateChartEditor is, in several ways, a little more complex version of the [[ATF Fsm Editor Sample]], and the two samples have much in common. You can learn about that sample's internals in [[FSM Editor Programming Discussion]]; this topic often references sections in this discussion.
 
 
-State Chart Editor uses the ATF graph interfaces and classes, with its statechart version of the graph interface <code>IGraph</code>. For information about graph support for statecharts, see [[Statechart Graph Support]].
+StateChartEditor uses the ATF graph interfaces and classes, with its statechart version of the graph interface <code>IGraph</code>. For information about graph support for statecharts, see [[Statechart Graph Support]].
 
 The data model takes into account the containment hierarchy: an ordinary state can contain other states and transitions. A statechart can have pseudo-states, such as the start state, as well as a normal state, and these all extend a base state type.
 
-Like Fsm Editor, most of State Chart Editor's classes are DOM adapters, one for each type of object a statechart can contain, for instance. Other DOM adapters handle documents, contexts, and statechart validation.
+Like the FsmEditor sample, most of StateChartEditor's classes are DOM adapters, one for each type of object a statechart can contain, for instance. Other DOM adapters handle documents, contexts, and statechart validation.
 
+The <code>Editor</code> component is the document client and control host client for the control that holds the statechart, a <code>D2dAdaptableControl</code>. These clients are implemented very similarly to those in the <code>Editor</code> class of the FsmEditor. You can also print statecharts with the <code>PrintableDocument</code> class.
 
-
-The <code>Editor</code> component is the document client and control host client for the control that holds the statechart, a <code>D2dAdaptableControl</code>. These clients are implemented very similarly to those in the <code>Editor</code> class of the Fsm Editor. You can also print statecharts with the <code>PrintableDocument</code> class.
-
-The contexts in State Chart Editor also strongly resemble those of Fsm Editor. The <code>EditingContext</code> class implements interfaces similarly to the corresponding class in Fsm Editor; however, it also implements the <code>IGraph</code> interface containing properties listing statechart objects.
+The contexts in StateChartEditor also strongly resemble those of FsmEditor. The <code>EditingContext</code> class implements interfaces similarly to the corresponding class in FsmEditor; however, it also implements the <code>IGraph</code> interface containing properties listing statechart objects.
 
 This sample's validator classes check that parent states' bounds are adjusted when child states change, that only legitimate transitions are added, and that locked states can't be edited.
 
@@ -32,9 +30,9 @@ This sample's validator classes check that parent states' bounds are adjusted wh
 
 Statecharts specialize the ATF graph model embodied by the <code>IGraph</code> interface: <code>IGraph<IState, IGraphEdge<IState, BoundaryRoute>, BoundaryRoute></code>. For a description of this specialized interface, see [[Statechart Graph Support]].
 
-== State Chart Editor Data Model ==
+== StateChartEditor Data Model ==
 
-State Chart Editor's data model is defined in the XML Schema file <code>Statechart.xsd</code>. Because both are state machine editors, State Chart Editor's data model resembles that of the [[ATF Fsm Editor Sample]]. Both have state, transition, annotation, prototype, and prototype folder types. Unlike [[ATF Fsm Editor Sample]], State Chart Editor has inheritance in its types. Here are the types and types based on them:
+StateChartEditor's data model is defined in the XML Schema file <code>Statechart.xsd</code>. Because both are state machine editors, StateChartEditor's data model resembles that of the [[ATF Fsm Editor Sample]]. Both have state, transition, annotation, prototype, and prototype folder types. Unlike [[ATF Fsm Editor Sample]], StateChartEditor has inheritance in its types. Here are the types and types based on them:
 
 * annotationType: annotation on a statechart.
 * prototypeFolderType: prototype folder containing prototypes and other prototype folders.
@@ -54,35 +52,30 @@ The most used parent type is "stateBaseType", on which all the other state types
 
 [[/images/StateChartEditorDataModel_RAW.jpg]]
 
-This differs from the Fsm Editor in its hierarchy. The "stateType" type can contain "reactionType" and "statechartType" types. The "statechartType" type contains only "stateBaseType", representing all the various state types, including "stateType" the only non-psedudo-state type. This means that a state can contain states (all the different ones) and transitions, since a transition is a "reactionType". The type "statechartDocumentType", based on "statechartType", is the root type and can contain "transitionType", "annotationType", and "prototypeFolderType", which allows it to contain everything. Thus, the "stateType" type does not need to contain annotations or prototypes, which simplifies it.
+This differs from the FsmEditor in its hierarchy. The "stateType" type can contain "reactionType" and "statechartType" types. The "statechartType" type contains only "stateBaseType", representing all the various state types, including "stateType" the only non-psedudo-state type. This means that a state can contain states (all the different ones) and transitions, since a transition is a "reactionType". The type "statechartDocumentType", based on "statechartType", is the root type and can contain "transitionType", "annotationType", and "prototypeFolderType", which allows it to contain everything. Thus, the "stateType" type does not need to contain annotations or prototypes, which simplifies it.
 
 
-State Chart Editor uses the <code>GenSchemaDef.bat</code> command file for DomGen to create the <code>Schema</code> class (containing type metadata classes) from <code>Statechart.xsd</code>.
+StateChartEditor uses the <code>GenSchemaDef.bat</code> command file for DomGen to create the <code>Schema</code> class (containing type metadata classes) from <code>Statechart.xsd</code>.
 
-State Chart Editor has a <code>SchemaLoader</code> class, derived from <code>XmlSchemaTypeLoader</code> as usual. Its overridden <code>OnSchemaSetLoaded()</code> also performs the typical tasks of adding data to the <code>Schema</code> class's metadata class objects:
+StateChartEditor has a <code>SchemaLoader</code> class, derived from <code>XmlSchemaTypeLoader</code> as usual. Its overridden <code>OnSchemaSetLoaded()</code> also performs the typical tasks of adding data to the <code>Schema</code> class's metadata class objects:
 
-* Defining DOM adapters on types. For details, see [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_DOM_Adapters|State Chart Editor DOM Adapters]].
+* Defining DOM adapters on types. For details, see [[State Chart Editor Programming Discussion#wiki-StateChartEditor_DOM_Adapters|StateChartEditor DOM Adapters]].
 * Adding <code>NodeTypePaletteItem</code> objects for palette items. This implementation follows the pattern of palettes in other samples, such as in [[ATF Simple DOM Editor Sample]], so it is not discussed here. For information on creating palettes, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]].
 * Defining property descriptors for type attributes. Again, these descriptors are defined very similarly to ones in other samples. For an example in [[ATF Simple DOM Editor Sample]], see [[Simple DOM Editor Programming Discussion#wiki-Create_Property_Descriptors|Create Property Descriptors]].
 
+== StateChartEditor DOM Adapters ==
 
-
-
-== State Chart Editor DOM Adapters ==
-
-Like other graph editor samples, most of the classes are DOM adapters. There is a DOM adapter for every type in the data model, for instance; for details, see [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_Types_DOM_Adapters|State Chart Editor Types DOM Adapters]].
+Like other graph editor samples, most of the classes are DOM adapters. There is a DOM adapter for every type in the data model, for instance; for details, see [[State Chart Editor Programming Discussion#wiki-StateChartEditor_Types_DOM_Adapters|StateChartEditor Types DOM Adapters]].
 
 === StatechartDocumentType DOM Adapters ===
 
 Most of the DOM adapters are defined for the "statechartDocumentType" type, which represents the whole statechart. The root element of the <code>DomNode</code> tree is of "statechartDocumentType". These adapters fall in a few categories:
 
-* Document handling. For more information, see [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_Documents|State Chart Editor Documents]].
-* Context handling. For details, see [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_Contexts|State Chart Editor Contexts]].
+* Document handling. For more information, see [[State Chart Editor Programming Discussion#wiki-StateChartEditor_Documents|StateChartEditor Documents]].
+* Context handling. For details, see [[State Chart Editor Programming Discussion#wiki-StateChartEditor_Contexts|StateChartEditor Contexts]].
 * Validation. For details, see [[State Chart Editor Programming Discussion#wiki-Validating_StateCharts|Validating StateCharts]].
 
-
-
-=== State Chart Editor Types DOM Adapters ===
+=== StateChartEditor Types DOM Adapters ===
 
 Each of the types in the data model, such as "stateType" and "transitionType", has a DOM adapter defined for it. Here are their definitions in <code>SchemaLoader.OnSchemaSetLoaded()</code>:
 
@@ -114,8 +107,7 @@ The following table describes the DOM adapter for each type. Most of these DOM a
 | <code>Annotation</code> 
 | <code>DomNodeAdapter</code>, <code>IAnnotation</code> 
 | <code>Bounds</code>, <code>Location</code>, <code>Text</code>, <code>SetTextSize()</code> 
-| Comment on the canvas. Identical to <code>Annotation</code> in [[ATF Fsm Editor Sample]]. For more details, see [[FSM Editor Programming Discussion#wiki-Annotation_DOM_Adapter
-|Annotation DOM Adapter]] in [[FSM Editor Programming Discussion]]. 
+| Comment on the canvas. Identical to <code>Annotation</code> in [[ATF Fsm Editor Sample]]. For more details, see [[FSM Editor Programming Discussion#wiki-Annotation_DOM_Adapter|Annotation DOM Adapter]] in [[FSM Editor Programming Discussion]]. 
 |-
 | conditionalStateType 
 | <code>ConditionalState</code> 
@@ -133,29 +125,25 @@ The following table describes the DOM adapter for each type. Most of these DOM a
 | <code>HistoryState</code> 
 | <code>StateBase</code> 
 | <code>Type</code> 
-| A history pseudostate, which may be shallow or deep. History determines which states become active in a destination state's child state machines when the transition is taken to this destination. For a discussion of how history works in the StateMachine application built from ATF, see [[http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/State+Machine+History
-|State Machine History]]. 
+| A history pseudostate, which may be shallow or deep. History determines which states become active in a destination state's child state machines when the transition is taken to this destination. For a discussion of how history works in the StateMachine application built from ATF, see [[http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/State+Machine+History| State Machine History]]. 
 |-
 | prototypeFolderType 
 | <code>PrototypeFolder</code> 
 | <code>DomNodeAdapter</code> 
 | <code>Folders</code>, <code>Name</code>, <code>Prototypes</code> 
-| Folder of prototypes. Identical to <code>PrototypeFolder</code> in [[ATF Fsm Editor Sample]]. For details, see [[FSM Editor Programming Discussion#wiki-Prototype_and_PrototypeFolder_DOM_Adapters
-|Prototype and PrototypeFolder DOM Adapters]] in [[FSM Editor Programming Discussion]]. 
+| Folder of prototypes. Identical to <code>PrototypeFolder</code> in [[ATF Fsm Editor Sample]]. For details, see [[FSM Editor Programming Discussion#wiki-Prototype_and_PrototypeFolder_DOM_Adapters|Prototype and PrototypeFolder DOM Adapters]] in [[FSM Editor Programming Discussion]]. 
 |-
 | prototypeType 
 | <code>Prototype</code> 
 | <code>DomNodeAdapter</code> 
 | <code>Name</code>, <code>States</code>, <code>Transitions</code> 
-| Prototype containing states and transitions that can be reused. Almost identical to <code>Prototype</code> in [[ATF Fsm Editor Sample]]. For details, see [[FSM Editor Programming Discussion#wiki-Prototype_and_PrototypeFolder_DOM_Adapters
-|Prototype and PrototypeFolder DOM Adapters]] in [[FSM Editor Programming Discussion]]. 
+| Prototype containing states and transitions that can be reused. Almost identical to <code>Prototype</code> in [[ATF Fsm Editor Sample]]. For details, see [[FSM Editor Programming Discussion#wiki-Prototype_and_PrototypeFolder_DOM_Adapters|Prototype and PrototypeFolder DOM Adapters]] in [[FSM Editor Programming Discussion]]. 
 |-
 | reactionType 
 | <code>Reaction</code> 
 | <code>DomNodeAdapter</code> 
 | <code>Action</code>, <code>Event</code>, <code>Guard</code>, <code>ToString()</code> 
-| Adapts DomNodes to a reactions, which are contained in states. For more information, see [[State Chart Editor Programming Discussion#wiki-Reaction_DOM_Adapter
-|Reaction DOM Adapter]]. 
+| Adapts DomNodes to reactions, which are contained in states. For more information, see [[State Chart Editor Programming Discussion#wiki-Reaction_DOM_Adapter|Reaction DOM Adapter]]. 
 |-
 | startStateType 
 | <code>StartState</code> 
@@ -173,30 +161,26 @@ The following table describes the DOM adapter for each type. Most of these DOM a
 | <code>State</code> 
 | <code>StateBase</code>. <code>IComplexState<StateBase, Transition></code> 
 | <code>EntryAction</code>, <code>ExitAction</code>, <code>IsPseudoState</code>, <code>IsSimple</code>, <code>Name</code>, <code>Reactions</code>, <code>Size</code>, <code>Statecharts</code>, <code>SubStates</code>, <code>Type</code> 
-| Regular state machine state. For details, see [[State Chart Editor Programming Discussion#wiki-State_DOM_Adapter
-|State DOM Adapter]]. This adapter is ''not'' very similar to <code>State</code> in [[ATF Fsm Editor Sample]]. 
+| Regular state machine state. For details, see [[State Chart Editor Programming Discussion#wiki-State_DOM_Adapter|State DOM Adapter]]. This adapter is ''not'' very similar to <code>State</code> in [[ATF Fsm Editor Sample]]. 
 |-
 | transitionType 
 | <code>Transition</code> 
 | <code>Reaction</code>, <code>IGraphEdge<StateBase, BoundaryRoute></code> 
 | <code>FromPosition</code>, <code>FromState</code>, <code>ToPosition</code>, <code>ToState</code> 
-| Transition from a state to a state. For details, see [[State Chart Editor Programming Discussion#wiki-Transition_DOM_Adapter
-|Transition DOM Adapter]]. Also, <code>Transition</code> is similar to <code>Transition</code> in [[ATF Fsm Editor Sample]]; for details, see [[FSM Editor Programming Discussion#wiki-Transition__DOM_Adapter
-|Transition  DOM Adapter]] in [[FSM Editor Programming Discussion]]. 
+| Transition from a state to a state. For details, see [[State Chart Editor Programming Discussion#wiki-Transition_DOM_Adapter|Transition DOM Adapter]]. Also, <code>Transition</code> is similar to <code>Transition</code> in [[ATF Fsm Editor Sample]]; for details, see [[FSM Editor Programming Discussion#wiki-Transition__DOM_Adapter|Transition  DOM Adapter]] in [[FSM Editor Programming Discussion]]. 
 |-
 | N/A 
 | <code>StateBase</code> 
 | <code>DomNodeAdapter</code>, <code>IState</code> 
 | <code>Bounds</code>, <code>Indicators</code>, <code>IsPseudoState</code>, <code>Locked</code>, <code>Parent</code>, <code>Position</code>, <code>Size</code>, <code>Type</code> 
-| Base for other state DOM adapters, such as <code>State</code> and <code>ConditionalState</code>. For more information, see [[State Chart Editor Programming Discussion#wiki-StateBase_DOM_Adapter
-|StateBase DOM Adapter]]. 
+| Base for other state DOM adapters, such as <code>State</code> and <code>ConditionalState</code>. For more information, see [[State Chart Editor Programming Discussion#wiki-StateBase_DOM_Adapter|StateBase DOM Adapter]]. 
 |}
 
 ==== State DOM Adapter ====
 
 Much of this adapter is devoted to the task of many adapters: setting up type attribute values as gettable and/or settable properties.
 
-<code>State</code> also implements <code>IComplexState<StateBase, Transition></code>, the interface for states in statechart diagrams that are non-pseudo-states. <code>State</code> is the only state in State Chart Editor that is ''not'' a pseudo-state. <code>IComplexState</code>'s only property is <code>Text</code>, which gets the state's interior text, displayed as a popup when the state is hovered over. This is a concatenation of text from <code>EntryAction</code>, <code>ExitAction</code>, and the <code>Reaction</code>s associated with the state.
+<code>State</code> also implements <code>IComplexState<StateBase, Transition></code>, the interface for states in statechart diagrams that are non-pseudo-states. <code>State</code> is the only state in StateChartEditor that is ''not'' a pseudo-state. <code>IComplexState</code>'s only property is <code>Text</code>, which gets the state's interior text, displayed as a popup when the state is hovered over. This is a concatenation of text from <code>EntryAction</code>, <code>ExitAction</code>, and the <code>Reaction</code>s associated with the state.
 
 <code>IComplexState</code> implements <code>IHierarchicalGraphNode<StateBase, Transition, BoundaryRoute></code>, and its property <code>SubNodes</code>, the sequence of nodes that are children of this hierarchical graph node. Because a non-psudo-state can contain a state machine, this interface provides a way to access that information. <code>SubNodes</code> simply gets the property <code>SubStates</code>, an enumeration of the states inside the state, also known as substates.
 
@@ -235,15 +219,15 @@ Note that <code>State</code>'s <code>Reactions</code> property lists all the <co
 <code>StateBase</code> also implements <code>IState</code>, the interface for states in state-transition diagrams, and <code>IState</code> implements <code>IGraphNode</code>. For more information, see [[Statechart Graph Support#wiki-IState_Interface|IState Interface]].
 
 
-== State Chart Editor Documents ==
+== StateChartEditor Documents ==
 
-State Chart Editor implements both document and document client interfaces. For a general discussion of documents, see [[Implementing a Document and Its Client]].
+StateChartEditor implements both document and document client interfaces. For a general discussion of documents, see [[Implementing a Document and Its Client]].
 
 === Document Class ===
 
 <code>Document</code>, a DOM adapter defined for the "statechartDocumentType", derives from <code>DomDocument</code> that implements <code>IDocument</code>. <code>Document</code> is very similar to the <code>Document</code> class in [[ATF Fsm Editor Sample]]. It implements the same methods in an almost identical way and is very simple.
 
-Where it differs is that State Chart Editor's <code>Document</code> implements <code>IAnnotatedDiagram</code>, for diagrams that contain annotations. Its <code>Annotations</code> property gets the list of annotations on the statechart from the root <code>DomNode</code>, which has the type "statechartDocumentType", because this type contains the type "annotationType":
+Where it differs is that StateChartEditor's <code>Document</code> implements <code>IAnnotatedDiagram</code>, for diagrams that contain annotations. Its <code>Annotations</code> property gets the list of annotations on the statechart from the root <code>DomNode</code>, which has the type "statechartDocumentType", because this type contains the type "annotationType":
 
 ```csharp
 public IList<IAnnotation> Annotations
@@ -260,11 +244,11 @@ The <code>Editor</code> component is the document client and control host client
 public class Editor : IDocumentClient, IControlHostClient, IInitializable
 ```
 
-These clients also bear a strong resemblance to the clients in [[ATF Fsm Editor Sample]]. For a discussion of the Fsm Editor clients, see [[FSM Editor Programming Discussion#wiki-Editor_Component|Editor Component]].
+These clients also bear a strong resemblance to the clients in [[ATF Fsm Editor Sample]]. For a discussion of the FsmEditor clients, see [[FSM Editor Programming Discussion#wiki-Editor_Component|Editor Component]].
 
 ==== Graph and Other Control Adapters ====
 
-The differences from Fsm Editor are primarily in the <code>IDocumentClient.Open()</code> method. Like FSM Editor, this method creates a <code>D2dAdaptableControl</code> and constructs a set of control adapters for it. One simple addition is to draw a grid on the canvas with <code>D2dGridAdapter</code>:
+The differences from FsmEditor are primarily in the <code>IDocumentClient.Open()</code> method. Like FsmEditor, this method creates a <code>D2dAdaptableControl</code> and constructs a set of control adapters for it. One simple addition is to draw a grid on the canvas with <code>D2dGridAdapter</code>:
 
 ```csharp
 var gridAdapter = new D2dGridAdapter();
@@ -291,7 +275,7 @@ m_diagramTheme.FillBrush = D2dFactory.CreateSolidBrush(Color.WhiteSmoke);
 m_statechartRenderer = new D2dStatechartRenderer<StateBase, Transition>(m_diagramTheme);
 ```
 
-<code>D2dStatechartRenderer</code> , which derives from <code>D2dGraphRenderer</code>, is the class to handle rendering and hit testing on statechart graphs. For information about this renderer, see [[Statechart Graph Support#wiki-D2dStatechartRenderer_Class|D2dStatechartRenderer Class]]. <code>D2dStatechartRenderer</code> takes a <code>D2dDiagramTheme</code> parameter to specify its theme. Fsm Editor's renderer also used a <code>D2dDiagramTheme</code>; for more information about <code>D2dDiagramTheme</code>, see [[FSM Editor Programming Discussion#wiki-Document_Client|Document Client]]. Here the <code>D2dDiagramTheme</code> is configured by setting its <code>FillGradientBrush</code> and <code>FillBrush</code> properties. The <code>FillGradientBrush</code> draws a gradient, using the specified <code>D2dGradientStop</code> array, between the colors specified in this array.
+<code>D2dStatechartRenderer</code> , which derives from <code>D2dGraphRenderer</code>, is the class to handle rendering and hit testing on statechart graphs. For information about this renderer, see [[Statechart Graph Support#wiki-D2dStatechartRenderer_Class|D2dStatechartRenderer Class]]. <code>D2dStatechartRenderer</code> takes a <code>D2dDiagramTheme</code> parameter to specify its theme. FsmEditor's renderer also used a <code>D2dDiagramTheme</code>; for more information about <code>D2dDiagramTheme</code>, see [[FSM Editor Programming Discussion#wiki-Document_Client|Document Client]]. Here the <code>D2dDiagramTheme</code> is configured by setting its <code>FillGradientBrush</code> and <code>FillBrush</code> properties. The <code>FillGradientBrush</code> draws a gradient, using the specified <code>D2dGradientStop</code> array, between the colors specified in this array.
 
 To return to the adapter, <code>StatechartGraphAdapter</code> is a custom class deriving from <code>D2dGraphAdapter</code>:
 
@@ -301,7 +285,7 @@ private class StatechartGraphAdapter : D2dGraphAdapter<StateBase, Transition, Bo
 
 <code>D2dGraphAdapter</code> is a general control adapter to reference and render a graph diagram. All <code>StatechartGraphAdapter</code> does is to override its base class's <code>OnRender()</code> method to draw the statechart the way it wants, using the <code>D2dStatechartRenderer</code>. For information on <code>D2dGraphAdapter</code>, see [[General Graph Support#wiki-D2dGraphAdapter_Class|D2dGraphAdapter Class]].
 
-This sample, like Fsm Editor, uses the control adapters <code>D2dGraphNodeEditAdapter</code> and <code>D2dGraphEdgeEditAdapter</code> to allow dragging states and transitions. These control adapters use the renderer <code>D2dStatechartRenderer</code> and the graph adapter <code>StatechartGraphAdapter</code> defined here; these adapters' constructors take a <code>D2dGraphRenderer</code> and <code>D2dGraphAdapter</code>.
+This sample, like FsmEditor, uses the control adapters <code>D2dGraphNodeEditAdapter</code> and <code>D2dGraphEdgeEditAdapter</code> to allow dragging states and transitions. These control adapters use the renderer <code>D2dStatechartRenderer</code> and the graph adapter <code>StatechartGraphAdapter</code> defined here; these adapters' constructors take a <code>D2dGraphRenderer</code> and <code>D2dGraphAdapter</code>.
 
 ==== Hover Adapter ====
 
@@ -309,7 +293,7 @@ When the cursor moves over a state, this information window displays:
 
 [[/images/HoverDisplay.jpg]]
 
-Both this sample and Fsm Editor use a <code>HoverAdapter</code> to display information when the cursor hovers over canvas items:
+Both this sample and FsmEditor use a <code>HoverAdapter</code> to display information when the cursor hovers over canvas items:
 
 ```csharp
 var hoverAdapter = new HoverAdapter();
@@ -397,13 +381,13 @@ private static HoverBase CreateHoverForm(object hoverTarget)
 
 The parameter <code>hoverTarget</code> is the object hovered over, which is a <code>State</code> object of "stateType". <code>State</code> derives from <code>StateBase</code>, which derives from <code>DomNodeAdapter</code>, which adapts a <code>DomNode</code>, so ultimately, this object is a <code>DomNode</code> representing a state.
 
-To understand what the <code>CreateHoverForm()</code> method is doing, consider this line in <code>Program.cs</code>, which nearly all samples, including State chart Editor, have:
+To understand what the <code>CreateHoverForm()</code> method is doing, consider this line in <code>Program.cs</code>, which nearly all samples, including StateChartEditor, have:
 
 ```csharp
 DomNodeType.BaseOfAllTypes.AddAdapterCreator(new AdapterCreator<CustomTypeDescriptorNodeAdapter>());
 ```
 
-<code>AddAdapterCreator()</code> adds an adapter creator onto every type for <code>CustomTypeDescriptorNodeAdapter</code>, which implements <code>ICustomTypeDescriptor</code>. This means that an adapter can be found for <code>ICustomTypeDescriptor</code> for every type in State chart Editor. That is, every <code>DomNode</code> can be adapted to <code>ICustomTypeDescriptor</code>. This is useful in extracting attribute information from the <code>DomNode</code>.
+<code>AddAdapterCreator()</code> adds an adapter creator onto every type for <code>CustomTypeDescriptorNodeAdapter</code>, which implements <code>ICustomTypeDescriptor</code>. This means that an adapter can be found for <code>ICustomTypeDescriptor</code> for every type in StateChartEditor. That is, every <code>DomNode</code> can be adapted to <code>ICustomTypeDescriptor</code>. This is useful in extracting attribute information from the <code>DomNode</code>.
 
 <code>CreateHoverForm()</code> first tries to adapt the hovered over object to <code>ICustomTypeDescriptor</code>, that is, to determine if the object implements <code>ICustomTypeDescriptor</code> and to get an object on which this interface can be used:
 
@@ -466,15 +450,15 @@ This is the same object that was hovered over in the previous figure, and the pr
 
 === PrintableDocument Class ===
 
-<code>PrintableDocument</code> provides what's needed to print statecharts. This class is almost the same as <code>PrintableDocument</code> in [[ATF Fsm Editor Sample]]. For information on this Fsm Editor class, see [[FSM Editor Programming Discussion#wiki-PrintableDocument_Class|PrintableDocument Class]].
+<code>PrintableDocument</code> provides what's needed to print statecharts. This class is almost the same as <code>PrintableDocument</code> in [[ATF Fsm Editor Sample]]. For information on this FsmEditor class, see [[FSM Editor Programming Discussion#wiki-PrintableDocument_Class|PrintableDocument Class]].
 
-== State Chart Editor Contexts ==
+== StateChartEditor Contexts ==
 
-State Chart Editor has the same contexts as Fsm Editor, and their functions and implementations have a lot in common.
+StateChartEditor has the same contexts as FsmEditor, and their functions and implementations have a lot in common.
 
 === EditingContext Class ===
 
-Like the <code>EditingContext</code> in Fsm Editor, this one derives from <code>Sce.Atf.Dom.EditingContext</code> and implements many of the same interfaces:
+Like the <code>EditingContext</code> in FsmEditor, this one derives from <code>Sce.Atf.Dom.EditingContext</code> and implements many of the same interfaces:
 
 ```csharp
 public class EditingContext : Sce.Atf.Dom.EditingContext,
@@ -487,13 +471,13 @@ public class EditingContext : Sce.Atf.Dom.EditingContext,
     IEditableGraph<StateBase, Transition, BoundaryRoute>
 ```
 
-The implementations of <code>IEnumerableContext</code>, <code>IObservableContext</code>, <code>INamingContext</code>, and <code>IInstancingContext</code> resemble their Fsm Editor counterparts. Some of the differences are due to the type hierarchy differences, discussed in [[State Chart Editor Programming Discussion#wiki-State_Chart_Editor_Data_Model|State Chart Editor Data Model]].
+The implementations of <code>IEnumerableContext</code>, <code>IObservableContext</code>, <code>INamingContext</code>, and <code>IInstancingContext</code> resemble their FsmEditor counterparts. Some of the differences are due to the type hierarchy differences, discussed in [[State Chart Editor Programming Discussion#wiki-StateChartEditor_Data_Model|StateChartEditor Data Model]].
 
-State Chart Editor includes the <code>StandardLockCommands</code> component, which creates '''Lock''' and '''Unlock''' items under the '''Edit''' menu. This permits locking states so they can't be changed. Supporting this also requires implementing the <code>ILockingContext</code>, which <code>EditingContext</code> does. <code>StateBase</code> has a <code>Locked</code> property, which is handled by the methods in <code>ILockingContext</code> that test whether an item can be or is locked and also set the locked state. For more information on how locking works, see [[State Chart Editor Programming Discussion#wiki-LockingValidator_Class|LockingValidator Class]].
+StateChartEditor includes the <code>StandardLockCommands</code> component, which creates '''Lock''' and '''Unlock''' items under the '''Edit''' menu. This permits locking states so they can't be changed. Supporting this also requires implementing the <code>ILockingContext</code>, which <code>EditingContext</code> does. <code>StateBase</code> has a <code>Locked</code> property, which is handled by the methods in <code>ILockingContext</code> that test whether an item can be or is locked and also set the locked state. For more information on how locking works, see [[State Chart Editor Programming Discussion#wiki-LockingValidator_Class|LockingValidator Class]].
 
 Because this sample uses the ATF graph facilities, <code>IGraph</code> must be implemented somewhere. In this case, <code>EditingContext</code> implements <code>IGraph<StateBase, Transition, BoundaryRoute></code>. For a description of this incarnation of the <code>IGraph</code> interface, see [[Statechart Graph Support]]. Its implementation consists simply of creating the properties <code>Nodes</code> and <code>Edges</code>, to get lists of <code>StateBase</code> and <code>Transition</code> objects in the entire statechart.
 
-Like Fsm Editor, State Chart Editor's <code>EditingContext</code> uses <code>IEditableGraph<State, Transition, NumberedRoute></code> to make and break connections between states, that is, to add and remove transitions. The methods <code>CanConnect</code>, <code>Connect</code>, <code>CanDisconnect</code>, and <code>Disconnect</code> test whether transitions can be created or removed, and make and destroy transitions. Here's the most complicated method:
+Like FsmEditor, StateChartEditor's <code>EditingContext</code> uses <code>IEditableGraph<State, Transition, NumberedRoute></code> to make and break connections between states, that is, to add and remove transitions. The methods <code>CanConnect</code>, <code>Connect</code>, <code>CanDisconnect</code>, and <code>Disconnect</code> test whether transitions can be created or removed, and make and destroy transitions. Here's the most complicated method:
 
 ```csharp
 Transition IEditableGraph<StateBase, Transition, BoundaryRoute>.Connect(
@@ -529,11 +513,11 @@ m_transitions = new DomNodeListAdapter<Transition>(DomNode, Schema.statechartDoc
 
 === PrototypingContext Class ===
 
-<code>PrototypingContext</code> is almost identical to <code>PrototypingContext</code> in the Fsm Editor and also to <code>Sce.Atf.Controls.Adaptable.Graphs.PrototypingContext</code>, differing only in some DOM adapter names. For a discussion of Fsm Editor's <code>PrototypingContext</code>, see [[FSM Editor Programming Discussion#wiki-PrototypingContext_Class|PrototypingContext Class]]. For information on <code>Sce.Atf.Controls.Adaptable.Graphs.PrototypingContext</code>, see [[Circuit Graph Support#wiki-PrototypingContext_Class|PrototypingContext Class]].
+<code>PrototypingContext</code> is almost identical to <code>PrototypingContext</code> in the FsmEditor and also to <code>Sce.Atf.Controls.Adaptable.Graphs.PrototypingContext</code>, differing only in some DOM adapter names. For a discussion of FsmEditor's <code>PrototypingContext</code>, see [[FSM Editor Programming Discussion#wiki-PrototypingContext_Class|PrototypingContext Class]]. For information on <code>Sce.Atf.Controls.Adaptable.Graphs.PrototypingContext</code>, see [[Circuit Graph Support#wiki-PrototypingContext_Class|PrototypingContext Class]].
 
 === ViewingContext Class ===
 
-Again, this context is almost identical to the <code>ViewingContext</code> in Fsm Editor. For information on that sample's context, see [[FSM Editor Programming Discussion#wiki-ViewingContext_Class|ViewingContext Class]].
+Again, this context is almost identical to the <code>ViewingContext</code> in FsmEditor. For information on that sample's context, see [[FSM Editor Programming Discussion#wiki-ViewingContext_Class|ViewingContext Class]].
 
 
 == Validating StateCharts ==
@@ -580,7 +564,7 @@ values, which are in the range [0..3].
 </xs:complexType>
 ```
 
-<code>UniqueIdValidator</code> guarantees that every <code>StateBase</code> element has a unique ID. <code>ReferenceValidator</code> makes sure that the references to these IDs are valid as the <code>DomNode</code> tree changes by adding and removing states and transitions. For more details on these validator's use in Fsm Editor, see [[FSM Editor Programming Discussion#wiki-Validating_State_Machines|Validating State Machines]].
+<code>UniqueIdValidator</code> guarantees that every <code>StateBase</code> element has a unique ID. <code>ReferenceValidator</code> makes sure that the references to these IDs are valid as the <code>DomNode</code> tree changes by adding and removing states and transitions. For more details on these validator's use in FsmEditor, see [[FSM Editor Programming Discussion#wiki-Validating_State_Machines|Validating State Machines]].
 
 === BoundsValidator Class ===
 
@@ -610,7 +594,7 @@ At the end of the change, <code>OnEnding()</code> is called. If <code>m_layoutIn
 
 === LockingValidator Class ===
 
-<code>LockingValidator</code> is in the namespace <code>Sce.Atf.Dom</code> and not part of State Chart Editor, per se. It derives from <code>Validator</code> and tracks locked data in the tree of <code>DomNode</code>s. Its purpose is to prevent changing locked <code>StateBase</code> objects.
+<code>LockingValidator</code> is in the namespace <code>Sce.Atf.Dom</code> and not part of StateChartEditor, per se. It derives from <code>Validator</code> and tracks locked data in the tree of <code>DomNode</code>s. Its purpose is to prevent changing locked <code>StateBase</code> objects.
 
 Recall that <code>EditingContext</code> implements <code>ILockingContext</code>, as described in [[State Chart Editor Programming Discussion#wiki-EditingContext_Class|EditingContext Class]].
 
@@ -628,7 +612,7 @@ protected override void OnNodeSet()
 }
 ```
 
-The first line gets an adapter for <code>LockingValidator</code> to the interface <code>ILockingContext</code>; <code>EditingContext</code> is obtained. Because this class is not part of State Chart Editor, it does not know which classes implement <code>ILockingContext</code>, so it uses adaptation to find a suitable object. For details on how this adaptation functions, see [[Adapting to All Available Interfaces]]. Support for the <code>ILockingContext</code> interface provided by <code>m_lockingContext</code> is required in several methods to test whether a <code>DomNode</code> is locked, so it can't be edited.
+The first line gets an adapter for <code>LockingValidator</code> to the interface <code>ILockingContext</code>; <code>EditingContext</code> is obtained. Because this class is not part of StateChartEditor, it does not know which classes implement <code>ILockingContext</code>, so it uses adaptation to find a suitable object. For details on how this adaptation functions, see [[Adapting to All Available Interfaces]]. Support for the <code>ILockingContext</code> interface provided by <code>m_lockingContext</code> is required in several methods to test whether a <code>DomNode</code> is locked, so it can't be edited.
 
 <code>OnNodeSet()</code> subscribes to <code>AttributeChanging</code>, so it can monitor all <code>DomNode</code> attribute changes in the tree; <code>StatechartValidator</code> is defined on the root type, so the whole <code>DomNode</code> tree is checked.
 

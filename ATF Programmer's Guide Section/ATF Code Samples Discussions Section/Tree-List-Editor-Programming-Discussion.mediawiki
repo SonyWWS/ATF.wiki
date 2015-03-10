@@ -1,22 +1,22 @@
 __TOC__
 
-The [[ATF Tree List Editor Sample]] demonstrates how to use the ATF tree controls <code>TreeListView</code> and its enhancement, <code>TreeListViewEditor</code>. <code>TreeListView</code> uses <code>TreeListViewAdapter</code>, which adapts <code>TreeListView</code> to display data. Tree List Editor shows all styles of a <code>TreeListView</code> as well as an unadorned <code>TreeListView</code>, implementing them all as components.
+The [[ATF Tree List Editor Sample]] demonstrates how to use the ATF tree controls <code>TreeListView</code> and its enhancement, <code>TreeListViewEditor</code>. <code>TreeListView</code> uses <code>TreeListViewAdapter</code>, which adapts <code>TreeListView</code> to display data. TreeListEditor shows all styles of a <code>TreeListView</code> as well as an unadorned <code>TreeListView</code>, implementing them all as components.
 
-Tree List Editor also demonstrates how to create data and display its properties in a <code>PropertyEditor</code> component.
+TreeListEditor also demonstrates how to create data and display its properties in a <code>PropertyEditor</code> component.
 
 == Programming Overview ==
 
-The <code>CommonEditor</code> component is the base class for most of the tree editors in Tree List Editor. It shows how to use the <code>TreeListViewEditor</code> class, which uses a <code>TreeListView</code> with a <code>TreeListViewAdapter</code>. <code>CommonEditor</code> creates a <code>UserControl</code> to hold the <code>TreeListViewEditor</code> and related tool buttons and provides the control host client for the <code>UserControl</code>. The tool buttons generate tree data and perform other functions that are handled by <code>CommonEditor</code>'s methods.
+The <code>CommonEditor</code> component is the base class for most of the tree editors in TreeListEditor. It shows how to use the <code>TreeListViewEditor</code> class, which uses a <code>TreeListView</code> with a <code>TreeListViewAdapter</code>. <code>CommonEditor</code> creates a <code>UserControl</code> to hold the <code>TreeListViewEditor</code> and related tool buttons and provides the control host client for the <code>UserControl</code>. The tool buttons generate tree data and perform other functions that are handled by <code>CommonEditor</code>'s methods.
 
 The <code>RawTreeListView</code> component displays a folder's file hierarchy and operates somewhat like the <code>CommonEditor</code>, but uses a <code>TreeListView</code>.
 
-Tree List Editor creates a data item class <code>DataItem</code> derived from <code>CustomTypeDescriptor</code> to display data in the trees. This also allows displaying data in a <code>PropertyEditor</code> component. The <code>DataContainer</code> class can contain a collection of <code>DataItem</code> and implements <code>ITreeListView</code> and other interfaces to allow viewing data in a tree. <code>DataContainer</code>'s methods also generate tree data.
+TreeListEditor creates a data item class <code>DataItem</code> derived from <code>CustomTypeDescriptor</code> to display data in the trees. This also allows displaying data in a <code>PropertyEditor</code> component. The <code>DataContainer</code> class can contain a collection of <code>DataItem</code> and implements <code>ITreeListView</code> and other interfaces to allow viewing data in a tree. <code>DataContainer</code>'s methods also generate tree data.
 
 The <code>TreeListViewAdapter</code> wraps a <code>TreeListView</code> and allows supplying data to the <code>TreeListView</code> through its <code>View</code> property, which implements the <code>ITreeListView</code> interface. This <code>View</code> property contains a <code>DataContainer</code> object, which supplies what the <code>TreeListViewAdapter</code> needs to display data.
 
-== Tree List Editor Components ==
+== TreeListEditor Components ==
 
-Tree List Editor follows the standard WinForms initialization pattern discussed in [[WinForms Application]]. In addition to standard ATF components, it adds the following components of its own to the MEF <code>TypeCatalog</code>:
+TreeListEditor follows the standard WinForms initialization pattern discussed in [[WinForms Application]]. In addition to standard ATF components, it adds the following components of its own to the MEF <code>TypeCatalog</code>:
 
 * <code>List</code>: Add the standard list view editor, based on the <code>CommonEditor</code> component. For details on this and the other editor components (except <code>RawTreeListView</code>), see [[Tree List Editor Programming Discussion#wiki-CommonEditor_Component|CommonEditor Component]].
 * <code>CheckedList</code>: Add the checked list view editor, based on the <code>CommonEditor</code> component.
@@ -66,7 +66,7 @@ The <code>TreeListView.Style</code> <code>style</code> parameter is an enumerati
 * <code>TreeList</code>: A tree with columns (default).
 * <code>CheckedTreeList</code>: A tree list with check-boxes next to the items.
 
-Tree List Editor demonstrates all these styles in its five editor windows.
+TreeListEditor demonstrates all these styles in its five editor windows.
 
 
 The <code>flags</code> parameter tells <code>CommonEditor</code> which buttons to add to the tree control. The parameter is a flag bit mask, so it can specify any combination of buttons. Each button is created with the <code>CreateButton()</code> method, which creates a new <code>Button</code> with the desired text, sizing it to fit the text, and positioning it on the <code>UserControl</code>. All the buttons have the same <code>Click</code> event handler <code>BtnClick()</code>, but have their <code>Tag</code> property set to the <code>Buttons</code> enumeration value for that button. The constructor invokes <code>RegisterControl()</code> with the Control Host Registry for the <code>UserControl</code>.
@@ -128,12 +128,12 @@ private void TreeListViewNodeChecked(object sender, TreeListView.NodeCheckedEven
 }
 ```
 
-This method writes a message to the '''Output''' window in Tree List Editor. This window is created and handled by the <code>Outputs</code> component, which provides static methods to access its '''Output''' window. Tree List Editor imports <code>Outputs</code>.
+This method writes a message to the '''Output''' window in TreeListEditor. This window is created and handled by the <code>Outputs</code> component, which provides static methods to access its '''Output''' window. TreeListEditor imports <code>Outputs</code>.
 
 
 == RawTreeListView Component ==
 
-<code>RawTreeListView</code> creates the '''Raw TreeListView Usage''' window in Tree List Editor to display a folder's contents in a tree. In this respect, it has similarities to the [[ATF File Explorer Sample]]. That sample's <code>FolderViewer</code> component displays the entire file hierarchy of the "C:" drive's contents as a tree. For details, see [[File Explorer Programming Discussion#wiki-FolderViewer_Component|FolderViewer Component]].
+<code>RawTreeListView</code> creates the '''Raw TreeListView Usage''' window in TreeListEditor to display a folder's contents in a tree. In this respect, it has similarities to the [[ATF File Explorer Sample]]. That sample's <code>FolderViewer</code> component displays the entire file hierarchy of the "C:" drive's contents as a tree. For details, see [[File Explorer Programming Discussion#wiki-FolderViewer_Component|FolderViewer Component]].
 
 <code>RawTreeListView</code> also operates somewhat like the <code>CommonEditor</code> component. It creates a <code>UserControl</code> to host a tree control and buttons. Its <code>CreateButton()</code> method is identical to <code>CommonEditor</code>'s. It also implements <code>IControlHostClient</code> to serve as the <code>UserControl</code> control host client, which functions similarly to <code>CommonEditor</code>'s client. However, <code>RawTreeListView</code> uses a <code>TreeListView</code> for the tree control rather than a <code>TreeListViewEditor</code>.
 
@@ -202,7 +202,7 @@ The <code>Children</code> property gets an <code>ICollection<DataItem></code> of
 
 Note that the property <code>HasChildren</code> is marked with the attribute <code>[PropertyEditingAttribute]</code>, but <code>Children</code> isn't.
 
-<code>[PropertyEditingAttribute]</code> is a custom attribute that Tree List Editor uses to mark the properties to be displayed in the Property Editor. It's defined this way:
+<code>[PropertyEditingAttribute]</code> is a custom attribute that TreeListEditor uses to mark the properties to be displayed in the Property Editor. It's defined this way:
 
 ```csharp
 [AttributeUsage(AttributeTargets.Property, AllowMultiple = true)]
@@ -225,7 +225,7 @@ public class PropertyPropertyDescriptor : PropertyDescriptor
 
 ==== GetProperties Method ====
 
-When a selection of tree items occurs, through a chain of events, a collection of property descriptors is requested by calling the <code>GetProperties()</code> method for each selected item that implements <code>ICustomTypeDescriptor</code>, which is <code>DataItem</code> in Tree List Editor. This eventually results in the properties for the last selected item being displayed in the '''Property Editor''' window by the <code>PropertyEditor</code> component.
+When a selection of tree items occurs, through a chain of events, a collection of property descriptors is requested by calling the <code>GetProperties()</code> method for each selected item that implements <code>ICustomTypeDescriptor</code>, which is <code>DataItem</code> in TreeListEditor. This eventually results in the properties for the last selected item being displayed in the '''Property Editor''' window by the <code>PropertyEditor</code> component.
 
 The class deriving from <code>CustomTypeDescriptor</code>, <code>DataItem</code>, implements the <code>GetProperties()</code> method:
 
@@ -419,7 +419,7 @@ private void BtnClick(object sender, EventArgs e)
         ...
 ```
 
-The <code>GenerateFlat()</code> method, for instance, has a first parameter of <code>View</code>, which is a property of <code>TreeListViewEditor</code>, from which the <code>CommonEditor</code> class derives. However, the <code>View</code> property in <code>TreeListViewEditor</code> simply gets and sets the <code>View</code> property in <code>TreeListViewAdapter</code>. The <code>TreeListViewAdapter</code>'s <code>View</code> property holds an <code>ITreeListView</code>, that is, an object implementing <code>ITreeListView</code>. For Tree List Editor, this is a <code>DataContainer</code> object, because each of the tree editors makes an assignment like this:
+The <code>GenerateFlat()</code> method, for instance, has a first parameter of <code>View</code>, which is a property of <code>TreeListViewEditor</code>, from which the <code>CommonEditor</code> class derives. However, the <code>View</code> property in <code>TreeListViewEditor</code> simply gets and sets the <code>View</code> property in <code>TreeListViewAdapter</code>. The <code>TreeListViewAdapter</code>'s <code>View</code> property holds an <code>ITreeListView</code>, that is, an object implementing <code>ITreeListView</code>. For TreeListEditor, this is a <code>DataContainer</code> object, because each of the tree editors makes an assignment like this:
 
 ```csharp
 View = new DataContainer();
@@ -737,7 +737,7 @@ private static void UpdateNodeFromItemInfo(TreeListView.Node node, object item, 
 }
 ```
 
-Note that <code>node.Tag = item</code> sets the <code>TreeListView.Node.Tag</code> property to the data item. For Tree List Editor, this is a <code>DataItem</code> object. The <code>Compare()</code> method takes advantage of this to access this data, as noted in [[Tree List Editor Programming Discussion#wiki-DataComparer_Class|DataComparer Class]]. In addition, the <code>LastHit</code> property gets the data for the last selected node from <code>Tag</code>:
+Note that <code>node.Tag = item</code> sets the <code>TreeListView.Node.Tag</code> property to the data item. For TreeListEditor, this is a <code>DataItem</code> object. The <code>Compare()</code> method takes advantage of this to access this data, as noted in [[Tree List Editor Programming Discussion#wiki-DataComparer_Class|DataComparer Class]]. In addition, the <code>LastHit</code> property gets the data for the last selected node from <code>Tag</code>:
 
 
 ```csharp
@@ -797,7 +797,7 @@ private void Load()
 
 <code>Unload()</code> clears the tree and all the work queues, such as <code>m_queueInserts</code>. The method <code>TreeListView.ColumnCollection.Add()</code> adds a column to the tree.
 
-In the second loop, data items are obtained from the <code>Roots</code> property, which holds all the root data objects. This data is added to either to <code>m_queueInserts</code> or immediately added to the tree by <code>AddItem()</code>, as in the <code>ItemInserted</code> handler <code>ObservableContextItemInserted</code> shown in [[Tree List Editor Programming Discussion#wiki-ItemInserted_Event|ItemInserted Event]]. For the Tree List Editor, <code>Roots</code> is a property of <code>DataContainer</code> that enumerates the <code>DataItem</code> objects in this container.
+In the second loop, data items are obtained from the <code>Roots</code> property, which holds all the root data objects. This data is added to either to <code>m_queueInserts</code> or immediately added to the tree by <code>AddItem()</code>, as in the <code>ItemInserted</code> handler <code>ObservableContextItemInserted</code> shown in [[Tree List Editor Programming Discussion#wiki-ItemInserted_Event|ItemInserted Event]]. For TreeListEditor, <code>Roots</code> is a property of <code>DataContainer</code> that enumerates the <code>DataItem</code> objects in this container.
 
 In the end, <code>TreeListView.EndUpdate()</code> calls <code>EndUpdate()</code> on the underlying control, which resumes redrawing the tree. Drawing was prevented earlier by the <code>TreeListView.BeginUpdate()</code> method.
 

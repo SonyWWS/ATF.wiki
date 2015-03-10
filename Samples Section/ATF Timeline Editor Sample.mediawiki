@@ -41,7 +41,7 @@ TimelineEditor has the following panes:
 The toolbar contains buttons for file management: save, save as, save all, create new timeline document, open existing timeline document, print, page set-up, and print preview; for canvas viewing: panning and zooming to center a selection on the canvas; for editing: cut, copy, paste, delete, undo/redo.
 
 The menu bar contains:
-* File: create a new timeline, open an existing timeline, save, save as, and save all, close the current timeline, page setup, print preview, recently used files, and exit the Timeline Editor.
+* File: create a new timeline, open an existing timeline, save, save as, and save all, close the current timeline, page setup, print preview, recently used files, and exit TimelineEditor.
 * Edit: in addition to the standard editing functions (cut, copy, paste, undo/redo, select/deselect, invert selection), Edit provides:
 ** Interval Splitting Mode: split the any interval with the next mouse click.
 ** Keyboard Shortcuts: use the Customize Keyboard Shortcuts window to set up keyboard shortcuts.

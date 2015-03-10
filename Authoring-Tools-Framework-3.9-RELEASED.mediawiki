@@ -137,7 +137,7 @@ Changes that have previously been pushed to GitHub are in ''italics''.
 ** ''Made the internal SelectProperty() public.'' [https://github.com/SonyWWS/ATF/issues/12]
 ** ''Made Pick() public instead of private.'' [https://github.com/SonyWWS/ATF/issues/12]
 ** ''Made the category and child property expanding and collapsing only happen with the left mouse button.'' [https://github.com/SonyWWS/ATF/issues/24]
-** Added support for custom property editing controls to be placed in the left column (what is normally the "name" column) and for the property's name to take a whole row. These changes allow for a lot of GUI space to be saved in this 2-column property editor when using the EmbeddedCollectionEditor. This effect is demonstrated in the DOM Property Editor sample app.
+** Added support for custom property editing controls to be placed in the left column (what is normally the "name" column) and for the property's name to take a whole row. These changes allow for a lot of GUI space to be saved in this 2-column property editor when using the EmbeddedCollectionEditor. This effect is demonstrated in the DOMPropertyEditor sample app.
 ** Fixed a one-pixel error in computing row height.
 ** Fixed one pixel off in computing the y-coordinate of the EditingControl.
 ** Made our two-column property editor allow read-only properties to be selected, so that the description of the property can be read.
@@ -265,7 +265,7 @@ Changes that have previously been pushed to GitHub are in ''italics''.
 ** Fixed an unhandled exception that would occur when saving the settings if the settings directory no longer exists. 
 ** Added a catch for all exceptions that occur while saving the settings to prevent crashing the app, so that the user might be able to fix the problem without losing data.
 * StandardFileCommands: Added a customization point to allow clients to specify how new unique document filenames are created. Fixed a problem where DocumentClientInfo's DefaultExtension was not being used.
-* Simple DOM Editor sample app: Made use of the DocumentClientInfo's DefaultExtension property to avoid prompting the user to select a new filename when a new document is created.
+* SimpleDOMEditor sample app: Made use of the DocumentClientInfo's DefaultExtension property to avoid prompting the user to select a new filename when a new document is created.
 * DocumentClientInfo: Clarified a comment and converted some properties to be auto-properties, so that there are fewer lines of code.
 * Code cleanup using ReSharper:
 ** Use extension method syntax where possible.
@@ -277,13 +277,13 @@ Changes that have previously been pushed to GitHub are in ''italics''.
 ** Removed usages of our old pre-processing symbol "CS_4".
 ** Using Direct 2D sample app: Cleaned up the code and comments.
 * Set default property values correctly so the property editor’s “reset to default” command works as expected in the following sample apps:
-** Timeline Editor
-** Statechart Editor
-** Simple DOM Editor
-** Simple DOM No XML Editor
-** FSM Editor
+** TimelineEditor
+** StatechartEditor
+** SimpleDOMEditor
+** SimpleDOMNoXMLEditor
+** FsmEditor
 * Conditionally integrated SubversionService into the CodeEditor sample app. Added #define PERFORCE_VERSION_CONTROL in CodeEditor\Program.cs so that the Perforce plugin is used by default; comment out the #define line to switch to SubversionService.
-* Code Editor sample app: Fixed a bug where unsaved changes to a document would be lost if the user checked in the file or reverted the file in another Perforce app.
+* CodeEditor sample app: Fixed a bug where unsaved changes to a document would be lost if the user checked in the file or reverted the file in another Perforce app.
 
 <a name="japanese">
 == Authoring Tools Framework 3.9 をリリース ==
@@ -426,7 +426,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** ''SelectProperty() を internal から public に変更しました。''[https://github.com/SonyWWS/ATF/issues/12]
 ** ''Pick() を private から public に変更しました。''[https://github.com/SonyWWS/ATF/issues/12]
 ** ''マウスの左ボタンによってのみ、カテゴリおよび子プロパティを展開、折りたたみできるようにしました。''[https://github.com/SonyWWS/ATF/issues/24]
-** カスタムのプロパティ編集コントロールを左の列 (通常は名前の列となる場所) に配置できるよう、また、プロパティ名を行全体に表示できるよう、対応を追加しました。これらの変更により、EmbeddedCollectionEditor を使用する場合に、この 2 列のプロパティエディターでの GUI のスペースが大幅に節約されます。この効果は DOM Property Editor サンプルアプリケーションで示されています。
+** カスタムのプロパティ編集コントロールを左の列 (通常は名前の列となる場所) に配置できるよう、また、プロパティ名を行全体に表示できるよう、対応を追加しました。これらの変更により、EmbeddedCollectionEditor を使用する場合に、この 2 列のプロパティエディターでの GUI のスペースが大幅に節約されます。この効果は DOMPropertyEditor サンプルアプリケーションで示されています。
 ** 行の高さの計算における 1 ピクセルのエラーを修正しました。
 ** EditingControl の Y 座標の計算で 1 ピクセル分ずれる問題を修正しました。
 ** 2 列からなるプロパティエディターで、プロパティの説明を読み取れるよう、読み込み専用プロパティの選択を可能にしました。
@@ -554,7 +554,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** 設定ディレクトリがなくなった後に設定を保存すると起きる、ハンドルされない例外を修正しました。 
 ** アプリケーションがクラッシュしないよう、設定の保存中に起きるすべての例外のキャッチを追加し、ユーザーがデータを失わずに問題を修正できる可能性を向上しました。
 * StandardFileCommands: クライアントが新しい一意のドキュメントファイル名の作成方法を指定できるよう、カスタム化ポイントを追加しました。DocumentClientInfo の DefaultExtension が使用されていなかった問題を修正しました。
-* Simple DOM Editor サンプルアプリケーション: DocumentClientInfo の DefaultExtension プロパティを使用して、新規ドキュメントが作成された際に、ユーザーに新しいファイル名の選択を求めないようにしました。
+* SimpleDOMEditor サンプルアプリケーション: DocumentClientInfo の DefaultExtension プロパティを使用して、新規ドキュメントが作成された際に、ユーザーに新しいファイル名の選択を求めないようにしました。
 * DocumentClientInfo: コメントを分かりやすくし、いくつかのプロパティを自動プロパティに変換してコードの行数を減らしました。
 * ReSharper を使用してコードのクリーンアップを行いました:
 ** 可能な場合には拡張メソッド構文を使用します。
@@ -566,10 +566,10 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** 古い前処理シンボルであった「CS_4」の使用を削除しました。
 ** UsingDirect2D サンプルアプリケーション:  コードおよびコメントのクリーンアップを行いました。
 * 次のサンプルアプリケーションで、プロパティエディターのデフォルト値にリセットするコマンドが期待どおりに動作するよう、デフォルトプロパティ値を正しく設定しました:
-** Timeline Editor
-** Statechart Editor
-** Simple DOM Editor
-** Simple DOM No XML Editor
-** FSM Editor
+** TimelineEditor
+** StatechartEditor
+** SimpleDOMEditor
+** SimpleDOMNoXMLEditor
+** FsmEditor
 * SubversionService を CodeEditor サンプルアプリケーションに条件付きで統合しました。デフォルトで Perforce プラグインが使用されるよう、CodeEditor\Program.cs に #define PERFORCE_VERSION_CONTROL を追加しました。SubversionService に切り替えるには #define の行をコメントアウトします。
-* Code Editor サンプルアプリケーション: ユーザーがほかの Perforce アプリケーションでファイルをチェックインもしくは元に戻した場合に、ドキュメントの未保存の変更が失われるバグを修正しました。
+* CodeEditor サンプルアプリケーション: ユーザーがほかの Perforce アプリケーションでファイルをチェックインもしくは元に戻した場合に、ドキュメントの未保存の変更が失われるバグを修正しました。

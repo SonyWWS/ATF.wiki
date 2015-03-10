@@ -1,21 +1,21 @@
 ﻿<a href="Roadmap_j"><img src="images/view_in_jp.gif"/></a>
 
 '''ATF 3.9''' was released on Thursday, January 29, 2015. ([[Authoring Tools Framework 3.9 RELEASED|Release notes]].)
-* Added SimpleDomEditorWpf, a new WPF sample app that demonstrates WPF commands, docking, document handling, property editing, and a palette. See our  [[ATF-Simple-DOM-Editor-WPF-Sample|overview]] and [[Simple-DOM-Editor-WPF-Programming-Discussion|programming discussion]] for more information.
+* Added SimpleDomEditorWpf, a new WPF sample app that demonstrates WPF commands, docking, document handling, property editing, and a palette. See our [[ATF-Simple-DOM-Editor-WPF-Sample|overview]] and [[Simple-DOM-Editor-WPF-Programming-Discussion|programming discussion]] for more information.
 * ICommandClient implementors can now avoid being continually polled by the WinForms CommandService if they wish. This can be a large performance boost if the ICommandClient's CanDoCommand() method is expensive. Many of ATF's components now support this non-polling mechanism. See CommandInfo's EnableCheckCanDoEvent and OnCheckCanDo() methods.
 * TreeListControl: New very simple sample app that demonstrates the new TreeListControl, which combines a TreeControl with data editing and multiple columns. See our  [[ATF-Tree-List-Control-Sample|overview]] and  [[Tree-List-Control-Programming-Discussion|programming discussion]] for more information.
-* Circuit Editor: Can now hide unconnected pins on any circuit element or circuit group! There is a new “eye” toggle in the upper-right corner. 
+* CircuitEditor: Can now hide unconnected pins on any circuit element or circuit group! There is a new “eye” toggle in the upper-right corner. 
 
 '''ATF 3.8''' was released on Thursday, July 31, 2014. ([[Authoring Tools Framework 3.8 RELEASED|Release notes]].)
 * Integrated a huge amount of Windows Presentation Foundation (WPF) support from a client.
-* Added a Skin Editor that allows you to edit the current skin and create new skin files. Try it out in the Timeline Editor sample app, by using the View -> Edit Skin command.
-* Added a History Lister feature to visually display and manipulate the undo/redo stack. Try it out in the Circuit Editor sample app, by using the Window -> History command.
-* The Circuit Editor now supports circuit template references to external files. See the context menu commands on the Template Lister.
+* Added a Skin Editor that allows you to edit the current skin and create new skin files. Try it out in the TimelineEditor sample app, by using the View -> Edit Skin command.
+* Added a History Lister feature to visually display and manipulate the undo/redo stack. Try it out in the CircuitEditor sample app, by using the Window -> History command.
+* The CircuitEditor now supports circuit template references to external files. See the context menu commands on the Template Lister.
 * Improvements to property editing and the DomPropertyEditor sample app.
 
 '''ATF 3.7''' was released on January 30, 2014. ([[Authoring Tools Framework 3.7 RELEASED|Release notes]].)
-* Many usability and stability enhancements to Circuit Editor, particularly with circuit groups.
-* Most user interface text is now available in Japanese, especially in the Circuit Editor.
+* Many usability and stability enhancements to CircuitEditor, particularly with circuit groups.
+* Most user interface text is now available in Japanese, especially in the CircuitEditor.
 * Added a new sample app, “DOM Property Editor”, that demonstrates the use of all the various property editing controls. This replaces the old Property Editing sample app.
 
 '''ATF 3.6''' was released July 31, 2013. ([[Authoring Tools Framework 3.6 RELEASED|Release notes]].)
@@ -23,7 +23,7 @@
 ** Circuit pins can be made visible or not.
 ** There have been many usability improvements.
 * Perforce performance and workflow improvements
-* Timeline Editor improvements with respect to child documents
+* TimelineEditor improvements with respect to child documents
 * Recently used documents can be "pinned" so that they are not displaced by more recent documents.
 * DOM debugging improvements:
 ** Visual Studio DOM debug visualizer. (See [[DOM Debugging in Visual Studio|blog post]].)
@@ -39,7 +39,7 @@
 * ModelViewer is a new sample app that has been added, for viewing ATGI, Collada, and OBJ formatted models. It uses OpenGL&reg; and replaces the Level Editor sample app, which has been removed. We have removed the ATF 3 Level Editor and the Legacy Level Editor projects since they have evolved into a Level Editor in the WWS SDK.
 
 '''ATF 3.4''' was released on July 30, 2012
-* Circuit Editor groups have received months of work, in a joint project with Santa Monica Studios.
+* CircuitEditor groups have received months of work, in a joint project with Santa Monica Studios.
 * The SkinningService has received a major performance boost. Many of our controls have improved skinning.
 * Our source code comments are in the best shape ever. Nearly all public and protected members should now be accurately documented in Framework. The sample apps have been reviewed, too.
 * The Rename Command (for ATF 3) has been rewritten to be much easier to use and with more predictable behavior.
@@ -48,12 +48,12 @@
 
 '''ATF 3.3''' was released on February 1, 2012
 * SkinService is a new component that allows for easy customization of an application’s appearance by using inheritable properties that can be applied at run-time and loaded from *.skn (XML format) files. Skin files can affect any public property of any control in an application. This release of SkinService should be considered preliminary because not all of ATF’s own Controls are customizable yet.
-* Circuit Editor and the Circuit Control has been enhanced for usability:
+* CircuitEditor and the Circuit Control has been enhanced for usability:
 ** Wire connecting can be done with left-mouse-button clicks
 ** Wire-snapping to pins now aids in connecting wires
 ** Middle mouse button can pan the view
 ** Keyboard navigation and been ported over from ATF 2
-* Live Connect Service is a new component that wraps the WWS SDK’s Live Connect, and makes broadcasting and listening to messages on a local network very simple. Please see the Timeline Editor and Level Editor sample apps.
+* Live Connect Service is a new component that wraps the WWS SDK’s Live Connect, and makes broadcasting and listening to messages on a local network very simple. Please see the TimelineEditor and LevelEditor sample apps.
 * Array Editor is a property editor for editing arrays of simple types.
 * TargetEnumerationService is a new component to display and edit target platform Deci4p and TCP/IP connections. This is a redesigned and improved version of the old TargetService. Please use TargetEnumerationService for new development and avoid using both TargetEnumerationService and TargetService in the same application, because both services will present targets in their respective UI that are not related to each other. Please see the new sample app, TargetManager.
 * The spreadsheet-style Grid Property Editor has received many usability improvements, including the removal of the duplicate row when editing, 2 mouse clicks instead of 3 to get to editing a cell, better keyboard navigation, some bug fixes.
@@ -90,7 +90,7 @@
 * WPF (Windows&reg; Presentation Foundation) support and new sample apps
 * Reworked curve editor
 * General-purpose Find/Replace. See SimpleDomEditor.
-* Application Scripting, using IronPython. See the FSM Editor sample application.
+* Application Scripting, using IronPython. See the FsmEditor sample application.
 * Visual Studio 2010 support
 * TreeList Control
 * WWS Code Exchange. Comments section. One big bucket with tags & search. No ratings. See CodeGuru.com. Analytics for the poster. - Ricky and Max. If we can set up something on Ship with Alex Davidson's help, this would be great. We need to formalize our feature set. Then hand off to Alex, who may need to use a new version of Alfresco. We need to think of items to populate the exchange with; Ricky knows of at least 3 different people with items that can be contributed immediately.

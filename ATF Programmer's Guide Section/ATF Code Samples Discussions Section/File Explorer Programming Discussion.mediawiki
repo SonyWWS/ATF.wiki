@@ -10,10 +10,9 @@ This page discusses the custom components added, such as <code>FolderViewer</cod
 
 The sample defines an <code>IFileDataExtension</code> interface that provides file and folder information. The sample defines several components that implement and export this interface. <code>FileViewer</code> imports these components and iterates through them, so that it is easy to add an additional file information provider component.
 
+== FileExplorer Components ==
 
-== File Explorer Components ==
-
-File Explorer follows the standard WinForms initialization pattern discussed in [[WinForms Application]]. In addition to standard ATF components, it adds the following components of its own to the MEF <code>TypeCatalog</code>:
+FileExplorer follows the standard WinForms initialization pattern discussed in [[WinForms Application]]. In addition to standard ATF components, it adds the following components of its own to the MEF <code>TypeCatalog</code>:
 
 * <code>FolderViewer</code>: manage a <code>TreeControl</code> to display a folder hierarchy of the computer's "C:" drive. For discussion, see [[File Explorer Programming Discussion#wiki-FolderViewer_Component|FolderViewer Component]].
 * <code>FileViewer</code>: manage a <code>ListView</code> to display the selected folder's contents. For details, see [[File Explorer Programming Discussion#wiki-FileViewer_Component|FileViewer Component]].
@@ -21,9 +20,6 @@ File Explorer follows the standard WinForms initialization pattern discussed in 
 ** <code>NameDataExtension</code>: extension in <code>FileDataExtensions.cs</code> to display the folder or file name.
 ** <code>SizeDataExtension</code>: extension in <code>FileDataExtensions.cs</code> to display the file's size.
 ** <code>CreationTimeDataExtension</code>: extension in <code>FileDataExtensions.cs</code> to display folder or file creation time.
-
-
-
 
 == FolderViewer Component ==
 
@@ -236,9 +232,6 @@ public IEnumerable<T> GetSelection<T>()
 
 This interface also includes the <code>SelectionChanged</code> event, which is raised after the selection changes. This is important, because changing the selected item in the tree representation of the "C:" drive determines what's displayed in the right panel of the main window. As previously mentioned, this event's handler places the selected folder's path in <code>FileViewer</code>'s <code>Path</code> property, which governs which folder's contents appear in <code>FileViewer</code>'s <code>ListView</code> in the main window's right panel.
 
-
-
-
 == FileViewer Component ==
 
 <code>FileViewer</code> displays the contents of a folder using a <code>ListView</code> control and parallels <code>FolderViewer</code> in its operation. <code>FileViewer</code>'s constructor does basically the same things as <code>FolderViewer</code>'s constructor: it creates a control, configures it, and then creates an adapter for the control. <code>FileViewer</code> creates a <code>ListView</code> rather than a <code>TreeControl</code>:
@@ -350,8 +343,6 @@ m_listViewAdapter.ListView = m_fileListView;
 ```
 
 <code>FileListView</code> is analogous to the <code>FileTreeView</code> that <code>TreeControlAdapter</code> uses and serves much the same function: to handle data in the view, a list view in this case &mdash; rather than a tree view.
-
-
 
 === FileListView Class ===
 
@@ -477,9 +468,6 @@ public void GetInfo(object item, ItemInfo info)
 
 <code>GetInfo()</code> casts the item to <code>FileSystemInfo</code> and determines whether it specifies information for a folder or file. It obtains the item's name and the appropriate image, depending on whether its a folder or file. Similarly to the implementation of <code>IListView.ColumnNames</code>, this property iterates the <code>IFileDataExtension</code> providers in <code>m_fileDataExtensions</code> to get file or folder information and then add it to the <code>ItemInfo</code>'s <code>Properties</code> array.
 
-
-
-
 == IFileDataExtension Provider Components ==
 
 This sample creates the <code>IFileDataExtension</code> interface to define components that provide file information for a given <code>FileSystemInfo</code> object. These components get the folder and file information displayed in <code>FileViewer</code>'s <code>ListView</code>. As will be seen, you can easily add similar components to display additional information about folders and files.
@@ -487,7 +475,6 @@ This sample creates the <code>IFileDataExtension</code> interface to define comp
 === IFileDataExtension Interface ===
 
 <code>IFileDataExtension</code> defines two items in its interface:
-
 
 * <code>string ColumnName</code> property: get a <code>string</code> for the column name in the <code>ListView</code> for the file information. This information is obtained for <code>FileListView</code>'s <code>IListView.ColumnNames</code> property, as described in [[File Explorer Programming Discussion#wiki-FileListView_Class|FileListView Class]].
 * <code>string GetValue(FileSystemInfo fileSystemInfo)</code> method: get a <code>string</code> value describing file information, such as a size or creation time, from a given <code>FileSystemInfo</code>. <code>FileListView</code>'s <code>IItemView.GetInfo()</code> method uses this to get the information displayed in the <code>ListView</code>.

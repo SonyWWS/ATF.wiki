@@ -11,13 +11,9 @@ Most of ATF's graph support classes are for specific graph types. For more infor
 
 The <code>Atf.Gui</code> assembly contains all the graph interfaces. For details on these, see [[ATF Graph Interfaces]].
 
-
-
 It also provides DOM-based default interface implementations of the circuit model (<code>Element</code>, <code>Pin</code>, <code>Wire</code>, <code>Group</code>, and <code>Circuit</code>). For information on circuits, see [[Circuit Graph Support]].
 
 The rest of this section discusses non-interface items in the assembly.
-
-
 
 === D2dGraphRenderer Class ===
 
@@ -127,7 +123,7 @@ Both the <code>D2dGraphEdgeEditAdapter</code> and <code>D2dGraphNodeEditAdapter<
 
 Edges can be moved, disconnected, and reconnected to other nodes. <code>D2dGraphEdgeEditAdapter</code> has methods like <code>CanConnectTo()</code>, <code>CanConnectFrom()</code>, and <code>MakeConnection()</code> to check if connections can be made and make them.
 
-The [[ATF Circuit Editor Sample]], the [[ATF Fsm Editor Sample]], and the [[ATF State Chart Editor Sample]] all use <code>D2dGraphEdgeEditAdapter</code>, varying the constructor type parameters according to their graph model. For example, Circuit Editor does this to fit its variant of <code>IGraph</code>:
+The [[ATF Circuit Editor Sample]], the [[ATF Fsm Editor Sample]], and the [[ATF State Chart Editor Sample]] all use <code>D2dGraphEdgeEditAdapter</code>, varying the constructor type parameters according to their graph model. For example, CircuitEditor does this to fit its variant of <code>IGraph</code>:
 
 ```csharp
 var circuitConnectionEditAdapter =

@@ -107,7 +107,7 @@ These examples are taken from their samples' versions of an editing context clas
 
 The <code>CanCopy()</code> method is identical in both samples. Both use the <code>EditingContext.Selection</code> property and check that its <code>Count</code> property is positive. The <code>Copy()</code> methods, on the other hand, look totally different. <code>Copy()</code> depends on the nature of selectable objects &mdash; the data model &mdash; which is quite different in the two samples.
 
-== Simple DOM Editor Examples ==
+== SimpleDOMEditor Examples ==
 
 The [[ATF Simple DOM Editor Sample]] implements several context interfaces. For programming details, see [[Simple DOM Editor Programming Discussion#wiki-Working_With_Contexts|Working With Contexts]].
 

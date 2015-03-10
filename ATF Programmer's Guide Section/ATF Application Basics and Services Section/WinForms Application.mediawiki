@@ -1,6 +1,5 @@
 ﻿__TOC__
 
-
 WinForms applications in ATF can have a <code>Main()</code> function with a standard, simple structure, especially for applications with a GUI. Most of the [[ATF Code Samples]] have a structure similar to that described in this section.
 
 ATF applications with a <code>Form</code> typically use a <code>MainForm</code> class derived from <code>System.Windows.Forms</code>, which allows ATF to have more control over the <code>Form</code>.

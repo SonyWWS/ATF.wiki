@@ -10,13 +10,13 @@ This sample is especially interesting, because this Programmer's Guide describes
 
 == Programming Overview ==
 
-Simple DOM Editor uses an XML Schema to define its data model of sequences of events with resources. Its schema loader also defines DOM adapters, palette items, and property descriptors that determine which properties appear in the property editors.
+SimpleDOMEditor uses an XML Schema to define its data model of sequences of events with resources. Its schema loader also defines DOM adapters, palette items, and property descriptors that determine which properties appear in the property editors.
 
 The application's <code>PaletteClient</code> along with ATF's <code>PaletteService</code> creates a palette of events and resource items.
 
-Simple DOM Editor provides the DOM adapters <code>Event</code>, <code>EventSequence</code>, and <code>Resource</code> for their corresponding types to provide properties that access information in a <code>DomNode</code> of that type.
+SimpleDOMEditor provides the DOM adapters <code>Event</code>, <code>EventSequence</code>, and <code>Resource</code> for their corresponding types to provide properties that access information in a <code>DomNode</code> of that type.
 
-Simple DOM Editor relies heavily on contexts. <code>EventContext</code> handles resources belonging to the selected event and manages the '''Resources''' window <code>ListView</code> editing. This context implements a host of interfaces to handle displaying items, selection, and editing. <code>EventSequenceContext</code> does a similar job for a sequence of events in the main window's <code>ListView</code>, including handling subselection of a properties of an event.
+SimpleDOMEditor relies heavily on contexts. <code>EventContext</code> handles resources belonging to the selected event and manages the '''Resources''' window <code>ListView</code> editing. This context implements a host of interfaces to handle displaying items, selection, and editing. <code>EventSequenceContext</code> does a similar job for a sequence of events in the main window's <code>ListView</code>, including handling subselection of a properties of an event.
 
 <code>EventSequenceDocument</code> extends <code>DomDocument</code>, which implements <code>IDocument</code>. The <code>Editor</code> component is its document client, handling closing and saving documents.
 
@@ -26,11 +26,11 @@ This sample also shows how to search <code>DomNode</code>s, using the components
 
 == Application Initialization ==
 
-Simple DOM Editor's initialization is typical for a WinForms application, as described in [[WinForms Application]] in the [[ATF Application Basics and Services]] section. Its MEF <code>TypeCatalog</code> contains components in the application shell framework, such as <code>SettingsService</code>, <code>StatusService</code>, <code>CommandService</code>, and <code>ControlHostService</code>. It uses components to handle documents: <code>DocumentRegistry</code>, <code>AutoDocumentService</code>, <code>RecentDocumentCommands</code>, <code>StandardFileCommands</code>, <code>StandardFileExitCommand</code>, <code>MainWindowTitleService</code>, and <code>TabbedControlSelector</code>. Editing and context management are handled by <code>ContextRegistry</code>, <code>StandardEditCommands</code>, <code>StandardEditHistoryCommands</code>, and <code>StandardSelectionCommands</code>. How these common components function is discussed elsewhere in this Guide, such as [[Documents in ATF]] and [[ATF Contexts]].
+SimpleDOMEditor's initialization is typical for a WinForms application, as described in [[WinForms Application]] in the [[ATF Application Basics and Services]] section. Its MEF <code>TypeCatalog</code> contains components in the application shell framework, such as <code>SettingsService</code>, <code>StatusService</code>, <code>CommandService</code>, and <code>ControlHostService</code>. It uses components to handle documents: <code>DocumentRegistry</code>, <code>AutoDocumentService</code>, <code>RecentDocumentCommands</code>, <code>StandardFileCommands</code>, <code>StandardFileExitCommand</code>, <code>MainWindowTitleService</code>, and <code>TabbedControlSelector</code>. Editing and context management are handled by <code>ContextRegistry</code>, <code>StandardEditCommands</code>, <code>StandardEditHistoryCommands</code>, and <code>StandardSelectionCommands</code>. How these common components function is discussed elsewhere in this Guide, such as [[Documents in ATF]] and [[ATF Contexts]].
 
 The <code>PropertyEditor</code>, <code>GridPropertyEditor</code>, and <code>PropertyEditingCommands</code> components handle property editing. These are well integrated with the ATF DOM, so the application only needs to include these components to be able to edit properties of the application's data. For details on property editing, see [[Property Editing in ATF]].
 
-Simple DOM Editor adds a few custom components of its own:
+SimpleDOMEditor adds a few custom components of its own:
 
 * <code>PaletteClient</code>: populate the palette with items described by DOM types, with help from the ATF component <code>PaletteService</code>. For details, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]].
 * <code>DomNodeNameSearchService</code> and <code>DomNodePropertySearchService</code>: provide a GUI for searching and replacement of <code>DomNode</code> names on the currently active document. See [[Simple DOM Editor Programming Discussion#wiki-Node_Searching|Node Searching]].
@@ -244,11 +244,11 @@ Schema.eventType.Type.SetTag(
 
 == Using a Palette ==
 
-Simple DOM Editor uses the ATF <code>PaletteService</code> component, which manages a palette of objects that can be dragged onto other controls. Simple DOM Editor allows dragging palette items onto the two <code>ListView</code> controls: the main <code>ListView</code> for event sequences and the '''Resources''' <code>ListView</code> for resources of the selected event. <code>PaletteService</code>'s constructor creates a <code>System.Windows.Forms.UserControl</code> for the palette, configures it, and registers it with the <code>ControlHostService</code> component, placing the control on the left side of the main window.
+SimpleDOMEditor uses the ATF <code>PaletteService</code> component, which manages a palette of objects that can be dragged onto other controls. SimpleDOMEditor allows dragging palette items onto the two <code>ListView</code> controls: the main <code>ListView</code> for event sequences and the '''Resources''' <code>ListView</code> for resources of the selected event. <code>PaletteService</code>'s constructor creates a <code>System.Windows.Forms.UserControl</code> for the palette, configures it, and registers it with the <code>ControlHostService</code> component, placing the control on the left side of the main window.
 
 === Add Palette Items ===
 
-Simple DOM Editor adds its own <code>PaletteClient</code> component that imports <code>IPaletteService</code>, which is exported by ATF's <code>PaletteService</code> component. The <code>IInitializable.Initialize()</code> method for the <code>PaletteClient</code> component adds items to the palette:
+SimpleDOMEditor adds its own <code>PaletteClient</code> component that imports <code>IPaletteService</code>, which is exported by ATF's <code>PaletteService</code> component. The <code>IInitializable.Initialize()</code> method for the <code>PaletteClient</code> component adds items to the palette:
 
 ```cs
 void IInitializable.Initialize()
@@ -371,7 +371,7 @@ Both the ID and Name attributes are set. The type of item is checked, so that th
 
 == DOM Adapters ==
 
-DOM adapters allow a <code>DomNode</code> to be dynamically cast to another object type or interface. Simple DOM Editor provides the DOM adapters <code>Event</code>, <code>EventSequence</code>, and <code>Resource</code> for their corresponding types. All these adapters do is provide properties that access information in a <code>DomNode</code>. For instance, <code>Event</code> has a <code>Name</code> property:
+DOM adapters allow a <code>DomNode</code> to be dynamically cast to another object type or interface. SimpleDOMEditor provides the DOM adapters <code>Event</code>, <code>EventSequence</code>, and <code>Resource</code> for their corresponding types. All these adapters do is provide properties that access information in a <code>DomNode</code>. For instance, <code>Event</code> has a <code>Name</code> property:
 
 ```cs
 /// Gets or sets name associated with event, such as a label
@@ -404,7 +404,7 @@ The DOM adapters in this application provide a simple way to get properties for 
 
 == Working With Contexts ==
 
-Simple DOM Editor relies heavily on contexts. A context provides services for operations in certain situations, hence the name context. ATF provides quite a few interfaces and classes for different types of contexts, and this sample uses several. For information about contexts in general, see [[ATF Contexts]].
+SimpleDOMEditor relies heavily on contexts. A context provides services for operations in certain situations, hence the name context. ATF provides quite a few interfaces and classes for different types of contexts, and this sample uses several. For information about contexts in general, see [[ATF Contexts]].
 
 This section illustrates how contexts control and facilitate editing operations in the main and '''Resources''' <code>ListView</code> controls.
 
@@ -1088,9 +1088,9 @@ This last line sets the <code>ListView</code> property, the list data in the <co
 
 == Node Searching ==
 
-Simple DOM Editor employs two forms of <code>DomNode</code> searching, provided by two components:
+SimpleDOMEditor employs two forms of <code>DomNode</code> searching, provided by two components:
 
-* <code>DomNodeNameSearchService</code>: a component in Simple DOM Editor for searching and replacing <code>DomNode</code> names in the currently active document.
+* <code>DomNodeNameSearchService</code>: a component in SimpleDOMEditor for searching and replacing <code>DomNode</code> names in the currently active document.
 * <code>DomNodePropertySearchService</code>: an ATF component that searches for and replaces <code>DomNode</code> names and attribute values using a regular expression in the currently active document.
 
 Both these components use ATF <code>DomNode</code> searching controls. Searching also uses the ATF <code>DomNodeQueryable</code> DOM adapter.

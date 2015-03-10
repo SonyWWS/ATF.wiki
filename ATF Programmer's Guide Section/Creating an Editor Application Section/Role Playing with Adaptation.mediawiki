@@ -26,7 +26,7 @@ To use a DOM adapter in an editor or any other ATF application, do the following
 ** [[DOM Adapters#wiki-DOM_Adapters_Listen|DOM Adapters Listen]]: listen for events on <code>DomNode</code>s.
 ** [[DOM Adapters#wiki-DOM_Adapters_Validate|DOM Adapters Validate]]: validate the data in a <code>DomNode</code>.
 
-== Adaptation in Simple DOM Editor ==
+== Adaptation in SimpleDOMEditor ==
 
 If you look for all the occurrences of the adaptation methods in the [[ATF Simple DOM Editor Sample]], you find that all of them are used with DOM adapters! Consider the <code>IDocumentClient.Show()</code> method in the <code>Editor</code> class:
 
@@ -38,7 +38,7 @@ public void Show(IDocument document)
 }
 ```
 
-The <code>document</code> parameter implements <code>IDocument</code>. In Simple DOM Editor, the <code>IDocument</code> implementer is <code>EventSequenceDocument</code>:
+The <code>document</code> parameter implements <code>IDocument</code>. In SimpleDOMEditor, the <code>IDocument</code> implementer is <code>EventSequenceDocument</code>:
 
 ```csharp
 public class EventSequenceDocument : DomDocument, ISearchableContext
@@ -46,7 +46,7 @@ public class EventSequenceDocument : DomDocument, ISearchableContext
 
 As noted in [[Creating Documents for Application Data#wiki-IDocument_Interface_Implementation|IDocument Interface Implementation]], <code>DomDocument</code> implements <code>IDocument</code>. Because the <code>EventSequenceDocument</code> class derives from <code>DomDocument</code>, the <code>IDocument document</code> parameter refers to an <code>EventSequenceDocument</code> instance.
 
-<code>Show()</code> is attempting to adapt this <code>IDocument</code> to the <code>EventSequenceContext</code> DOM adapter. Here is a partial list of DOM adapters defined for types in Simple DOM Editor (see [[Simple DOM Editor Programming Discussion#wiki-Define_DOM_Extensions|Define DOM Extensions]] for the entire list):
+<code>Show()</code> is attempting to adapt this <code>IDocument</code> to the <code>EventSequenceContext</code> DOM adapter. Here is a partial list of DOM adapters defined for types in SimpleDOMEditor (see [[Simple DOM Editor Programming Discussion#wiki-Define_DOM_Extensions|Define DOM Extensions]] for the entire list):
 
 ```csharp
 Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequenceDocument>());
@@ -54,7 +54,7 @@ Schema.eventSequenceType.Type.Define(new ExtensionInfo<EventSequenceContext>());
 ```
 So both the DOM adapters <code>EventSequenceDocument</code> and <code>EventSequenceContext</code> are defined on the type "eventSequenceType". A <code>DomNode</code> can always be adapted to ''all'' DOM adapters defined for its type. For an explanation of why this is so, see [[Adapting to All Available Interfaces]] in [[Adaptation in ATF]]. In particular, this means that an <code>EventSequenceDocument</code> instance can be adapted to <code>EventSequenceContext</code>, just as <code>Show()</code> does.
 
-Other uses of <code>As<T>()</code>, <code>Cast<T>()</code>, and <code>Is<T>()</code> in Simple DOM Editor employ similar adaptations. These adaptations make it easier to access all the different kind of objects you need to implement an editor.
+Other uses of <code>As<T>()</code>, <code>Cast<T>()</code>, and <code>Is<T>()</code> in SimpleDOMEditor employ similar adaptations. These adaptations make it easier to access all the different kind of objects you need to implement an editor.
 
 In summary, DOM adapters make it easier to implement the interfaces you need in an editor.
 

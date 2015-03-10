@@ -6,11 +6,11 @@ The [[ATF Diagram Editor Sample]] serves as a great example of how powerful MEF 
 * [[ATF Fsm Editor Sample]], described in [[FSM Editor Programming Discussion]].
 * [[ATF State Chart Editor Sample]], described in [[State Chart Editor Programming Discussion]].
 
-Thus Diagram Editor can edit circuits, simple state machines, and statecharts.
+DiagramEditor can edit circuits, simple state machines, and statecharts.
 
 == Programming Overview ==
 
-Diagram Editor provides all of its capabilities by adding graph components from the graph samples to its MEF <code>TypeCatalog</code>. Everything else that is needed is included by referencing it, such as XML Schema files from <code>SchemaLoader</code> classes. The <code>TypeCatalog</code> includes (almost) a superset of the components in the three graph editor samples, so Diagram Editor provides all the capabilities those components do.
+DiagramEditor provides all of its capabilities by adding graph components from the graph samples to its MEF <code>TypeCatalog</code>. Everything else that is needed is included by referencing it, such as XML Schema files from <code>SchemaLoader</code> classes. The <code>TypeCatalog</code> includes (almost) a superset of the components in the three graph editor samples, so DiagramEditor provides all the capabilities those components do.
 
 == Common Components ==
 
@@ -20,7 +20,7 @@ Some of these components are the ones most samples include: <code>CommandService
 
 == Graph Components ==
 
-Diagram Editor must also include the key graph components in the graph samples. Here are the editor components listed for these samples:
+DiagramEditor must also include the key graph components in the graph samples. Here are the editor components listed for these samples:
 
 ```csharp
 // Editors
@@ -44,16 +44,16 @@ typeof(FsmEditorSample.SchemaLoader),           // loads FSM schema and extends 
 There are three components that are common to all the samples:
 
 * <code>SchemaLoader</code>: Schema loader, derived from <code>XmlSchemaTypeLoader</code>, that loads the schema file describing the sample's data model. All the graph samples use the ATF DOM and define their data model with an XML Schema.
-* <code>Editor</code>: Editor that opens and closes documents and manages the document editing controls. This is both a document and control host client, implementing <code>IDocumentClient</code> and <code>IControlHostClient</code>. These components perform in a similar way in the different samples. For more details of what they do, see [[FSM Editor Programming Discussion#wiki-Editor_Component|Editor Component]] in Fsm Editor and [[Circuit Editor Programming Discussion#wiki-Circuit_Document_Display_and_Editing|Circuit Document Display and Editing]] in Circuit Editor.
-* <code>PaletteClient</code>: Palette client that populates the palette with the items that can be dragged onto a canvas. The Circuit Editor sample's palette client class is called <code>ModulePlugin</code>. Note that the application handles multiple palettes smoothly, combining them in one pane, with individual palette items separated by headers. In addition, you can only drag items onto a canvas of the proper type. You can't drag circuit items onto a statechart canvas, for example. For more details on palettes, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]].
+* <code>Editor</code>: Editor that opens and closes documents and manages the document editing controls. This is both a document and control host client, implementing <code>IDocumentClient</code> and <code>IControlHostClient</code>. These components perform in a similar way in the different samples. For more details of what they do, see [[FSM Editor Programming Discussion#wiki-Editor_Component|Editor Component]] in FsmEditor and [[Circuit Editor Programming Discussion#wiki-Circuit_Document_Display_and_Editing|Circuit Document Display and Editing]] in CircuitEditor.
+* <code>PaletteClient</code>: Palette client that populates the palette with the items that can be dragged onto a canvas. CircuitEditor sample's palette client class is called <code>ModulePlugin</code>. Note that the application handles multiple palettes smoothly, combining them in one pane, with individual palette items separated by headers. In addition, you can only drag items onto a canvas of the proper type. You can't drag circuit items onto a statechart canvas, for example. For more details on palettes, see [[Simple DOM Editor Programming Discussion#wiki-Using_a_Palette|Using a Palette]].
 
-Note that though Diagram Editor itself has only a few files associated directly with it, it depends on classes and files in other samples. For instance, the <code>SchemaLoader</code> classes all need to load their XML Schema <code>.xsd</code> files. <code>SchemaLoader</code> also depends on the type metadata classes in the <code>Schema</code> class for each sample. Diagram Editor is built out of much more than appears in its project.
+Note that though DiagramEditor itself has only a few files associated directly with it, it depends on classes and files in other samples. For instance, the <code>SchemaLoader</code> classes all need to load their XML Schema <code>.xsd</code> files. <code>SchemaLoader</code> also depends on the type metadata classes in the <code>Schema</code> class for each sample. DiagramEditor is built out of much more than appears in its project.
 
 
-For Fsm Editor and State Chart Editor, these three components above are the only ones needed, because they are the only components implemented in those samples.
+For FsmEditor and StateChartEditor, these three components above are the only ones needed, because they are the only components implemented in those samples.
 
-Circuit Editor, however, has several more listed that provide important capabilities. <code>GroupingCommands</code>, for example, is used for commands to group and ungroup modules and the connections between them. <code>LayerLister</code> is also used only by Circuit Editor, even though it is not grouped with the other components.
+CircuitEditor, however, has several more listed that provide important capabilities. <code>GroupingCommands</code>, for example, is used for commands to group and ungroup modules and the connections between them. <code>LayerLister</code> is also used only by CircuitEditor, even though it is not grouped with the other components.
 
-Some of the components in Circuit Editor are not listed in Diagram Editor, such as <code>GraphViewCommands</code> or any of the template related components like <code>TemplateLister</code>. This means that Diagram Editor doesn't have the commands to increase or decrease the magnification of the graph using zoom presets, because <code>GraphViewCommands</code> provides that. Nor does it have templates. These absences also demonstrate how capabilities can be easily removed from (or added to) applications by encapsulating them in components.
+Some of the components in CircuitEditor are not listed in DiagramEditor, such as <code>GraphViewCommands</code> or any of the template related components like <code>TemplateLister</code>. This means that DiagramEditor doesn't have the commands to increase or decrease the magnification of the graph using zoom presets, because <code>GraphViewCommands</code> provides that. Nor does it have templates. These absences also demonstrate how capabilities can be easily removed from (or added to) applications by encapsulating them in components.
 
 == Topics in this section ==

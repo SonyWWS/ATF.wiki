@@ -1,6 +1,6 @@
 __TOC__
 
-Data items in an application can have various attributes/properties. The [[ATF DOM Property Editor Sample]] shows how to use the ATF DOM with an XML Schema to define application data with attributes, whose values can be viewed and edited using the ATF <code>PropertyEditor</code> component. The data model has a large variety of attribute data types, so the sample uses various value editing controls in the property descriptors it uses to specify which attributes to view and edit.
+Data items in an application can have various attributes/properties. The [[ATF DOMPropertyEditor Sample]] shows how to use the ATF DOM with an XML Schema to define application data with attributes, whose values can be viewed and edited using the ATF <code>PropertyEditor</code> component. The data model has a large variety of attribute data types, so the sample uses various value editing controls in the property descriptors it uses to specify which attributes to view and edit.
 
 Note that ''property'' in the context of this sample refers to an ''attribute'' of an application data type &mdash; not to be confused with a C# property.
 
@@ -8,11 +8,11 @@ For general information on editing properties, see [[Property Editing in ATF]].
 
 == Programming Overview ==
 
-The DOM Property Editor sample defines a simple data model with objects that can contain collections of other objects. The <code>Editor</code> component creates an initial set of data objects, which can be expanded by adding armor, weapons, and orc child objects.
+The DOMPropertyEditor sample defines a simple data model with objects that can contain collections of other objects. The <code>Editor</code> component creates an initial set of data objects, which can be expanded by adding armor, weapons, and orc child objects.
 
 The most interesting part of the sample is its <code>SchemaLoader.OnSchemaSetLoaded()</code> method that defines property descriptors to indicate which attributes show up in property editors. The objects' attributes show a wide variety of data types, so various value editors are specified in the property descriptors, appropriate to the attribute's data type. The <code>EmbeddedCollectionEditor</code> is an embedded property editor for adding, removing, and editing items in a collection, and this sample uses it for the collection of objects an orc object can have: armor, weapons, and children. The sample provides <code>EmbeddedCollectionEditor</code> methods to allow you to add, remove, and move items in the collections.
 
-== DOM Property Editor Data Model ==
+== DOMPropertyEditor Data Model ==
 
 This sample has a simple data model, described in this figure from the Visual Studio XML Schema Explorer for the <code>game.xsd</code> type definition file:
 
@@ -25,7 +25,7 @@ The root type is "gameType", and the root object can contain any number of "game
 This sample uses DomGen to generate a <code>Schema</code> class from the type definition file, similarly to other samples that use the DOM. This class contains metadata objects for all the types in the data model. For more information, see [[DomNodes and DOM Metadata Classes]].
 
 
-== DOM Adapters in DOM Property Editor ==
+== DOM Adapters in DOMPropertyEditor ==
 
 DOM Adapters play a minor role in this sample. As usual, the schema loader class <code>SchemaLoader</code>'s <code>OnSchemaSetLoaded()</code> method defines DOM adapters:
 
@@ -68,7 +68,7 @@ This code gets type information from the <code>Schema</code> class's metadata su
 
 Both these methods also call <code>DomNode.GetChildList()</code> to get the list of child <code>DomNode</code>s of the object. This is an <code>IList<DomNode></code>, so you can invoke <code>Add()</code> on it to add a new child to the list.
 
-The method calls <code>DomNode.InitializeExtensions()</code> on the root <code>DomNode</code> to initialize all the DOM adapters defined for the type of the root <code>DomNode</code>, which is the only type for which DOM adapters are defined, as noted previously in [[DOM Property Editor Programming Discussion#wiki-DOM_Adapters_in_DOM_Property_Editor|DOM Adapters in DOM Property Editor]].
+The method calls <code>DomNode.InitializeExtensions()</code> on the root <code>DomNode</code> to initialize all the DOM adapters defined for the type of the root <code>DomNode</code>, which is the only type for which DOM adapters are defined, as noted previously in [[DOMPropertyEditor Programming Discussion#wiki-DOM_Adapters_in_DOMPropertyEditor|DOM Adapters in DOMPropertyEditor]].
 
 The <code>CreateArmor()</code> and <code>CreateClub()</code> methods create "armorType" and "clubType" objects to add as children to "orcType" objects. It does this by creating <code>DomNode</code> objects of the appropriate type and then adding them to the child lists of similar objects in the "orcType" object.
 
@@ -143,7 +143,7 @@ public AttributePropertyDescriptor(
 
 The "name" attribute is displayed in the default value editor for a string object, whereas the "defense" and "price" attributes appear in a <code>NumericEditor</code> value editor. In general, you can specify how you want to view an attribute's value by selecting the value editor.
 
-The result of this code sequence is that the "name", "defense", and "price" attributes are displayed in the property editor for "armorType" objects, as will be seen in the [[DOM Property Editor Programming Discussion#wiki-EmbeddedCollectionEditor_Class|EmbeddedCollectionEditor Class]] section. The sample specifies descriptors in a similar fashion to display "clubType" object attributes. The <code>BoolEditor</code> value editor is used to display the "spikes" attribute of a "clubType" object.
+The result of this code sequence is that the "name", "defense", and "price" attributes are displayed in the property editor for "armorType" objects, as will be seen in the [[DOMPropertyEditor Programming Discussion#wiki-EmbeddedCollectionEditor_Class|EmbeddedCollectionEditor Class]] section. The sample specifies descriptors in a similar fashion to display "clubType" object attributes. The <code>BoolEditor</code> value editor is used to display the "spikes" attribute of a "clubType" object.
 
 === Game and Orc Object Descriptors ===
 

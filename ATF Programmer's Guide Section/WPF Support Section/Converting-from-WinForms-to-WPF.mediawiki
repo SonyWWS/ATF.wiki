@@ -27,7 +27,7 @@ Schema.resourceType.Type.AddAdapterCreator(creator);
 
 WinForms and WPF create controls completely differently. WinForms constructs individual control instances; WPF can define them in XAML files.
 
-For example, Simple DOM Editor's <code>EventSequenceContext</code> class's constructor creates and initializes a <code>ListView</code> instance in which it lists event sequences, as noted in [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]]:
+For example, the SimpleDOMEditor sample's <code>EventSequenceContext</code> class's constructor creates and initializes a <code>ListView</code> instance in which it lists event sequences, as noted in [[Simple DOM Editor Programming Discussion#wiki-EventSequenceContext_Class|EventSequenceContext Class]]:
 
 ```cs
 m_listView = new ListView();
@@ -39,7 +39,7 @@ m_listView.LabelEdit = true;
 m_listView.Dock = DockStyle.Fill;
 ```
 
-By contrast, Simple DOM Editor WPF displays event sequences in a <code>EventSequenceView</code> control, which is defined in <code>EventSequenceView.xaml</code>, as seen in [[Simple DOM Editor WPF Programming Discussion#wiki-EventSequenceView_Control|EventSequenceView Control]]:
+By contrast, the SimpleDOMEditorWPF sample displays event sequences in a <code>EventSequenceView</code> control, which is defined in <code>EventSequenceView.xaml</code>, as seen in [[Simple DOM Editor WPF Programming Discussion#wiki-EventSequenceView_Control|EventSequenceView Control]]:
 
 ```xml
 <UserControl x:Class="SimpleDomEditorWpfSample.EventSequenceView"
@@ -70,7 +70,7 @@ You can define a control in a XAML file for every control the WinForm applicatio
 
 Populating controls with data also differs in WinForms and WPF.
 
-In WinForms, you can use a <code>ListViewAdapter</code> to adapt data to a <code>ListView</code> control. <code>ListViewAdapter</code> adapts a <code>System.Windows.Forms.ListView</code> control to an <code>IListView</code>. Simple DOM Editor's <code>EventSequenceContext</code> class's <code>OnNodeSet()</code> method creates a <code>ListViewAdapter</code>:
+In WinForms, you can use a <code>ListViewAdapter</code> to adapt data to a <code>ListView</code> control. <code>ListViewAdapter</code> adapts a <code>System.Windows.Forms.ListView</code> control to an <code>IListView</code>. SimpleDOMEditor's <code>EventSequenceContext</code> class's <code>OnNodeSet()</code> method creates a <code>ListViewAdapter</code>:
 
 ```cs
 protected override void OnNodeSet()

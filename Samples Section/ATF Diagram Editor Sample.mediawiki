@@ -6,7 +6,7 @@ DiagramEditor combines the Circuit, FSM, and Statechart editors in a single appl
 
 For a description of this editor's internals, see [[Diagram Editor Programming Discussion]].
 
-[[/images/NoteIcon.bmp]] The newest features of each of the other editors may not be included, so if you are mainly interested in circuits, for example, please take a look at the [[ATF Circuit Editor Sample|Circuit Editor Sample]].
+[[/images/NoteIcon.bmp]] The newest features of each of the other editors may not be included, so if you are mainly interested in circuits, for example, please take a look at the [[ATF Circuit Editor Sample|CircuitEditor Sample]].
 
 == ATF Features Demonstrated by DiagramEditor ==
 

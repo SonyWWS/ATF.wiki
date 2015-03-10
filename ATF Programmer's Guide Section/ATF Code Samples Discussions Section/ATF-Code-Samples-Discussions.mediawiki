@@ -2,24 +2,24 @@ ATF samples show how to to accomplish various tasks using ATF technology. This s
 
 These samples' complexity varies greatly. Here's a suggested order for studying them, simplest first, most complicated last:
 
-* File Explorer
-* Target Manager
-* Tree List Control
-* Code Editor
-* Tree List Editor
-* Model Viewer
-* DOM Property Editor
-* Using Dom
-* Simple DOM Editor and its variants:
-** Simple DOM Editor
-** Simple DOM Editor WPF
-** Simple DOM No XML Editor
-* DOM Tree Editor
-* Diagram Editor
-* Timeline Editor
-* FSM Editor
-* State Chart Editor
-* Circuit Editor
+* FileExplorer
+* TargetManager
+* TreeListControl
+* CodeEditor
+* TreeListEditor
+* ModelViewer
+* DOMPropertyEditor
+* UsingDom
+* SimpleDOMEditor and its variants:
+** SimpleDOMEditor
+** SimpleDOMEditorWPF
+** SimpleDOMNoXMLEditor
+* DOMTreeEditor
+* DiagramEditor
+* TimelineEditor
+* FSMEditor
+* StateChartEditor
+* CircuitEditor
 
 These topics discuss in some detail how the samples' programming uses ATF. To understand them (especially the more complex samples), you may need to study some sections of the [[ATF Programmer's Guide]].
 

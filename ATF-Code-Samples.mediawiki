@@ -5,7 +5,7 @@ The following sample applications are shipped with the ATF in the <code>ATF\Samp
 * <code>\Test\Everything.sln</code>: includes ATF 3 and ATF 2 framework and samples, unit tests, functional tests, and development tools. (ATF 2 is not on GitHub.)
 Each sample has its own project in the solution. The sample applications' executables are placed in each sample application's <code>bin</code> folder.
 
-The sample applications build on each other, from the simplest functionality of File Explorer's file hierarchy display to the more complex Diagram Editor, which combines several sample applications to show how multiple applications can share one application shell.
+The sample applications build on each other, from the simplest functionality of FileExplorer's file hierarchy display to the more complex DiagramEditor, which combines several sample applications to show how multiple applications can share one application shell.
 
 Click each sample's link to view a description. Also, it may be helpful to view the [[ATF Technology and Sample App Matrix|Technology and Samples Matrix]], showing where key technologies are used in sample applications.
 
@@ -15,7 +15,7 @@ For information about how the samples are programmed, see [[ATF Code Samples Dis
 ! style="text-align:left;"| Code Sample 
 ! Purpose 
 |-
-| [[ATF Circuit Editor Sample|Circuit Editor]] 
+| [[ATF Circuit Editor Sample|CircuitEditor]] 
 | This sample is an editor for circuits, consisting of modules with input and output pins and 
 
 connections between them. It uses an XML schema to define the data file format, reads and writes XML 
@@ -32,30 +32,30 @@ fragments that can be inserted into documents.<br/>* Layering: you can assign di
 
 layers which can be turned on and off (visible and invisible). 
 |-
-| [[ATF Code Editor Sample|Code Editor]] 
+| [[ATF Code Editor Sample|CodeEditor]] 
 | This sample is a code editor that uses the ActiproSoftare SyntaxEditor to provide an editing Control. 
 
 It provides language syntax sensitive editing for plain text, C#, Lua, Squirrel, Python, XML, COLLADA 
 
 and Cg files. 
 |-
-| [[ATF Diagram Editor Sample|Diagram Editor]] 
+| [[ATF Diagram Editor Sample|DiagramEditor]] 
 | This sample editor combines the Circuit, Finite State Machine, and State Chart editors into a single 
 
 application to show how multiple editors can share an application shell and editor components. Note that 
 
 not all of the related features of each of the other editors are included, so if you are mainly 
 
-interested in circuits, for example, please take a look at the Circuit Editor sample app. 
+interested in circuits, for example, take a look at the [[ATF Circuit Editor Sample]]. 
 |-
-| [[ATF DOM Tree Editor Sample|DOM Tree Editor]] 
+| [[ATF DOM Tree Editor Sample|DOMTreeEditor]] 
 | This sample is an editor that operates on simple User interface definition files. The UI data is 
 
 hierarchical and DomTreeEditor displays is in a TreeControl. You can select and edit UI elements in the 
 
 tree, and you can edit the properties on the selected elements. 
 |-
-| [[ATF File Explorer Sample|File Explorer]] 
+| [[ATF File Explorer Sample|FileExplorer]] 
 | This sample shows how to build a simple Windows&reg; Explorer-like application to view the contents of your 
 
 hard drive. It demonstrates ATF features including the use of MEF to put applications together and 
@@ -68,22 +68,22 @@ reporting, and use of the VersionUpdateService for upgrading to the latest SHIP 
 
 application. 
 |-
-| [[ATF Fsm Editor Sample|Fsm Editor]] 
+| [[ATF Fsm Editor Sample|FsmEditor]] 
 | This sample is a finite state machine editor. You can drag states from a palette onto a canvas and 
 
 connect the states with transitions. A list or grid property editor allows you to edit states and 
 
 transitions. You can create prototypes from selected states and transitions. 
 |-
-| [[ATF Model Viewer Sample|Model Viewer]] 
+| [[ATF Model Viewer Sample|ModelViewer]] 
 | This model viewer shows how to use the ATF's ATGI and Collada file loaders and OpenGL&reg; rendering. 
 |-
-| [[ATF DOM Property Editor Sample|DOM Property Editor]] 
+| [[ATF DOM Property Editor Sample|DOMPropertyEditor]] 
 | This sample app demonstrates property editing, with a large variety of property editing controls and 
 
 property descriptors. The values of the properties are stored in the DOM (Document Object Model). 
 |-
-| [[ATF Simple DOM Editor Sample|Simple DOM Editor]] 
+| [[ATF Simple DOM Editor Sample|SimpleDOMEditor]] 
 | This sample editor demonstrates the use of the DOM (Document Object Model), including defining a data 
 
 model. It shows how to implement IDocumentClient and use the document framework to manage multiple 
@@ -98,11 +98,11 @@ command components can be used to get undo/redo, cut/paste, and selection comman
 
 property editing on selected UI elements, and how to implement a standard Help/About dialog. 
 |-
-| [[ATF Simple DOM Editor WPF Sample|Simple DOM Editor WPF]] 
+| [[ATF Simple DOM Editor WPF Sample|SimpleDOMEditorWPF]] 
 | This sample is very similar to the SimpleDomEditor sample, but it is implemented using ATF's WPF framework. It demonstrates the use of the DOM (Document Object Model) with data containing a sequence of events, which can contain resources. Each event sequence file displays in a WPF Grid containing a ListView control, which shows all events and resources that can be selected and edited, as well as the properties on the selected items to be edited. The Resources editor tracks the last selected event and displays its resources in another ListView control in a Grid.
 |-
-| [[ATF Simple DOM No XML Editor Sample|Simple DOM No XML Editor]] 
-| This sample editor is very similar to the Simple DOM Editor sample, but does not use XML. It 
+| [[ATF Simple DOM No XML Editor Sample|SimpleDOMNoXMLEditor]] 
+| This sample editor is very similar to the SimpleDOMEditor sample, but does not use XML. It 
 
 demonstrates the use of the DOM (Document Object Model), but does not use an XML schema for its data 
 
@@ -118,7 +118,7 @@ command components can be used to get undo/redo, cut/paste, and selection comman
 
 property editing on selected UI elements, and how to implement a standard Help/About dialog. 
 |-
-| [[ATF State Chart Editor Sample|State Chart Editor]] 
+| [[ATF State Chart Editor Sample|StateChartEditor]] 
 | This sample is an editor for statecharts. It uses an XML schema to define the data file format, reads 
 
 and writes XML statechart files, and allows them to be edited using a graphical representation of states 
@@ -133,12 +133,12 @@ StatechartEditor also demonstrates prototyping: how the user can create a custom
 
 fragments that can be inserted into documents. 
 |-
-| [[ATF Target Manager Sample|Target Manager]] 
+| [[ATF Target Manager Sample|TargetManager]] 
 | This sample shows how to use the TargetEnumerationService to discover, add, configure and select 
 targets, which are network endpoints, such as TCP/IP addresses, PS3&trade; DevKits (to be added) or PlayStation&reg;Vita 
 DevKits. It demonstrates ATF features, such as using the application shell framework and target plugins. 
 |-
-| [[ATF Timeline Editor Sample|Timeline Editor]] 
+| [[ATF Timeline Editor Sample|TimelineEditor]] 
 | This sample is a relatively full-featured timeline editor whose components have been used in real 
 
 production tools. It shows how to use MEF to put an application together using optional components, use 
@@ -153,10 +153,10 @@ editors, sub-document support, how to enable opening multiple documents simultan
 
 paste within and between documents. 
 |-
-| [[ATF Tree List Control Sample|Tree List Control]] 
+| [[ATF Tree List Control Sample|TreeListControl]] 
 | This sample demonstrates the usage of TreeListControl/TreeListItemRenderer classes to display and edit hierarchical data in a tree view with details in columns.
 |-
-| [[ATF Tree List Editor Sample|Tree List Editor]] 
+| [[ATF Tree List Editor Sample|TreeListEditor]] 
 | This sample editor shows how to create and add entries to various kinds of Tree lists, including a 
 
 hierarchical list to display selected folders' underlying folders and files. It demonstrates ATF 
@@ -167,12 +167,12 @@ the SettingsService to persist list column widths. The sample shows adding and r
 
 notifying the user of these events. 
 |-
-| [[ATF Using Direct2D Sample|Using Direct2D]] 
+| [[ATF Using Direct2D Sample|UsingDirect2D]] 
 | This sample application demonstrates how to use Direct2D and ATF classes that support Direct2D. It 
 
 does not use MEF. 
 |-
-| [[ATF Using Dom Sample|Using Dom]] 
+| [[ATF Using Dom Sample|UsingDom]] 
 | This sample application is a simple demo of basic DOM use. It has no UI, running in a command prompt 
 
 window. 

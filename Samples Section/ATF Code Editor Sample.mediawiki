@@ -50,7 +50,7 @@ For a description of the sample's programming, see [[Code Editor Programming Dis
 *** Manage Layouts...: show a list of layouts and manage the list.
 ** Lock/Unlock UI Layout: lock or unlock the window layout.
 ** List of checked menu items; check to display the corresponding control.
-* Help: its About menu item displays a dialog describing Code Editor.
+* Help: its About menu item displays a dialog describing CodeEditor.
 
 == Toolbar Options ==
 

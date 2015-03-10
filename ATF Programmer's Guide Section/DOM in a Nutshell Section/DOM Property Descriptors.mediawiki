@@ -109,6 +109,6 @@ For example, the [[ATF Timeline Editor Sample]]'s <code>timeline.xsd</code> type
   ...
 ```
 
-Timeline Editor overrides <code>XmlSchemaTypeLoader.ParseAnnotations()</code>, and this override method gets information from the annotation to create palette items. Note that this annotation applies to the entire type &mdash; not an attribute of the type. For details on how it handles this annotation, see [[Timeline Editor Programming Discussion#wiki-Annotation_Parsing|Annotation Parsing]] in [[Timeline Editor Programming Discussion]].
+The TimelineEditor sample overrides <code>XmlSchemaTypeLoader.ParseAnnotations()</code>, and this override method gets information from the annotation to create palette items. Note that this annotation applies to the entire type &mdash; not an attribute of the type. For details on how it handles this annotation, see [[Timeline Editor Programming Discussion#wiki-Annotation_Parsing|Annotation Parsing]] in [[Timeline Editor Programming Discussion]].
 
 == Topics in this section ==

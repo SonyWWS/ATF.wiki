@@ -12,7 +12,7 @@ In the data model, define attributes for the properties you want to expose for e
 
 == Import Property Editor Components ==
 
-ATF's property components allow you to display properties in several ways. For instance, the <code>PropertyEditor</code> component displays the selected item's properties in a two-column control. For their description, see [[Property Editor Components]]. To import these components, simply include them in the MEF <code>TypeCatalog</code>, as in this code from the Simple DOM Editor's <code>Main</code> function:
+ATF's property components allow you to display properties in several ways. For instance, the <code>PropertyEditor</code> component displays the selected item's properties in a two-column control. For their description, see [[Property Editor Components]]. To import these components, simply include them in the MEF <code>TypeCatalog</code>, as in this code from the SimpleDOMEditor's <code>Main</code> function:
 
 ```csharp
 var catalog = new TypeCatalog(

@@ -4,7 +4,7 @@ This section reviews how a document and its client are implemented, as demonstra
 
 == Implementing IDocument ==
 
-Simple DOM Editor implements <code>IDocument</code> in its <code>EventSequenceDocument</code> class by deriving from <code>DomDocument</code>, which implements <code>IDocument</code>.
+The SimpleDOMEditor sample implements <code>IDocument</code> in its <code>EventSequenceDocument</code> class by deriving from <code>DomDocument</code>, which implements <code>IDocument</code>.
 
 Here are the properties:
 
@@ -46,7 +46,7 @@ protected virtual void OnDirtyChanged(EventArgs e)
 
 == Implementing a Document Client ==
 
-The document client handles the details of how file contents are retrieved and turned into a document, and vice versa. The items in this interface, discussed in [[What is a Document in ATF#wiki-IDocumentClient_Interface|IDocumentClient Interface]] are implemented in the <code>Editor</code> class of the Simple DOM Editor sample.
+The document client handles the details of how file contents are retrieved and turned into a document, and vice versa. The items in this interface, discussed in [[What is a Document in ATF#wiki-IDocumentClient_Interface|IDocumentClient Interface]] are implemented in the <code>Editor</code> class of the SimpleDOMEditor sample.
 
 
 === DocumentClientInfo Property ===
@@ -82,7 +82,7 @@ public bool CanOpen(Uri uri)
 
 === Open Method ===
 
-Simple DOM Editor uses the ATF DOM for its application data. The ATF DOM supports saving its data to XML using the <code>DomXmlWriter</code> class and reading it with <code>DomXmlReader</code>, and Simple DOM Editor takes full advantage of this.
+SimpleDOMEditor uses the ATF DOM for its application data. The ATF DOM supports saving its data to XML using the <code>DomXmlWriter</code> class and reading it with <code>DomXmlReader</code>, and SimpleDOMEditor takes full advantage of this.
 
 The <code>Open()</code> method uses <code>DomXmlReader</code> if the file exists, and otherwise creates a new document. The <code>DomNode</code>, <code>node</code>, is the root node of the <code>DomNode</code> tree.
 

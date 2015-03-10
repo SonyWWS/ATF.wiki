@@ -21,18 +21,18 @@ Building
 
 == C ==
 Circuits
-* [[Circuit Editor Programming Discussion#wiki-Context_Classes|Create contexts for circuit editor.]]
-* [[Circuit Editor Programming Discussion#wiki-Circuit_Editor_Data_Model|Create data model for circuit editor.]]
-* [[Circuit Editor Programming Discussion#wiki-Circuit_Documents|Create circuit editor document.]]
-* [[Circuit Editor Programming Discussion#wiki-DOM_Adapters|Create DOM adapters for circuit editor.]]
-* [[Circuit Editor Programming Discussion|Create circuit editor application.]]
-* [[Circuit Editor Programming Discussion#wiki-Layer_Handling|Handle layers in circuit editor.]]
-* [[Circuit Editor Programming Discussion#wiki-Master_Handling|Handle masters in circuit editor.]]
-* [[Circuit Editor Programming Discussion#wiki-Prototype_Handling|Handle prototypes in circuit editor.]]
-* [[Circuit Editor Programming Discussion#wiki-Template_Handling|Handle templates in circuit editor.]]
-* [[Circuit Editor Programming Discussion#wiki-PrintableDocument_Class|Print circuit.]]
-* [[Circuit Editor Programming Discussion#wiki-CircuitValidator_Class|Validate circuit.]]
-* [[Circuit Editor Programming Discussion#wiki-Graphs_and_Circuits|Use graph interfaces adapted to circuit.]]
+* [[Circuit Editor Programming Discussion#wiki-Context_Classes|Create contexts for a circuit editor.]]
+* [[Circuit Editor Programming Discussion#wiki-Circuit_Editor_Data_Model|Create data model for a circuit editor.]]
+* [[Circuit Editor Programming Discussion#wiki-Circuit_Documents|Create a circuit editor document.]]
+* [[Circuit Editor Programming Discussion#wiki-DOM_Adapters|Create DOM adapters for a circuit editor.]]
+* [[Circuit Editor Programming Discussion|Create a circuit editor application.]]
+* [[Circuit Editor Programming Discussion#wiki-Layer_Handling|Handle layers in a circuit editor.]]
+* [[Circuit Editor Programming Discussion#wiki-Master_Handling|Handle masters in a circuit editor.]]
+* [[Circuit Editor Programming Discussion#wiki-Prototype_Handling|Handle prototypes in a circuit editor.]]
+* [[Circuit Editor Programming Discussion#wiki-Template_Handling|Handle templates in a circuit editor.]]
+* [[Circuit Editor Programming Discussion#wiki-PrintableDocument_Class|Print a circuit.]]
+* [[Circuit Editor Programming Discussion#wiki-CircuitValidator_Class|Validate a circuit.]]
+* [[Circuit Editor Programming Discussion#wiki-Graphs_and_Circuits|Use graph interfaces adapted to a circuit.]]
 Code editor
 * [[Code Editor Programming Discussion|Create code editor application using third party software.]]
 Commands
@@ -107,7 +107,7 @@ Editors
 Get started
 * [[ATF Getting Started|Get started with ATF.]]
 Graph
-* [[Circuit Editor Programming Discussion|Create circuit graph editor.]]
+* [[Circuit Editor Programming Discussion|Create a circuit graph editor.]]
 * [[FSM Editor Programming Discussion|Create finite state machine graph editor.]]
 * [[Diagram Editor Programming Discussion|Create a general graph editor.]]
 * [[State Chart Editor Programming Discussion|Create statechart graph editor.]]
@@ -232,7 +232,7 @@ WinForms application
 * [[WinForms Application|Create WinForms application.]]
 WPF application
 * [[WPF Application|Create WPF application.]]
-* [[Simple DOM Editor WPF Programming Discussion|Program Simple DOM Editor WPF sample.]]
+* [[Simple DOM Editor WPF Programming Discussion|Program SimpleDOMEditorWPF sample.]]
 * [[Converting from WinForms to WPF|How to convert a WinForms ATF-based application to WPF.]]
 
 == X ==

@@ -1,4 +1,4 @@
-This page describes the Circuit Group and Circuit Template features. For an overview of Circuit Editor sample application, which demonstrates these features, see the [[ATF Circuit Editor Sample]] page. Also see [[Circuit Editor Programming Discussion]] for details about how this sample works.
+This page describes the Circuit Group and Circuit Template features. For an overview of CircuitEditor sample application, which demonstrates these features, see the [[ATF Circuit Editor Sample]] page. Also see [[Circuit Editor Programming Discussion]] for details about how this sample works.
 
 = Why Grouping? =
 
@@ -154,7 +154,7 @@ Note: The template library also supports template folders whose contents can res
 
 First, different terminologies from most general abstract to more specific implementation:
 
-node, edge, route for general graph in Framework=> Element, Wire, Pin for circuit type of graph in Framework=> Module, Connections, Pin of Dom-based implementation on Circuit Editor Sample
+node, edge, route for general graph in Framework=> Element, Wire, Pin for circuit type of graph in Framework=> Module, Connections, Pin of Dom-based implementation on CircuitEditor Sample
 
 Circuit grouping is implemented over ATF DOM to fully utilize its functionality of event notification, undo and redo, transaction, reference tracking, and data validation. More importantly, it employs the flexible adaption mechanism (IAdaptable) built into DomNodeAdapter so client code can maximally share the core circuit implementation in ATF framework by adapter registration.
 
@@ -227,7 +227,7 @@ CircuitValidator  tracks changes made to the graph hierarchy during any transact
 
 == Sample Editor Walkthrough ==
 
-This section shows how the ATF Circuit Editor sample app is set up to maximally reuse the circuit infrastructure code of ATF framework. We step you through the setup and configuration of this simple sample project.
+This section shows how the ATF CircuitEditor sample app is set up to maximally reuse the circuit infrastructure code of ATF framework. We step you through the setup and configuration of this simple sample project.
 
 === Update application xml schema ===
 
@@ -334,7 +334,7 @@ The dual nature of a group is that it is a sub-graph container but itself is als
   </xs:complexType>
 ```
 
-The sample circuit editor uses circuitType as the root container for circuit elements:
+The sample CircuitEditor uses circuitType as the root container for circuit elements:
 
 ```xml
 <!--
@@ -352,7 +352,7 @@ The sample circuit editor uses circuitType as the root container for circuit ele
 
 Note since groupType is derived from moduleType so  itself is a moduleType. In the circuitType definition,  there is no need to list groupType as a separate child element in addition to moduleType.
 
-The sample circuit editor also extends circuitType to circuitDocumentType to hold additional data  that go parallel with graph node hierarchy:
+The sample CircuitEditor also extends circuitType to circuitDocumentType to hold additional data  that go parallel with graph node hierarchy:
 
 ```xml
 <!--
@@ -466,7 +466,7 @@ Navigating  circuit graph means navigating its internal DOM tree, and the root n
 Schema.circuitDocumentType.Type.Define(new ExtensionInfo<CircuitDocument>()); // document info
 ```
 
-If you already have a DomDocument  derived class, that should work just fine. The only requirement in the circuit editor is that when you need to create a circuit control, you need to pass the circuit node( i.e. the root node of the circuit graph) , this is usually the same node as  the document root node, or you need  a way to extract the circuit node from the document root node.
+If you already have a DomDocument  derived class, that should work just fine. The only requirement in the CircuitEditor is that when you need to create a circuit control, you need to pass the circuit node( i.e. the root node of the circuit graph) , this is usually the same node as  the document root node, or you need  a way to extract the circuit node from the document root node.
 
 ==== ReferenceValidator ====
 

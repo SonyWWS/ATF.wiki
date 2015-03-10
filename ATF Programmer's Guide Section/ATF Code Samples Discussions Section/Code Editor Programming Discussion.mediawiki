@@ -1,20 +1,20 @@
 __TOC__
 
-The [[ATF Code Editor Sample]] shows how to interface third party software to an ATF application: the ActiproSoftware SyntaxEditor, which is provided in a set of DLLs. The Code Editor uses this software to access an editing control with language syntax sensitive editing for plain text, C#, Lua, Python, XML, and other format files with appropriate extensions. Code Editor handles text files in these formats, so it does not store application data using a data model. Its data model could be considered to be the formats for the file types, and these are specified in proprietary XML files, such as <code>CSharpDefinition.xml</code>.
+The [[ATF Code Editor Sample]] shows how to interface third party software to an ATF application: the ActiproSoftware SyntaxEditor, which is provided in a set of DLLs. CodeEditor uses this software to access an editing control with language syntax sensitive editing for plain text, C#, Lua, Python, XML, and other format files with appropriate extensions. CodeEditor handles text files in these formats, so it does not store application data using a data model. Its data model could be considered to be the formats for the file types, and these are specified in proprietary XML files, such as <code>CSharpDefinition.xml</code>.
 
-Code Editor uses only a fraction of the capabilities ActiproSoftware SyntaxEditor provides.
+CodeEditor uses only a fraction of the capabilities ActiproSoftware SyntaxEditor provides.
 
-Code Editor uses interfaces and classes in the <code>Sce.Atf.Controls.SyntaxEditorControl</code> namespace, which comprises the <code>Atf.SyntaxEditorControl</code> assembly. The items in this namespace provide a layer between Code Editor and SyntaxEditor.
+CodeEditor uses interfaces and classes in the <code>Sce.Atf.Controls.SyntaxEditorControl</code> namespace, which comprises the <code>Atf.SyntaxEditorControl</code> assembly. The items in this namespace provide a layer between CodeEditor and SyntaxEditor.
 
 == Programming Overview ==
 
-The Code Editor application is basically a container for the ActiproSoftware SyntaxEditor editing control. The Code Editor itself uses some standard ATF facilities for handling documents in its <code>CodeDocument</code> class and <code>Editor</code> component. Code Editor also provides source control with its own simple <code>SourceControlContext</code> component, but mainly with the ATF components <code>SourceControlCommands</code> and <code>PerforceService</code>.
+The CodeEditor application is basically a container for the ActiproSoftware SyntaxEditor editing control. CodeEditor itself uses some standard ATF facilities for handling documents in its <code>CodeDocument</code> class and <code>Editor</code> component. CodeEditor also provides source control with its own simple <code>SourceControlContext</code> component, but mainly with the ATF components <code>SourceControlCommands</code> and <code>PerforceService</code>.
 
-The <code>Sce.Atf.Controls.SyntaxEditorControl</code> namespace contains interfaces and classes Code Editor uses to communicate with the editing control. The most important is the <code>ISyntaxEditorControl</code> interface, which describes a framework for a syntax editor and could be used for syntax editors other than ActiproSoftware's. <code>SyntaxEditorControl</code> implements <code>ISyntaxEditorControl</code> by using ActiproSoftware's <code>SyntaxEditor</code> class. Other items in <code>Sce.Atf.Controls.SyntaxEditorControl</code> play a minor supporting role.
+The <code>Sce.Atf.Controls.SyntaxEditorControl</code> namespace contains interfaces and classes CodeEditor uses to communicate with the editing control. The most important is the <code>ISyntaxEditorControl</code> interface, which describes a framework for a syntax editor and could be used for syntax editors other than ActiproSoftware's. <code>SyntaxEditorControl</code> implements <code>ISyntaxEditorControl</code> by using ActiproSoftware's <code>SyntaxEditor</code> class. Other items in <code>Sce.Atf.Controls.SyntaxEditorControl</code> play a minor supporting role.
 
-== Code Editor Document Handling ==
+== CodeEditor Document Handling ==
 
-Code Editor handles documents in a similar way as other samples by implementing <code>IDocument</code> and <code>IDocumentClient</code>. For a description of the general process, see [[Implementing a Document and Its Client]] in the section [[Documents in ATF]].
+CodeEditor handles documents in a similar way as other samples by implementing <code>IDocument</code> and <code>IDocumentClient</code>. For a description of the general process, see [[Implementing a Document and Its Client]] in the section [[Documents in ATF]].
 
 === CodeDocument Class ===
 
@@ -53,7 +53,7 @@ public CodeDocument(Uri uri)
 
 This constructor does some initial housekeeping with the give URI. Next, the constructor gets an editing control object using the factory method <code>TextEditorFactory.CreateSyntaxHighlightingEditor()</code> and saves it in the field <code>m_editor</code>. This editing control implements <code>ISyntaxEditorControl</code>, which is the interface to access an editing control's capabilities. For information on this interface, see [[Code Editor Programming Discussion#wiki-ISyntaxEditorControl_Interface|ISyntaxEditorControl Interface]]. The constructor sets the editing control's language, gleaned from the URI file's extension by the <code>GetDocumentLanguage()</code> method. The constructor finishes up by setting the <code>Tag</code> property in the control, subscribing to the <code>EditorTextChanged</code> event and setting up a new <code>ControlInfo</code>.
 
-<code>CodeDocument</code> provides a few simple properties, such as <code>Control</code>, which gets the editing control. It also provides <code>Read()</code> and <code>Write()</code> methods, which are straightforward, because Code Editor only works with text files. Here's <code>Read()</code>, for example:
+<code>CodeDocument</code> provides a few simple properties, such as <code>Control</code>, which gets the editing control. It also provides <code>Read()</code> and <code>Write()</code> methods, which are straightforward, because CodeEditor only works with text files. Here's <code>Read()</code>, for example:
 
 ```csharp
 public void Read()
@@ -78,7 +78,7 @@ The editing control's <code>Text</code> property is set to the text read from th
 
 === Editor Component ===
 
-The <code>Editor</code> component provides Code Editor's document client. It is also the control host client and command client for the main editing control, so it implements both <code>IControlHostClient</code> and <code>ICommandClient</code>. It implements <code>ICommandClient</code> for the standard editing commands:
+The <code>Editor</code> component provides CodeEditor's document client. It is also the control host client and command client for the main editing control, so it implements both <code>IControlHostClient</code> and <code>ICommandClient</code>. It implements <code>ICommandClient</code> for the standard editing commands:
 
 ```csharp
 public class Editor : IControlHostClient, IInitializable, ICommandClient
@@ -88,7 +88,7 @@ For information about how ATF handles controls and control host clients, see [[U
 
 ==== Document Client ====
 
-<code>Editor</code> contains the simple class <code>DocumentClient</code> that is the document client for Code Editor:
+<code>Editor</code> contains the simple class <code>DocumentClient</code> that is the document client for CodeEditor:
 
 ```csharp
 private class DocumentClient : IDocumentClient
@@ -130,7 +130,7 @@ public IDocument Open(Uri uri)
 
 The other <code>IDocumentClient</code> methods are even simpler that <code>Open()</code>.
 
-<code>Editor</code>'s constructor creates a <code>DocumentClient</code> object for every file type that Code Editor supports for later use:
+<code>Editor</code>'s constructor creates a <code>DocumentClient</code> object for every file type that CodeEditor supports for later use:
 
 
 ```csharp
@@ -206,7 +206,7 @@ m_commandService.RegisterCommand(
 
 In addition to standard Edit commands, it registers a couple of commands for search and going to a line in the file.
 
-Code Editor imports the <code>StandardFileCommands</code> component to create the actual '''Edit''' menu items for the edit commands.
+CodeEditor imports the <code>StandardFileCommands</code> component to create the actual '''Edit''' menu items for the edit commands.
 
 The command client relies on the editing control to actually perform editing commands. Here's what <code>ICommandClient.DoCommand()</code> does:
 
@@ -250,7 +250,7 @@ The variable <code>activeDocument</code> is adapted to a <code>CodeDocument</cod
 
 <code>SourceControlContext</code> implements <code>ISourceControlContext</code>, which gets an enumeration of the <code>IResource</code>s under source control with its <code>Resources</code> property. A source control facility can examine the URIs in this property and adapt the <code>IResource</code> to <code>IDocument</code> to track a document's dirty flag.
 
-Code Editor also imports the <code>SourceControlCommands</code> and <code>PerforceService</code> components, which actually do the source control management work.
+CodeEditor also imports the <code>SourceControlCommands</code> and <code>PerforceService</code> components, which actually do the source control management work.
 
 <code>SourceControlCommands</code> registers the commands for source control and also provides the command client to perform them. In addition, it implements <code>IContextMenuCommandProvider</code> to provide a context menu with the source control commands. Its command client relies on a <code>SourceControlService</code> component to do the actual source control, which allows using different source control providers.
 
@@ -258,7 +258,7 @@ Code Editor also imports the <code>SourceControlCommands</code> and <code>Perfor
 
 == Sce.Atf.Controls.SyntaxEditorControl Namespace ==
 
-The interfaces and classes in <code>Sce.Atf.Controls.SyntaxEditorControl</code> comprise the layer between Code Editor and the ActiproSoftware SyntaxEditor. The most important are <code>ISyntaxEditorControl</code> and its implementer, <code>SyntaxEditorControl</code>.
+The interfaces and classes in <code>Sce.Atf.Controls.SyntaxEditorControl</code> comprise the layer between CodeEditor and the ActiproSoftware SyntaxEditor. The most important are <code>ISyntaxEditorControl</code> and its implementer, <code>SyntaxEditorControl</code>.
 
 === ISyntaxEditorControl Interface ===
 
@@ -278,7 +278,7 @@ There are also interfaces for search and replace: <code>ISyntaxEditorFindReplace
 
 === SyntaxEditorControl Class ===
 
-<code>SyntaxEditorControl</code> derives from <code>SyntaxEditor</code>, the actual ActiproSoftware SyntaxEditor editing control, defined in the ActiproSoftware DLLs. <code>SyntaxEditorControl</code> implements <code>ISyntaxEditorControl</code> by using the properties and methods of <code>SyntaxEditor</code>. Code Editor also uses some ATF facilities; for more information, see [[Code Editor Programming Discussion#wiki-ATF_Facilities|ATF Facilities]]. Code Editor could use another editing control package by implementing <code>ISyntaxEditorControl</code> for that editing control's API.
+<code>SyntaxEditorControl</code> derives from <code>SyntaxEditor</code>, the actual ActiproSoftware SyntaxEditor editing control, defined in the ActiproSoftware DLLs. <code>SyntaxEditorControl</code> implements <code>ISyntaxEditorControl</code> by using the properties and methods of <code>SyntaxEditor</code>. CodeEditor also uses some ATF facilities; for more information, see [[Code Editor Programming Discussion#wiki-ATF_Facilities|ATF Facilities]]. CodeEditor could use another editing control package by implementing <code>ISyntaxEditorControl</code> for that editing control's API.
 
 <code>SyntaxEditorControl</code>'s constructor sets default values for various <code>ISyntaxEditorControl</code> properties and subscribes to the events in <code>ISyntaxEditorControl</code>.
 
@@ -295,10 +295,10 @@ The namespace <code>Sce.Atf.Controls.SyntaxEditorControl</code> contains other A
 
 ==== Breakpoints ====
 
-Code Editor provides breakpoint facilities, as would be expected. An interface and classes provide breakpoint support:
+CodeEditor provides breakpoint facilities, as would be expected. An interface and classes provide breakpoint support:
 
 * <code>IBreakpoint</code>: Properties describing a breakpoint, such as <code>Enabled</code> and <code>LineNumber</code>.
-* <code>BreakpointEventArgs</code>: Breakpoint event argument information for the <code>BreakpointChanging</code> event, providing a constructor and properties, such as <code>IsSet</code> and <code>LineNumber</code>. The <code>BreakpointChanging</code> event is not implemented in Code Editor.
+* <code>BreakpointEventArgs</code>: Breakpoint event argument information for the <code>BreakpointChanging</code> event, providing a constructor and properties, such as <code>IsSet</code> and <code>LineNumber</code>. The <code>BreakpointChanging</code> event is not implemented in CodeEditor.
 * <code>BreakpointIndicator</code>: Breakpoint indicator, implementing <code>IBreakpoint</code>. Its <code>DrawGlyph()</code> method draws the indicator.
 
 ==== Event Arguments ====
@@ -306,19 +306,19 @@ Code Editor provides breakpoint facilities, as would be expected. An interface a
 Several classes besides <code>BreakpointEventArgs</code> provide event arguments for events defined in <code>ISourceControlContext</code>.
 
 * <code>EditorTextChangedEventArgs</code>: Event arguments for the <code>EditorTextChanged</code> event, describing the nature of the text change.
-* <code>MouseHoverOverTokenEventArgs</code>: Event arguments for the <code>MouseHoveringOverToken</code> event. The <code>MouseHoveringOverToken</code> event is not implemented in Code Editor.
+* <code>MouseHoverOverTokenEventArgs</code>: Event arguments for the <code>MouseHoveringOverToken</code> event. The <code>MouseHoveringOverToken</code> event is not implemented in CodeEditor.
 * <code>ShowContextMenuEventArg</code>: Event arguments for the <code>ShowContextMenu</code> event. The event is raised when the context menu should be displayed by right-clicking the <code>SyntaxEditor</code> control.
 
 ==== Language Related ====
 
-These provide support for languages in Code Editor:
+These provide support for languages in CodeEditor:
 
-* <code>Languages</code>: Enumeration of languages supported in Code Editor.
+* <code>Languages</code>: Enumeration of languages supported in CodeEditor.
 * <code>LuaDynamicSyntaxLanguage</code>: Adds folding for code blocks in the Lua language.
 
 ==== Support Entities ====
 
-These miscellaneous items generally support the Code Editor:
+These miscellaneous items generally support the CodeEditor:
 
 * <code>SyntaxEditorRegions</code>: Enumeration of regions in the <code>SyntaxEditorControl</code> user interface for hit testing. These include items such as splitters, scroll bars, and margins.
 * <code>Token</code>: A <code>struct</code> for a text token representing a word in a document. Besides the constructor, it holds token properties, such as the lexeme, the base unit of meaning of some word that can have a variety of forms (run with the forms runs, ran, running, etc.).

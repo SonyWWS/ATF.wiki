@@ -241,7 +241,7 @@ if (creator.CanAdapt(node, type))
     creators.Add(creator);
 ```
 
-<code>EditingContext</code> is the only adapter in State Chart Editor that meets this requirement, so when the loop ends, <code>EditingContext</code> is the only adapter in the list.
+<code>EditingContext</code> is the only adapter in StateChartEditor that meets this requirement, so when the loop ends, <code>EditingContext</code> is the only adapter in the list.
 
 From this point, control goes back up the stack:
 

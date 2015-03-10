@@ -95,7 +95,7 @@ The [[ATF Using Dom Sample]]'s root element is of type "gameType" and is defined
 
 ATF XML Schema files use the <code><xs:element></code> element standing by itself to define the root object.
 
-The Using Dom sample has a very simple data structure: it has only one root and its children are all "gameObjectType" objects, which do not have children themselves.
+The UsingDom sample has a very simple data structure: it has only one root and its children are all "gameObjectType" objects, which do not have children themselves.
 
 As will be seen in subsequent sections, the type of the root element is very important. For example, events monitored on a node are generally also monitored on all of its child nodes. And these event listeners, which are DOM adapters, are specified on the type of the node.
 

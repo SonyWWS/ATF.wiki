@@ -1,17 +1,17 @@
 [[ATF Code Samples Discussions]]
 * [[Circuit Editor Programming Discussion]]: Learn how ATF handles graphs, and provides editors for kinds of graphs, such as circuits.
 * [[Code Editor Programming Discussion]]: Shows how to interface third party software to an ATF application: the ActiproSoftware SyntaxEditor.
-* [[Diagram Editor Programming Discussion]]: Very simply combines the Circuit Editor, Fsm Editor, and State Chart Editor components into one application, with the abilities of all three, showing the power of components.
+* [[Diagram Editor Programming Discussion]]: Very simply combines components from the CircuitEditor, FsmEditor, and StateChartEditor samples into one application, with the abilities of all three, showing the power of components.
 * [[DOM Property Editor Programming Discussion]]: Shows how to use the ATF DOM with an XML Schema to define application data with a large variety of attribute types, whose values can be viewed and edited using the ATF <code>PropertyEditor</code> component, using various value editors to view and edit attributes.
 * [[DOM Tree Editor Programming Discussion]]: Shows how to edit DOM data using a tree control and display properties in a variety of value editors.
 * [[File Explorer Programming Discussion]]: Discusses the [[ATF File Explorer Sample]] using list and tree controls with adapters.
 * [[FSM Editor Programming Discussion]]: Tells you about how the [[ATF FSM Editor Sample]] edits simple graphs for state machines, using DOM adapters for contexts and validation.
 * [[Model Viewer Programming Discussion]]: Shows how the [[ATF Model Viewer Sample]] is written, discussing how ATGI and Collada model data is handled, using rendering components, and using a <code>DesignControl</code> as a canvas for rendering.
 * [[Simple DOM Editor Programming Discussion]]: Programming the [[ATF Simple DOM Editor Sample]], creating a palette, using DOM adapters and contexts, editing application data, and searching <code>DomNode</code>s.
-* [[Simple DOM Editor WPF Programming Discussion]]: Programming the [[ATF Simple DOM Editor WPF Sample]], which is similar to ATF Simple DOM Editor Sample, but implemented using ATF’s WPF framework..
+* [[Simple DOM Editor WPF Programming Discussion]]: Programming the [[ATF Simple DOM Editor WPF Sample]], which is similar to [[ATF Simple DOM Editor Sample]], but implemented using ATF's WPF framework.
 * [[Simple DOM No XML Editor Programming Discussion]]: Programming the [[ATF Simple DOM No XML Editor Sample]], which is very similar to [[ATF Simple DOM Editor Sample]], except that it doesn't use XML for either its data model or persisting application data.
 * [[State Chart Editor Programming Discussion]]: Shows using ATF graph and other classes to create a statechart editor, using DOM adapters, documents, contexts, and validators.
-* [[Target Manager Programming Discussion]]: Description of how a Target Manager is implemented using ATF components to manage target devices, such as PlayStation&reg;Vita or PS3&trade; consoles. A Target Manager is used in other tools, such as the StateMachine tool.
+* [[Target Manager Programming Discussion]]: Description of how a target manager is implemented using ATF components to manage target devices, such as PlayStation&reg;Vita or PS3&trade; consoles. A target manager is used in other tools, such as the StateMachine tool.
 * [[Timeline Editor Programming Discussion]]: Discusses how to create a fairly full-featured timeline editor using the ATF timeline facilities, such as the timeline renderer and the timeline control and its manipulators.
 * [[Tree List Control Programming Discussion]]: Demonstrates using the <code>TreeListControl</code> and <code>TreeListItemRenderer</code> classes to display and edit hierarchical data in a tree view with details in columns.
 * [[Tree List Editor Programming Discussion]]: Demonstrates how to use the ATF tree controls <code>TreeListView</code> and its enhancement, <code>TreeListViewEditor</code>. <code>TreeListView</code> uses <code>TreeListViewAdapter</code>, which adapts <code>TreeListView</code> to display data in a tree.

@@ -6,22 +6,19 @@ This sample application has no UI. You can run it in a Windows&reg; Command Prom
 
 == Programming Overview ==
 
-Using Dom has no UI and does not use MEF, and it mainly demonstrates how to create and handle application data with the ATF DOM.
+UsingDom has no UI and does not use MEF, and it mainly demonstrates how to create and handle application data with the ATF DOM.
 
-It has a very simple data model with one base type that game objects are based on, and the model is defined in the XML Schema file <code>game.xsd</code>. Similarly to many of the other samples, Using Dom has a metadata class created by DomGen. It uses a simple schema loader based on <code>XmlSchemaTypeLoader</code> that mainly loads the schema and defines DOM adapters on data types. These DOM adapters primarily define properties for type attributes.
-
-
+It has a very simple data model with one base type that game objects are based on, and the model is defined in the XML Schema file <code>game.xsd</code>. Similarly to many of the other samples, UsingDom has a metadata class created by DomGen. It uses a simple schema loader based on <code>XmlSchemaTypeLoader</code> that mainly loads the schema and defines DOM adapters on data types. These DOM adapters primarily define properties for type attributes.
 
 The <code>Main()</code> function loads the XML Schema, which also results in defining the DOM adapters. It creates the application data by building a tree of <code>DomNode</code>s and setting their attributes. It shows two ways to do this, one by directly setting <code>DomNode</code> attributes and the other by setting DOM adapted object's properties. This first method is sufficient, so this sample does not even need to define DOM adapters.
 
 The sample also prints out the application data to a Windows&reg; Command Prompt.
 
-Using Dom persists its application data to an XML file with the <code>DomXmlWriter</code> class, which uses the loaded XML Schema.
+UsingDom persists its application data to an XML file with the <code>DomXmlWriter</code> class, which uses the loaded XML Schema.
 
+== UsingDom Data Model ==
 
-== Using Dom Data Model ==
-
-Using Dom specifies its data model in the XML Schema file <code>game.xsd</code>. The "gameObjectType" is for game objects, and the other game objects are based on it: "dwarfType", "ogreType", and "treeType". The type "gameType" is the root type and contains "gameObjectType" type objects:
+UsingDom specifies its data model in the XML Schema file <code>game.xsd</code>. The "gameObjectType" is for game objects, and the other game objects are based on it: "dwarfType", "ogreType", and "treeType". The type "gameType" is the root type and contains "gameObjectType" type objects:
 
 ```xml
 <xs:complexType name="gameType">
@@ -50,7 +47,6 @@ Note that "treeType" has no attributes of its own, only the attributes of its ba
 ```
 
 This shows that a derived type does not have to define additional attributes. This definition does accomplish making "treeType" a "gameObjectType", and that's its only purpose. This allows "treeType" objects to be contained in the "gameType" object.
-
 
 The command file <code>GenSchemaDef.bat</code> runs DomGen on the XML Schema file <code>game.xsd</code>:
 
@@ -89,8 +85,7 @@ This accomplishes the following:
 * Sets <code>nameAttribute</code> with <code>DomNodeType.GetAttributeInfo()</code> to the attribute type for the "name" attribute.
 * Initializes <code>gameObjectChild</code> using the <code>DomNodeType.GetChildInfo()</code> method to the child info for "gameObject" elements, which are the objects that the <code>gameType</code> object can contain.
 
-
-== Using Dom Schema Loader ==
+== UsingDom Schema Loader ==
 
 The <code>GameSchemaLoader</code> class derives from <code>XmlSchemaTypeLoader</code>, the ATF base schema loader class. Its constructor loads the schema file:
 
@@ -137,12 +132,11 @@ The first three are for the root type "gameType", so they apply to the root <cod
 
 The last three DOM adapters are defined for each of the game object types that have attributes. There is no DOM adapter for "treeType", because it has only the attributes from its base type, "gameObjectType", which does have a DOM adapter.
 
-For details on what all the DOM adapters do, see [[Using Dom Programming Discussion#wiki-DOM_Adapters_in_Using_Dom|DOM Adapters in Using Dom]].
+For details on what all the DOM adapters do, see [[Using Dom Programming Discussion#wiki-DOM_Adapters_in_UsingDom|DOM Adapters in UsingDom]].
 
+== DOM Adapters in UsingDom ==
 
-== DOM Adapters in Using Dom ==
-
-A DOM adapter class provides the capabilities desired for a <code>DomNode</code> that can be adapted to the DOM adapter. In Using Dom, the DOM adapters provide properties for each attribute of the type the DOM adapter is defined for.
+A DOM adapter class provides the capabilities desired for a <code>DomNode</code> that can be adapted to the DOM adapter. In UsingDom, the DOM adapters provide properties for each attribute of the type the DOM adapter is defined for.
 
 For example, here's the DOM adapter <code>GameObject</code> for the "gameObjectType" type, which is about as simple as it gets:
 
@@ -222,8 +216,7 @@ public class Dwarf : GameObject
 
 In general, if data type <code>A</code> is based on type <code>B</code>, the DOM adapter defined on <code>A</code> should derive from the DOM adapter defined on the type <code>B</code>.
 
-
-== Using Dom Main Function ==
+== UsingDom Main Function ==
 
 <code>Main()</code> puts all the pieces together.
 
@@ -235,11 +228,11 @@ In general, if data type <code>A</code> is based on type <code>B</code>, the DOM
 var gameSchemaLoader = new GameSchemaLoader();
 ```
 
-As noted in [[Using Dom Programming Discussion#wiki-Using_Dom_Schema_Loader|Using Dom Schema Loader]], <code>GameSchemaLoader</code>'s constructor loads the schema, and that also calls <code>OnSchemaSetLoaded()</code> that defines the DOM adapters, so the application can use them.
+As noted in [[Using Dom Programming Discussion#wiki-UsingDom_Schema_Loader|UsingDom Schema Loader]], <code>GameSchemaLoader</code>'s constructor loads the schema, and that also calls <code>OnSchemaSetLoaded()</code> that defines the DOM adapters, so the application can use them.
 
 === Creating Application Data ===
 
-Using Dom offers two ways to create application data, one of which is commented out:
+UsingDom offers two ways to create application data, one of which is commented out:
 
 ```csharp
 DomNode game = null;
@@ -248,7 +241,7 @@ game = CreateGameUsingDomNode();
 //game = CreateGameUsingDomNodeAdapter();
 ```
 
-The <code>DomNode</code> <code>game</code> is the root <code>DomNode</code> for the tree of <code>DomNode</code>s that contain the application data. Using Dom creates application data by creating a tree of <code>DomNode</code>s and putting data into each <code>DomNode</code> by setting its attributes. The code here allows for two approaches to setting up the <code>DomNode</code>s:
+The <code>DomNode</code> <code>game</code> is the root <code>DomNode</code> for the tree of <code>DomNode</code>s that contain the application data. UsingDom creates application data by creating a tree of <code>DomNode</code>s and putting data into each <code>DomNode</code> by setting its attributes. The code here allows for two approaches to setting up the <code>DomNode</code>s:
 
 * <code>CreateGameUsingDomNode()</code>: Create <code>DomNode</code>s and set their attributes directly.
 * <code>CreateGameUsingDomNodeAdapter()</code>: Create <code>DomNode</code>s and set their attributes by using DOM adapters on the nodes.
@@ -268,7 +261,7 @@ This method creates a new <code>DomNode</code> of the type <code>GameSchema.game
 public DomNode(DomNodeType nodeType, ChildInfo childInfo)
 ```
 
-Next, it sets the "name" attribute with the <code>DomNode.SetAttribute()</code> method. (Note that the DOM adapters described in [[Using Dom Programming Discussion#wiki-DOM_Adapters_in_Using_Dom|DOM Adapters in Using Dom]] set attributes this way.) Finally, it gets a list of the root's child <code>DomNode</code>s with the <code>DomNode.GetChildList()</code> method (just as the DOM adapter did).
+Next, it sets the "name" attribute with the <code>DomNode.SetAttribute()</code> method. (Note that the DOM adapters described in [[Using Dom Programming Discussion#wiki-DOM_Adapters_in_UsingDom|DOM Adapters in UsingDom]] set attributes this way.) Finally, it gets a list of the root's child <code>DomNode</code>s with the <code>DomNode.GetChildList()</code> method (just as the DOM adapter did).
 
 Contrast this to the approach of <code>CreateGameUsingDomNodeAdapter()</code>, which simply sets properties of the DOM adapter:
 
@@ -292,7 +285,7 @@ public sealed class DomNode : IAdaptable, IDecoratable
 
 The last line sets the <code>Name</code> property to "Ogre Adventure II". By the definition of the <code>Game</code> DOM adapter, setting this property sets the "name" attribute of its associated <code>DomNode</code> to the given value. So the result is exactly the same for both methods.
 
-It is not necessary to get the list of the root's child <code>DomNode</code>s as in the previous approach, because this list is already available in the <code>Game</code> DOM adapter's property <code>Game.GameObjects</code>, as previously shown in [[Using Dom Programming Discussion#wiki-DOM_Adapters_in_Using_Dom|DOM Adapters in Using Dom]].
+It is not necessary to get the list of the root's child <code>DomNode</code>s as in the previous approach, because this list is already available in the <code>Game</code> DOM adapter's property <code>Game.GameObjects</code>, as previously shown in [[Using Dom Programming Discussion#wiki-DOM_Adapters_in_UsingDom|DOM Adapters in UsingDom]].
 
 Although both approaches accomplish the same result, using DOM adapters makes the code simpler and easier to read.
 
@@ -373,7 +366,7 @@ private static void Print(DomNode game)
 
 The first <code>WriteLine()</code> call prints data from the root <code>DomNode</code>'s attributes obtained with <code>DomNodeType.GetAttribute()</code>. The subsequent outer loop prints information on each child of the root, obtained from the child list in the <code>DomNode.Children</code> property. The inner loop iterates through all the attributes of each child, obtained from the list of attributes in the <code>DomNodeType.Attributes</code> property.
 
-This is the output you get when running Using Dom in a Windows&reg; Command Prompt:
+This is the output you get when running UsingDom in a Windows&reg; Command Prompt:
 
 {source}
 Game.UsingDom:ogreType

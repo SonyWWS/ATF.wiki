@@ -5,9 +5,9 @@ The Authoring Tools Framework (ATF) 3.8 Release has many improvements and bug fi
 === Top New Features ===
 * Released as [https://github.com/SonyWWS/ATF open source on GitHub] on March 10, 2014, under the Apache 2.0 license.
 * Integrated a huge amount of Windows Presentation Foundation (WPF) support from a client.
-* Added a Skin Editor that allows you to edit the current skin and create new skin files. Try it out in the Timeline Editor sample app, by using the View -> Edit Skin command.
-* Added a History Lister feature to visually display and manipulate the undo/redo stack. Try it out in the Circuit Editor sample app, by using the Window -> History command.
-* The Circuit Editor now supports circuit template references to external files. See the context menu commands on the Template Lister.
+* Added a Skin Editor that allows you to edit the current skin and create new skin files. Try it out in the TimelineEditor sample app, by using the View -> Edit Skin command.
+* Added a History Lister feature to visually display and manipulate the undo/redo stack. Try it out in the CircuitEditor sample app, by using the Window -> History command.
+* The CircuitEditor now supports circuit template references to external files. See the context menu commands on the Template Lister.
 * Improvements to property editing and the DomPropertyEditor sample app.
  
 === Compatibility with Windows 8 and 8.1 ===
@@ -86,7 +86,7 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * Fixed a bug with the Bounds property of circuit elements which caused the StandardLayoutCommands to not be able to align on the right or bottom sides correctly.
 * Fixed a crash when adding wires in CreateTestCircuitProgrammatically() by ensuring group's pins are visible after the addition (by default they were hidden).
 * Make CircuitValidator no longer require the adapted DomNode also support ReferenceValidator (CTE does not need ReferenceValidator because its wires are set up very differently and specially handled.)
-* Added comments to the Circuit Editor's Editor class.
+* Added comments to the CircuitEditor's Editor class.
 * Circuit templates: Fixed the bug that the original template UUID was not recovered if you demoted a template reference instance to a copy instance, then promoted to a reference instance again, which would fail to pop up the replacing or adding template dialog .
 * Initial implementation of supporting circuit template folders that can reside in other documents:
 ** Added CategoryUniqueIdValidator to support local-unique ids, necessary since the template tree hierarchy now has mixed internal and external (imported from other document) nodes, where the node IDs in external documents may collide with the IDs of internal nodes
@@ -106,13 +106,13 @@ All of our sample apps appear to run correctly on Windows 8 and Windows 8.1. The
 * ViewingContext.ConstrainBounds() fixed a crash when there are no layout constraints. (Creature Editor graph view does not have the usual grid adaptor.)
 * CircuitEditingContext added 3 virtual protected methods: OnObjectInserted(), OnObjectRemoved(), OnObjectChanged(), so derived class can raise ItemInserted, ItemRemoved, ItemChanged events respectively. 
 * CircuitEditor: fixed a crash when creating a connection from an internal template sub-node to an external node.
-* FSM Editor and StateChart editors: fixed a problem where a temporary wire was not visible, to indicate making a connection between elements.
+* FsmEditor and StateChartEditor samples: fixed a problem where a temporary wire was not visible, to indicate making a connection between elements.
 * Circuit external templates: prune old templates at the end of "Rescan Template Documents" processing.
-* Circuit Editor: added back now obsolete "typeRef" attribute (now replaced by "guidRef") for template type reference in schema file so we can read older circuit documents that have templates; added conversion code so the older version of circuit document will be saved in the new format.
-* Fixed Circuit Editor’s alignment commands to work correctly with groups and elements. Fixed the three implementations of ILayoutContext that were ignoring the BoundsSpecified flags.
+* CircuitEditor: added back now obsolete "typeRef" attribute (now replaced by "guidRef") for template type reference in schema file so we can read older circuit documents that have templates; added conversion code so the older version of circuit document will be saved in the new format.
+* Fixed CircuitEditor's alignment commands to work correctly with groups and elements. Fixed the three implementations of ILayoutContext that were ignoring the BoundsSpecified flags.
 * Circuit groups: fixed a bug where the circuit group would get a little bit taller each time it was resized to be wider.
 * Fixed a problem with node placement offset, by moving code that computes the y-range of floating pins from D2dSubgraphAdapter.GetBounds(items)to ViewingContext.GetBounds(). The former method is for selected items so it is not appropriate to always including  y-range of all floating pins ; the latter is for all items, so it is appropriate to include when the the view is associated with a group editor.
-* Circuit editor: fixed the cursor icon that displays when trying to create wires between elements in a group, in the expanded view.
+* CircuitEditor: fixed the cursor icon that displays when trying to create wires between elements in a group, in the expanded view.
 * Fixed dangling wires crash caused by deleting nodes of an externally referenced template.
 * GroupInstance and ModuleInstance: Added Input|OutputPin(index) overrides to handle missing types. 
  
@@ -520,9 +520,9 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 === 主要な新機能 ===
 * 2014 年 3 月 10 日に、[https://github.com/SonyWWS/ATF GitHub] でオープンソースとしてリリース。Apache 2.0 ライセンスに準拠します。
 * Windows Presentation Foundation (WPF) の対応をクライアントから大幅に統合。
-* Skin Editor を追加。これにより現在のスキンを編集し、新規のスキンファイルを作成できます。Timeline Editor サンプルアプリケーションを使い、[表示] > [スキンを編集] コマンドからお試しください。
-* 履歴表示機能を追加。元に戻す/やり直しのスタックの、視覚的な表示と操作が可能になりました。Circuit Editor のサンプルアプリケーションを使い、[ウィンドウ] > [History] コマンドからお試しください。
-* Circuit Editor が、外部ファイルの回路テンプレートの参照に対応。[テンプレート] タブのコンテキストメニューコマンドでご確認ください。
+* Skin Editor を追加。これにより現在のスキンを編集し、新規のスキンファイルを作成できます。TimelineEditor サンプルアプリケーションを使い、[表示] > [スキンを編集] コマンドからお試しください。
+* 履歴表示機能を追加。元に戻す/やり直しのスタックの、視覚的な表示と操作が可能になりました。CircuitEditor のサンプルアプリケーションを使い、[ウィンドウ] > [History] コマンドからお試しください。
+* CircuitEditor が、外部ファイルの回路テンプレートの参照に対応。[テンプレート] タブのコンテキストメニューコマンドでご確認ください。
 * プロパティ編集および DomPropertyEditor サンプルアプリケーションを改良。
  
 === Windows 8 および Windows 8.1 との互換性 ===
@@ -601,7 +601,7 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 * StandardLayoutCommands で右端もしくは下端を正常に揃えられない問題の原因となった、回路要素の Bounds プロパティのバグを修正。
 * CreateTestCircuitProgrammatically() にワイヤーを追加した際に起こるクラッシュを修正。ワイヤー追加後に、デフォルトでは非表示だったグループのピンを表示することにより修正しました。
 * CircuitValidator は適合した DomNode が不要となり、ReferenceValidator に対応します。(CTE はワイヤーの設定が大幅に異なり、特別に処理されるため、ReferenceValidator が不要です。)
-* Circuit Editor の Editor クラスにコメントを追加。
+* CircuitEditor の Editor クラスにコメントを追加。
 * 回路テンプレート: テンプレート参照インスタンスを、コピーインスタンスにレベル下げした後に参照インスタンスに再度レベル上げすると、元のテンプレートの UUID が復元されず、代替または追加のテンプレートダイアログの表示に失敗するバグを修正。
 * ほかのドキュメント内に配置可能な、回路テンプレートフォルダーのサポートを初期実装。
 ** CategoryUniqueIdValidator を追加し、ローカルにユニークな ID をサポート。テンプレートツリー階層に内部ノードとほかのドキュメントよりインポートされた外部ノードが混在するようになり、外部ドキュメントのノード ID が内部ノードの ID と衝突する可能性があるため必要になりました。
@@ -621,13 +621,13 @@ Authoring Tools Framework (ATF) 3.8 リリースには、6 ヶ月間の作業と
 * レイアウトの制約がない場合のクラッシュを ViewingContext.ConstrainBounds() で修正。(Creature Editor のグラフビューには通常のグリッドアダプターがありません。)
 * CircuitEditingContext に 3 つの仮想の保護されたメソッドを追加。OnObjectInserted()、OnObjectRemoved()、および OnObjectChanged()。派生クラスはそれぞれ ItemInserted、ItemRemoved、および ItemChanged イベントを発生させることができます。
 * CircuitEditor: 内部テンプレートのサブノードから、外部ノードへの関連付けを作成する際のクラッシュを修正。
-* FSM Editor および StateChart Editor: 要素間の接続の作成を示す、一時的なワイヤーが表示されない問題を修正。
+* FsmEditor および StateChartEditor: 要素間の接続の作成を示す、一時的なワイヤーが表示されない問題を修正。
 * 回路の外部テンプレート: テンプレートドキュメントの再スキャン処理の最後に古いテンプレートを削除。
-* Circuit Editor: スキーマファイルのテンプレート型の参照用に、廃止された typeRef 属性を再度追加。これにより、テンプレートのある古い回路ドキュメントが読めるようになります。また変換コードを追加し、古いバージョンの回路ドキュメントが新しいフォーマットで保存されるようになりました。なお、廃止された typeRef 属性は、現在は guidRef に置き換わっています。
-* Circuit Editor の配置コマンドを修正。グループや要素が正しく配置されます。BoundsSpecified を無視していた ILayoutContext の実装を 3 箇所修正しました。
+* CircuitEditor: スキーマファイルのテンプレート型の参照用に、廃止された typeRef 属性を再度追加。これにより、テンプレートのある古い回路ドキュメントが読めるようになります。また変換コードを追加し、古いバージョンの回路ドキュメントが新しいフォーマットで保存されるようになりました。なお、廃止された typeRef 属性は、現在は guidRef に置き換わっています。
+* CircuitEditor の配置コマンドを修正。グループや要素が正しく配置されます。BoundsSpecified を無視していた ILayoutContext の実装を 3 箇所修正しました。
 * 回路グループ: 回路グループの幅を広く変更する度に、高さも少しずつ増えるバグを修正しました。
 * ノード配置のオフセットに関する問題を修正。浮動ピンの Y 座標の範囲を計算するコードを D2dSubgraphAdapter.GetBounds(items) から ViewingContext.GetBounds() に移動しました。前者のメソッドは選択されたアイテムを対象とするため、すべての浮動ピンの Y 座標の範囲を常に含めるには適していませんでした。後者はすべてのアイテムを対象とするメソッドであるため、ビューがグループエディターに関連付けられている場合に Y 座標の範囲を含めるのに適しています。
-* Circuit Editor: 展開されたビューでグループ内の要素間のワイヤーを作成する際に、表示されるカーソルアイコンを修正。
+* CircuitEditor: 展開されたビューでグループ内の要素間のワイヤーを作成する際に、表示されるカーソルアイコンを修正。
 * 外部から参照されているテンプレートのノードを削除したため、接続先のなくなったワイヤーがクラッシュする問題を修正。
 * GroupInstance および ModuleInstance: 見つからない型を処理ための InputPin(index) および OutputPin(index) のオーバーライドを追加。
  

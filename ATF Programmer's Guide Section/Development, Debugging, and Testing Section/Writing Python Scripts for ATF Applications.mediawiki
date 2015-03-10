@@ -15,8 +15,6 @@ First, the application must import the appropriate ATF components to support scr
 * <code>AtfScriptVariables</code>
 * <code>AutomationService</code>
 
-
-
 === Calling On ScriptingService to Access Application Data ===
 
 Once imported, use <code>ScriptingService</code>'s API to get access to all the application types you need. For example, the [[ATF Circuit Editor Sample]] imports types and sets up variables in its <code>Editor</code> component's <code>IInitializable.Initialize()</code> method, called after all components are imported:
@@ -49,7 +47,7 @@ void IInitializable.Initialize()
 ...
 ```
 
-First, the method calls <code>ScriptingService.LoadAssembly()</code> with the assembly's type to add all the namespaces in the assembly to the script domain. This allows importing all types from the "CircuitEditorSample" namespace with <code>ScriptingService.ImportAllTypes()</code> in the next line. Circuit Editor uses the "CircuitEditorSample" namespace for all its code. It also imports the types from the "Sce.Atf.Controls.Adaptable.Graphs" namespace, because Circuit Editor makes heavy use of the graph classes in that namespace.
+First, the method calls <code>ScriptingService.LoadAssembly()</code> with the assembly's type to add all the namespaces in the assembly to the script domain. This allows importing all types from the "CircuitEditorSample" namespace with <code>ScriptingService.ImportAllTypes()</code> in the next line. CircuitEditor uses the "CircuitEditorSample" namespace for all its code. It also imports the types from the "Sce.Atf.Controls.Adaptable.Graphs" namespace, because CircuitEditor makes heavy use of the graph classes in that namespace.
 
 Finally, variables are set for objects it's useful to manipulate from scripts. The variable <code>editor</code> is set to the <code>Editor</code> object by calling the <code>ScriptingService.SetVariable()</code> method. The variable <code>schemaLoader</code> is set to the <code>SchemaLoader</code> object, and <code>layerLister</code> to the <code>LayerLister</code> object.
 
@@ -113,7 +111,7 @@ The rest of this section describes some of the tests in <code>CircuitEditorTests
 
 == Python Script AddAllItems ==
 
-The script file <code>AddAllItems.py</code> adds items to a circuit canvas and verifies they are added correctly. Analyzing this script shows how you can access the Circuit Editor's objects to check its operation.
+The script file <code>AddAllItems.py</code> adds items to a circuit canvas and verifies they are added correctly. Analyzing this script shows how you can access the CircuitEditor's objects to check its operation.
 
 === Imports ===
 
@@ -128,7 +126,7 @@ import Test
 import CircuitEditorUtil
 ```
 
-The operation <code>sys.path.append</code> adds the <code>CommonTestScripts</code> folder to the <code>sys.path</code> list of search paths that the Python interpreter searches for modules. This allows importing  the <code>Test</code> and <code>CircuitEditorUtil</code> modules in that folder, done by the last two <code>import</code> statements. These modules contain utility functions that can be used in any module. <code>CircuitEditorUtil</code> is useful for testing Circuit Editor; <code>Test</code> is more general. For more details on what methods are available in <code>Test</code>, see [[Writing Python Scripts for ATF Applications#wiki-Test_Module|Test Module]].
+The operation <code>sys.path.append</code> adds the <code>CommonTestScripts</code> folder to the <code>sys.path</code> list of search paths that the Python interpreter searches for modules. This allows importing  the <code>Test</code> and <code>CircuitEditorUtil</code> modules in that folder, done by the last two <code>import</code> statements. These modules contain utility functions that can be used in any module. <code>CircuitEditorUtil</code> is useful for testing CircuitEditor; <code>Test</code> is more general. For more details on what methods are available in <code>Test</code>, see [[Writing Python Scripts for ATF Applications#wiki-Test_Module|Test Module]].
 
 === Opening a Document ===
 
@@ -145,7 +143,7 @@ The script opens a document by using the <code>atfDocService</code> variable (se
 IDocument OpenNewDocument(IDocumentClient client);
 ```
 
-In the Circuit Editor, the <code>IDocumentClient</code> implementer is the <code>Editor</code> class, so <code>OpenNewDocument()</code> is appropriately passed the <code>editor</code> variable (set by <code>IInitializable.Initialize()</code>) holding the <code>Editor</code> object.
+In the CircuitEditor sample, the <code>IDocumentClient</code> implementer is the <code>Editor</code> class, so <code>OpenNewDocument()</code> is appropriately passed the <code>editor</code> variable (set by <code>IInitializable.Initialize()</code>) holding the <code>Editor</code> object.
 
 The script calls the Python function <code>SetGlobals()</code> in the <code>CircuitEditorUtil</code> module to set a couple of <code>global</code> variables:
 

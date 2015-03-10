@@ -5,7 +5,7 @@
 ** Circuit pins can be made visible or not.
 ** There have been many usability improvements.
 * Perforce performance and workflow improvements
-* Timeline Editor improvements with respect to child documents
+* TimelineEditor improvements with respect to child documents
 * Recently used documents can be "pinned" so that they are not displaced by more recent documents.
 * DOM debugging improvements:
 ** Visual Studio DOM debug visualizer. (See [[DOM Debugging in Visual Studio]].)

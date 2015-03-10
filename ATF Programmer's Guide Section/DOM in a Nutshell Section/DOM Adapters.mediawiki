@@ -127,7 +127,7 @@ protected override void OnSchemaSetLoaded(XmlSchemaSet schemaSet)
 
 In particular, you can define adapters for the type of the DOM tree's root <code>DomNode</code>, which allows you to listen to events on ''all'' <code>DomNode</code>s. Such a DOM adapter class could be a viewing context, an editing context, a document, or a validator for DOM data. The ATF samples show many examples of this, including the above example where DOM adapters are defined on the root element's type "gameType".
 
-When you define an adapter for a type, the adapter is also defined for any types based on that type in the XML Schema. For instance, the Using Dom sample's XML Schema defines "ogreType" as based on "gameObjectType":
+When you define an adapter for a type, the adapter is also defined for any types based on that type in the XML Schema. For instance, the UsingDom sample's XML Schema defines "ogreType" as based on "gameObjectType":
 
 ```xml
 <xs:complexType name="ogreType">
@@ -142,7 +142,7 @@ When you define an adapter for a type, the adapter is also defined for any types
 
 As seen above, the <code>GameObject</code> DOM adapter is defined on "gameObjectType", so <code>GameObject</code> is also defined for "ogreType".
 
-The Using DOM sample is useful for understanding DOM adapters and DOM concepts in general. For more details on this sample, see [[Using Dom Programming Discussion]].
+The UsingDom sample is useful for understanding DOM adapters and DOM concepts in general. For more details on this sample, see [[Using Dom Programming Discussion]].
 
 
 == Initializing DOM Adapters ==
@@ -213,8 +213,7 @@ public class GameObject : DomNodeAdapter
 }
 ```
 
-<code>GameObject</code>'s <code>Name</code> property uses the <code>DomNodeAdapter</code> methods <code>GetAttribute<T>()</code> and <code>SetAttribute()</code> on <code>nameAttribute</code> for the property's getter and setter. For further details on this sample's DOM adapters, see [[Using Dom Programming Discussion#wiki-DOM_Adapters_in_Using_Dom|DOM Adapters in Using Dom]].
-
+<code>GameObject</code>'s <code>Name</code> property uses the <code>DomNodeAdapter</code> methods <code>GetAttribute<T>()</code> and <code>SetAttribute()</code> on <code>nameAttribute</code> for the property's getter and setter. For further details on this sample's DOM adapters, see [[Using Dom Programming Discussion#wiki-DOM_Adapters_in_UsingDom|DOM Adapters in UsingDom]].
 
 == DOM Adapters Listen ==
 

@@ -97,7 +97,7 @@
 |-
 | [[/images/RedStarIcon.jpg]] 
 | SingStar (London Studio) 
-| 「Fred Astaire」Dance Timeline Editor 
+| 「Fred Astaire」Dance TimelineEditor 
 |-
 | [[/images/RedStarIcon.jpg]][[/images/GreenStarIcon.jpg]] 
 | Studio Liverpool 

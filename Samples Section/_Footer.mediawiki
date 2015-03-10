@@ -1,18 +1,18 @@
 [[ATF Code Samples]]
-* [[ATF Circuit Editor Sample|Circuit Editor]]: Editor for circuits, consisting of modules with input and output pins and connections between them.
-* [[ATF Code Editor Sample|Code Editor]]: Code editor that uses the ActiproSoftare SyntaxEditor to provide an editing Control.
-* [[ATF Diagram Editor Sample|Diagram Editor]]: Combines the Circuit, Finite State Machine, and State Chart editors into a single application to show how multiple editors can share an application shell and editor components.
-* [[ATF DOM Property Editor Sample|DOM Property Editor]]: Demonstrates property editing, with a large variety of property editing controls and property descriptors.
-* [[ATF File Explorer Sample|File Explorer]]: Shows how to build a simple Windows® Explorer-like application to view the contents of a disk.
-* [[ATF FSM Editor Sample|FSM Editor]]: Finite state machine editor.
-* [[ATF Model Viewer Sample|Model Viewer]]: Shows how to use the ATF's ATGI and Collada file loaders and OpenGL® rendering. 
-* [[ATF Simple DOM Editor Sample|Simple DOM Editor]]: Demonstrates the use of the DOM (Document Object Model) in WinForms, including defining a data model.
-* [[ATF Simple DOM Editor WPF Sample|Simple DOM Editor WPF]]: Similar to ATF Simple DOM Editor Sample, but implemented using ATF’s WPF framework.
-* [[ATF Simple DOM No XML Editor Sample|Simple DOM No XML Editor]]: Very similar to the Simple DOM Editor sample, but does not use XML.
-* [[ATF State Chart Editor Sample|State Chart Editor]]: Editor for statecharts.
-* [[ATF Target Manager Sample|Target Manager]]: Shows how to use the TargetEnumerationService to discover, add, configure and select targets, which are network endpoints, such as TCP/IP addresses, PS3™ DevKits or PlayStation®Vita DevKits.
-* [[ATF Timeline Editor Sample|Timeline Editor]]: Relatively full-featured timeline editor whose components have been used in real production tools.
-* [[ATF Tree List Control Sample|Tree List Control]]: Demonstrates the usage of TreeListControl/TreeListItemRenderer classes to display and edit hierarchical data in a tree view with details in columns.
-* [[ATF Tree List Editor Sample|Tree List Editor]]: Shows how to create and add entries to various kinds of Tree lists, including a hierarchical list to display selected folders' underlying folders and files.
-* [[ATF Using Direct2D Sample|Using Direct2D]]: Demonstrates how to use Direct2D and ATF classes that support Direct2D.
-* [[ATF Using Dom Sample|Using Dom]]: Simple demo of basic DOM use.
+* [[ATF Circuit Editor Sample|CircuitEditor]]: Editor for circuits, consisting of modules with input and output pins and connections between them.
+* [[ATF Code Editor Sample|CodeEditor]]: Code editor that uses the ActiproSoftare SyntaxEditor to provide an editing Control.
+* [[ATF Diagram Editor Sample|DiagramEditor]]: Combines the Circuit, Finite State Machine, and State Chart editors into a single application to show how multiple editors can share an application shell and editor components.
+* [[ATF DOM Property Editor Sample|DOMPropertyEditor]]: Demonstrates property editing, with a large variety of property editing controls and property descriptors.
+* [[ATF File Explorer Sample|FileExplorer]]: Shows how to build a simple Windows® Explorer-like application to view the contents of a disk.
+* [[ATF FSM Editor Sample|FSMEditor]]: Finite state machine editor.
+* [[ATF Model Viewer Sample|ModelViewer]]: Shows how to use the ATF's ATGI and Collada file loaders and OpenGL® rendering. 
+* [[ATF Simple DOM Editor Sample|SimpleDOMEditor]]: Demonstrates the use of the DOM (Document Object Model) in WinForms, including defining a data model.
+* [[ATF Simple DOM Editor WPF Sample|SimpleDOMEditorWPF]]: Similar to ATF SimpleDOMEditor Sample, but implemented using ATF’s WPF framework.
+* [[ATF Simple DOM No XML Editor Sample|SimpleDOMNoXMLEditor]]: Very similar to the SimpleDOMEditor sample, but does not use XML.
+* [[ATF State Chart Editor Sample|StateChartEditor]]: Editor for statecharts.
+* [[ATF Target Manager Sample|TargetManager]]: Shows how to use the TargetEnumerationService to discover, add, configure and select targets, which are network endpoints, such as TCP/IP addresses, PS3™ DevKits or PlayStation®Vita DevKits.
+* [[ATF Timeline Editor Sample|TimelineEditor]]: Relatively full-featured timeline editor whose components have been used in real production tools.
+* [[ATF Tree List Control Sample|TreeListControl]]: Demonstrates the usage of TreeListControl/TreeListItemRenderer classes to display and edit hierarchical data in a tree view with details in columns.
+* [[ATF Tree List Editor Sample|TreeListEditor]]: Shows how to create and add entries to various kinds of Tree lists, including a hierarchical list to display selected folders' underlying folders and files.
+* [[ATF Using Direct2D Sample|UsingDirect2D]]: Demonstrates how to use Direct2D and ATF classes that support Direct2D.
+* [[ATF Using Dom Sample|UsingDom]]: Simple demo of basic DOM use.

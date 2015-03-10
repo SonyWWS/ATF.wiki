@@ -1,5 +1,5 @@
 A ''timeline'' is a graphical representation of a time-sequence. Timelines contain groups that contain tracks that contain events: intervals, keys (zero-length intervals), and markers (zero-length events that span all tracks in a timeline).
 
-The [[ATF Timeline Editor Sample]] uses the ATF timeline facilities. For information on how the Timeline Editor uses these interfaces and classes, see [[Timeline Editor Programming Discussion]].
+The [[ATF Timeline Editor Sample]] uses the ATF timeline facilities. For information on how the TimelineEditor sample uses these interfaces and classes, see [[Timeline Editor Programming Discussion]].
 
 [[ATF Diagram Editor Sample]]

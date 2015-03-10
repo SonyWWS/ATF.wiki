@@ -4,9 +4,9 @@ The Authoring Tools Framework (ATF) 3.7 Release has many improvements and bug fi
 
 === Top New Features ===
 
-Many usability and stability enhancements to Circuit Editor, particularly with circuit groups.
+Many usability and stability enhancements to CircuitEditor, particularly with circuit groups.
 
-Most user interface text is now available in Japanese, especially in the Circuit Editor.
+Most user interface text is now available in Japanese, especially in the CircuitEditor.
 
 Added a new sample app, “DOM Property Editor”, that demonstrates the use of all the various property editing controls. This replaces the old Property Editing sample app.
 
@@ -17,7 +17,7 @@ All of our sample apps appear to run correctly on Windows&reg; 8 and Windows&reg
 
 ISettingsService (in both the Sce.Atf.Applications and Scea.Editors.Services namespaces) has a new event called Loading, so that client code can know when a group of settings is about to be loaded. This new event complements the existing Reloaded event. Client code can now know when all persisted settings are being restored, in case there are dependencies between the settings. We think it is very unlikely that clients have implemented ISettingsService, but if they have, this new event simply needs to be raised before any settings files are loaded.
 
-Sce.Atf.Dom.TemplateReference has been removed because it was too simple and wasn't useful enough and wasn't used by the Circuit Editor sample app. We think this breaking change is very unlikely to affect anyone.
+Sce.Atf.Dom.TemplateReference has been removed because it was too simple and wasn't useful enough and wasn't used by the CircuitEditor sample app. We think this breaking change is very unlikely to affect anyone.
 
 === Bug Fixes and Improvements ===
 
@@ -68,7 +68,7 @@ Circuits/Circuit Groups:
 * Fixed cannot create connection between items within different groups.
 * Set the visibility of newly created group pins to ShowExpandedGroupPins for unconnected pins.
 * CircuitEditingContext added SupportsNestedGroup property to make easier to toggle on/off the feature.
-* Make group resizing undoable in Circuit Editor.
+* Make group resizing undoable in CircuitEditor.
 * Fixed crash on dragging a node out of a group when the node has connections to other nodes in the group.
 * Made resizing groups by dragging their edges work correctly.
 * Fixed a crash when toggling "Hide unconnected pins" on a template instance using rapid mouse clicks.
@@ -76,7 +76,7 @@ Circuits/Circuit Groups:
 * D2dCircuitRenderer initializes MaxCollapsedGroupPinNameLength to 25. The value was left to default 0 previously, caused text trimming even for short group pin names.
 * The Element’s AllInputPins and AllOutputPins properties are now virtual, and are overridden by the Group. The Group now considers hidden pins in these overrides, in order to fix a crash.
 * Circuit grouping: update hit path for draggingContext before querying its EditableGraph because the latter is depending on former.
-* Legacy Circuit Editor: removed the two circuit group commands (Group and Ungroup), because they never were fully implemented.
+* Legacy CircuitEditor: removed the two circuit group commands (Group and Ungroup), because they never were fully implemented.
 * Fixed a bug with the Bounds property of circuit elements which caused the StandardLayoutCommands to not be able to align on the right or bottom sides correctly.
  
 Property Editing:
@@ -101,7 +101,7 @@ Other Changes:
 ** TreeListViewAdapter: fixed a couple of crashes with the IObservableContext's Reloaded event handler, when the TreeListViewAdapter is in virtual mode.
 ** TreeListEditor sample app: Added the Reload button to the Virtual List editor. Fixed the recursive-check-boxes button enum to be a 1-bit flag instead of accidentally reusing the flags from two other buttons.
 ** Add additional DrawBackground() method that passes in the Node.
-** TreeControl now supports tool tips. These tool tips can be seen in the Circuit Editor, FSM Editor, Statechart Editor, and Timeline Editor sample apps, in the item palette.
+** TreeControl now supports tool tips. These tool tips can be seen in the CircuitEditor, FSMEditor, StatechartEditor, and TimelineEditor sample apps, in the item palette.
 * DoTransaction() extension method skips doing the transaction and the End call if the transaction is canceled in the call to Begin.
 * DomXmlWriter:
 ** Added ShouldWriteAttribute() method so clients can selectively write or skip some attribute values, regardless of whether they are set to the default value.
@@ -153,7 +153,7 @@ Other Changes:
 * Fixed: Incorrect sorting in System Info dialog. Use Tag field for comparing Version and DateTime columns.
 * DomNode.Copy() now has passed-in map parameter to ease client code of custom clone logic after the clone.
 * Updated/cleaned-up/clarified the Wws.UI license.txt file.
-* Removed the Property Editing sample app, as it has been replaced by the DOM Property Editor sample app.
+* Removed the PropertyEditing sample app, as it has been replaced by the DOMPropertyEditor sample app.
 
 Documentation:
 * Sweeping changes have been made to the ATF Programmer’s Guide at [[ATF Programmer's Guide]]. Tons of new content has been added, and the existing content has been extensively reorganized, rewritten, and clarified.
@@ -163,9 +163,9 @@ Documentation:
 
 === 主要な新機能 ===
 
-特に回路グループについて、Circuit Editor のユーザビリティおよび安定性に関する多数の強化。
+特に回路グループについて、CircuitEditor のユーザビリティおよび安定性に関する多数の強化。
 
-Circuit Editor をはじめとする、大部分のユーザーインターフェイスを日本語化。
+CircuitEditor をはじめとする、大部分のユーザーインターフェイスを日本語化。
 
 新しいサンプルアプリケーション「DOM Property Editor」を追加。さまざまなプロパティ編集コントロールすべての使用方法を参照できます。 これは、従来の Property Editing サンプルアプリケーションに代わるものです。
 
@@ -176,7 +176,7 @@ Circuit Editor をはじめとする、大部分のユーザーインターフ�
 
 Sce.Atf.Applications および Scea.Editors.Services の両方の名前空間で、ISettingsService に Loading という新しいイベントがあります。これにより、クライアントコードに、直後に設定が読み込まれることが伝わります。 このイベントは、既存の Reloaded イベントを補完します。 両方の設定間に依存性があった場合、すべての保持された設定が復元されたことが、クライアントコードに分かるようになりました。 クライアントが ISettingsService を実装している可能性は低いですが、実装している場合には設定ファイルを読み込む前に Loading イベントを発生させる必要があります。
 
-Sce.Atf.Dom.TemplateReference は簡単すぎて実用には不十分であり、Circuit Editor のサンプルアプリケーションでも使用されていないため、削除されました。 この変更により互換性が失われる部分がありますが、影響が出る可能性はほとんどありません。
+Sce.Atf.Dom.TemplateReference は簡単すぎて実用には不十分であり、CircuitEditor のサンプルアプリケーションでも使用されていないため、削除されました。 この変更により互換性が失われる部分がありますが、影響が出る可能性はほとんどありません。
 
 === バグ修正および改良点 ===
 
@@ -228,7 +228,7 @@ Sce.Atf.Dom.TemplateReference は簡単すぎて実用には不十分であり�
 * 異なるグループ間のアイテムの接続を作成できない問題を修正しました。
 * 新規に作成されたグループピンの表示を、接続されていないピンのための ShowExpandedGroupPins に設定しました。
 * CircuitEditingContext に SupportsNestedGroup プロパティを追加し、機能のオンオフの切り替えを簡単にしました。
-* Circuit Editor でのグループのリサイズを不可にしました。
+* CircuitEditor でのグループのリサイズを不可にしました。
 * グループ内のほかのノードに接続を持つノードを、グループ外にドラッグするとクラッシュする問題を修正しました。
 * グループの端のドラッグによるリサイズが、正常に機能するようになりました。
 * テンプレートインスタンスで \[接続されていないピンを隠す\] を、早いマウスクリックで切り替えた場合に起きるクラッシュを修正しました。
@@ -236,7 +236,7 @@ Sce.Atf.Dom.TemplateReference は簡単すぎて実用には不十分であり�
 * D2dCircuitRenderer が MaxCollapsedGroupPinNameLength を 25 に初期化します。以前はこの値はデフォルトの 0 のままであったため、グループピンが短い名前の場合でもテキストが切られていました。
 * Element の AllInputPins プロパティおよび AllOutputPins プロパティは仮想プロパティになり、Group にオーバーライドされます。 クラッシュを修正するために、Group はオーバーライド時に非表示のピンも考慮するようになりました。 
 * 回路のグループ化: EditableGraph をクエリする前に、draggingContext のヒットパスを更新します。これは EditableGraph が draggingContext に依存するためです。
-* 従来の Circuit Editor: Group と Ungroup の 2 つの回路グループコマンドは、完全実装されなかったため削除しました。 
+* 従来の CircuitEditor: Group と Ungroup の 2 つの回路グループコマンドは、完全実装されなかったため削除しました。 
 * StandardLayoutCommands が右側もしくは下部で正常に並べられない問題の原因となった、回路要素の Bounds プロパティのバグを修正しました。 
  
 プロパティ編集:
@@ -261,7 +261,7 @@ Sce.Atf.Dom.TemplateReference は簡単すぎて実用には不十分であり�
 ** TreeListViewAdapter: TreeListViewAdapter が仮想モードの場合に起こる、IObservableContext の Reloaded イベントハンドラのクラッシュを 2 件修正しました。 
 ** TreeListEditor サンプルアプリケーション: Virtual List エディターに Reload ボタンを追加しました。 recursive-check-boxes ボタンの enum を 1 ビットのフラグに修正しました。これにより、ほかの 2 つのボタンからのフラグを、誤って再利用することがなくなります。
 ** Node で渡される DrawBackground() メソッドを追加しました。
-** TreeControl がツールチップをサポートするようになりました。 ツールチップは、Circuit Editor、FSM Editor、Statechart Editor、Timeline Editor のサンプルアプリケーションのアイテムパレットにあります。
+** TreeControl がツールチップをサポートするようになりました。 ツールチップは、CircuitEditor、FSMEditor、StatechartEditor、TimelineEditor のサンプルアプリケーションのアイテムパレットにあります。
 * DoTransaction() 拡張メソッドは、Begin の呼び出しの中でトランザクションが中止された場合、トランザクションと End 呼び出しをスキップします。
 * DomXmlWriter
 ** ShouldWriteAttribute() メソッドを追加しました。これにより、属性値がデフォルト値に設定されているかどうかに関わらず、クライアントが属性値を書き込むかスキップするかを選択できます。

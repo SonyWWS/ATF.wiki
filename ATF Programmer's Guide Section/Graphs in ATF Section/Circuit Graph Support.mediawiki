@@ -512,7 +512,7 @@ var groupPinEditor = new GroupPinEditor(transformAdapter);
 groupPinEditor.GetPinOffset = m_subGraphRenderer.GetPinOffset;
 ```
 
-<code>GroupPinEditor</code> needs to have the <code>GetPinOffset()</code> callback to compute a group pin's y offset. In this example, the Circuit Editor uses the <code>D2dCircuitRenderer.GetPinOffset()</code> method.
+<code>GroupPinEditor</code> needs to have the <code>GetPinOffset()</code> callback to compute a group pin's y offset. In this example, the CircuitEditor sample uses the <code>D2dCircuitRenderer.GetPinOffset()</code> method.
 
 After creating the <code>GroupPinEditor</code>, call <code>AdaptableControl.Adapt()</code> to use it, listing it with the other control adapters.
 
