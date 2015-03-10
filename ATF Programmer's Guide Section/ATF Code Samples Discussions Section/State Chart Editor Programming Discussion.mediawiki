@@ -12,7 +12,6 @@ Statechart concepts are described in the paper by David Harel ''A Visual Formali
 
 StateChartEditor is, in several ways, a little more complex version of the [[ATF Fsm Editor Sample]], and the two samples have much in common. You can learn about that sample's internals in [[FSM Editor Programming Discussion]]; this topic often references sections in this discussion.
 
-
 StateChartEditor uses the ATF graph interfaces and classes, with its statechart version of the graph interface <code>IGraph</code>. For information about graph support for statecharts, see [[Statechart Graph Support]].
 
 The data model takes into account the containment hierarchy: an ordinary state can contain other states and transitions. A statechart can have pseudo-states, such as the start state, as well as a normal state, and these all extend a base state type.
@@ -125,7 +124,7 @@ The following table describes the DOM adapter for each type. Most of these DOM a
 | <code>HistoryState</code> 
 | <code>StateBase</code> 
 | <code>Type</code> 
-| A history pseudostate, which may be shallow or deep. History determines which states become active in a destination state's child state machines when the transition is taken to this destination. For a discussion of how history works in the StateMachine application built from ATF, see [http://wiki.ship.scea.com/confluence/display/WWSSDKSTATEMACHINE/State+Machine+History State Machine History]. 
+| A history pseudostate, which may be shallow or deep. History determines which states become active in a destination state's child state machines when the transition is taken to this destination. For a discussion of how history works in state machines, see [[State Machine History]].
 |-
 | prototypeFolderType 
 | <code>PrototypeFolder</code> 
