@@ -191,7 +191,7 @@ protected override void OnAttached()
 
 <code>AssociatedObject</code> here is a <code>System.Windows.Controls.ListView</code>, so <code>Element_MouseRightButtonUp()</code> is called on <code>MouseRightButtonUp</code> events in the <code>ListView</code>.
 
-<code>OnAttached()</code> is called twice: first for the <code>ListView</code> in the <code>ResourceListView</code>, and second for the <code>ListView</code> in the <code>EventSequenceView</code> control when this control is created to display an event sequence.
+<code>OnAttached()</code> is called multiple times: first for the <code>ListView</code> in the <code>ResourceListView</code>, and then for the <code>ListView</code> in the <code>EventSequenceView</code> control each time this control is created to display an event sequence document.
 
 A user right-clicking in the <code>ListView</code> triggers the <code>Element_MouseRightButtonUp()</code> call:
 
