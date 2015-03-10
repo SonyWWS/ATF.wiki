@@ -10,7 +10,7 @@ History has three possible values:
 
 Consider the state machine shown below. The machine has three levels. The "True" state in Level 1 contains two concurrent state machines "A" and "B". In Level 2, the second state machine’s "1" state contains a state machine "C", which is in Level 3.
 
-[[images/StateMachineHistory.jpg]]
+[[/images/StateMachineHistory.jpg]]
 
 The states with thick outlines and bold state names were the active states in the child machines the last time the "True" state was active, such as before the last transition was made from "True" to "False" in Level 1. What happens when the transition from "False" to "True" in Level 1 occurs? This depends on the History setting of the transition from "False" to "True":
 
