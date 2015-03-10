@@ -1,4 +1,4 @@
-<a href="ATF-Simple-DOM-Editor-WPF-Sample"><img src="images/view_in_en.gif"/></a>
+<a href="ATF Simple DOM Editor WPF Sample"><img src="images/view_in_en.gif"/></a>
 
 == 説明 ==
 
