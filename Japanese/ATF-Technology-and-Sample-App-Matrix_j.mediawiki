@@ -456,4 +456,4 @@
 | 
 |}
 
-(*) [[ATF-FSM-Editor-Sample_j|FSMEditor]]、および , and [[ATF-State-Chart-Editor-Sample_j|StatechartEditor]] は、 [[ATF-Circuit-Editor-Sample_j|CircuitEditor]] 同様、その大部分が [[ATF Diagram Editor Sample_j|DiagramEditor]] に 含まれているため、リストには含まれていません。
+(*) [[ATF-FSM-Editor-Sample_j|FsmEditor]]、および [[ATF-State-Chart-Editor-Sample_j|StatechartEditor]] は、 [[ATF-Circuit-Editor-Sample_j|CircuitEditor]] 同様、その大部分が [[ATF Diagram Editor Sample_j|DiagramEditor]] に 含まれているため、リストには含まれていません。
