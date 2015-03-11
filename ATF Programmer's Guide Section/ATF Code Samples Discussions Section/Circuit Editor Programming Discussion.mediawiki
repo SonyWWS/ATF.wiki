@@ -1,6 +1,6 @@
 __TOC__
 
-The [[ATF CircuitEditor Sample]] allows constructing circuits by dragging circuit items from the palette onto a document canvas and connecting their pins. You can edit the circuit, including grouping items, as well as creating reusable prototypes and templates from groups of elements. The editor allows collections of items to be added to layers, and the visibility of of layers and their individual items can be toggled.
+The [[ATF Circuit Editor Sample]] allows constructing circuits by dragging circuit items from the palette onto a document canvas and connecting their pins. You can edit the circuit, including grouping items, as well as creating reusable prototypes and templates from groups of elements. The editor allows collections of items to be added to layers, and the visibility of of layers and their individual items can be toggled.
 
 This sample makes heavy use of the graph interfaces and classes in the <code>Sce.Atf.Controls.Adaptable.Graphs</code> namespace, especially the circuit related ones.
 
