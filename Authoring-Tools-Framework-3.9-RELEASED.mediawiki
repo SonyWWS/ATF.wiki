@@ -462,10 +462,10 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** 最適化: オプションのプロパティ ValidationContext を追加しました。このプロパティが設定された場合、検証中に要求された SVN サーバーファイルのステータスのクエリは、検証終了後まで延期されます。延期されたクエリは SVN サーバーへの単一のバッチ呼び出しとして処理され、クエリされた URI ごとに、StatusChanged イベントをトリガーします。プロパティは MEF 経由で自動設定が可能ですが、public であるためクライアントコードで管理することも可能です。
 ** SubversionService.ParseStatus(): エラーログが警告 W155007 への参照を含む場合は、指定されたファイルは制御されていないため、そのステータスタイプを返します。
 ** FileInfo および SubversionService.m_fileInfoCache クラスを protected に変更しました。これにより、派生クラスはクライアントアプリケーションに特化した方法でファイルキャッシュにアクセスし、操作できるようになります。
-* リポジトリステータスの大きなサブツリーを先にキャッシュし、ソース管理サービスへのクエリを最小限にする ISourceControlService.UpdateFileInfoCache() を追加しました。現時点でこの関数が呼び出された時に動作するのは、SubversionService.UpdateFileInfoCache() のみです。 
-* 指定されたすべての URI に StatusChanged イベントを送信する ISourceControlService.BroadcastStatuses() を追加しました。現時点では SubversionService.BroadcastStatuses() のみが、すべての URI にキャッシュされた値をブロードキャストし、残りの URI に一括で RefreshInfo() を実行します。この方法により、SVN サーバーには単一のクエリのみが送られます。
-* ''Perforce サービス: Perforce サーバーで多くのプロセスが実行されたままになるというバグ報告がありました。	この問題は Windows 版の Perforce サーバーで再現しませんでした。[https://github.com/SonyWWS/ATF/issues/31]
-** ''次のバグフィックスを含めるため、Perforce からの P4API.NET ライブラリを 2014.1.83.7625 から 2014.2.96.821 に更新しました: Perforce のバグ #960568 (バグ #75389, #75997)。.NET API で作成したクライアントアプリケーションでクラッシュを起こす可能性のあった、メモリリークを修正しました。コマンド実行終了後に、サーバー側で接続が正常に終了するようになりました。''(詳細は [http://www.perforce.com/perforce/doc.current/user/p4api.netnotes.txt] を参照してください。)
+* リポジトリステータスの大きなサブツリーを先にキャッシュし、ソース管理サービスへのクエリを最小限にする ISourceControlService.UpdateFileInfoCache() を追加しました。現時点でこの関数が呼び出された時に動作するサービスは、SubversionService.UpdateFileInfoCache() のみです。
+* 指定されたすべての URI に StatusChanged イベントを送信する ISourceControlService.BroadcastStatuses() を追加しました。現時点では SubversionService.BroadcastStatuses() のみが、すべてのキャッシュ値がある URI をブロードキャストし、残りの URI に一括で RefreshInfo() を実行します。この方法により、SVN サーバーには単一のクエリのみが送られます。
+* ''Perforce サービス: 多くの Perforce サーバープロセスが実行されたままになるというバグ報告がありましたが、この問題は Windows 版の Perforce サーバーで再現できませんでした。[https://github.com/SonyWWS/ATF/issues/31]
+** ''次のバグ修正を含めるため、Perforce からの P4API.NET ライブラリを 2014.1.83.7625 から 2014.2.96.821 に更新しました: Perforce のバグ #960568 (バグ #75389, #75997)。.NET API で作成したクライアントアプリケーションでクラッシュを起こす可能性のあった、メモリリークを修正しました。コマンド実行終了後に、サーバー側で接続が正常に終了するようになりました。''(詳細は [http://www.perforce.com/perforce/doc.current/user/p4api.netnotes.txt] を参照してください。)
 ** ''Perforce 関連のオブジェクトが正常に破棄されるようにしました。以前はコマンドオブジェクトが破棄されなかったため、アプリケーションの終了時に接続オブジェクトが破棄されませんでした。''
 ** ''PerforceService に ApplicationName プロパティを追加し、Perforce への接続に適切な名前が付けられるようにしました。デフォルトでは、アプリケーションのファイル名が付けられます。''
 ** ''細かいクリーンアップやリファクタリングを行いました。''
