@@ -465,7 +465,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * リポジトリステータスの大きなサブツリーを先にキャッシュし、ソース管理サービスへのクエリを最小限にする ISourceControlService.UpdateFileInfoCache() を追加しました。現時点でこの関数が呼び出された時に動作するサービスは、SubversionService.UpdateFileInfoCache() のみです。
 * 指定されたすべての URI に StatusChanged イベントを送信する ISourceControlService.BroadcastStatuses() を追加しました。現時点では SubversionService.BroadcastStatuses() のみが、すべてのキャッシュ値がある URI をブロードキャストし、残りの URI に一括で RefreshInfo() を実行します。この方法により、SVN サーバーには単一のクエリのみが送られます。
 * ''Perforce サービス: 多くの Perforce サーバープロセスが実行されたままになるというバグ報告がありましたが、この問題は Windows 版の Perforce サーバーで再現できませんでした。[https://github.com/SonyWWS/ATF/issues/31]
-** ''次のバグ修正を含めるため、Perforce からの P4API.NET ライブラリを 2014.1.83.7625 から 2014.2.96.821 に更新しました: Perforce のバグ #960568 (バグ #75389, #75997)。.NET API で作成したクライアントアプリケーションでクラッシュを起こす可能性のあった、メモリリークを修正しました。コマンド実行終了後に、サーバー側で接続が正常に終了するようになりました。''(詳細は [http://www.perforce.com/perforce/doc.current/user/p4api.netnotes.txt] を参照してください。)
+** ''Perforce のバグ #960568 (バグ #75389, #75997) の修正を含めるため、Perforce の P4API.NET ライブラリを 2014.1.83.7625 から 2014.2.96.821 にアップデートしました。.NET API で作成したクライアントアプリケーションでクラッシュを起こす可能性のあった、メモリリークを修正しました。コマンド実行終了後に、サーバー側で接続が正常に終了するようになりました。''(詳細は [http://www.perforce.com/perforce/doc.current/user/p4api.netnotes.txt] を参照してください。)
 ** ''Perforce 関連のオブジェクトが正常に破棄されるようにしました。以前はコマンドオブジェクトが破棄されなかったため、アプリケーションの終了時に接続オブジェクトが破棄されませんでした。''
 ** ''PerforceService に ApplicationName プロパティを追加し、Perforce への接続に適切な名前が付けられるようにしました。デフォルトでは、アプリケーションのファイル名が付けられます。''
 ** ''細かいクリーンアップやリファクタリングを行いました。''
@@ -477,7 +477,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** 通常 SVN は編集および保存作業の前のチェックアウトを必要としないため、ブール型プロパティ RefreshStatusOnSave を追加しました。
 ** ソース管理が無効の場合の、Refresh Status コマンドを無効にしました。
 ** ソース管理が無効の場合の、Checkout コマンドを無効にしました。
-* Atf.Subversion.vs2010.csproj: プロジェクトの対象を「Any CPU」プラットフォームとし、ネイティブコードの依存性がなくなったため、x86 および x64 プラットフォームを削除しました。ほかの「Any CPU」プロジェクトと同様になるように、Release および Debug 構成の出力ディレクトリを調整しました。
+* Atf.Subversion.vs2010.csproj: プロジェクトのターゲットプラットフォームを「Any CPU」とし、ネイティブコードの依存性がなくなったため、x86 および x64 プラットフォームを削除しました。ほかの「Any CPU」プロジェクトと同様になるように、Release および Debug 構成の出力ディレクトリを調整しました。
 
 '''WPF:'''
 * DockedWindow の IconVisibility が IconVisibility.Header に設定されている場合に表示されないバグを修正しました。
@@ -489,23 +489,23 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** EmbeddedResourceStringLocalizer: 動的に読み込まれたアセンブリの、起動後のリソース読み込みに対応しました。
 ** StatusText: データバインディングに影響するため、フォアグラウンドのブラシの初期化を削除しました。
 ** ToolBarViewModel: ツールバーの区切りの対応を追加しました。
-** DomXmlReader/DomXmlWriter/XmlSchemaTypeLoader: 代入グループへの対応を改善しました。
+** DomXmlReader/DomXmlWriter/XmlSchemaTypeLoader: 代替グループへの対応を改善しました。
 ** FlagsTypeConverter: ビットフラグに対応するよう、int と uint の間の変換機能を追加しました。
-** ATG の最新の WPF CommonDialog の変更を追加しました。これにより、ダイアログのコンテンツを、Window もしくはその他のブラウザなどの中に表示することが可能になります。
-* 新しい WPF サンプルアプリケーション SimpleDomEditorWPF を追加しました。このサンプルアプリケーションは、パレット、プロパティグリッド、ドキュメント編集などの例を示します。
+** ATG の最新の WPF CommonDialog の変更を追加しました。これにより、ダイアログのコンテンツを、Window もしくはブラウザなどのその他のコンテナー中に表示することが可能になります。
+* 新しい WPF サンプルアプリケーション SimpleDomEditorWPF を追加しました。このサンプルアプリケーションは、パレット、プロパティグリッド、ドキュメント編集の例を示します。
 * WPF アプリケーションに PropertyGrid コントロールを簡単に含めることができるよう、PropertyEditor コンポーネントを追加しました。
 * アイコン: レガシーの WinForms 画像をアイコンとして使用できるよう対応しました。
 * InstancingDropTargetBehavior: CanInsert() が false を返した場合に OnDragOver() が禁止を示すアイコン (丸に斜めの線) を表示するように修正しました。 
-* WPF 版の AtfScriptVariables を追加しました。これは WinForms 版と同じものですが、使用可能な場合には WPF 版の型を解決します。
+* WPF 版の AtfScriptVariables を追加しました。これは WinForms 版と同じものですが、使用可能な場合には WPF 版の型を使用します。
 * StandardEditCommands で標準の ATF 編集アイコンを使用します。
 * AboutDialog に標準の ATF バージョン番号が表示されるよう修正しました。
 
 '''その他:'''
-* ObservableDomNodeListAdapter から重複する GetEnumerator の実装を削除しました。 
+* ObservableDomNodeListAdapter から重複する GetEnumerator の実装を削除しました。
 * Everything.vs2010.sln 用に ReSharper チームの設定ファイルを追加しました。いくつかの基本的なコードスタイルのガイドラインおよび、LINQ のパフォーマンスチェックが含まれます。
-* ローカライゼーション: 同一の英語に複数の翻訳があり、内容が異なる場合には、最初の翻訳が使われるようになりました。以前は、どの翻訳も使われませんでした。
-* ローカライゼーション: 日本語の翻訳を更新しました。
-* バグ修正: URI が渡された時に、AttributeType.Convert() は Uri.EscapeDataString() に渡す前に、まずエスケープ処理されていた uri.ToString() を元に戻します。これは、スペース文字を含む元の URI が、Uri.MakeRelativeUri() によって作られた相対 URI として渡された場合などの、少なくとも 1 つの実例で Uri.ToString() がエスケープされた文字を含んでいた可能性があるためです。
+* ローカライゼーション: 同一の英語に複数の翻訳があり、文脈が異なる場合には、最初の翻訳が使われるようになりました。以前は、どの翻訳も使われませんでした。
+* ローカライゼーション: 日本語の翻訳をアップデートしました。
+* バグ修正: AttributeType.Convert() が URI を渡す際に、uri.ToString() のエスケープ処理を解除してから Uri.EscapeDataString() に渡します。これは、Uri.ToString() がエスケープされた文字を含んでいた可能性が少なくとも 1 例あったためです。この例では、Uri.MakeRelativeUri() によって作られた相対 URI が渡されましたが、元の URI パスにスペース文字が含まれていました。
 * ブール型プロパティ Reloaded を ItemChangedEventArgs に追加しました。デフォルトは false です。IObservableContext.ItemChanged イベントに対し true に設定された場合は、TreeControlAdapter (WinForms) もしくは TreeViewModel (WPF) が、変更されたアイテムに関連のあるノードのサブツリーを再構築します。
 * HistoryLister の変更:
 ** ''バグ修正: ユーザーがリストの最初のコマンドを、元に戻せない問題を修正しました。''
