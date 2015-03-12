@@ -1,0 +1,56 @@
+WPF provides a framework for application support in the <code>Sce.Atf.Wpf</code> and <code>Sce.Atf.Wpf.Applications</code> namespaces.
+
+== MainWindow Component ==
+
+<code>MainWindow</code> is a MEF component that provides an application's main window. It is defined in <code>MainWindow.xaml</code> and <code>MainWindow.xaml.cs</code>.
+
+<code>MainWindow</code> is used in the [[ATF Simple DOM Editor WPF Sample]], as seen in its <code>App</code> class's <code>TypeCatalog</code>. That's all you need to do to use <code>MainWindow</code>.
+
+You can use this component as is, or modify it to suit your application.
+
+=== MainWindow.xaml ===
+
+Here is <code>MainWindow.xaml</code>:
+
+```xml
+<Window x:Class="Sce.Atf.Wpf.Controls.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:l="clr-namespace:Sce.Atf.Wpf"
+    xmlns:b="clr-namespace:Sce.Atf.Wpf.Behaviors" 
+    Height="600" Width="600"
+    WindowStartupLocation="Manual"
+    AllowDrop="False"
+    Style="{DynamicResource {x:Type Window}}"
+    b:CS4Options.DisplayMode="True"
+    b:CS4Options.UseLayoutRounding="True"
+    Name="me"
+    >
+    <DockPanel Name="dockPanel">
+        <Menu DockPanel.Dock="Top" Name="menuBar" 
+              ItemsSource="{Binding MainMenuViewModel.Menus, ElementName=me}" 
+              Style="{StaticResource ResourceKey={x:Static l:Resources.MenuStyleKey}}"/>
+        <ToolBarTray DockPanel.Dock="Top" Name="toolBarTray"  
+              Style="{StaticResource ResourceKey={x:Static l:Resources.ToolBarTrayStyleKey}}"/>
+        <StatusBar DockPanel.Dock="Bottom" Name="statusBar" 
+              MinHeight="16"
+              ItemsSource="{Binding StatusItems, ElementName=me}" 
+              Style="{StaticResource ResourceKey={x:Static l:Resources.StatusBarStyleKey}}"/>
+    </DockPanel>
+</Window>
+```
+
+This XAML shows that <code>MainWindow</code> is a <code>System.Windows.Window</code> containing a <code>System.Windows.Controls.DockPanel</code> holding <code>System.Windows.Controls.Menu</code>, <code>System.Windows.Controls.ToolBarTray</code>, and  <code>System.Windows.Controls.Primitives.StatusBar</code> controls. Each control has a dependency property for its style, defined in <code>Sce.Atf.Wpf.Resources</code>. 
+
+<code>MainWindow.xaml</code> specifies initial values for several <code>Window</code> properties: <code>Height</code>, <code>Width</code>, <code>WindowStartupLocation</code>, and <code>AllowDrop</code>.
+
+<code>MainWindow.xaml</code> also sets several <code>TextOptions</code> dependency properties true: <code>DisplayMode</code> and <code>LayoutRounding</code>. Display Mode uses GDI compatible text metrics; for more information, see 
+[http://blogs.msdn.com/b/text/archive/2009/08/24/wpf-4-0-text-stack-improvements.aspx WPF 4.0 Text Stack Improvements]. Layout Rounding forces the WPF layout system to position elements on pixel boundaries, eliminating many negative side effects of sub-pixel positioning; for details, see [http://blogs.msdn.com/b/text/archive/2009/08/27/layout-rounding.aspx Layout Rounding].
+
+=== MainWindow.xaml.cs ===
+
+MainWindow.xaml.cs has properties for view models of the application's toolbar and menu. <code>ToolBarViewModel</code> provides various toolbar utilities, such as enumerating items for a given toolbar. <code>MainMenuViewModel</code> has a similar offering for menus. For more information on view models in ATF, see [[WPF ViewModels in ATF]].
+
+The <code>StatusItems</code> property gets and sets items in the StatusBar.
+
+The <code>MainContent</code> property gets or sets the control that represents the main content of the window.
