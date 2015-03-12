@@ -413,7 +413,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** 曲線 ListView および曲線キャンバス内の選択された曲線に、プリインフィニティおよびポストインフィニティを適用します。
 ** 挿入ポイントのインジケーターを、中抜きの長方形から塗りつぶしの長方形に変更しました。
 ** AutoComputeCurveLimitsEnabled のデフォルトを false にしました。
-* CircuitEditingContext: 派生クラスがデフォルトの空の Pick() メソッドをオーバーライドしない場合、キャンバスにパレットのアイテムをドラッグアンドドロップする機能が壊れる問題を修正しました。今後は、パレットのアイテムをグループにドラッグアンドドロップする機能を独自のコードで直接対応する場合にのみ、このメソッドをオーバーライドする必要があります。
+* CircuitEditingContext: 派生クラスがデフォルトの空の Pick() メソッドをオーバーライドしない場合、キャンバスにパレットのアイテムをドラッグアンドドロップする機能が壊れる問題を修正しました。今後は、パレットのアイテムをグループにドラッグアンドドロップする機能を独自のコードで直接支援する場合にのみ、このメソッドをオーバーライドする必要があります。
 
 '''Direct2D:'''
 * ''D2dUtil: MakeRectangle() を public に変更しました。''
@@ -426,7 +426,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** ''SelectProperty() を internal から public に変更しました。''[https://github.com/SonyWWS/ATF/issues/12]
 ** ''Pick() を private から public に変更しました。''[https://github.com/SonyWWS/ATF/issues/12]
 ** ''マウスの左ボタンによってのみ、カテゴリおよび子プロパティを展開、折りたたみできるようにしました。''[https://github.com/SonyWWS/ATF/issues/24]
-** カスタムのプロパティ編集コントロールを左の列 (通常は名前の列となる場所) に配置できるよう、また、プロパティ名を行全体に表示できるよう、対応を追加しました。これらの変更により、EmbeddedCollectionEditor を使用する場合に、この 2 列のプロパティエディターでの GUI のスペースが大幅に節約されます。この効果は DOMPropertyEditor サンプルアプリケーションで示されています。
+** カスタムのプロパティ編集コントロールを左の列 (通常は名前の列となる場所) に配置可能にしました。また、プロパティ名を行全体に表示できるようにしました。これらの変更により、EmbeddedCollectionEditor を使用する場合に、この 2 列のプロパティエディターでの GUI のスペースが大幅に節約されます。この効果は DOMPropertyEditor サンプルアプリケーションで示されています。
 ** 行の高さの計算における 1 ピクセルのエラーを修正しました。
 ** EditingControl の Y 座標の計算で 1 ピクセル分ずれる問題を修正しました。
 ** 2 列からなるプロパティエディターで、プロパティの説明を読み取れるよう、読み込み専用プロパティの選択を可能にしました。
@@ -434,8 +434,8 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * ''プロパティの更新に関する数件の問題を修正しました。''
 * EmbeddedCollectionEditor:  
 ** 親 (通常は PropertyGridView) が選択を変更した場合、EmbeddedCollectionEditor の子の PropertyGridView の選択がクリアされるようになりました。これにより、複数の子プロパティが選択されているように見える問題が修正されます。
-** 子プロパティを選択すると、その親である 2 列からなるプロパティエディター (PropertyGrid) に、プロパティの説明が表示されるようになりました。 
-* ''PropertyEditor および GridPropertyEditor: 上記 2 つのプロパティエディターで設定された現在の選択に使用する、プロパティ記述子をクライアントコードでカスタム化できるように DefaultPropertyEditingContext プロパティを追加しました。''[https://github.com/SonyWWS/ATF/issues/28]
+** 子のプロパティを選択すると、プロパティを含む 2 列のプロパティエディター (PropertyGrid) に、プロパティの説明が表示されるようになりました。 
+* ''PropertyEditor および GridPropertyEditor: 上記 2 つのプロパティエディターで、現在選択されている項目のセットに対してどのプロパティ記述子を使用するかを、クライアントコードでカスタム化できるように DefaultPropertyEditingContext プロパティを追加しました。''[https://github.com/SonyWWS/ATF/issues/28]
 * ''PropertyEditor: Configure() メソッドを、コンストラクターからではなく、 Initialize() から呼び出すように変更しました。この変更により、派生クラスがコンストラクターからのパラメーターを Configure() のオーバーライドで使用できるようになります。''[https://github.com/SonyWWS/ATF/issues/29]
 * バグ修正: FileUriEditor が IAnnotatedParams から渡されたカンマを含む文字列フィルターに対応していなかった問題を修正しました。
 * NumericMatrixControl: 表示のちらつきとレイアウトの問題を修正しました。
