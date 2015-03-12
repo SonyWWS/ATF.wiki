@@ -436,8 +436,8 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** 親 (通常は PropertyGridView) が選択を変更した場合、EmbeddedCollectionEditor の子の PropertyGridView の選択がクリアされるようになりました。これにより、複数の子プロパティが選択されているように見える問題が修正されます。
 ** 子のプロパティを選択すると、プロパティを含む 2 列のプロパティエディター (PropertyGrid) に、プロパティの説明が表示されるようになりました。 
 * ''PropertyEditor および GridPropertyEditor: 上記 2 つのプロパティエディターで、現在選択されている項目のセットに対してどのプロパティ記述子を使用するかを、クライアントコードでカスタム化できるように DefaultPropertyEditingContext プロパティを追加しました。''[https://github.com/SonyWWS/ATF/issues/28]
-* ''PropertyEditor: Configure() メソッドを、コンストラクターからではなく、 Initialize() から呼び出すように変更しました。この変更により、派生クラスがコンストラクターからのパラメーターを Configure() のオーバーライドで使用できるようになります。''[https://github.com/SonyWWS/ATF/issues/29]
-* バグ修正: FileUriEditor が IAnnotatedParams から渡されたカンマを含む文字列フィルターに対応していなかった問題を修正しました。
+* ''PropertyEditor: Configure() メソッドを、コンストラクターからではなく、Initialize() から呼び出すように変更しました。この変更により、派生クラスがコンストラクターからのパラメーターを Configure() のオーバーライドで使用できるようになります。''[https://github.com/SonyWWS/ATF/issues/29]
+* バグ修正: FileUriEditor が IAnnotatedParams インターフェイスから渡された、カンマを含む文字列フィルターに対応していなかった問題を修正しました。
 * NumericMatrixControl: 表示のちらつきとレイアウトの問題を修正しました。
 * NumericTupleControl: 細かいクリーンアップを行いました。
 * FolderBrowserDialogUITypeEditor が、新しい値を設定する前にダイアログの結果を確認するようになりました。
@@ -449,19 +449,19 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * SkinService の細かいバグ修正: スキンファイルに TitleBarStyle 要素がない場合、タイトルバーのレンダリングを無効にします。
 * ''文字列をオブジェクトに変換する場合、CultureInfo.InvariantCulture を使用します。''
 * スキニングされたアプリケーションを閉じるには、X ボタンを 2 回クリックする必要があったバグを修正しました。
-* バグ修正: スキニングされたアプリケーションで ToolStripContainer レイアウトが正しい復元されないことのある問題を修正しました。MainMenu がほかの ToolStrips の下に配置される問題を修正しました。
+* バグ修正: スキニングされたアプリケーションで、ToolStripContainer レイアウトが復元を正しく実行しないことがあるという問題を修正しました。修正前は、MainMenu がほかの ToolStrips の下に配置されていました。
 * WinFormsPropertyUtils: リストボックス内で選択されていないアイテムに使用されるブラシの、スキンに関する細かい問題を修正しました。
 
 '''ソース管理:'''
 * SubversionService: 
-** RunCommand() に渡されるすべてのパスに関する引数は、それぞれ実際のパスの文字列を引用符で囲みます。これにより、スペースを含むパスが正しく解釈されます。ただし、SVN コマンドでは「\\」もしくは 「/」のスラッシュ記号で終わるパスを処理できなくなります。GetCanonicalPath() を呼び出す場合は、URI の最後のスラッシュ記号を削除してください。
-** ディレクトリの URI およびパスの書式に一貫性を持たせ、人的ミスを最小限に抑えるため、URI パスの内部編集操作を以下の 2 つの集中的なメソッドに統合しました:
-*** GetFolderStatusRecursive(): 新しいディレクトリの InfoCache エントリーに、バックスラッシュで終わる URI を作成させます。一貫性の向上に加え、URI もしくはパスがディレクトリかどうかの判断も容易になります。
-*** ParseStatus(): 特定のパスと、対応するファイルステータスのエントリーに一致させる際に、最後のスラッシュおよびバックスラッシュを無視します。これにより、クライアントのコードが指定したパスが、常に正しいパスに確実に一致するようになります。
+** RunCommand() に渡すパス引数をすべて、それぞれ実際のパスの文字列を引用符で囲みます。これにより、スペースを含むパスが正しく解釈されます。ただし、SVN コマンドでは「\\」もしくは 「/」のスラッシュ記号で終わるパスを処理できなくなります。GetCanonicalPath() を呼び出す場合は、URI の最後のスラッシュ記号を削除してください。
+** ディレクトリの URI およびパスの書式に一貫性を持たせ、人的ミスを最小限に抑えるため、URI パスを使用したメッセージ操作を以下の 2 つのメソッドに統合しました:
+*** GetFolderStatusRecursive(): 新しいディレクトリの InfoCache エントリに、バックスラッシュで終わる URI を作成させます。一貫性の向上に加え、URI もしくはパスがディレクトリかどうかの判断も容易になります。
+*** ParseStatus(): 指定したパスを、対応するファイルステータスのエントリに一致させる際に、最後のスラッシュおよびバックスラッシュを無視します。これにより、クライアントのコードが指定したパスが、常に正しいパスに確実に一致するようになります。
 ** 削除マークの付いたアイテムを元に戻すことができます。
-** 最適化: オプションのプロパティ ValidationContext を追加しました。このプロパティが設定された場合、検証中に要求された SVN サーバーファイルのクエリは、検証終了後まで延期されます。延期されたクエリは SVN サーバーへの単一のバッチ呼び出しとして処理され、各クエリ対象の URI の StatusChanged イベントをトリガーします。プロパティは MEF 経由で自動設定が可能ですが、public であるためクライアントコードで管理することも可能です。
+** 最適化: オプションのプロパティ ValidationContext を追加しました。このプロパティが設定された場合、検証中に要求された SVN サーバーファイルのステータスのクエリは、検証終了後まで延期されます。延期されたクエリは SVN サーバーへの単一のバッチ呼び出しとして処理され、クエリされた URI ごとに、StatusChanged イベントをトリガーします。プロパティは MEF 経由で自動設定が可能ですが、public であるためクライアントコードで管理することも可能です。
 ** SubversionService.ParseStatus(): エラーログが警告 W155007 への参照を含む場合は、指定されたファイルは制御されていないため、そのステータスタイプを返します。
-** FileInfo および SubversionService.m_fileInfoCache クラスを protected に変更しました。これにより、派生クラスはクライアントアプリケーションに特化した方法でファイルにアクセスし、操作できるようになります。
+** FileInfo および SubversionService.m_fileInfoCache クラスを protected に変更しました。これにより、派生クラスはクライアントアプリケーションに特化した方法でファイルキャッシュにアクセスし、操作できるようになります。
 * リポジトリステータスの大きなサブツリーを先にキャッシュし、ソース管理サービスへのクエリを最小限にする ISourceControlService.UpdateFileInfoCache() を追加しました。現時点でこの関数が呼び出された時に動作するのは、SubversionService.UpdateFileInfoCache() のみです。 
 * 指定されたすべての URI に StatusChanged イベントを送信する ISourceControlService.BroadcastStatuses() を追加しました。現時点では SubversionService.BroadcastStatuses() のみが、すべての URI にキャッシュされた値をブロードキャストし、残りの URI に一括で RefreshInfo() を実行します。この方法により、SVN サーバーには単一のクエリのみが送られます。
 * ''Perforce サービス: Perforce サーバーで多くのプロセスが実行されたままになるというバグ報告がありました。	この問題は Windows 版の Perforce サーバーで再現しませんでした。[https://github.com/SonyWWS/ATF/issues/31]
