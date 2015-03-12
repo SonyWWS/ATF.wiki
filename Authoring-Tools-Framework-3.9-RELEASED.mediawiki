@@ -413,7 +413,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** 曲線 ListView および曲線キャンバス内の選択された曲線に、プリインフィニティおよびポストインフィニティを適用します。
 ** 挿入ポイントのインジケーターを、中抜きの長方形から塗りつぶしの長方形に変更しました。
 ** AutoComputeCurveLimitsEnabled のデフォルトを false にしました。
-* CircuitEditingContext: 派生クラスがデフォルトの空の Pick() メソッドをオーバーライドしない場合、キャンバスにパレットのアイテムをドラッグアンドドロップする機能が壊れる問題を修正しました。今後は、パレットのアイテムをグループにドラッグアンドドロップする機能を独自のコードで直接対応する場合にのみ、このメソッドをオーバーライドする必要があります。
+* CircuitEditingContext: 派生クラスがデフォルトの空の Pick() メソッドをオーバーライドしない場合、キャンバスにパレットのアイテムをドラッグアンドドロップする機能が壊れる問題を修正しました。今後は、パレットのアイテムをグループにドラッグアンドドロップする機能を独自のコードで直接支援する場合にのみ、このメソッドをオーバーライドする必要があります。
 
 '''Direct2D:'''
 * ''D2dUtil: MakeRectangle() を public に変更しました。''
@@ -426,7 +426,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** ''SelectProperty() を internal から public に変更しました。''[https://github.com/SonyWWS/ATF/issues/12]
 ** ''Pick() を private から public に変更しました。''[https://github.com/SonyWWS/ATF/issues/12]
 ** ''マウスの左ボタンによってのみ、カテゴリおよび子プロパティを展開、折りたたみできるようにしました。''[https://github.com/SonyWWS/ATF/issues/24]
-** カスタムのプロパティ編集コントロールを左の列 (通常は名前の列となる場所) に配置できるよう、また、プロパティ名を行全体に表示できるよう、対応を追加しました。これらの変更により、EmbeddedCollectionEditor を使用する場合に、この 2 列のプロパティエディターでの GUI のスペースが大幅に節約されます。この効果は DOMPropertyEditor サンプルアプリケーションで示されています。
+** カスタムのプロパティ編集コントロールを左の列 (通常は名前の列となる場所) に配置可能にしました。また、プロパティ名を行全体に表示できるようにしました。これらの変更により、EmbeddedCollectionEditor を使用する場合に、この 2 列のプロパティエディターでの GUI のスペースが大幅に節約されます。この効果は DOMPropertyEditor サンプルアプリケーションで示されています。
 ** 行の高さの計算における 1 ピクセルのエラーを修正しました。
 ** EditingControl の Y 座標の計算で 1 ピクセル分ずれる問題を修正しました。
 ** 2 列からなるプロパティエディターで、プロパティの説明を読み取れるよう、読み込み専用プロパティの選択を可能にしました。
@@ -434,10 +434,10 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * ''プロパティの更新に関する数件の問題を修正しました。''
 * EmbeddedCollectionEditor:  
 ** 親 (通常は PropertyGridView) が選択を変更した場合、EmbeddedCollectionEditor の子の PropertyGridView の選択がクリアされるようになりました。これにより、複数の子プロパティが選択されているように見える問題が修正されます。
-** 子プロパティを選択すると、その親である 2 列からなるプロパティエディター (PropertyGrid) に、プロパティの説明が表示されるようになりました。 
-* ''PropertyEditor および GridPropertyEditor: 上記 2 つのプロパティエディターで設定された現在の選択に使用する、プロパティ記述子をクライアントコードでカスタム化できるように DefaultPropertyEditingContext プロパティを追加しました。''[https://github.com/SonyWWS/ATF/issues/28]
-* ''PropertyEditor: Configure() メソッドを、コンストラクターからではなく、 Initialize() から呼び出すように変更しました。この変更により、派生クラスがコンストラクターからのパラメーターを Configure() のオーバーライドで使用できるようになります。''[https://github.com/SonyWWS/ATF/issues/29]
-* バグ修正: FileUriEditor が IAnnotatedParams から渡されたカンマを含む文字列フィルターに対応していなかった問題を修正しました。
+** 子のプロパティを選択すると、プロパティを含む 2 列のプロパティエディター (PropertyGrid) に、プロパティの説明が表示されるようになりました。 
+* ''PropertyEditor および GridPropertyEditor: 上記 2 つのプロパティエディターで、現在選択されている項目のセットに対してどのプロパティ記述子を使用するかを、クライアントコードでカスタム化できるように DefaultPropertyEditingContext プロパティを追加しました。''[https://github.com/SonyWWS/ATF/issues/28]
+* ''PropertyEditor: Configure() メソッドを、コンストラクターからではなく、Initialize() から呼び出すように変更しました。この変更により、派生クラスがコンストラクターからのパラメーターを Configure() のオーバーライドで使用できるようになります。''[https://github.com/SonyWWS/ATF/issues/29]
+* バグ修正: FileUriEditor が IAnnotatedParams インターフェイスから渡された、カンマを含む文字列フィルターに対応していなかった問題を修正しました。
 * NumericMatrixControl: 表示のちらつきとレイアウトの問題を修正しました。
 * NumericTupleControl: 細かいクリーンアップを行いました。
 * FolderBrowserDialogUITypeEditor が、新しい値を設定する前にダイアログの結果を確認するようになりました。
@@ -449,23 +449,23 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * SkinService の細かいバグ修正: スキンファイルに TitleBarStyle 要素がない場合、タイトルバーのレンダリングを無効にします。
 * ''文字列をオブジェクトに変換する場合、CultureInfo.InvariantCulture を使用します。''
 * スキニングされたアプリケーションを閉じるには、X ボタンを 2 回クリックする必要があったバグを修正しました。
-* バグ修正: スキニングされたアプリケーションで ToolStripContainer レイアウトが正しい復元されないことのある問題を修正しました。MainMenu がほかの ToolStrips の下に配置される問題を修正しました。
+* バグ修正: スキニングされたアプリケーションで、ToolStripContainer レイアウトが復元を正しく実行しないことがあるという問題を修正しました。修正前は、MainMenu がほかの ToolStrips の下に配置されていました。
 * WinFormsPropertyUtils: リストボックス内で選択されていないアイテムに使用されるブラシの、スキンに関する細かい問題を修正しました。
 
 '''ソース管理:'''
 * SubversionService: 
-** RunCommand() に渡されるすべてのパスに関する引数は、それぞれ実際のパスの文字列を引用符で囲みます。これにより、スペースを含むパスが正しく解釈されます。ただし、SVN コマンドでは「\\」もしくは 「/」のスラッシュ記号で終わるパスを処理できなくなります。GetCanonicalPath() を呼び出す場合は、URI の最後のスラッシュ記号を削除してください。
-** ディレクトリの URI およびパスの書式に一貫性を持たせ、人的ミスを最小限に抑えるため、URI パスの内部編集操作を以下の 2 つの集中的なメソッドに統合しました:
-*** GetFolderStatusRecursive(): 新しいディレクトリの InfoCache エントリーに、バックスラッシュで終わる URI を作成させます。一貫性の向上に加え、URI もしくはパスがディレクトリかどうかの判断も容易になります。
-*** ParseStatus(): 特定のパスと、対応するファイルステータスのエントリーに一致させる際に、最後のスラッシュおよびバックスラッシュを無視します。これにより、クライアントのコードが指定したパスが、常に正しいパスに確実に一致するようになります。
+** RunCommand() に渡すパス引数をすべて、それぞれ実際のパスの文字列を引用符で囲みます。これにより、スペースを含むパスが正しく解釈されます。ただし、SVN コマンドでは「\\」もしくは 「/」のスラッシュ記号で終わるパスを処理できなくなります。GetCanonicalPath() を呼び出す場合は、URI の最後のスラッシュ記号を削除してください。
+** ディレクトリの URI およびパスの書式に一貫性を持たせ、人的ミスを最小限に抑えるため、URI パスを使用したメッセージ操作を以下の 2 つのメソッドに統合しました:
+*** GetFolderStatusRecursive(): 新しいディレクトリの InfoCache エントリに、バックスラッシュで終わる URI を作成させます。一貫性の向上に加え、URI もしくはパスがディレクトリかどうかの判断も容易になります。
+*** ParseStatus(): 指定したパスを、対応するファイルステータスのエントリに一致させる際に、最後のスラッシュおよびバックスラッシュを無視します。これにより、クライアントのコードが指定したパスが、常に正しいパスに確実に一致するようになります。
 ** 削除マークの付いたアイテムを元に戻すことができます。
-** 最適化: オプションのプロパティ ValidationContext を追加しました。このプロパティが設定された場合、検証中に要求された SVN サーバーファイルのクエリは、検証終了後まで延期されます。延期されたクエリは SVN サーバーへの単一のバッチ呼び出しとして処理され、各クエリ対象の URI の StatusChanged イベントをトリガーします。プロパティは MEF 経由で自動設定が可能ですが、public であるためクライアントコードで管理することも可能です。
+** 最適化: オプションのプロパティ ValidationContext を追加しました。このプロパティが設定された場合、検証中に要求された SVN サーバーファイルのステータスのクエリは、検証終了後まで延期されます。延期されたクエリは SVN サーバーへの単一のバッチ呼び出しとして処理され、クエリされた URI ごとに、StatusChanged イベントをトリガーします。プロパティは MEF 経由で自動設定が可能ですが、public であるためクライアントコードで管理することも可能です。
 ** SubversionService.ParseStatus(): エラーログが警告 W155007 への参照を含む場合は、指定されたファイルは制御されていないため、そのステータスタイプを返します。
-** FileInfo および SubversionService.m_fileInfoCache クラスを protected に変更しました。これにより、派生クラスはクライアントアプリケーションに特化した方法でファイルにアクセスし、操作できるようになります。
-* リポジトリステータスの大きなサブツリーを先にキャッシュし、ソース管理サービスへのクエリを最小限にする ISourceControlService.UpdateFileInfoCache() を追加しました。現時点でこの関数が呼び出された時に動作するのは、SubversionService.UpdateFileInfoCache() のみです。 
-* 指定されたすべての URI に StatusChanged イベントを送信する ISourceControlService.BroadcastStatuses() を追加しました。現時点では SubversionService.BroadcastStatuses() のみが、すべての URI にキャッシュされた値をブロードキャストし、残りの URI に一括で RefreshInfo() を実行します。この方法により、SVN サーバーには単一のクエリのみが送られます。
-* ''Perforce サービス: Perforce サーバーで多くのプロセスが実行されたままになるというバグ報告がありました。	この問題は Windows 版の Perforce サーバーで再現しませんでした。[https://github.com/SonyWWS/ATF/issues/31]
-** ''次のバグフィックスを含めるため、Perforce からの P4API.NET ライブラリを 2014.1.83.7625 から 2014.2.96.821 に更新しました: Perforce のバグ #960568 (バグ #75389, #75997)。.NET API で作成したクライアントアプリケーションでクラッシュを起こす可能性のあった、メモリリークを修正しました。コマンド実行終了後に、サーバー側で接続が正常に終了するようになりました。''(詳細は [http://www.perforce.com/perforce/doc.current/user/p4api.netnotes.txt] を参照してください。)
+** FileInfo および SubversionService.m_fileInfoCache クラスを protected に変更しました。これにより、派生クラスはクライアントアプリケーションに特化した方法でファイルキャッシュにアクセスし、操作できるようになります。
+* リポジトリステータスの大きなサブツリーを先にキャッシュし、ソース管理サービスへのクエリを最小限にする ISourceControlService.UpdateFileInfoCache() を追加しました。現時点でこの関数が呼び出された時に動作するサービスは、SubversionService.UpdateFileInfoCache() のみです。
+* 指定されたすべての URI に StatusChanged イベントを送信する ISourceControlService.BroadcastStatuses() を追加しました。現時点では SubversionService.BroadcastStatuses() のみが、すべてのキャッシュ値がある URI をブロードキャストし、残りの URI に一括で RefreshInfo() を実行します。この方法により、SVN サーバーには単一のクエリのみが送られます。
+* ''Perforce サービス: 多くの Perforce サーバープロセスが実行されたままになるというバグ報告がありましたが、この問題は Windows 版の Perforce サーバーで再現できませんでした。[https://github.com/SonyWWS/ATF/issues/31]
+** ''Perforce のバグ #960568 (バグ #75389, #75997) の修正を含めるため、Perforce の P4API.NET ライブラリを 2014.1.83.7625 から 2014.2.96.821 にアップデートしました。.NET API で作成したクライアントアプリケーションでクラッシュを起こす可能性のあった、メモリリークを修正しました。コマンド実行終了後に、サーバー側で接続が正常に終了するようになりました。''(詳細は [http://www.perforce.com/perforce/doc.current/user/p4api.netnotes.txt] を参照してください。)
 ** ''Perforce 関連のオブジェクトが正常に破棄されるようにしました。以前はコマンドオブジェクトが破棄されなかったため、アプリケーションの終了時に接続オブジェクトが破棄されませんでした。''
 ** ''PerforceService に ApplicationName プロパティを追加し、Perforce への接続に適切な名前が付けられるようにしました。デフォルトでは、アプリケーションのファイル名が付けられます。''
 ** ''細かいクリーンアップやリファクタリングを行いました。''
@@ -477,7 +477,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** 通常 SVN は編集および保存作業の前のチェックアウトを必要としないため、ブール型プロパティ RefreshStatusOnSave を追加しました。
 ** ソース管理が無効の場合の、Refresh Status コマンドを無効にしました。
 ** ソース管理が無効の場合の、Checkout コマンドを無効にしました。
-* Atf.Subversion.vs2010.csproj: プロジェクトの対象を「Any CPU」プラットフォームとし、ネイティブコードの依存性がなくなったため、x86 および x64 プラットフォームを削除しました。ほかの「Any CPU」プロジェクトと同様になるように、Release および Debug 構成の出力ディレクトリを調整しました。
+* Atf.Subversion.vs2010.csproj: プロジェクトのターゲットプラットフォームを「Any CPU」とし、ネイティブコードの依存性がなくなったため、x86 および x64 プラットフォームを削除しました。ほかの「Any CPU」プロジェクトと同様になるように、Release および Debug 構成の出力ディレクトリを調整しました。
 
 '''WPF:'''
 * DockedWindow の IconVisibility が IconVisibility.Header に設定されている場合に表示されないバグを修正しました。
@@ -489,23 +489,23 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** EmbeddedResourceStringLocalizer: 動的に読み込まれたアセンブリの、起動後のリソース読み込みに対応しました。
 ** StatusText: データバインディングに影響するため、フォアグラウンドのブラシの初期化を削除しました。
 ** ToolBarViewModel: ツールバーの区切りの対応を追加しました。
-** DomXmlReader/DomXmlWriter/XmlSchemaTypeLoader: 代入グループへの対応を改善しました。
+** DomXmlReader/DomXmlWriter/XmlSchemaTypeLoader: 代替グループへの対応を改善しました。
 ** FlagsTypeConverter: ビットフラグに対応するよう、int と uint の間の変換機能を追加しました。
-** ATG の最新の WPF CommonDialog の変更を追加しました。これにより、ダイアログのコンテンツを、Window もしくはその他のブラウザなどの中に表示することが可能になります。
-* 新しい WPF サンプルアプリケーション SimpleDomEditorWPF を追加しました。このサンプルアプリケーションは、パレット、プロパティグリッド、ドキュメント編集などの例を示します。
+** ATG の最新の WPF CommonDialog の変更を追加しました。これにより、ダイアログのコンテンツを、Window もしくはブラウザなどのその他のコンテナー中に表示することが可能になります。
+* 新しい WPF サンプルアプリケーション SimpleDomEditorWPF を追加しました。このサンプルアプリケーションは、パレット、プロパティグリッド、ドキュメント編集の例を示します。
 * WPF アプリケーションに PropertyGrid コントロールを簡単に含めることができるよう、PropertyEditor コンポーネントを追加しました。
 * アイコン: レガシーの WinForms 画像をアイコンとして使用できるよう対応しました。
 * InstancingDropTargetBehavior: CanInsert() が false を返した場合に OnDragOver() が禁止を示すアイコン (丸に斜めの線) を表示するように修正しました。 
-* WPF 版の AtfScriptVariables を追加しました。これは WinForms 版と同じものですが、使用可能な場合には WPF 版の型を解決します。
+* WPF 版の AtfScriptVariables を追加しました。これは WinForms 版と同じものですが、使用可能な場合には WPF 版の型を使用します。
 * StandardEditCommands で標準の ATF 編集アイコンを使用します。
 * AboutDialog に標準の ATF バージョン番号が表示されるよう修正しました。
 
 '''その他:'''
-* ObservableDomNodeListAdapter から重複する GetEnumerator の実装を削除しました。 
+* ObservableDomNodeListAdapter から重複する GetEnumerator の実装を削除しました。
 * Everything.vs2010.sln 用に ReSharper チームの設定ファイルを追加しました。いくつかの基本的なコードスタイルのガイドラインおよび、LINQ のパフォーマンスチェックが含まれます。
-* ローカライゼーション: 同一の英語に複数の翻訳があり、内容が異なる場合には、最初の翻訳が使われるようになりました。以前は、どの翻訳も使われませんでした。
-* ローカライゼーション: 日本語の翻訳を更新しました。
-* バグ修正: URI が渡された時に、AttributeType.Convert() は Uri.EscapeDataString() に渡す前に、まずエスケープ処理されていた uri.ToString() を元に戻します。これは、スペース文字を含む元の URI が、Uri.MakeRelativeUri() によって作られた相対 URI として渡された場合などの、少なくとも 1 つの実例で Uri.ToString() がエスケープされた文字を含んでいた可能性があるためです。
+* ローカライゼーション: 同一の英語に複数の翻訳があり、文脈が異なる場合には、最初の翻訳が使われるようになりました。以前は、どの翻訳も使われませんでした。
+* ローカライゼーション: 日本語の翻訳をアップデートしました。
+* バグ修正: AttributeType.Convert() が URI を渡す際に、uri.ToString() のエスケープ処理を解除してから Uri.EscapeDataString() に渡します。これは、Uri.ToString() がエスケープされた文字を含んでいた可能性が少なくとも 1 例あったためです。この例では、Uri.MakeRelativeUri() によって作られた相対 URI が渡されましたが、元の URI パスにスペース文字が含まれていました。
 * ブール型プロパティ Reloaded を ItemChangedEventArgs に追加しました。デフォルトは false です。IObservableContext.ItemChanged イベントに対し true に設定された場合は、TreeControlAdapter (WinForms) もしくは TreeViewModel (WPF) が、変更されたアイテムに関連のあるノードのサブツリーを再構築します。
 * HistoryLister の変更:
 ** ''バグ修正: ユーザーがリストの最初のコマンドを、元に戻せない問題を修正しました。''
