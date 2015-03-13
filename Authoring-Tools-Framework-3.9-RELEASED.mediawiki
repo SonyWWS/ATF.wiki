@@ -463,7 +463,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** SubversionService.ParseStatus(): エラーログが警告 W155007 への参照を含む場合は、指定されたファイルは制御されていないため、そのステータスタイプを返します。
 ** FileInfo および SubversionService.m_fileInfoCache クラスを protected に変更しました。これにより、派生クラスはクライアントアプリケーションに特化した方法でファイルキャッシュにアクセスし、操作できるようになります。
 * リポジトリステータスの大きなサブツリーを先にキャッシュし、ソース管理サービスへのクエリを最小限にする ISourceControlService.UpdateFileInfoCache() を追加しました。現時点でこの関数が呼び出された時に動作するサービスは、SubversionService.UpdateFileInfoCache() のみです。
-* 指定されたすべての URI に StatusChanged イベントを送信する ISourceControlService.BroadcastStatuses() を追加しました。現時点では SubversionService.BroadcastStatuses() のみが、すべてのキャッシュ値がある URI をブロードキャストし、残りの URI に一括で RefreshInfo() を実行します。この方法により、SVN サーバーには単一のクエリのみが送られます。
+* 指定されたすべての URI に StatusChanged イベントを送信する ISourceControlService.BroadcastStatuses() を追加しました。現時点では SubversionService.BroadcastStatuses() のみが、キャッシュ値がある URI をすべてブロードキャストし、残りの URI に一括で RefreshInfo() を実行します。この方法により、SVN サーバーには単一のクエリのみが送られます。
 * ''Perforce サービス: 多くの Perforce サーバープロセスが実行されたままになるというバグ報告がありましたが、この問題は Windows 版の Perforce サーバーで再現できませんでした。[https://github.com/SonyWWS/ATF/issues/31]
 ** ''Perforce のバグ #960568 (バグ #75389, #75997) の修正を含めるため、Perforce の P4API.NET ライブラリを 2014.1.83.7625 から 2014.2.96.821 にアップデートしました。.NET API で作成したクライアントアプリケーションでクラッシュを起こす可能性のあった、メモリリークを修正しました。コマンド実行終了後に、サーバー側で接続が正常に終了するようになりました。''(詳細は [http://www.perforce.com/perforce/doc.current/user/p4api.netnotes.txt] を参照してください。)
 ** ''Perforce 関連のオブジェクトが正常に破棄されるようにしました。以前はコマンドオブジェクトが破棄されなかったため、アプリケーションの終了時に接続オブジェクトが破棄されませんでした。''
@@ -529,7 +529,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * バグ修正: ResourceUtil.Register(Type type, string resourcePath) が、ローカル変数 name3 に不正な値を割り当ていた問題を修正しました。
 * ユーザーがドキュメントウィンドウを横、上、下のパネルにドッキングした場合、ドキュメントウィンドウのレイアウトが保持されない問題を修正しました。
 * ''Multimap: 空のリストが値として保持されるバグを修正しました。このバグは、重複する値を追加した後に削除すると発生していました。''
-* ''Multimap: 各キーの値の格納に常に List を格納するよう、クラスを単純化しました。キーが値の型である場合に動作しないため、null 引数の例外を削除しました。ユニットテストを追加しました。''
+* ''Multimap: 各キーの値の格納に常に List を使用するよう、クラスを単純化しました。キーが値の型である場合に動作しないため、null 引数の例外を削除しました。ユニットテストを追加しました。''
 * ATF3 のサンプルから、廃止された DiagramTheme の使用を削除しました。なお、DiagramTheme は D2dDiagramTheme に置き換わりました。
 * D2dAnnotationAdapter は WM_IME_CHAR メッセージ下で入力文字をスキップします。WM_CHAR メッセージ下でのみ入力文字を受け取ります。この修正により、注釈ボックスに日本語の文字が入力された場合に、2 回表示される問題が解消されます。
 * DomPropertyEditor/SchemaLoader.cs: プロパティエディターをカスタム化するコードブロックを OnSchemaSetLoaded(...) から IInitializable.Initialize() に移動しました。このサンプルは、最近の PropertyEditor への変更が原因でクラッシュする問題がありました。
@@ -564,7 +564,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** 可能な場合には IEnumerable<T>.Count() を Array.Length もしくは ICollection<T>.Count に置き換えるなど、LINQ の使用方法を数箇所で最適化しました。
 ** 書き込まれることがあっても、読み取られることがなかった、いくつかのローカル変数を削除しました。
 ** 古い前処理シンボルであった「CS_4」の使用を削除しました。
-** UsingDirect2D サンプルアプリケーション: コードおよびコメントのクリーンアップを行いました。
+** UsingDirect2D サンプルアプリケーション: コードおよびコメントをクリーンアップしました。
 * 次のサンプルアプリケーションで、プロパティエディターのデフォルト値にリセットするコマンドが期待どおりに動作するよう、デフォルトプロパティ値を正しく設定しました:
 ** TimelineEditor
 ** StatechartEditor
