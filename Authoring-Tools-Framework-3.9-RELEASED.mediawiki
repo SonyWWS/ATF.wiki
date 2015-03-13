@@ -512,12 +512,12 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** ''元に戻す/やり直しに既存のショートカットがあるため、矢印キーを無効にしました。''
 ** ''選択したアイテムに特別なレンダリングをしません。このコンテキストではアイテムの選択に意味がないためです。
 ** ''バグ修正: 元に戻すを 1 度実行すると、最近の 2 つの操作が元に戻される問題を修正しました。''
-** 最初のアイテムとして操作されていない状態を表す &lt;Clean State> を追加し、最初のコマンドを元に戻せるようにしました。
+** &lt;Clean State> を 最初のアイテムとして追加し、すべてのコマンドを元に戻せるようにしました。
 ** アイテムをローカルに格納するのではなく、仮想モードを使用します。
-** 不要になった Max コマンドカウントを削除しました。
+** 不要になった Max Command Count を削除しました。
 * ''DomNode: IsAttributeSet(AttributeInfo) を追加しました。''[https://github.com/SonyWWS/ATF/issues/15]
-* TreeItemRenderer の CheckBox の、中間的な状態を描画する機能を追加しました。
-* バグ修正: SetZoom(Point at, float xs, float ys) は、Cartesian2dCanvas.cs の「at」の位置ではなく、中心からズームします。
+* TreeItemRenderer の CheckBox の、不確定な状態を描画する機能を追加しました。
+* バグ修正: SetZoom(Point at, float xs, float ys) は、Cartesian2dCanvas.cs の「at」の位置ではなく、中心からズームしていました。
 * Cartesian2dCanvas: 細かいクリーンアップを行い、以下の public プロパティを追加しました。
 ** public Brush ScaleTextBrush
 ** public Font ScaleTextFont
@@ -528,10 +528,10 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * ドキュメントのウィンドウが浮動の場合に、ドッキングステートが正しく保持されない問題を修正しました。
 * バグ修正: ResourceUtil.Register(Type type, string resourcePath) が、ローカル変数 name3 に不正な値を割り当ていた問題を修正しました。
 * ユーザーがドキュメントウィンドウを横、上、下のパネルにドッキングした場合、ドキュメントウィンドウのレイアウトが保持されない問題を修正しました。
-* ''Multimap: 空のリストが値として保持されるバグを修正しました。このバグは、重複する値を追加した後に削除することが原因でした。''
-* ''Multimap: 各キーの値の保存に常に List を使用するよう、クラスを単純化しました。キーが値の型である場合に動作しないため、null 引数のチェックを削除しました。ユニットテストを追加しました。''
+* ''Multimap: 空のリストが値として保持されるバグを修正しました。このバグは、重複する値を追加した後に削除すると発生していました。''
+* ''Multimap: 各キーの値の格納に常に List を格納するよう、クラスを単純化しました。キーが値の型である場合に動作しないため、null 引数の例外を削除しました。ユニットテストを追加しました。''
 * ATF3 のサンプルから、廃止された DiagramTheme の使用を削除しました。なお、DiagramTheme は D2dDiagramTheme に置き換わりました。
-* D2dAnnotationAdapter は WM_IME_CHAR メッセージ下で入力文字をスキップします。WM_CHAR メッセージ下でのみ入力文字を受け取ります。この修正により、注釈ボックスに日本語の文字が入力された場合に、2 回表示されるの問題が解消されます。
+* D2dAnnotationAdapter は WM_IME_CHAR メッセージ下で入力文字をスキップします。WM_CHAR メッセージ下でのみ入力文字を受け取ります。この修正により、注釈ボックスに日本語の文字が入力された場合に、2 回表示される問題が解消されます。
 * DomPropertyEditor/SchemaLoader.cs: プロパティエディターをカスタム化するコードブロックを OnSchemaSetLoaded(...) から IInitializable.Initialize() に移動しました。このサンプルは、最近の PropertyEditor への変更が原因でクラッシュする問題がありました。
 * CommandService および CommandInfo: ユーザーがコマンドを実行できるかどうかをコマンドサービスに通知する、新しいイベント CheckCanDo に対応しました。以前は、CommandService のポーリングで繰り返し CanDoCommand() を呼び出すのが、コマンドの有効なステータスを変更する唯一の方法でした。この機能を使用するには、CommandInfo の SupportsCheckCanDo プロパティを true に設定し、必要に応じて CommandInfo の OnCheckCanDo() を呼び出します。。StandardFileCommands、StandardSelectionCommands、およびその他の ATF コンポーネントは、CommandInfo の CheckCanDo イベントに対応するようになりました。
 * OutputService: 標準的な選択コマンドおよび編集コマンドを処理するようになりました。以前は、Ctrl+C は OutputService で動作し、Ctrl+X および Delete キーは、ほかのアクティブではないエディターに送信されることもありました。
@@ -540,10 +540,10 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * QuadPanelControl: 各パネルの Name プロパティがデフォルトで設定されるようになりました。
 * MainForm およびその派生クラスを Visual Studio のデザイナーで編集する場合に、エラーが発生するバグを修正しました。
 * SettingsService: 空の文字列を値として持つ設定が、保持されるようになりました。これは、デフォルト値が空でないプロパティ値もあり、設定値が空の文字列であっても特別ではないため、重要な変更です。 
-* WindowLayoutService: PersistedSettings プロパティのゲッターは殻の文字列を返せますが、セッターは空の文字列を受け取ることは不可能でした。この問題は修正されました。セッターが空の文字列を受け取ることが可能になりました。
+* WindowLayoutService: PersistedSettings プロパティのゲッターは空の文字列を返せますが、セッターは空の文字列を受け取ることは不可能でした。この問題は修正されました。セッターが空の文字列を受け取ることが可能になりました。
 * PaletteService: 設定のブロック ID を完全な型名に変更しました。以前は、GUID として格納されていました。
 * UniqueNamer: Parse() メソッドを public にしました。これにより、以前に作られた一意の名前を、ルート名とサフィックスに分解できるようになりました。
-* ''ControlHostService: メインのフォームを終了するイベントが前のリスナーから取り消された場合、ドキュメントは終了しなくなり、取り消しを元に戻すことができなくなりました。''[https://github.com/SonyWWS/ATF/issues/14]
+* ''ControlHostService: メインのフォームを閉じるイベントが前のリスナーから取り消された場合、ドキュメントは閉じなくなり、取り消しを元に戻すことができなくなりました。''[https://github.com/SonyWWS/ATF/issues/14]
 * DomTreeEditor:
 ** TreeView に曲線を表示します。
 ** Animation ノード間で、曲線のコピー、切り取り、貼り付けが可能です。
@@ -556,7 +556,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 * StandardFileCommands: クライアントが新しい一意のドキュメントファイル名の作成方法を指定できるよう、カスタム化ポイントを追加しました。DocumentClientInfo の DefaultExtension が使用されていなかった問題を修正しました。
 * SimpleDOMEditor サンプルアプリケーション: DocumentClientInfo の DefaultExtension プロパティを使用して、新規ドキュメントが作成された際に、ユーザーに新しいファイル名の選択を求めないようにしました。
 * DocumentClientInfo: コメントを分かりやすくし、いくつかのプロパティを自動プロパティに変換してコードの行数を減らしました。
-* ReSharper を使用してコードのクリーンアップを行いました:
+* ReSharper を使用してコードをクリーンアップしました。
 ** 可能な場合には拡張メソッド構文を使用します。
 ** 冗長なデリゲートコンストラクター呼び出しを削除しました。
 ** いくつかの使用されないフィールドの警告を修正しました。
@@ -564,7 +564,7 @@ GitHub にプッシュ済みの変更は斜体表記しています。
 ** 可能な場合には IEnumerable<T>.Count() を Array.Length もしくは ICollection<T>.Count に置き換えるなど、LINQ の使用方法を数箇所で最適化しました。
 ** 書き込まれることがあっても、読み取られることがなかった、いくつかのローカル変数を削除しました。
 ** 古い前処理シンボルであった「CS_4」の使用を削除しました。
-** UsingDirect2D サンプルアプリケーション:  コードおよびコメントのクリーンアップを行いました。
+** UsingDirect2D サンプルアプリケーション: コードおよびコメントのクリーンアップを行いました。
 * 次のサンプルアプリケーションで、プロパティエディターのデフォルト値にリセットするコマンドが期待どおりに動作するよう、デフォルトプロパティ値を正しく設定しました:
 ** TimelineEditor
 ** StatechartEditor
