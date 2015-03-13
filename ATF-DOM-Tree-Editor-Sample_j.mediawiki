@@ -2,7 +2,7 @@
 
 == 説明 ==
 
-DomTreeEditor は、単純なユーザインタフェース定義ファイルを操作するサンプルエディタです。UI データは階層構造で、DomTreeEditor では TreeControl に表示されます。ツリー内の UI 要素を選択して編集できます。選択した要素のプロパティも編集できます。
+DomTreeEditor は、単純なユーザインターフェイス定義ファイルを操作するサンプルエディタです。UI データは階層構造で、DomTreeEditor では TreeControl に表示されます。ツリー内の UI 要素を選択して編集できます。選択した要素のプロパティも編集できます。
 
 このサンプルの内容は、[[DOM Tree Editor Programming Discussion]] を参照してください。
 
@@ -14,9 +14,9 @@ DomTreeEditor は、単純なユーザインタフェース定義ファイルを
 * IDocumentService/IDocumentClient フレームワークを使用して、ドキュメントを管理する。
 * IPaletteService/IPaletteClient を使用して、UI パーツパレットを作成する。
 * TreeControl、TreeControlAdapter、TreeControlEditor を使用して、UI 定義の編集可能なツリービューを表示する。
-* ITreeView/IItemView インタフェースを使用して、データをツリーに適合させる。
+* ITreeView/IItemView インターフェイスを使用して、データをツリーに適合させる。
 * ContextRegistry を使用して、アクティブな編集コンテキストを追跡し、編集している場所にアプリケーションコンポーネントが常に適用されるようにする。
-* ATF Editor フレームワークインタフェースである IInstancingContext、ISelectionContext、IHistoryContext、および IObservableContext を使用してデータを適合させ、元に戻す/やり直し、切り取り/貼り付け、および選択コマンドの取得に ATF コマンドコンポーネントを使用できるようにする。
+* ATF インターフェイスである IInstancingContext、ISelectionContext、IHistoryContext、および IObservableContext を使用してデータを適合させ、元に戻す/やり直し、切り取り/貼り付け、および選択コマンドの取得に ATF コマンドコンポーネントを使用できるようにする。
 * ATF PropertyEditor / GridPropertyEditor コンポーネントを使用して、選択した UI 要素のプロパティを編集可能にする。
 * DomExplorer コンポーネントを使用して、診断ツールとして未処理の DOM データと拡張子を表示するための使用法を示す。
 * CurveEditor コンポーネントを使用して、カーブやスプラインを作成および編集する (コントロールポイント (キー) および接線の操作を含む)。また、異なる種類のカーブ (linear, stepped, clamped, smooth) を作成する。
