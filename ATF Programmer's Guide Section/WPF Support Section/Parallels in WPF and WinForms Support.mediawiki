@@ -1,4 +1,4 @@
-This section shows similarities in WinForms and WPF platforms in application support. For a practical view of this, see [[Converting from WinForms to WPF]].
+This section shows similarities in WinForms and WPF platforms in application support. For a practical view of similarities and differences, see [[Converting from WinForms to WPF]].
 
 == Namespace Contents ==
 
@@ -20,5 +20,43 @@ For example, both platforms offer window docking. A WinForms ATF application use
 
 Both platforms implement a distinct <code>WindowLayoutServiceCommands</code> component, but both derive from the common <code>Sce.Atf.Applications.WindowLayoutServiceCommandsBase</code>.
 
-== Topics in this Section ==
+== Parallel Classes ==
 
+ATF has WinForms and WPF classes with the same name that provide the same service in a different way. Many of these are MEF components like <code>CommandService</code> and <code>ControlHostService</code>. Typically the WinForms classes reside in <code>Sce.Atf.Applications</code> and the WPF classes in <code>Sce.Atf.Wpf.Applications</code>.
+
+Many of the sample applications show how to use these MEF components.
+
+This section lists comparable classes with a brief description and cites any pertinent differences for users. In some cases, the differences between the classes are trivial, such as <code>AtfScriptVariables</code>; in others, the implementation is quite different, as for <code>CommandService</code>. Generally, they are used in the same fashion in both WinForms and WPF. For information on using ATF components, see [[Details on Using Selected ATF Components]].
+
+* <code>AtfScriptVariables</code>: Exposes common ATF services as script variables.
+* <code>AutoDocumentService</code>: Auto-loads a document at application startup.
+* <code>CommandService</code>: Host controls/content and documents. Both derive from <code>Sce.Atf.Applications.CommandServiceBase</code>, so they both implement <code>Sce.Atf.Applications.ICommandService</code> and <code>Sce.Atf.Applications.ICommandClient</code>.
+* <code>ControlHostService</code>: Both implement <code>Sce.Atf.Applications.ICommandClient</code> and <code>Sce.Atf.Applications.IDockStateProvider</code>. Both also implement <code>IControlHostService</code>, but this interface is different for the platforms. Both use <code>IControlHostClient</code>, and it's also different on WinForms and WPF. For control information, WinForms uses <code>ControlInfo</code>, but WPF uses <code>ControlDef</code>, so the <code>RegisterControl()</code> functions differ.
+* <code>ErrorDialogService</code>: Display error messages to user in an error dialog. Both have the same public API.
+* <code>FileDialogService</code>: Provide file dialogs for an application. Both have the same public API, except WPF has no <code>MainWindow</code> or <code>MainForm</code> properties.
+* <code>HelpAboutCommand</code> (WinForms) and <code>HelpCommands</code> (WPF): Both display a Help About dialog, but WPF also provides support for context-sensitive help and several other help dialogs.
+* <code>OutputService</code>: Display text output to user. WinForms uses a <code>RichTextBox</code> for output; WPF uses a <code>OutputView</code>.
+* <code>TargetService</code>: Provides network support for targets. Both implement <code>ITargetService</code>, which is different for WinForms and WPF.
+* <code>ThumbnailService</code>: Manages the transformation of Resources into thumbnail images and file paths.
+* <code>UnhandledExceptionService</code>: Catch all unhandled exceptions and present the user with the option of continuing the application so work can be saved.
+* <code>WindowLayoutServiceCommands</code>: Provides menu options and GUIs for managing and using layouts.
+
+== Parallel Interfaces ==
+
+ATF also contains interfaces with the same names in both WinForms and WPF.
+
+In some cases, though the interface name is the same in WinForms and WPF, the two are quite different, and this is noted when it's the case.
+
+* <code>IControlHostClient</code>: For control host clients. Essentially the same for both, but in WPF, the parameter is <code>object</code> rather than <code>Control</code>.
+* <code>IControlHostService</code>: For control host services. In WPF, the parameter for a control is <code>object</code> rather than <code>Control</code>. For control information, WinForms uses <code>ControlInfo</code>, but WPF uses <code>ControlDef</code>, so the <code>RegisterControl()</code> functions differ.
+* <code>ILayoutConstraint</code>: Layout constraint, which modifies bounding rectangles. Almost identical interfaces.
+* <code>ILayoutContext</code>: For contexts that support positioning and sizing items. Very similar interfaces.
+* <code>IMenu</code>: Although they have the same name, these interfaces are quite different. The WinForms one is for menus, but the WPF one is for root menu models.
+* <code>IPaletteService</code>: Although the same name, very different. The WinForms one allows you to add and remove palette items, but the WPF one converts a palette item to an object. For examples of their use, see [[ATF Simple DOM Editor Sample]] and [[ATF Simple DOM Editor WPF Sample]].
+* <code>IStatusService</code>: For service that manages a status display. Rather different interfaces. Both show status and monitor progress, but do it differently. The WinForms version has more capability.
+* <code>ITarget</code>: Although both interfaces deal with targets, the WinForms one deals with devices available via Deci4p. The WPF one is more generic and offers more members.
+* <code>ITargetService</code>: Both work with targets, but differ substantially. The WinForms version is larger and manages various targets; the WPF one deals only with <code>ITarget</code>s.
+* <code>IThumbnailResolver</code>: For thumbnail resolvers. They are both simple but their Resolve() methods differ. 
+* <code>IViewingContext</code>: Both are for contexts where items can be viewed, but offer very different capabilities. The WinForms version is concerned about framing objects and ensuring their visibility, but the WPF one is about getting adapters and layout constraints.
+
+== Topics in this Section ==
