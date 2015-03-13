@@ -2,15 +2,15 @@
 
 == 説明 ==
 
-DomTreeEditor は、単純なユーザインターフェイス定義ファイルを操作するサンプルエディタです。UI データは階層構造で、DomTreeEditor では TreeControl に表示されます。ツリー内の UI 要素を選択して編集できます。選択した要素のプロパティも編集できます。
+DomTreeEditor は、単純なユーザインターフェイス定義ファイルを操作するサンプルエディターです。UI データは階層構造で、DomTreeEditor では TreeControl に表示されます。ツリー内の UI 要素を選択して編集できます。選択した要素のプロパティも編集できます。
 
 このサンプルの内容は、[[DOM Tree Editor Programming Discussion]] を参照してください。
 
 == DomTreeEditor が示す ATF の機能 ==
 
 * UISchema.xsd XML スキーマを使用するデータモデルを定義する。
-* DomGen を使用して、アダプタが使用する DOM メタデータを自動生成する。
-* アダプタを使用して、UI データモデルを作成するために DOM を装飾する。
+* DomGen を使用して、アダプターが使用する DOM メタデータを自動生成する。
+* アダプターを使用して、UI データモデルを作成するために DOM を装飾する。
 * IDocumentService/IDocumentClient フレームワークを使用して、ドキュメントを管理する。
 * IPaletteService/IPaletteClient を使用して、UI パーツパレットを作成する。
 * TreeControl、TreeControlAdapter、TreeControlEditor を使用して、UI 定義の編集可能なツリービューを表示する。
