@@ -75,7 +75,7 @@ ATF コンポーネントには、アプリケーションにコマンドのセ�
 
 == Managed Extensibility Framework ==
 
-ATF は Micrpsoft の Managed Extensibility Framework (MEF) を使用して、アプリケーションに容易に追加できるコンポーネントを作成します。 詳細は、[[MEF with ATF]] (英語) を参照してください。 有用なコンポーネンツの一覧は、[[Important ATF Components]] (英語) を参照してください。
+ATF は Microsoft の Managed Extensibility Framework (MEF) を使用して、アプリケーションに容易に追加できるコンポーネントを作成します。 詳細は、[[MEF with ATF]] (英語) を参照してください。 有用なコンポーネンツの一覧は、[[Important ATF Components]] (英語) を参照してください。
 
 == 適応フレームワーク ==
 
