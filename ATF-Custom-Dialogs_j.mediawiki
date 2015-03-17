@@ -1,5 +1,4 @@
-<a href="ATF Custom Dialogs"><img src="images/view_in_en.gif"/></a>
-= ATF カスタムダイアログ =
+== ATF カスタムダイアログ ==<a href="ATF Custom Dialogs"><img src="images/view_in_en.gif"/></a>
 
 __TOC__
 
