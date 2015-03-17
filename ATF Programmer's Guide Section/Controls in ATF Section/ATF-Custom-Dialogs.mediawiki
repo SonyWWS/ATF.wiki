@@ -17,12 +17,12 @@ To see the full size image, right click on an image and choose "Open image in ne
 | About 
 | <code>AboutDialog</code> 
 | [[/images/AboutDialog.jpg|width=216px]] 
-| A "Help About..." dialog, with Sony Logo and assembly list. <br/>Used in numerous samples, such as [[ATF Circuit Editor Sample]]. 
+| A "Help About..." dialog, with ATF Logo and '''System Info''' button. <br/>Used in numerous samples, such as [[ATF Circuit Editor Sample]]. 
 |-
 | 
 | <code>AboutSysInfoDialog</code> 
 | [[/images/AboutSysInfoDialog.jpg|width=216px]] 
-| A system information dialog, with Sony Logo and assembly list. 
+| A system information dialog, with assembly list. 
 |-
 | Errors 
 | <code>ErrorDialog</code> 
@@ -48,7 +48,7 @@ To see the full size image, right click on an image and choose "Open image in ne
 | 
 | <code>CustomSaveFileDialog</code> 
 | [[/images/CustomSaveFileDialog.jpg|width=216px]] 
-| Custom save file dialog derived from <code>CustomFileDialog</code>. This <br/>class behaves the same as the <br/><code>System.Windows.Forms.SaveFileDialog</code> class. Allows <br/>promptinguserwhen file does not exist and when file already exists. <br/>Used by the<code>{}FileDialogService</code> component, which is imported <br/>by numeroussamples like [[ATF Code Editor Sample]]. 
+| Custom save file dialog derived from <code>CustomFileDialog</code>. This <br/>class behaves the same as the <br/><code>System.Windows.Forms.SaveFileDialog</code> class. Allows <br/>prompting user when file does not exist and when file already exists. <br/>Used by the<code>FileDialogService</code> component, which is imported <br/>by numerous samples like [[ATF Code Editor Sample]]. 
 |-
 | 
 | <code>FilteredFileDialogBase</code> 
@@ -177,7 +177,7 @@ To see the full size image, right click on an image and choose "Open image in ne
 | Target Handling 
 | <code>TargetDialog</code> 
 | [[/images/TargetDialog.jpg|width=216px]] 
-| Dialog to add or edit a target device, such as a PS3&trade; controller. <br/> Used in the <code>TargetService</code> component. 
+| Dialog to add or edit a target device, such as a PS4&trade; controller. <br/> Used in the <code>TargetService</code> component. 
 |-
 | 
 | <code>TargetEditDialog</code> 
@@ -192,8 +192,7 @@ To see the full size image, right click on an image and choose "Open image in ne
 | 
 | <code>WindowLayoutNewDialog</code> 
 | [[/images/WindowLayoutNewDialog.jpg|width=216px]] 
-| New window layout dialog. Used by the <br/><code>WindowLayoutServiceCommands</code> component, which is<br/> imported by numerous samples, such as the [
-|ATF Circuit Editor Sample]<br/> <br/>[[ATF Circuit Editor Sample]]. 
+| New window layout dialog. Used by the <br/><code>WindowLayoutServiceCommands</code> component, which is<br/> imported by numerous samples, such as the <br/>[[ATF Circuit Editor Sample]]. 
 |}
 
 == Using Dialogs ==
