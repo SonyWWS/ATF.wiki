@@ -23,7 +23,7 @@ DomTreeEditor は、単純なユーザインターフェイス定義ファイル
 
 == DomTreeEditor の実行 ==
 
-# \bin\wws_atf\DomTreeEditor\Release.vs2008 にある DomTreeEditor.exe をダブルクリックします。
+# \bin\wws_atf\DomTreeEditor\Release にある DomTreeEditor.exe をダブルクリックします。
 # [DomTreeEditor] ウィンドウが表示されます。
 
 DomTreeEditor には以下のペインがあります。
