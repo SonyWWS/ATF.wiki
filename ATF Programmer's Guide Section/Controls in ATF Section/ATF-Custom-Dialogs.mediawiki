@@ -1,3 +1,4 @@
+<a href="ATF Custom Dialogs_j"><img src="images/view_in_jp.gif"/></a>
 __TOC__
 
 ATF offers a variety of standard dialogs for WinForms applications, described in the following table. You can use WinForms dialogs in WPF applications; for more information, see [[Using WinForms Controls in WPF]]. WPF has dialogs of its own, described in [[WPF Dialogs in ATF]].
