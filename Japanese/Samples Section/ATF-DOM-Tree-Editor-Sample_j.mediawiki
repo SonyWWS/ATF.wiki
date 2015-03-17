@@ -1,4 +1,6 @@
-<a href="ATF DOM Tree Editor Sample"><img src="images/view_in_en.gif"/></a>
+== ATF DomTreeEditor サンプル ==<a href="ATF DOM Tree Editor Sample"><img src="images/view_in_en.gif"/></a>
+
+__TOC__
 
 == 説明 ==
 
