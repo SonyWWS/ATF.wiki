@@ -1,0 +1,244 @@
+__TOC__
+
+ATF には、次の表に示される WinForms アプリケーション用のさまざまな標準ダイアログがあります。WinForms ダイアログは WPF アプリケーションで使用可能です。詳細は [[Using WinForms Controls in WPF|WPF での WinForms コントロールの使用]] (英語) を参照してください。WPF には、[[WPF Dialogs in ATF]] (英語) で説明される独自のダイアログがあります。
+
+ダイアログの使用に関する詳細は、[[ATF Custom Dialogs#wiki-ダイアログの使用|ダイアログの使用]]を参照してください。
+
+画像をフルサイズで表示するには、画像を右クリックし、[新しいタブで画像を開く] (Chrome) または [画像だけを表示] (Firefox) をクリックします。 
+
+== WinForms ダイアログ ==
+
+{|
+! style="text-align:left;"|カテゴリ 
+!ダイアログのクラス 
+!外観 
+!説明 
+|-
+|バージョン情報 
+|<code>AboutDialog</code> 
+|[[/images/AboutDialog.jpg|width=216px]] 
+|ATF のロゴが表示される、[ヘルプ]>[バージョン情報] ダイアログ。<br/>[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]など、多くのサンプルで使用。  
+|-
+| 
+|<code>AboutSysInfoDialog</code> 
+|[[/images/AboutSysInfoDialog.jpg|width=216px]] 
+|アセンブリのリストが表示される、システム情報ダイアログ。 
+|-
+|エラー 
+|<code>ErrorDialog</code> 
+|[[/images/ErrorDialog.jpg|width=216px]] 
+|ユーザーにエラーメッセージを表示するダイアログ。<code>ErrorDialogService</code> コンポーネントが使用し、[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]など、いくつかのサンプルにインポートされています。 
+|-
+| 
+|<code>UnhandledExceptionDialog</code> 
+|[[/images/UnhandledExceptionDialog.jpg|width=216px]] 
+|<code>UnhandledExceptionService</code> コンポーネントが使用する未処理例外のダイアログ。[[ATF Diagram Editor Sample_j|DiagramEditor サンプル]]など、いくつかのサンプルで使用されています。 
+|-
+|ファイル処理 
+|<code>CustomFileDialog</code> 
+|なし
+|<code>CustomSaveFileDialog</code> および <code>CustomOpenFileDialog</code> を派生する、カスタムファイルダイアログの抽象基底クラス。[[https://msdn.microsoft.com/ja-jp/library/system.windows.forms.openfiledialog(v=vs.100)
+|System.Windows.Forms.OpenFileDialog]] を使用。 
+|-
+| 
+|<code>CustomOpenFileDialog</code> 
+|[[/images/CustomOpenFileDialog.jpg|width=216px]] 
+|<code>CustomFileDialog</code> から派生する、カスタムのファイルを開くダイアログ。このクラスは <code>System.Windows.Forms.OpenFileDialog</code> クラスと同様の振る舞いをします。「読み取り専用」チェックボックスの設定が可能です。複数ファイルの選択が可能かどうかを示すことができます。<code>FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルで使われています。 
+|-
+| 
+|<code>CustomSaveFileDialog</code> 
+|[[/images/CustomSaveFileDialog.jpg|width=216px]] 
+|<code>CustomFileDialog</code> から派生する、カスタムのファイル保存ダイアログ。このクラスは <code>System.Windows.Forms.SaveFileDialog</code> クラスと同様の振る舞いをします。ファイルが存在しない場合と存在する場合に、ユーザーに入力を促すことができます。<code>{}FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルで使われています。 
+|-
+| 
+|<code>FilteredFileDialogBase</code> 
+|[[/images/FilteredFileDialogBase.jpg|width=216px]] 
+|<code>OpenFilteredFileDialog</code> を含む、フィルタリングされたファイルのダイアログの基底クラスです。このプロパティは、<code>System.Windows.Forms.FileDialog</code> の同じ名前のプロパティに相当します。<code>System.Windows.Forms.FileDialog</code> や <code>Sce.Atf.CustomFileDialog</code> とは異なり、Win32 メソッドを使用しない Windows&reg; フォームです。ダイアログのファイルの <code>ListView</code> からファイルを除外するための、<code>CustomFileFilter</code> コールバックがあります。\\ 
+|-
+| 
+|<code>FindFileDialog</code> 
+|[[/images/FindFileDialog.jpg|width=216px]] 
+|見つからないファイルを探すためのダイアログ。 
+|-
+| 
+|<code>FindFileWithSuggestionDialog</code> 
+|[[/images/FindFileWithSuggestionDialog.jpg|width=216px]] 
+|見つからないファイルを探すために、ユーザーがパスを指定できるダイアログ。 
+|-
+| 
+|<code>FolderSelectDialog</code> 
+|なし
+|フォルダー選択のダイアログ。[[https://msdn.microsoft.com/ja-jp/library/System.Windows.Forms.OpenFileDialog(v=vs.100)
+|System.Windows.Forms.OpenFileDialog]] をラッピングし、Vista 形式のダイアログを表示します。 
+|-
+| 
+|<code>OpenFilteredFileDialog</code> 
+|[[/images/FilteredFileDialogBase.jpg|width=216px]] 
+|<code>FilteredFileDialogBase</code> から派生した、フィルター機能のあるファイルを開くダイアログ。このクラスは <code>System.Windows.Forms.OpenFileDialog</code> クラスと同様の振る舞いをしますが、ダイアログのファイルの <br/><code>ListView</code> からファイルを除外するカスタムフィルターが追加されています。アセットのインポートなどに使用します。 
+|-
+|Perforce 
+|<code>Connections</code> 
+|[[/images/Connections.jpg|width=216px]] 
+|Perforce サーバーに接続するためのフォーム。<code>PerforceService</code> コンポーネントで使用されます。 
+|-
+| 
+|<code>LoginDialog</code> 
+|[[/images/LoginDialog.jpg|width=216px]] 
+|Perforce サーバーにログインするダイアログ。<code>PerforceService</code> コンポーネントで使用されます。 
+|-
+| 
+|<code>UsersList</code> 
+|[[/images/UsersList.jpg|width=216px]] 
+|Perforce サーバーのユーザーリストのダイアログ。 
+|-
+| 
+|<code>WorkspaceList</code> 
+|[[/images/WorkspaceList.jpg|width=216px]] 
+|Perforce のワークスペースリストのダイアログ。 
+|-
+|進行状況 
+|<code>ProgressDialog</code> 
+|[[/images/ProgressDialog.jpg|width=216px]] 
+|タスクの進行状況を表示するダイアログ。 
+|-
+| 
+|<code>ThreadSafeProgressDialog</code> 
+|なし
+|タスクの進行状況を表示する、スレッドセーフなダイアログ。[[https://msdn.microsoft.com/ja-jp/library/system.windows.forms.progressbar(v=vs.100)
+|System.Windows.Forms.ProgressBar]] を使用します。 
+|-
+|ソース管理 
+|<code>CheckInForm</code> 
+|[[/images/CheckInForm.jpg|width=216px]] 
+|ソース管理のチェックインフォーム。<code>SourceControlCommands</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]にインポートされています。 
+|-
+| 
+|<code>ReconcileForm</code> 
+|[[/images/ReconcileForm.jpg|width=216px]] 
+|ソース管理の調整フォーム。<code>SourceControlCommands</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]にインポートされています。 
+|-
+|特殊な用途 
+|<code>ColorPicker</code> 
+|[[/images/ColorPicker.jpg|width=216px]] 
+|[[http://www.codeproject.com/csharp/adobe_cp_clone_part_1.asp
+|Adobe Color Picker Clone]] から適用したカラーピッカー。 
+|-
+| 
+|<code>ConfirmationDialog</code> 
+|[[/images/ConfirmationDialog.jpg|width=216px]] 
+|簡単でカスタム化可能な 「はい/いいえ/キャンセル」のダイアログボックス。<code>FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルにインポートされています。 
+|-
+| 
+|<code>CustomizeKeyboardDialog</code> 
+|[[/images/CustomizeKeyboardDialog.jpg|width=216px]] 
+|登録したコマンドにキーボードショートカットを割り当て、編集するダイアログ。<code>CommandService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの、ほぼすべてのサンプルで使われています。 
+|-
+| 
+|<code>FeedbackForm</code> 
+|[[/images/FeedbackForm.jpg|width=216px]] 
+|SourceForge バグトラッカーにバグを送信するフォーム。なお、各プロジェクトには SourceForge プロジェクトへのマッピングに使われる、「com.scea.screamtool」などの一意の識別子があります。この識別子は <code>ProjectMappingAttribute</code> で指定可能です。ソニー従業員は [[http://wiki.ship.scea.com/confluence/display/SUPPORT/Bug+Submit+and+Version+Check+services
+|バグの送信]] で詳細情報を参照できます。<code>UserFeedbackService</code> コンポーネントが使用し、[[ATF File Explorer Sample_j|ATF File Explorer サンプル]]にインポートされています。 
+|-
+| 
+|<code>GridControlShowHidePropertiesDialog</code> 
+|[[/images/GridControlShowHidePropertiesDialog.jpg|width=216px]] 
+|プロパティの表示、非表示を設定するチェックボックスのあるグリッドコントロール。 
+|-
+| 
+|<code>HoverBase</code> 
+|[[/images/HoverBase.jpg|width=216px]] 
+|アイテム上にマウスポインタを移動したときに表示される、ツールチップの基底クラス。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]で使用されています。 
+|-
+| 
+|<code>HoverLabel</code> 
+|[[/images/HoverLabel.jpg|width=216px]] 
+|アイテム上にマウスポインタを移動したときに表示される文字列のコントロール。<code>HoverBase</code> から派生します。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]、[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]、および [[ATF State Chart Editor Sample_j|ATF StatechartEditor サンプル]]で使用されています。 
+|-
+| 
+|<code>NestedCollectionEditorForm</code> 
+|[[/images/NestedCollectionEditorForm.jpg|width=216px]] 
+|ネストされたコレクションのエディターフォーム。<code>NestedCollectionEditor</code> エディタークラスに使用されます。 
+|-
+| 
+|<code>OscDialog</code> 
+|[[/images/OscDialog2.png|width=216px]] 
+|デバイスが C# オブジェクトのプロパティを、取得もしくは設定するための Open Sound Control (OSC)。<code>OscService</code> コンポーネントのユーザーにメニューコマンドを提供する <code>OscCommands</code> に使用されます。 
+|-
+| 
+|<code>RenameCommandDialog</code> 
+|[[/images/RenameCommandDialog.jpg|width=216px]] 
+|名前の変更をまとめて行うコマンドを定義するコンポーネント <code>RenameCommand</code> が提供する操作を実行するための、名前の変更コマンドダイアログ。 
+|-
+| 
+|<code>TabbedControlSelectorDialog</code> 
+|[[/images/TabbedControlSelectorDialog.jpg|width=216px]] 
+|<code>TabbedControlSelector</code> コンポーネントが表示するダイアログ。指定した <code>IControlHostService</code> がアクセスできるコントロール間のフォーカスを、ユーザーが切り替えられるようにします。<code>TabbedControlSelector</code> は[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]] や [[ATF Code Editor Sample_j|ATF CodeEditor サンプル]] などの、いくつかのサンプルで使用されています。 
+|-
+|ターゲット処理 
+|<code>TargetDialog</code> 
+|[[/images/TargetDialog.jpg|width=216px]] 
+|PS3&trade; コントローラーなどのターゲットデバイスを追加、編集するダイアログ。<code>TargetService</code> コンポーネントで使用されます。 
+|-
+| 
+|<code>TargetEditDialog</code> 
+|[[/images/TargetEditDialog.jpg|width=216px]] 
+|ターゲットデバイスを編集するフォーム。 
+|-
+|ウィンドウレイアウト 
+|<code>WindowLayoutManageDialog</code> 
+|[[/images/WindowLayoutManageDialog.jpg|width=216px]] 
+|ウィンドウのレイアウトを管理するダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。 
+|-
+| 
+|<code>WindowLayoutNewDialog</code> 
+|[[/images/WindowLayoutNewDialog.jpg|width=216px]] 
+|新しいウィンドウレイアウトのダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、
+[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。 
+|}
+
+== ダイアログ の使用 ==
+
+ダイアログは、コンポーネントを通じて間接的に使用するか、もしくは直接ダイアログクラスを構築して使用する 2 つの方法があります。
+
+=== コンポーネントのダイアログ ===
+
+ATF コンポーネントの中には、ダイアログ処理をすべて行うものがあります。たとえば、ユーザーが [ファイル] メニューコマンドを選択すると <code>StandardFileCommands</code> コンポーネントが指示を出し、<code>FileDialogService</code> コンポーネントが <code>CustomOpenFileDialog</code>、<code>CustomSaveFileDialog</code> および <code>ConfirmationDialog</code> ダイアログを作成、表示します。同様に、<code>UnhandledExceptionService</code> コンポーネントは <code>UnhandledExceptionDialog</code> を使用して、ユーザーに未処理例外の発生を通知します。アプリケーションでこれらのコンポーネントを活用して、ダイアログを使用してください。
+
+=== ダイアログ を直接使用する方法 ===
+
+ダイアログコンストラクターおよびパラメーターのあるダイアログオブジェクトを、独自に作成しダイアログを管理することも可能です。たとえば、<code>FindFileDialog()</code> は元の (見つからない) ファイルへのパスとして <code>string</code> を取ります。
+
+ダイアログにも、ダイアログに適したプロパティがあります。たとえば、<code>FindFileDialog</code> には <code>FindFileAction</code> 型の <code>Action</code> プロパティがあり、ユーザーがダイアログ内でクリックしたボタンに基づいて、発見したファイル名候補の承諾などの、ユーザー操作を示します。
+
+ダイアログには <code>System.Windows.Forms.DialogResult</code> の値を返す <code>ShowDialog()</code> メソッドがあり、ユーザーのダイアログ操作の結果を知ることができます。
+
+以下に <code>FindFileResolver</code> クラスの例を示します。ファイルパスを使用してダイアログオブジェクトを作成し、戻り値および <code>Action</code> プロパティを確認します。これにより、OK ボタンを押した後の、ユーザーのラジオボタン操作による選択を取得します。その結果に基づいて <code>FindFileAction</code> 変数を設定します。
+
+```cs
+FindFileAction userAction;
+...
+// Ask the user what we should do. There are two possible dialog boxes to use.
+if (suggestedUri == null)
+{
+    // There are a two fewer options and slightly reorganized dialog box if there
+    //  is no suggested replacement for the missing file.
+    FindFileDialog dialog = new FindFileDialog(uri.LocalPath);
+    if (dialog.ShowDialog() == DialogResult.Cancel)
+        userAction = FindFileAction.Ignore;
+    else
+        userAction = dialog.Action;
+}
+else
+{
+    // We have a suggested replacement already, so allow the user to accept the
+    //  suggestion.
+    FindFileWithSuggestionDialog dialog =
+        new FindFileWithSuggestionDialog(uri.LocalPath, suggestedUri.LocalPath);
+    if (dialog.ShowDialog() == DialogResult.Cancel)
+        userAction = FindFileAction.Ignore;
+    else
+        userAction = dialog.Action;
+}
+```
+
+== このセクションのトピック一覧 ==
