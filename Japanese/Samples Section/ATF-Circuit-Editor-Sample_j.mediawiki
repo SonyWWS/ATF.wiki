@@ -36,7 +36,7 @@ CircuitEditor は、入力ピンと出力ピンを持つモジュールとモジ
 
 == CircuitEditor の実行 ==
 
-# ATF\Samples\CircuitEditor\bin\Release にある CircuitEditor.exe をダブルクリックします。
+# \bin\wws_atf\Release にある CircuitEditor.exe をダブルクリックします。
 # [CircuitEditor] ウィンドウが表示されます。
 # CircuitEditor プロジェクトファイルのサンプルファイル data\Example.circuit を開きます。
 

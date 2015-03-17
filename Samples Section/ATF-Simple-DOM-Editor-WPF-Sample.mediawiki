@@ -21,7 +21,7 @@ For information about programming in this sample, see [[Simple DOM Editor WPF Pr
 
 == Run SimpleDomEditorWpf ==
 
-# Double-click the SimpleDomEditorWpf.exe in ATF\Samples\SimpleDomEditorWpf\bin\Release.
+# Double-click the SimpleDomEditorWpf.exe in \bin\wws_atf\Release.
 # The SimpleDomEditorWpf window appears.
 # You can create or open a file using toolbar buttons or the File menu item.
 

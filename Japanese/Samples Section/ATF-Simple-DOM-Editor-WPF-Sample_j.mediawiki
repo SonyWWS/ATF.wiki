@@ -21,7 +21,7 @@ SimpleDomEditorWpf は、複数ドキュメントを管理するための IDocum
 
 == SimpleDomEditorWpf の実行 ==
 
-# ATF\Samples\SimpleDomEditorWpf\bin\Release にある SimpleDomEditorWpf.exe をダブルクリックします。
+# \bin\wws_atf\Release にある SimpleDomEditorWpf.exe をダブルクリックします。
 # [Simple DOM Editor WPF Sample] ウィンドウが表示されます。
 # ツールバーボタンまたは [ファイル] メニューアイテムを使い、ファイルを作成したり開いたりすることができます。
 

@@ -20,7 +20,7 @@ TreeListControl は TreeListControl クラスおよび TreeListItemRenderer ク�
 
 == TreeListControl の実行 ==
 
-# ATF\Samples\TreeListControl\bin\Release にある TreeListControl.exe をダブルクリックします。
+# \bin\wws_atf\Release にある TreeListControl.exe をダブルクリックします。
 # SUV データを表示するダイアログが表示されます。
 
 [[/images/TreeListControlSample.jpg]]

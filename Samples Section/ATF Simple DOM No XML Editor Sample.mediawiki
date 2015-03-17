@@ -22,7 +22,7 @@ For information about programming in this sample, see [[Simple DOM No XML Editor
 
 == Run SimpleDomNoXmlEditor ==
 
-# Double-click the SimpleDomNoXmlEditor.exe in ATF\Samples\SimpleDomNoXmlEditor\bin\Release.
+# Double-click the SimpleDomNoXmlEditor.exe in \bin\wws_atf\Release.
 # The SimpleDomNoXmlEditor window appears.
 
 [[/images/SimpleDomNoXmlEditor.png]]

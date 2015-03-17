@@ -14,7 +14,7 @@ For a description of this editor's internals, see [[Diagram Editor Programming D
 
 == Run DiagramEditor ==
 
-# Double-click the DiagramEditor.exe in ATF\Samples\DiagramEditor\bin\Release.
+# Double-click the DiagramEditor.exe in \bin\wws_atf\Release.
 # The DiagramEditor window appears.
 
 DiagramEditor has the following panes:

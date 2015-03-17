@@ -14,7 +14,7 @@ DiagramEditor は、回路、FSM、およびステートチャートの各エデ
 
 == DiagramEditor の実行 ==
 
-# ATF\Samples\DiagramEditor\bin\Release にある DiagramEditor.exe をダブルクリックします。
+# \bin\wws_atf\Release にある DiagramEditor.exe をダブルクリックします。
 # [DiagramEditor] ウィンドウが表示されます。
 
 DiagramEditor には以下のペインがあります。

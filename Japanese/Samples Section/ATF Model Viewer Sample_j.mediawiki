@@ -19,7 +19,7 @@ ModelViewer は、ATGI および Collada モデルを、ATF クラスを使用�
 
 == ModelViewer の実行 ==
 
-サンプルを実行するには、<code>ATF\Samples\ModelViewer\bin\Release</code> にある <code>ModelViewer.exe</code> をダブルクリックします。
+サンプルを実行するには、<code>\bin\wws_atf\Release</code> にある <code>ModelViewer.exe</code> をダブルクリックします。
 
 空のキャンバスが開いたイアログが表示されます。そのキャンバスにモデルファイルを開くことができます。
 

@@ -14,7 +14,7 @@
 
 == UsingDom の実行 ==
 
-# ATF\Samples\UsingDom\bin\Release にある UsingDom.exe をダブルクリックします。
+# \bin\wws_atf\Release にある UsingDom.exe をダブルクリックします。
 # アプリケーションの実行中にコマンドプロンプトウィンドウが表示されます。アプリケーションはすぐに終了し、ウィンドウもすぐに閉じます。
 
 == UsingDom の使用法 ==

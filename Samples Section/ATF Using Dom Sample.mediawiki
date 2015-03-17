@@ -14,7 +14,7 @@ To see how this sample is programmed, see [[Using Dom Programming Discussion]].
 
 == Run UsingDom ==
 
-# Double-click the UsingDom.exe in ATF\Samples\UsingDom\bin\Release.
+# Double-click the UsingDom.exe in \bin\wws_atf\Release.
 # A command prompt window appears briefly while the application is running.
 
 == How to Use UsingDom ==

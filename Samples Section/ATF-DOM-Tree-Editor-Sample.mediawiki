@@ -23,7 +23,7 @@ To learn about the programming of this sample, see [[DOM Tree Editor Programming
 
 == Run DomTreeEditor ==
 
-# Double-click the DomTreeEditor.exe in \bin\wws_atf\DomTreeEditor\Release.
+# Double-click the DomTreeEditor.exe in \bin\wws_atf\Release.
 # The DomTreeEditor window appears.
 
 DomTreeEditor has the following panes:

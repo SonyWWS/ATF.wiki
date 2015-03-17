@@ -16,7 +16,7 @@ TreeListEditor はさまざまなツリーリストの使用法を示すサン�
 
 == TreeListEditor の実行 ==
 
-# ATF\Samples\TreeListEditor\bin\Release にある TreeListEditor.exe をダブルクリックします。
+# \bin\wws_atf\Release にある TreeListEditor.exe をダブルクリックします。
 # 全種類のリストのタブを含むダイアログが表示されます。
 
 [[/images/TreeListEditor_j.png]]

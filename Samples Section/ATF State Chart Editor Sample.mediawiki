@@ -25,7 +25,7 @@ For details on the internals of this sample, see [[State Chart Editor Programmin
 
 == Run StatechartEditor ==
 
-# Double-click the StatechartEditor.exe in ATF\Samples\StatechartEditor\bin\Release.
+# Double-click the StatechartEditor.exe in \bin\wws_atf\Release.
 # The StatechartEditor window appears.
 
 [[/images/StateschartSample.jpg]]

@@ -15,7 +15,7 @@ TargetManager の実装の詳細は、[[Target Manager Programming Discussion]] 
 
 == TargetManager の実行 ==
 
-# ATF\Samples\TargetManager\bin\Release にある TargetManager.exe をダブルクリックします。
+# \bin\wws_atf\Release にある TargetManager.exe をダブルクリックします。
 # ダイアログが表示され、すべてのターゲットがリスト表示されます。
 
 [[/images/TargetManager_j.png]]

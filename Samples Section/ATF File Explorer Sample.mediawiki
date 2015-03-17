@@ -15,7 +15,7 @@ FileExplorer is a sample viewer that displays the user's file hierarchy and file
 
 == Run FileExplorer ==
 
-# Double-click the FileExplorer.exe in ATF\Samples\FileExplorer\bin\Release.
+# Double-click the FileExplorer.exe in \bin\wws_atf\Release.
 # An Explorer-like window appears, showing the user's file hierarchy and files, and an Update dialog box pops up, that tests the version update feature.
 # Click "No" on the Update dialog box.
 

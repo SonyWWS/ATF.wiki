@@ -20,7 +20,7 @@ TimelineEditor は、比較的機能豊富なタイムラインエディター�
 
 == TimelineEditor の実行 ==
 
-# ATF\Samples\TimelineEditor\bin\Release にある TimelineEditor.exe をダブルクリックします。
+# \bin\wws_atf\Release にある TimelineEditor.exe をダブルクリックします。
 # \[TimelineEditor] ウィンドウが表示されます。
 
 [[/images/TimeLineEditorSample_j.jpg]]

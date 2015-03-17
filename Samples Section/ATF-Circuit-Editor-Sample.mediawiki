@@ -35,7 +35,7 @@ For details of programming this sample, see [[Circuit Editor Programming Discuss
 
 == Run CircuitEditor ==
 
-# Double-click the CircuitEditor.exe in ATF\Samples\CircuitEditor\bin\Release.
+# Double-click the CircuitEditor.exe in \bin\wws_atf\Release.
 # The CircuitEditor window appears.
 # You can open a sample file data\Example.circuit in the CircuitEditor project files.
 

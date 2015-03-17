@@ -19,7 +19,7 @@ For details on how this sample is programmed, see [[Model Viewer Programming Dis
 
 == Run ModelViewer ==
 
-To run the sample, double-click <code>ModelViewer.exe</code> in <code>ATF\Samples\ModelViewer\bin\Release</code>.
+To run the sample, double-click <code>ModelViewer.exe</code> in <code>\bin\wws_atf\Release</code>.
 
 A dialog appears with an empty canvas. You can open a model file to view it in the canvas.
 

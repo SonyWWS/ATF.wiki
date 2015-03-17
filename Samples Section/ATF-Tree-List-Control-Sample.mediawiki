@@ -17,7 +17,7 @@ To learn about the programming of this sample, see [[Tree List Control Programmi
 
 == Run TreeListControl ==
 
-# Double-click the TreeListControl.exe in ATF\Samples\TreeListControl\bin\Release.
+# Double-click the TreeListControl.exe in \bin\wws_atf\Release.
 # A dialog appears displaying SUV data.
 
 [[/images/TreeListControlSample.jpg]]

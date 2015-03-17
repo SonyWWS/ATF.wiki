@@ -15,7 +15,7 @@ To learn about TargetManager's implementation, see [[Target Manager Programming 
 
 == Run TargetManager ==
 
-# Double-click the TargetManager.exe in ATF\Samples\TargetManager\bin\Release.
+# Double-click the TargetManager.exe in \bin\wws_atf\Release.
 # A dialog appears listing all targets.
 
 [[/images/TargetManager.png]]

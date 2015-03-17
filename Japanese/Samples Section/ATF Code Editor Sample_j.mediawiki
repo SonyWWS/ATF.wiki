@@ -16,7 +16,7 @@ CodeEditor は、Actipro Software 社の SyntaxEditor を使用して編集コ�
 
 == CodeEditor の実行 ==
 
-# ATF\Samples\CodeEditor\bin\Release にある CodeEditor.exe をダブルクリックします。
+# \bin\wws_atf\Release にある CodeEditor.exe をダブルクリックします。
 # 空のテキストウィンドウが開いたイアログが表示されます。
 
 [[/images/CodeEditor_j.png]]

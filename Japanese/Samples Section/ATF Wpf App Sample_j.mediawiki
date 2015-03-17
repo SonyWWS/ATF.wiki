@@ -16,7 +16,7 @@ WpfApp サンプルのコードの多くは WinFormsApp サンプルと共通で
 
 == WpfApp の実行 ==
 
-# <code>ATF\Samples\WpfApp\bin\Release</code> にある <code>WpfApp.exe</code> をダブルクリックします。
+# <code>\bin\wws_atf\Release</code> にある <code>WpfApp.exe</code> をダブルクリックします。
 # アプリケーションデータのリストボックスを含むダイアログが表示されます。
 
 [[/images/WpfApp.png]]

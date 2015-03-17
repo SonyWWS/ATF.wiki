@@ -16,7 +16,7 @@ For a description of the sample's programming, see [[Code Editor Programming Dis
 
 == Run CodeEditor ==
 
-# Double-click the CodeEditor.exe in ATF\Samples\CodeEditor\bin\Release.
+# Double-click the CodeEditor.exe in \bin\wws_atf\Release.
 # A dialog appears with an empty text window.
 
 [[/images/CodeEditor.png]]

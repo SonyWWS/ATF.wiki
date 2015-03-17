@@ -21,7 +21,7 @@ SimpleDomEditor は ドキュメントオブジェクトモデル (DOM) の使�
 
 == SimpleDomEditor の実行 ==
 
-# ATF\Samples\SimpleDomEditor\bin\Release にある SimpleDomEditor.exe をダブルクリックします。
+# \bin\wws_atf\Release にある SimpleDomEditor.exe をダブルクリックします。
 # 前回の SimpleDomEditor の実行を、イベントシーケンスファイルが何も開かれていない状態で終了した場合は、[名前を付けて保存] ウィンドウが表示されます。この場合は、イベントシーケンスファイルの保存場所と新しい名前を指定して、[保存] をクリックします。ツールバーボタンまたは [ファイル] メニューアイテムを使ってファイルを作成したり開いたりすることもできます。
 # [Simple&nbsp;DOM&nbsp;Editor] ウィンドウが表示されます。
 

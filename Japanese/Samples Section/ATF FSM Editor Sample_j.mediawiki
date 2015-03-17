@@ -15,7 +15,7 @@ FsmEditor は、有限ステートマシン (FSM) のサンプルエディター
 
 == FsmEditor サンプルの実行 ==
 
-# ATF\Samples\FsmEditor\bin\Release にある FsmEditor.exe をダブルクリックします。
+# \bin\wws_atf\Release にある FsmEditor.exe をダブルクリックします。
 # [FSM&nbsp;Editor] ウィンドウが表示されます。
 
 [[/images/FsmEditor_j.png]]

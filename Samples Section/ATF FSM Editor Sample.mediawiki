@@ -15,7 +15,7 @@ To learn about the internals of this sample, see [[FSM Editor Programming Discus
 
 == Run FsmEditor Sample ==
 
-# Double-click the FsmEditor.exe in ATF\Samples\FsmEditor\bin\Release.
+# Double-click the FsmEditor.exe in \bin\wws_atf\Release.
 # The FsmEditor window appears. 
 
 [[/images/FsmEditor.png]]

@@ -16,7 +16,7 @@ WinFormsApp サンプルのコードの多くは WpfApp サンプルと共通で
 
 == WinFormsApp の実行 ==
 
-# ATF\Samples\WinFormsApp\bin\Release にある WinFormsApp.exe をダブルクリックします。
+# \bin\wws_atf\Release にある WinFormsApp.exe をダブルクリックします。
 # アプリケーションデータのリストボックスを含むダイアログが表示されます。
 
 [[/images/WinFormsApp_j.png]]

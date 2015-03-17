@@ -15,7 +15,7 @@ FileExplorer は、ユーザーのファイル階層とファイルを表示す�
 
 == FileExplorer の実行 ==
 
-# ATF\Samples\FileExplorer\bin\Release にある FileExplorer.exe をダブルクリックします。
+# \bin\wws_atf\Release にある FileExplorer.exe をダブルクリックします。
 # Explorer に似たウィンドウが表示され、ユーザーのファイル階層とファイルが表示されます。また、バージョンアップデート機能をテストする [アップデート] ダイアログボックスが表示されます。
 # [いいえ] をクリックしてください。
 

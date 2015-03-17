@@ -25,7 +25,7 @@ StatechartEditor はステートチャート用のサンプルエディターで
 
 == StatechartEditor の実行 ==
 
-# ATF\Samples\StatechartEditor\bin\Release にある StatechartEditor.exe をダブルクリックします。
+# \bin\wws_atf\Release にある StatechartEditor.exe をダブルクリックします。
 # [StatechartEditor] ウィンドウが表示されます。
 
 [[/images/StateschartSample_j.png]]

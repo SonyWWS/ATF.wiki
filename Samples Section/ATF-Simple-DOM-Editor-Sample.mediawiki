@@ -21,7 +21,7 @@ For information about programming in this sample, see [[Simple DOM Editor Progra
 
 == Run SimpleDomEditor ==
 
-# Double-click the SimpleDomEditor.exe in ATF\Samples\SimpleDomEditor\bin\Release.
+# Double-click the SimpleDomEditor.exe in \bin\wws_atf\Release.
 # If the Event sequence file window that shows the edited file was closed without opening another file when SimpleDomEditor ran the last time, a Save As window appears. In this case, choose the location and new file name for your Event sequence file, then click Save. You can also create or open a file using toolbar buttons or the File menu item.
 # The SimpleDomEditor window appears.
 
