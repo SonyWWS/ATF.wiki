@@ -1,3 +1,5 @@
+<a href="State Machine History_j"><img src="images/view_in_jp.gif"/></a>
+
 A state machine transition’s ''History'' property determines which states become active in a destination state's child machines when the transition is taken to its destination or "to" state. If this destination state doesn’t contain a child machine, then History is irrelevant. If the destination state has never been active before, then it has no past history, so History doesn’t matter in this case either: each machine in the destination state enters its start state.
 
 History matters when a state has been active before and contains child machines, because each child machine has an active state. History answers this question: When a state machine transitions back to a state, do you want to restore the last active states for its child machines from the last time this state was active?
