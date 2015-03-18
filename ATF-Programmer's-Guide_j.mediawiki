@@ -1,0 +1,71 @@
+== ATF プログラマーズガイド == <a href="ATF Programmer's Guide"><img src="images/view_in_en.gif"/></a>
+
+__TOC__
+
+ATF プログラマーズガイドは、ATF プログラミングの手引きです。トピックスは以下のとおりです。
+
+* アプリケーションに迅速に機能を追加する、ATF における Managed Extensibility Framework (MEF) コンポーネントの使用、作成。
+* 適応やコンテキストなどの、主要な ATF の概念の習得。
+* コマンドやコントロールの追加などの、ATF の基本的な作業方法の確認。
+
+ATF の使用方法を習得するには、[[ATF Getting Started_j|ご使用の前に]]および [[ATF Tutorials_j|ATF チュートリアル]]をお読みください。
+
+=== ATF アプリケーションの基本 ===
+[[/images/bluefade.png]]<br/>
+ATF アプリケーション構築の基本を習得するには、以下を参照してください。
+
+* [[ATF Application Basics and Services|ATF アプリケーションの基本およびサービス]] (英語): WinForms および ATF 両方の、ATF ベースのアプリケーションの基本構造に関する情報です。アプリケーションシェルフレームワークについても説明します。
+* [[Documents in ATF]] (英語): ユーザーが作業中のドキュメントを追跡するコンポーネントの使用について。
+* [[Controls in ATF]] (英語): ControlHostService コンポーネントおよび ATF のカスタムコントロールやダイアログの詳細を含む、ATF のコントロールの使用方法。
+* [[Commands in ATF]] (英語): コンテキストメニューを含むアプリケーションのメニュー、ボタンおよびその他のコントロールへの、カスタムコマンドの追加について。
+
+=== ATF における Windows Presentation Foundation (WPF) ===
+[[/images/bluefade.png]]<br/>
+ATF は WPF の豊富なサポートを提供します。
+
+* [[WPF Support]] (英語): WinForms と WPF サポートの違い、基本的な WPF サポートおよび WPF ViewModels などの特定のトピックを説明します。
+
+=== Managed Extensibility Framework (MEF) の使用 ===
+[[/images/bluefade.png]]<br/>
+ATF は MEF を使用して、豊富なコンポーネントを使用したアプリケーションの構築を簡単にします。
+
+* [[MEF with ATF]] (英語): Managed Extensibility Framework (MEF) の紹介および、ATF で既存の MEF コンポーネントを使用して独自のコンポーネントを開発する方法を説明。
+
+=== 主要な ATF アプリケーションの機能 ===
+[[/images/bluefade.png]]<br/>
+ATF の強力な機能を活用して開発の速度を改善します。
+
+* [[Adaptation in ATF]] (英語): 異なる種類のデータモデルと、DOM やその他の CLR オブジェクトなどのマネージドデータストアを、オブジェクトを別の型に変換してサポートする方法を説明。
+* [[Instancing In ATF]] (英語): コピー、挿入、削除などの編集可能なオブジェクトインスタンスと連携する、インスタンス化フレームワークの使用について。
+* [[ATF Contexts]] (英語): 表示や編集のためにユーザーに渡されたアプリケーションデータの論理ビューである、さまざまな ATF コンテキストの使用について。
+* [[Property Editing in ATF]] (英語): アプリケーションデータのプロパティ編集、プロパティ記述子、値のエディター、編集コントロール、コンバーターの設定およびプロパティ編集コンポーネンツの使用について。
+
+=== ドキュメントオブジェクトモデル (DOM) の使用 ===
+[[/images/bluefade.png]]<br/>
+DOM を使用することにより、開発の大部分が簡単になります。DOM には、適用やコンテキストなどいくつかの重要な概念があります。DOM のセクションを読む前に [[Adaptation in ATF]] (英語) および [[ATF Contexts]] (英語) を読むことをお勧めします。ATF DOM の使用に関する詳細は、[[ATF Documentation_j|ATF ドキュメント]]から『ATF プログラマーズガイド: ドキュメントオブジェクトモデル (DOM)』をダウンロードしてください。
+
+* [[DOM in a Nutshell]] (英語): アプリケーションデータを、ほかのオブジェクトへの適合、編集、監視、永続的な保管が可能なツリーノードとして管理するフレームワークである、ATF ドキュメントオブジェクトモデル (DOM) を使用する前に知るべき内容。
+
+=== サンプル ===
+[[/images/bluefade.png]]<br/>
+ATF 機能を実演する ATF のサンプルです。 
+
+* [[ATF Code Samples_j|コードサンプル]]:ATF コードサンプルの一般的な説明。
+* [[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]:サンプルが実演する、多数のテクノロジーおよび ATF の機能。
+* [[Creating an Application from an ATF Sample]] (英語): 新規アプリケーションにサンプルを適用する方法を説明します。
+* [[ATF Code Samples Discussions]] (英語): サンプルのプログラミングについて説明します。
+
+=== 開発プロセス ===
+[[/images/bluefade.png]]<br/>
+以下の ATF 機能が開発およびデバッグを支援します。
+
+* [[Development, Debugging, and Testing]] (英語): ATF を使用して開発したアプリケーションの、開発、デバッグ、テストの技法を説明します。
+
+=== 専門トピック ===
+[[/images/bluefade.png]]<br/>
+以下の ATF 機能は特にゲームツールの開発に役立ちます。
+
+* [[Graphs in ATF]] (英語): 回路やステートチャートなどの、ATF のグラフサポートの説明。
+* [[Timelines in ATF]] (英語): 時系列のグラフィック表示である、タイムラインの説明。
+* [[LiveConnectService Component]] (英語): クライアント間通信の軽量通信技術である LiveConnect への簡単なアクセスを提供する <code>LiveConnectService</code> に関する説明。
+* [[OSC Support]] (英語): コンピューター同士、マルチメディアやサウンドシンセサイザーなどのその他のデバイスの通信標準である、オープンサウンドコントロール (OSC,  Open Sound Control) に関する説明。
