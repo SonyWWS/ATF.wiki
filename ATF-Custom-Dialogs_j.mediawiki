@@ -55,7 +55,7 @@ ATF には、次の表に示される WinForms アプリケーション用のさ
 | 
 |<code>FilteredFileDialogBase</code> 
 |[[/images/FilteredFileDialogBase.jpg|width=216px]] 
-|<code>OpenFilteredFileDialog</code> を含む、フィルタリングされたファイルのダイアログの基底クラスです。このプロパティは、<code>System.Windows.Forms.FileDialog</code> の同じ名前のプロパティに相当します。<code>System.Windows.Forms.FileDialog</code> や <code>Sce.Atf.CustomFileDialog</code> とは異なり、Win32 メソッドを使用しない Windows&reg; フォームです。ダイアログのファイルの <code>ListView</code> からファイルを除外するための、<code>CustomFileFilter</code> コールバックがあります。\\ 
+|<code>OpenFilteredFileDialog</code> を含む、フィルタリングされたファイルのダイアログの基底クラスです。このプロパティは、<code>System.Windows.Forms.FileDialog</code> の同じ名前のプロパティに相当します。<code>System.Windows.Forms.FileDialog</code> や <code>Sce.Atf.CustomFileDialog</code> とは異なり、Win32 メソッドを使用しない Windows&reg; フォームです。ダイアログのファイルの <code>ListView</code> からファイルを除外するための、<code>CustomFileFilter</code> コールバックがあります。
 |-
 | 
 |<code>FindFileDialog</code> 
