@@ -34,12 +34,12 @@ ATF には、次の表に示される WinForms アプリケーション用のさ
 | 
 |<code>UnhandledExceptionDialog</code> 
 |[[/images/UnhandledExceptionDialog.jpg|width=216px]] 
-|<code>UnhandledExceptionService</code> コンポー<br/>ネントが使用する未処理例外<br/>のダイアログ。<br/>[[ATF Diagram Editor Sample_j|DiagramEditor サンプル]]など<br/>のサンプルで使用されています。 
+|<code>UnhandledExceptionService</code> <br/>コンポーネントが使用する<br/>未処理例外のダイアログ。<br/>[[ATF Diagram Editor Sample_j|DiagramEditor サンプル]]など<br/>のサンプルで使用されています。 
 |-
 |ファイル処理 
 |<code>CustomFileDialog</code> 
 |なし
-|<code>CustomSaveFileDialog</code> および <code>CustomOpenFileDialog</code> を派生する、カスタムファイルダイアログの抽象基底クラス。[[https://msdn.microsoft.com/ja-jp/library/system.windows.forms.openfiledialog(v=vs.100)
+|<code>CustomSaveFileDialog</code> および <br/><code>CustomOpenFileDialog</code> を<br/>派生する、カスタムファイルダイアログ<br/>の抽象基底クラス。<br/>[[https://msdn.microsoft.com/ja-jp/library/system.windows.forms.openfiledialog(v=vs.100)
 |System.Windows.Forms.OpenFileDialog]] を使用。 
 |-
 | 
