@@ -10,6 +10,6 @@
 
 == チュートリアル ==
 
-[[Creating an Application from an ATF Sample]] (英語): ATF サンプルを始めとする、新規アプリケーションの開発方法を説明します。
+* [[Creating an Application from an ATF Sample]] (英語): ATF サンプルを始めとする、新規アプリケーションの開発方法を説明します。
 * [[Creating an Editor Application]] (英語): ATF の提供する機能を使用して、エディターアプリケーションを作成する方法を示します。エディターの開発を中心として、詳細を記載したほかのセクションへの参照もあります。
 * [[Converting from WinForms to WPF]] (英語): WinForms の ATF ベースのアプリケーションを WPF に変換する方法を説明します。
