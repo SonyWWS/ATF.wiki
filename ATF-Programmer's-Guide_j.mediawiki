@@ -14,7 +14,7 @@ ATF の使用方法を習得するには、[[ATF Getting Started_j|ご使用の�
 [[/images/bluefade.png]]<br/>
 ATF アプリケーション構築の基本を習得するには、以下を参照してください。
 
-* [[ATF Application Basics and Services|ATF アプリケーションの基本およびサービス]] (英語): WinForms および ATF 両方の、ATF ベースのアプリケーションの基本構造に関する情報です。アプリケーションシェルフレームワークについても説明します。
+* [[ATF Application Basics and Services]] (英語): WinForms および ATF 両方の、ATF ベースのアプリケーションの基本構造に関する情報。アプリケーションシェルフレームワークについても説明します。
 * [[Documents in ATF]] (英語): ユーザーが作業中のドキュメントを追跡するコンポーネントの使用について。
 * [[Controls in ATF]] (英語): ControlHostService コンポーネントおよび ATF のカスタムコントロールやダイアログの詳細を含む、ATF のコントロールの使用方法。
 * [[Commands in ATF]] (英語): コンテキストメニューを含むアプリケーションのメニュー、ボタンおよびその他のコントロールへの、カスタムコマンドの追加について。
@@ -44,20 +44,20 @@ ATF の強力な機能を活用して開発の速度を改善します。
 [[/images/bluefade.png]]<br/>
 DOM を使用することにより、開発の大部分が簡単になります。DOM には、適用やコンテキストなどいくつかの重要な概念があります。DOM のセクションを読む前に [[Adaptation in ATF]] (英語) および [[ATF Contexts]] (英語) を読むことをお勧めします。ATF DOM の使用に関する詳細は、[[ATF Documentation_j|ATF ドキュメント]]から『ATF プログラマーズガイド: ドキュメントオブジェクトモデル (DOM)』をダウンロードしてください。
 
-* [[DOM in a Nutshell]] (英語): アプリケーションデータを、ほかのオブジェクトへの適合、編集、監視、永続的な保管が可能なツリーノードとして管理するフレームワークである、ATF ドキュメントオブジェクトモデル (DOM) を使用する前に知るべき内容。
+* [[DOM in a Nutshell]] (英語): アプリケーションデータを、ほかのオブジェクトへの適合、編集、監視、永続的な保管が可能なツリーノードとして管理するフレームワークである、ATF ドキュメントオブジェクトモデル (DOM) を使用する前に理解が必要な内容。
 
 === サンプル ===
 [[/images/bluefade.png]]<br/>
 ATF 機能を実演する ATF のサンプルです。 
 
-* [[ATF Code Samples_j|コードサンプル]]:ATF コードサンプルの一般的な説明。
-* [[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]:サンプルが実演する、多数のテクノロジーおよび ATF の機能。
+* [[ATF Code Samples_j|コードサンプル]]: ATF コードサンプルの一般的な説明。
+* [[ATF Technology and Sample App Matrix_j|テクノロジーとサンプルの一覧表]]: サンプルが実演する、多数のテクノロジーおよび ATF の機能。
 * [[Creating an Application from an ATF Sample]] (英語): 新規アプリケーションにサンプルを適用する方法を説明します。
 * [[ATF Code Samples Discussions]] (英語): サンプルのプログラミングについて説明します。
 
 === 開発プロセス ===
 [[/images/bluefade.png]]<br/>
-以下の ATF 機能が開発およびデバッグを支援します。
+次の ATF の機能が開発およびデバッグを支援します。
 
 * [[Development, Debugging, and Testing]] (英語): ATF を使用して開発したアプリケーションの、開発、デバッグ、テストの技法を説明します。
 
