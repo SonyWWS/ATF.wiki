@@ -1,3 +1,5 @@
+<a href="ATF Programmer's Guide_j"><img src="images/view_in_jp.gif"/></a>
+
 __TOC__
 
 The ''ATF Programmer's Guide'' assists programmers in writing ATF applications. Its topics include:
