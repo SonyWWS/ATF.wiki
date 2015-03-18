@@ -19,17 +19,17 @@ ATF には、次の表に示される WinForms アプリケーション用のさ
 |バージョン<br/>情報 
 |<code>AboutDialog</code> 
 |[[/images/AboutDialog.jpg|width=216px]] 
-|ATF のロゴが表示される、<br/>[ヘルプ]>[バージョン情報] <br/>ダイアログ。<br/>[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]など、<br/>多くのサンプルで使用。  
+|ATF のロゴが表示される、<br/>[ヘルプ]>[バージョン情報] <br/>ダイアログ。<br/>[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]<br/>など、多くのサンプルで使用。  
 |-
 | 
 |<code>AboutSysInfoDialog</code> 
 |[[/images/AboutSysInfoDialog.jpg|width=216px]] 
-|アセンブリのリストが表示される、<br/>システム情報ダイアログ。 
+|アセンブリのリストが表示<br/>されるシステム情報ダイアログ。 
 |-
 |エラー 
 |<code>ErrorDialog</code> 
 |[[/images/ErrorDialog.jpg|width=216px]] 
-|ユーザーにエラーメッセージを<br/>表示するダイアログ。<br/><code>ErrorDialogService</code> コンポーネントが使用し、[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]など、いくつかのサンプルにインポートされています。 
+|ユーザーにエラーメッセージを<br/>表示するダイアログ。<br/><code>ErrorDialogService</code> <br/>コンポーネントが使用し、<br/>[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]などのサンプルに<br/>インポートされています。 
 |-
 | 
 |<code>UnhandledExceptionDialog</code> 
