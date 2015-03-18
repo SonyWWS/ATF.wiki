@@ -16,7 +16,7 @@ ATF には、次の表に示される WinForms アプリケーション用のさ
 !外観 
 !説明 
 |-
-|バージョン情報 
+|バージョン<br/>情報 
 |<code>AboutDialog</code> 
 |[[/images/AboutDialog.jpg|width=216px]] 
 |ATF のロゴが表示される、[ヘルプ]>[バージョン情報] ダイアログ。<br/>[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]など、多くのサンプルで使用。  
