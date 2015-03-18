@@ -24,17 +24,17 @@ ATF には、次の表に示される WinForms アプリケーション用のさ
 | 
 |<code>AboutSysInfoDialog</code> 
 |[[/images/AboutSysInfoDialog.jpg|width=216px]] 
-|アセンブリのリストが表示<br/>されるシステム情報ダイアログ。 
+|アセンブリのリストが表示さ<br/>れるシステム情報ダイアログ。 
 |-
 |エラー 
 |<code>ErrorDialog</code> 
 |[[/images/ErrorDialog.jpg|width=216px]] 
-|ユーザーにエラーメッセージを<br/>表示するダイアログ。<br/><code>ErrorDialogService</code> <br/>コンポーネントが使用し、<br/>[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]などのサンプルに<br/>インポートされています。 
+|ユーザーにエラーメッセージを<br/>表示するダイアログ。<br/><code>ErrorDialogService</code> <br/>コンポーネントが使用し、<br/>[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]など<br/>のサンプルにインポート<br/>されています。 
 |-
 | 
 |<code>UnhandledExceptionDialog</code> 
 |[[/images/UnhandledExceptionDialog.jpg|width=216px]] 
-|<code>UnhandledExceptionService</code> コンポーネントが使用する未処理例外のダイアログ。[[ATF Diagram Editor Sample_j|DiagramEditor サンプル]]など、いくつかのサンプルで使用されています。 
+|<code>UnhandledExceptionService</code> コンポー<br/>ネントが使用する未処理例外<br/>のダイアログ。<br/>[[ATF Diagram Editor Sample_j|DiagramEditor サンプル]]など<br/>のサンプルで使用されています。 
 |-
 |ファイル処理 
 |<code>CustomFileDialog</code> 
