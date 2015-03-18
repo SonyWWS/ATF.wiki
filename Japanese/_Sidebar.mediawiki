@@ -18,9 +18,9 @@
 * [[How to Use the Documentation#wiki-Searching_Documentation|ドキュメントの検索]] (英語)
 * [[How to Use the Documentation|ドキュメントの使用法]] (英語)
 * [[ATF Videos_j|動画]]
-* [[ATF Tutorials|チュートリアル]] (英語)
+* [[ATF Tutorials_j|チュートリアル]] 
 * [[How To|手順]] (英語)
-* [[ATF Programmer's Guide|プログラマーズガイド]] (英語)
+* [[ATF Programmer's Guide_j|プログラマーズガイド]] 
 * [[ATF Reference|リファレンス]] (英語)
 * [[ATF Code Samples_j|コードサンプル]]
 * [[ATF Documentation_j|ドキュメント]]
