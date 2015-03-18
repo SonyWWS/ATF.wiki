@@ -11,10 +11,10 @@ ATF には、次の表に示される WinForms アプリケーション用のさ
 == WinForms ダイアログ ==
 
 {|
-!width="100pt"|カテゴリ 
-!width="200pt"|ダイアログのクラス 
-!width="100pt"|外観 
-!width="400pt"|説明 
+! style="text-align:left;"|カテゴリ 
+!ダイアログのクラス 
+!外観 
+!説明 
 |-
 |バージョン情報 
 |<code>AboutDialog</code> 
