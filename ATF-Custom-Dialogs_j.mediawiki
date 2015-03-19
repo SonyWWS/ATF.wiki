@@ -12,7 +12,7 @@ ATF には、次の表に示される WinForms アプリケーション用のさ
 
 === バージョン情報のダイアログクラス ===
 ==== <code>AboutDialog</code> ====
-ATF のロゴが表示される、[ヘルプ]>[バージョン情報] ダイアログ。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]など、多くのサンプルで使用。
+ATF のロゴが表示される、[ヘルプ]>[バージョン情報] ダイアログ。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]など、多くのサンプルで使用。<br/>
 [[/images/AboutDialog.jpg|width=160px]] 
 
 
