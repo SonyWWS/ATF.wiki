@@ -39,13 +39,13 @@ ATF には、次の表に示される WinForms アプリケーション用のさ
 |ファイル処理 
 |<code>CustomFileDialog</code> 
 |なし
-|<code>CustomSaveFileDialog</code> および <br/><code>CustomOpenFileDialog</code> を<br/>派生する、カスタムファイルダイアログ<br/>の抽象基底クラス。<br/>[[https://msdn.microsoft.com/ja-jp/library/system.windows.forms.openfiledialog(v=vs.100)
-|System.Windows.Forms.OpenFileDialog]] を使用。 
+|<code>CustomSaveFileDialog</code> および <br/><code>CustomOpenFileDialog</code> を<br/>派生する、カスタムファイル<br/>ダイアログの抽象基底クラス。<br/>[[https://msdn.microsoft.com/ja-jp/library/system.windows.forms.openfiledialog(v=vs.100)
+|System.Windows.Forms.OpenFileDialog]] <br/>を使用。 
 |-
 | 
 |<code>CustomOpenFileDialog</code> 
 |[[/images/CustomOpenFileDialog.jpg|width=216px]] 
-|<code>CustomFileDialog</code> から派生する、カスタムのファイルを開くダイアログ。このクラスは <code>System.Windows.Forms.OpenFileDialog</code> クラスと同様の振る舞いをします。「読み取り専用」チェックボックスの設定が可能です。複数ファイルの選択が可能かどうかを示すことができます。<code>FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルで使われています。 
+|<code>CustomFileDialog</code> から派生<br/>する、カスタムのファイル<br/>を開くダイアログ。<br/> <code>System.Windows.Forms.OpenFileDialog</code> <br/>クラスと同様の振る舞いをします。<br/>「読み取り専用」チェックボックス<br/>の設定が可能です。<br/>複数ファイルの選択が可能か<br/>どうかを示すことができます。<br/><code>FileDialogService</code> <br/>コンポーネントが使用し、<br/>[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの<br/>多くのサンプルで使われています。 
 |-
 | 
 |<code>CustomSaveFileDialog</code> 
