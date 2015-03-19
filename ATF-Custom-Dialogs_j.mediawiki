@@ -52,18 +52,18 @@ ATF のロゴが表示される、[ヘルプ]>[バージョン情報] ダイア�
 
 <code>OpenFilteredFileDialog</code> を含む、フィルタリングされたファイルのダイアログの基底クラスです。このプロパティは、<code>System.Windows.Forms.FileDialog</code> の同じ名前のプロパティに相当します。<code>System.Windows.Forms.FileDialog</code> や <code>Sce.Atf.CustomFileDialog</code> とは異なり、Win32 メソッドを使用しない Windows&reg; フォームです。ダイアログのファイルの <code>ListView</code> からファイルを除外するための、<code>CustomFileFilter</code> コールバックがあります。<br/>
 [[/images/FilteredFileDialogBase.jpg|width=216px]] 
- 
+
 ==== <code>FindFileDialog</code> ====
 見つからないファイルを探すためのダイアログ。<br/>
-[[/images/FindFileDialog.jpg|width=216px]] 
- 
+[[/images/FindFileDialog.jpg|width=216px]]
+
 ==== <code>FindFileWithSuggestionDialog</code> ====
 見つからないファイルを探すために、ユーザーがパスを指定できるダイアログ。<br/>
-[[/images/FindFileWithSuggestionDialog.jpg|width=216px]] 
- 
+[[/images/FindFileWithSuggestionDialog.jpg|width=216px]]
+
 ==== <code>FolderSelectDialog</code> ====
 フォルダー選択のダイアログ。[[https://msdn.microsoft.com/ja-jp/library/System.Windows.Forms.OpenFileDialog(v=vs.100)
-|System.Windows.Forms.OpenFileDialog]] をラッピングし、Vista 形式のダイアログを表示します。 
+|System.Windows.Forms.OpenFileDialog]] をラッピングし、Vista 形式のダイアログを表示します。
 
 ==== <code>OpenFilteredFileDialog</code> ==== 
 <code>FilteredFileDialogBase</code> から派生した、フィルター機能のあるファイルを開くダイアログ。このクラスは <code>System.Windows.Forms.OpenFileDialog</code> クラスと同様の振る舞いをしますが、ダイアログのファイルの <code>ListView</code> からファイルを除外するカスタムフィルターが追加されています。アセットのインポートなどに使用します。 <br/>
@@ -72,74 +72,65 @@ ATF のロゴが表示される、[ヘルプ]>[バージョン情報] ダイア�
 === Perforce のダイアログクラス ===
 ==== <code>Connections</code> ====
 Perforce サーバーに接続するためのフォーム。<code>PerforceService</code> コンポーネントで使用されます。<br/>
-[[/images/Connections.jpg|width=216px]] 
- 
+[[/images/Connections.jpg|width=216px]]
+
 ==== <code>LoginDialog</code> ====
+Perforce サーバーにログインするダイアログ。<code>PerforceService</code> コンポーネントで使用されます。<br/>
 [[/images/LoginDialog.jpg|width=216px]] 
-Perforce サーバーにログインするダイアログ。<code>PerforceService</code> コンポーネントで使用されます。 
 
- 
 ==== <code>UsersList</code> ====
-[[/images/UsersList.jpg|width=216px]] 
-Perforce サーバーのユーザーリストのダイアログ。 
+Perforce サーバーのユーザーリストのダイアログ。<br/>
+[[/images/UsersList.jpg|width=216px]]
 
- 
 ==== <code>WorkspaceList</code> ====
-[[/images/WorkspaceList.jpg|width=216px]] 
-Perforce のワークスペースリストのダイアログ。 
+Perforce のワークスペースリストのダイアログ。
+[[/images/WorkspaceList.jpg|width=216px]]
 
 === 進行状況のダイアログクラス ===
 ==== <code>ProgressDialog</code> ====
-[[/images/ProgressDialog.jpg|width=216px]] 
-タスクの進行状況を表示するダイアログ。 
+タスクの進行状況を表示するダイアログ。
+[[/images/ProgressDialog.jpg|width=216px]]
 
- 
 ==== <code>ThreadSafeProgressDialog</code> ====
 タスクの進行状況を表示する、スレッドセーフなダイアログ。[[https://msdn.microsoft.com/ja-jp/library/system.windows.forms.progressbar(v=vs.100)
 |System.Windows.Forms.ProgressBar]] を使用します。 
 
 === ソース管理のダイアログクラス ===
 ==== <code>CheckInForm</code> ====
-[[/images/CheckInForm.jpg|width=216px]] 
-ソース管理のチェックインフォーム。<code>SourceControlCommands</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]にインポートされています。 
-
+ソース管理のチェックインフォーム。<code>SourceControlCommands</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]にインポートされています。<br/>
+[[/images/CheckInForm.jpg|width=216px]]
 
 ==== <code>ReconcileForm</code> ====
-[[/images/ReconcileForm.jpg|width=216px]] 
-ソース管理の調整フォーム。<code>SourceControlCommands</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]にインポートされています。 
+ソース管理の調整フォーム。<code>SourceControlCommands</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]にインポートされています。<br/>
+[[/images/ReconcileForm.jpg|width=216px]]
 
 === 特殊な用途のダイアログクラス ===
-==== <code>ColorPicker</code> ====
-[[/images/ColorPicker.jpg|width=216px]] 
+==== <code>ColorPicker</code> ==== 
 [[http://www.codeproject.com/csharp/adobe_cp_clone_part_1.asp
-|Adobe Color Picker Clone]] から適用したカラーピッカー。 
+|Adobe Color Picker Clone]] から適用したカラーピッカー。<br/>
+[[/images/ColorPicker.jpg|width=216px]]
 
- 
 ==== <code>ConfirmationDialog</code> ====
-[[/images/ConfirmationDialog.jpg|width=216px]] 
-簡単でカスタム化可能な 「はい/いいえ/キャンセル」のダイアログボックス。<code>FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルにインポートされています。 
+簡単でカスタム化可能な 「はい/いいえ/キャンセル」のダイアログボックス。<code>FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルにインポートされています。<br/>
+[[/images/ConfirmationDialog.jpg|width=216px]]
 
- 
 ==== <code>CustomizeKeyboardDialog</code> ====
-[[/images/CustomizeKeyboardDialog.jpg|width=216px]] 
-登録したコマンドにキーボードショートカットを割り当て、編集するダイアログ。<code>CommandService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの、ほぼすべてのサンプルで使われています。 
-
+登録したコマンドにキーボードショートカットを割り当て、編集するダイアログ。<code>CommandService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの、ほぼすべてのサンプルで使われています。<br/>
+[[/images/CustomizeKeyboardDialog.jpg|width=216px]]
  
 ==== <code>FeedbackForm</code> ====
-[[/images/FeedbackForm.jpg|width=216px]] 
 SourceForge バグトラッカーにバグを送信するフォーム。なお、各プロジェクトには SourceForge プロジェクトへのマッピングに使われる、「com.scea.screamtool」などの一意の識別子があります。この識別子は <code>ProjectMappingAttribute</code> で指定可能です。ソニー従業員は [[http://wiki.ship.scea.com/confluence/display/SUPPORT/Bug+Submit+and+Version+Check+services
-|バグの送信]] で詳細情報を参照できます。<code>UserFeedbackService</code> コンポーネントが使用し、[[ATF File Explorer Sample_j|ATF File Explorer サンプル]]にインポートされています。 
+|バグの送信]] で詳細情報を参照できます。<code>UserFeedbackService</code> コンポーネントが使用し、[[ATF File Explorer Sample_j|ATF File Explorer サンプル]]にインポートされています。<br/>
+[[/images/FeedbackForm.jpg|width=216px]]
 
- 
 ==== <code>GridControlShowHidePropertiesDialog</code> ====
+プロパティの表示、非表示を設定するチェックボックスのあるグリッドコントロール。<br/>
 [[/images/GridControlShowHidePropertiesDialog.jpg|width=216px]] 
-プロパティの表示、非表示を設定するチェックボックスのあるグリッドコントロール。 
 
  
 ==== <code>HoverBase</code> ====
-[[/images/HoverBase.jpg|width=216px]] 
-アイテム上にマウスポインタを移動したときに表示される、ツールチップの基底クラス。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]で使用されています。 
-
+アイテム上にマウスポインタを移動したときに表示される、ツールチップの基底クラス。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]で使用されています。<br/>
+[[/images/HoverBase.jpg|width=216px]]
  
 ==== <code>HoverLabel</code> ====
 [[/images/HoverLabel.jpg|width=216px]] 
