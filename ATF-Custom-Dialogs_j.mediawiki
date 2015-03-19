@@ -46,7 +46,7 @@ ATF のロゴが表示される、[ヘルプ]>[バージョン情報] ダイア�
 
 ==== <code>CustomSaveFileDialog</code> ====
 
-<code>CustomFileDialog</code> から派生する、カスタムのファイル保存ダイアログ。このクラスは <code>System.Windows.Forms.SaveFileDialog</code> クラスと同様の振る舞いをします。ファイルが存在しない場合と存在する場合に、ユーザーに入力を促すことができます。<code>{}FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルで使われています。<br/> 
+<code>CustomFileDialog</code> から派生する、カスタムのファイル保存ダイアログ。このクラスは <code>System.Windows.Forms.SaveFileDialog</code> クラスと同様の振る舞いをします。ファイルが存在しない場合と存在する場合に、ユーザーに入力を促すことができます。<code>FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルで使われています。<br/> 
 [[/images/CustomSaveFileDialog.jpg|width=216px]]  
 ==== <code>FilteredFileDialogBase</code> ==== 
 
@@ -149,7 +149,7 @@ SourceForge バグトラッカーにバグを送信するフォーム。なお�
 
 === ターゲット処理のダイアログクラス === 
 ==== <code>TargetDialog</code> ====
-PS3&trade; コントローラーなどのターゲットデバイスを追加、編集するダイアログ。<code>TargetService</code> コンポーネントで使用されます。 
+PS4&trade; コントローラーなどのターゲットデバイスを追加、編集するダイアログ。<code>TargetService</code> コンポーネントで使用されます。 
 
 ==== <code>TargetEditDialog</code> ====
 ターゲットデバイスを編集するフォーム。<br/>[[/images/TargetEditDialog.jpg|width=216px]] 
