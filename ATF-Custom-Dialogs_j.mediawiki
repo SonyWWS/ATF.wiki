@@ -83,12 +83,12 @@ Perforce サーバーのユーザーリストのダイアログ。<br/>
 [[/images/UsersList.jpg|width=216px]]
 
 ==== <code>WorkspaceList</code> ====
-Perforce のワークスペースリストのダイアログ。
+Perforce のワークスペースリストのダイアログ。<br/>
 [[/images/WorkspaceList.jpg|width=216px]]
 
 === 進行状況のダイアログクラス ===
 ==== <code>ProgressDialog</code> ====
-タスクの進行状況を表示するダイアログ。
+タスクの進行状況を表示するダイアログ。<br/>
 [[/images/ProgressDialog.jpg|width=216px]]
 
 ==== <code>ThreadSafeProgressDialog</code> ====
@@ -133,50 +133,35 @@ SourceForge バグトラッカーにバグを送信するフォーム。なお�
 [[/images/HoverBase.jpg|width=216px]]
  
 ==== <code>HoverLabel</code> ====
-[[/images/HoverLabel.jpg|width=216px]] 
-アイテム上にマウスポインタを移動したときに表示される文字列のコントロール。<code>HoverBase</code> から派生します。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]、[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]、および [[ATF State Chart Editor Sample_j|ATF StatechartEditor サンプル]]で使用されています。 
-
+アイテム上にマウスポインタを移動したときに表示される文字列のコントロール。<code>HoverBase</code> から派生します。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]、[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]、および [[ATF State Chart Editor Sample_j|ATF StatechartEditor サンプル]]で使用されています。<br/>[[/images/HoverLabel.jpg|width=216px]]
  
 ==== <code>NestedCollectionEditorForm</code> ====
-[[/images/NestedCollectionEditorForm.jpg|width=216px]] 
-ネストされたコレクションのエディターフォーム。<code>NestedCollectionEditor</code> エディタークラスに使用されます。 
+ネストされたコレクションのエディターフォーム。<code>NestedCollectionEditor</code> エディタークラスに使用されます。<br/>[[/images/NestedCollectionEditorForm.jpg|width=216px]] 
 
- 
 ==== <code>OscDialog</code> ====
-[[/images/OscDialog2.png|width=216px]] 
-デバイスが C# オブジェクトのプロパティを、取得もしくは設定するための Open Sound Control (OSC)。<code>OscService</code> コンポーネントのユーザーにメニューコマンドを提供する <code>OscCommands</code> に使用されます。 
+デバイスが C# オブジェクトのプロパティを、取得もしくは設定するための Open Sound Control (OSC)。<code>OscService</code> コンポーネントのユーザーにメニューコマンドを提供する <code>OscCommands</code> に使用されます。<br/>[[/images/OscDialog2.png|width=216px]] 
 
- 
 ==== <code>RenameCommandDialog</code> ====
-[[/images/RenameCommandDialog.jpg|width=216px]] 
-名前の変更をまとめて行うコマンドを定義するコンポーネント <code>RenameCommand</code> が提供する操作を実行するための、名前の変更コマンドダイアログ。 
+名前の変更をまとめて行うコマンドを定義するコンポーネント <code>RenameCommand</code> が提供する操作を実行するための、名前の変更コマンドダイアログ。<br/>[[/images/RenameCommandDialog.jpg|width=216px]] 
 
- 
 ==== <code>TabbedControlSelectorDialog</code> ====
-[[/images/TabbedControlSelectorDialog.jpg|width=216px]] 
-<code>TabbedControlSelector</code> コンポーネントが表示するダイアログ。指定した <code>IControlHostService</code> がアクセスできるコントロール間のフォーカスを、ユーザーが切り替えられるようにします。<code>TabbedControlSelector</code> は[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]] や [[ATF Code Editor Sample_j|ATF CodeEditor サンプル]] などの、いくつかのサンプルで使用されています。 
+<code>TabbedControlSelector</code> コンポーネントが表示するダイアログ。指定した <code>IControlHostService</code> がアクセスできるコントロール間のフォーカスを、ユーザーが切り替えられるようにします。<code>TabbedControlSelector</code> は[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]] や [[ATF Code Editor Sample_j|ATF CodeEditor サンプル]] などの、いくつかのサンプルで使用されています。<br/>[[/images/TabbedControlSelectorDialog.jpg|width=216px]] 
 
-ターゲット処理 
+=== ターゲット処理のダイアログクラス === 
 ==== <code>TargetDialog</code> ====
-[[/images/TargetDialog.jpg|width=216px]] 
 PS3&trade; コントローラーなどのターゲットデバイスを追加、編集するダイアログ。<code>TargetService</code> コンポーネントで使用されます。 
 
- 
 ==== <code>TargetEditDialog</code> ====
-[[/images/TargetEditDialog.jpg|width=216px]] 
-ターゲットデバイスを編集するフォーム。 
+ターゲットデバイスを編集するフォーム。<br/>[[/images/TargetEditDialog.jpg|width=216px]] 
 
-ウィンドウレイアウト 
+=== ウィンドウレイアウトのダイアログクラス === 
 ==== <code>WindowLayoutManageDialog</code> ====
-[[/images/WindowLayoutManageDialog.jpg|width=216px]] 
-ウィンドウのレイアウトを管理するダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。 
+ウィンドウのレイアウトを管理するダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。<br/>[[/images/WindowLayoutManageDialog.jpg|width=216px]] 
 
  
 ==== <code>WindowLayoutNewDialog</code> ====
-[[/images/WindowLayoutNewDialog.jpg|width=216px]] 
 新しいウィンドウレイアウトのダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、
-[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。 
-
+[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。<br/>[[/images/WindowLayoutNewDialog.jpg|width=216px]] 
 
 == ダイアログ の使用 ==
 
