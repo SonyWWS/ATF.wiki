@@ -2,7 +2,7 @@
 
 __TOC__
 
-ATF には、次の表に示される WinForms アプリケーション用のさまざまな標準ダイアログがあります。WinForms ダイアログは WPF アプリケーションで使用可能です。詳細は [[Using WinForms Controls in WPF|WPF での WinForms コントロールの使用]] (英語) を参照してください。WPF には、[[WPF Dialogs in ATF]] (英語) で説明される独自のダイアログがあります。
+ATF には、次の表に示される WinForms アプリケーション用のさまざまな標準ダイアログがあります。WinForms ダイアログは WPF アプリケーションで使用可能です。詳細は [[Using WinForms Controls in WPF]] (英語) を参照してください。WPF には、[[WPF Dialogs in ATF]] (英語) で説明される独自のダイアログがあります。
 
 ダイアログの使用に関する詳細は、[[ATF Custom Dialogs#wiki-ダイアログの使用|ダイアログの使用]]を参照してください。
 
