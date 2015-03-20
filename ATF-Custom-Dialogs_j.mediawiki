@@ -117,7 +117,7 @@ Perforce のワークスペースリストのダイアログ。<br/>
 ==== <code>CustomizeKeyboardDialog</code> ====
 登録したコマンドにキーボードショートカットを割り当て、編集するダイアログ。<code>CommandService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの、ほぼすべてのサンプルで使われています。<br/>
 [[/images/CustomizeKeyboardDialog.jpg|width=216px]]
- 
+
 ==== <code>FeedbackForm</code> ====
 SourceForge バグトラッカーにバグを送信するフォーム。なお、各プロジェクトには SourceForge プロジェクトへのマッピングに使われる、「com.scea.screamtool」などの一意の識別子があります。この識別子は <code>ProjectMappingAttribute</code> で指定可能です。ソニー従業員は [[http://wiki.ship.scea.com/confluence/display/SUPPORT/Bug+Submit+and+Version+Check+services
 |バグの送信]] で詳細情報を参照できます。<code>UserFeedbackService</code> コンポーネントが使用し、[[ATF File Explorer Sample_j|ATF File Explorer サンプル]]にインポートされています。<br/>
@@ -125,24 +125,23 @@ SourceForge バグトラッカーにバグを送信するフォーム。なお�
 
 ==== <code>GridControlShowHidePropertiesDialog</code> ====
 プロパティの表示、非表示を設定するチェックボックスのあるグリッドコントロール。<br/>
-[[/images/GridControlShowHidePropertiesDialog.jpg|width=216px]] 
+[[/images/GridControlShowHidePropertiesDialog.jpg|width=216px]]
 
- 
 ==== <code>HoverBase</code> ====
 アイテム上にマウスポインタを移動したときに表示される、ツールチップの基底クラス。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]で使用されています。<br/>
 [[/images/HoverBase.jpg|width=216px]]
- 
+
 ==== <code>HoverLabel</code> ====
 アイテム上にマウスポインタを移動したときに表示される文字列のコントロール。<code>HoverBase</code> から派生します。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]、[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]、および [[ATF State Chart Editor Sample_j|ATF StatechartEditor サンプル]]で使用されています。<br/>[[/images/HoverLabel.jpg|width=216px]]
- 
+
 ==== <code>NestedCollectionEditorForm</code> ====
-ネストされたコレクションのエディターフォーム。<code>NestedCollectionEditor</code> エディタークラスに使用されます。<br/>[[/images/NestedCollectionEditorForm.jpg|width=216px]] 
+ネストされたコレクションのエディターフォーム。<code>NestedCollectionEditor</code> エディタークラスに使用されます。<br/>[[/images/NestedCollectionEditorForm.jpg|width=216px]]
 
 ==== <code>OscDialog</code> ====
-デバイスが C# オブジェクトのプロパティを、取得もしくは設定するための Open Sound Control (OSC)。<code>OscService</code> コンポーネントのユーザーにメニューコマンドを提供する <code>OscCommands</code> に使用されます。<br/>[[/images/OscDialog2.png|width=216px]] 
+デバイスが C# オブジェクトのプロパティを、取得もしくは設定するための Open Sound Control (OSC)。<code>OscService</code> コンポーネントのユーザーにメニューコマンドを提供する <code>OscCommands</code> に使用されます。<br/>[[/images/OscDialog2.png|width=216px]]
 
 ==== <code>RenameCommandDialog</code> ====
-名前の変更をまとめて行うコマンドを定義するコンポーネント <code>RenameCommand</code> が提供する操作を実行するための、名前の変更コマンドダイアログ。<br/>[[/images/RenameCommandDialog.jpg|width=216px]] 
+名前の変更をまとめて行うコマンドを定義するコンポーネント <code>RenameCommand</code> が提供する操作を実行するための、名前の変更コマンドダイアログ。<br/>[[/images/RenameCommandDialog.jpg|width=216px]]
 
 ==== <code>TabbedControlSelectorDialog</code> ====
 <code>TabbedControlSelector</code> コンポーネントが表示するダイアログ。指定した <code>IControlHostService</code> がアクセスできるコントロール間のフォーカスを、ユーザーが切り替えられるようにします。<code>TabbedControlSelector</code> は[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]] や [[ATF Code Editor Sample_j|ATF CodeEditor サンプル]] などの、いくつかのサンプルで使用されています。<br/>[[/images/TabbedControlSelectorDialog.jpg|width=216px]] 
@@ -154,11 +153,10 @@ PS4&trade; コントローラーなどのターゲットデバイスを追加、
 ==== <code>TargetEditDialog</code> ====
 ターゲットデバイスを編集するフォーム。<br/>[[/images/TargetEditDialog.jpg|width=216px]] 
 
-=== ウィンドウレイアウトのダイアログクラス === 
+=== ウィンドウレイアウトのダイアログクラス ===
 ==== <code>WindowLayoutManageDialog</code> ====
-ウィンドウのレイアウトを管理するダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。<br/>[[/images/WindowLayoutManageDialog.jpg|width=216px]] 
+ウィンドウのレイアウトを管理するダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。<br/>[[/images/WindowLayoutManageDialog.jpg|width=216px]]
 
- 
 ==== <code>WindowLayoutNewDialog</code> ====
 新しいウィンドウレイアウトのダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、
 [[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。<br/>[[/images/WindowLayoutNewDialog.jpg|width=216px]] 
