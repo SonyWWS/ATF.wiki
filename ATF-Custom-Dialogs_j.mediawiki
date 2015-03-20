@@ -12,154 +12,157 @@ ATF には、次の表に示される WinForms アプリケーション用のさ
 
 === バージョン情報のダイアログクラス ===
 ==== <code>AboutDialog</code> ====
-ATF のロゴが表示される、[ヘルプ]>[バージョン情報] ダイアログ。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]など、多くのサンプルで使用。<br/>
-[[/images/AboutDialog.jpg|width=160px]] 
+::ATF のロゴが表示される、[ヘルプ]>[バージョン情報] ダイアログ。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]など、多くのサンプルで使用。<br/>
+:::[[/images/AboutDialog.jpg|width=216px]] 
 
 
 ==== <code>AboutSysInfoDialog</code> ====
-アセンブリのリストが表示されるシステム情報ダイアログ。<br/>
-[[/images/AboutSysInfoDialog.jpg|width=216px]] 
+::アセンブリのリストが表示されるシステム情報ダイアログ。<br/>
+:::[[/images/AboutSysInfoDialog.jpg|width=216px]] 
 
 ===エラーのダイアログクラス=== 
 
 ==== <code>ErrorDialog</code> ==== 
-
-ユーザーにエラーメッセージを表示するダイアログ。<code>ErrorDialogService</code> コンポーネントが使用し、[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]などのサンプルにインポートされています。 <br/>
-[[/images/ErrorDialog.jpg|width=216px]] 
+::ユーザーにエラーメッセージを表示するダイアログ。<code>ErrorDialogService</code> コンポーネントが使用し、[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]などのサンプルにインポートされています。 <br/>
+:::[[/images/ErrorDialog.jpg|width=216px]] 
 
 ==== <code>UnhandledExceptionDialog</code> ====
-
-<code>UnhandledExceptionService</code> コンポーネントが使用する未処理例外のダイアログ。[[ATF Diagram Editor Sample_j|DiagramEditor サンプル]]などのサンプルで使用されています。<br/>
-[[/images/UnhandledExceptionDialog.jpg|width=216px]] 
+::<code>UnhandledExceptionService</code> コンポーネントが使用する未処理例外のダイアログ。[[ATF Diagram Editor Sample_j|DiagramEditor サンプル]]などのサンプルで使用されています。<br/>
+:::[[/images/UnhandledExceptionDialog.jpg|width=216px]] 
 
 === ファイル処理のダイアログクラス === 
 
 ==== <code>CustomFileDialog</code> ==== 
-
-<code>CustomSaveFileDialog</code> および <code>CustomOpenFileDialog</code> を派生する、カスタムファイルダイアログの抽象基底クラス。[[https://msdn.microsoft.com/ja-jp/library/system.windows.forms.openfiledialog(v=vs.100)
+::<code>CustomSaveFileDialog</code> および <code>CustomOpenFileDialog</code> を派生する、カスタムファイルダイアログの抽象基底クラス。[[https://msdn.microsoft.com/ja-jp/library/system.windows.forms.openfiledialog(v=vs.100)
 |System.Windows.Forms.OpenFileDialog]] を使用。
 
 ==== <code>CustomOpenFileDialog</code> ====
-
-<code>CustomFileDialog</code> から派生する、カスタムのファイルを開くダイアログ。<code>System.Windows.Forms.OpenFileDialog</code> クラスと同様の振る舞いをします。「読み取り専用」チェックボックスの設定が可能です。複数ファイルの選択が可能かどうかを示すことができます。<code>FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルで使われています。 <br/>
-[[/images/CustomOpenFileDialog.jpg|width=216px]] 
+::<code>CustomFileDialog</code> から派生する、カスタムのファイルを開くダイアログ。<code>System.Windows.Forms.OpenFileDialog</code> クラスと同様の振る舞いをします。「読み取り専用」チェックボックスの設定が可能です。複数ファイルの選択が可能かどうかを示すことができます。<code>FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルで使われています。 <br/>
+:::[[/images/CustomOpenFileDialog.jpg|width=216px]] 
 
 ==== <code>CustomSaveFileDialog</code> ====
+::<code>CustomFileDialog</code> から派生する、カスタムのファイル保存ダイアログ。このクラスは <code>System.Windows.Forms.SaveFileDialog</code> クラスと同様の振る舞いをします。ファイルが存在しない場合と存在する場合に、ユーザーに入力を促すことができます。<code>FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルで使われています。<br/> 
+:::[[/images/CustomSaveFileDialog.jpg|width=216px]]  
 
-<code>CustomFileDialog</code> から派生する、カスタムのファイル保存ダイアログ。このクラスは <code>System.Windows.Forms.SaveFileDialog</code> クラスと同様の振る舞いをします。ファイルが存在しない場合と存在する場合に、ユーザーに入力を促すことができます。<code>FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルで使われています。<br/> 
-[[/images/CustomSaveFileDialog.jpg|width=216px]]  
 ==== <code>FilteredFileDialogBase</code> ==== 
-
-<code>OpenFilteredFileDialog</code> を含む、フィルタリングされたファイルのダイアログの基底クラスです。このプロパティは、<code>System.Windows.Forms.FileDialog</code> の同じ名前のプロパティに相当します。<code>System.Windows.Forms.FileDialog</code> や <code>Sce.Atf.CustomFileDialog</code> とは異なり、Win32 メソッドを使用しない Windows&reg; フォームです。ダイアログのファイルの <code>ListView</code> からファイルを除外するための、<code>CustomFileFilter</code> コールバックがあります。<br/>
-[[/images/FilteredFileDialogBase.jpg|width=216px]] 
+::<code>OpenFilteredFileDialog</code> を含む、フィルタリングされたファイルのダイアログの基底クラスです。このプロパティは、<code>System.Windows.Forms.FileDialog</code> の同じ名前のプロパティに相当します。<code>System.Windows.Forms.FileDialog</code> や <code>Sce.Atf.CustomFileDialog</code> とは異なり、Win32 メソッドを使用しない Windows&reg; フォームです。ダイアログのファイルの <code>ListView</code> からファイルを除外するための、<code>CustomFileFilter</code> コールバックがあります。<br/>
+:::[[/images/FilteredFileDialogBase.jpg|width=216px]] 
 
 ==== <code>FindFileDialog</code> ====
-見つからないファイルを探すためのダイアログ。<br/>
-[[/images/FindFileDialog.jpg|width=216px]]
+::見つからないファイルを探すためのダイアログ。<br/>
+:::[[/images/FindFileDialog.jpg|width=216px]]
 
 ==== <code>FindFileWithSuggestionDialog</code> ====
-見つからないファイルを探すために、ユーザーがパスを指定できるダイアログ。<br/>
-[[/images/FindFileWithSuggestionDialog.jpg|width=216px]]
+::見つからないファイルを探すために、ユーザーがパスを指定できるダイアログ。<br/>
+:::[[/images/FindFileWithSuggestionDialog.jpg|width=216px]]
 
 ==== <code>FolderSelectDialog</code> ====
-フォルダー選択のダイアログ。[[https://msdn.microsoft.com/ja-jp/library/System.Windows.Forms.OpenFileDialog(v=vs.100)
+::フォルダー選択のダイアログ。[[https://msdn.microsoft.com/ja-jp/library/System.Windows.Forms.OpenFileDialog(v=vs.100)
 |System.Windows.Forms.OpenFileDialog]] をラッピングし、Vista 形式のダイアログを表示します。
 
 ==== <code>OpenFilteredFileDialog</code> ==== 
-<code>FilteredFileDialogBase</code> から派生した、フィルター機能のあるファイルを開くダイアログ。このクラスは <code>System.Windows.Forms.OpenFileDialog</code> クラスと同様の振る舞いをしますが、ダイアログのファイルの <code>ListView</code> からファイルを除外するカスタムフィルターが追加されています。アセットのインポートなどに使用します。 <br/>
-[[/images/FilteredFileDialogBase.jpg|width=216px]]
+::<code>FilteredFileDialogBase</code> から派生した、フィルター機能のあるファイルを開くダイアログ。このクラスは <code>System.Windows.Forms.OpenFileDialog</code> クラスと同様の振る舞いをしますが、ダイアログのファイルの <code>ListView</code> からファイルを除外するカスタムフィルターが追加されています。アセットのインポートなどに使用します。 <br/>
+:::[[/images/FilteredFileDialogBase.jpg|width=216px]]
 
 === Perforce のダイアログクラス ===
 ==== <code>Connections</code> ====
-Perforce サーバーに接続するためのフォーム。<code>PerforceService</code> コンポーネントで使用されます。<br/>
-[[/images/Connections.jpg|width=216px]]
+::Perforce サーバーに接続するためのフォーム。<code>PerforceService</code> コンポーネントで使用されます。<br/>
+:::[[/images/Connections.jpg|width=216px]]
 
 ==== <code>LoginDialog</code> ====
-Perforce サーバーにログインするダイアログ。<code>PerforceService</code> コンポーネントで使用されます。<br/>
-[[/images/LoginDialog.jpg|width=216px]] 
+::Perforce サーバーにログインするダイアログ。<code>PerforceService</code> コンポーネントで使用されます。<br/>
+:::[[/images/LoginDialog.jpg|width=216px]] 
 
 ==== <code>UsersList</code> ====
-Perforce サーバーのユーザーリストのダイアログ。<br/>
-[[/images/UsersList.jpg|width=216px]]
+::Perforce サーバーのユーザーリストのダイアログ。<br/>
+:::[[/images/UsersList.jpg|width=216px]]
 
 ==== <code>WorkspaceList</code> ====
-Perforce のワークスペースリストのダイアログ。<br/>
-[[/images/WorkspaceList.jpg|width=216px]]
+::Perforce のワークスペースリストのダイアログ。<br/>
+:::[[/images/WorkspaceList.jpg|width=216px]]
 
 === 進行状況のダイアログクラス ===
 ==== <code>ProgressDialog</code> ====
-タスクの進行状況を表示するダイアログ。<br/>
-[[/images/ProgressDialog.jpg|width=216px]]
+::タスクの進行状況を表示するダイアログ。<br/>
+:::[[/images/ProgressDialog.jpg|width=216px]]
 
 ==== <code>ThreadSafeProgressDialog</code> ====
-タスクの進行状況を表示する、スレッドセーフなダイアログ。[[https://msdn.microsoft.com/ja-jp/library/system.windows.forms.progressbar(v=vs.100)
+::タスクの進行状況を表示する、スレッドセーフなダイアログ。[[https://msdn.microsoft.com/ja-jp/library/system.windows.forms.progressbar(v=vs.100)
 |System.Windows.Forms.ProgressBar]] を使用します。 
 
 === ソース管理のダイアログクラス ===
 ==== <code>CheckInForm</code> ====
-ソース管理のチェックインフォーム。<code>SourceControlCommands</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]にインポートされています。<br/>
-[[/images/CheckInForm.jpg|width=216px]]
+::ソース管理のチェックインフォーム。<code>SourceControlCommands</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]にインポートされています。<br/>
+:::[[/images/CheckInForm.jpg|width=216px]]
 
 ==== <code>ReconcileForm</code> ====
-ソース管理の調整フォーム。<code>SourceControlCommands</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]にインポートされています。<br/>
-[[/images/ReconcileForm.jpg|width=216px]]
+::ソース管理の調整フォーム。<code>SourceControlCommands</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]にインポートされています。<br/>
+:::[[/images/ReconcileForm.jpg|width=216px]]
 
 === 特殊な用途のダイアログクラス ===
 ==== <code>ColorPicker</code> ==== 
-[[http://www.codeproject.com/csharp/adobe_cp_clone_part_1.asp
+::[[http://www.codeproject.com/csharp/adobe_cp_clone_part_1.asp
 |Adobe Color Picker Clone]] から適用したカラーピッカー。<br/>
-[[/images/ColorPicker.jpg|width=216px]]
+:::[[/images/ColorPicker.jpg|width=216px]]
 
 ==== <code>ConfirmationDialog</code> ====
-簡単でカスタム化可能な 「はい/いいえ/キャンセル」のダイアログボックス。<code>FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルにインポートされています。<br/>
-[[/images/ConfirmationDialog.jpg|width=216px]]
+::簡単でカスタム化可能な 「はい/いいえ/キャンセル」のダイアログボックス。<code>FileDialogService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの多くのサンプルにインポートされています。<br/>
+:::[[/images/ConfirmationDialog.jpg|width=216px]]
 
 ==== <code>CustomizeKeyboardDialog</code> ====
-登録したコマンドにキーボードショートカットを割り当て、編集するダイアログ。<code>CommandService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの、ほぼすべてのサンプルで使われています。<br/>
-[[/images/CustomizeKeyboardDialog.jpg|width=216px]]
+::登録したコマンドにキーボードショートカットを割り当て、編集するダイアログ。<code>CommandService</code> コンポーネントが使用し、[[ATF Code Editor Sample_j|ATF CodeEditor サンプル]]などの、ほぼすべてのサンプルで使われています。<br/>
+:::[[/images/CustomizeKeyboardDialog.jpg|width=216px]]
 
 ==== <code>FeedbackForm</code> ====
-SourceForge バグトラッカーにバグを送信するフォーム。なお、各プロジェクトには SourceForge プロジェクトへのマッピングに使われる、「com.scea.screamtool」などの一意の識別子があります。この識別子は <code>ProjectMappingAttribute</code> で指定可能です。ソニー従業員は [[http://wiki.ship.scea.com/confluence/display/SUPPORT/Bug+Submit+and+Version+Check+services
-|バグの送信]] で詳細情報を参照できます。<code>UserFeedbackService</code> コンポーネントが使用し、[[ATF File Explorer Sample_j|ATF File Explorer サンプル]]にインポートされています。<br/>
-[[/images/FeedbackForm.jpg|width=216px]]
+::SourceForge バグトラッカーにバグを送信するフォーム。なお、各プロジェクトには SourceForge プロジェクトへのマッピングに使われる、「com.scea.screamtool」などの一意の識別子があります。この識別子は <code>ProjectMappingAttribute</code> で指定可能です。ソニー従業員は[[http://wiki.ship.scea.com/confluence/display/SUPPORT/Bug+Submit+and+Version+Check+services
+|バグの送信]]で詳細情報を参照できます。<code>UserFeedbackService</code> コンポーネントが使用し、[[ATF File Explorer Sample_j|ATF File Explorer サンプル]]にインポートされています。<br/>
+:::[[/images/FeedbackForm.jpg|width=216px]]
 
 ==== <code>GridControlShowHidePropertiesDialog</code> ====
-プロパティの表示、非表示を設定するチェックボックスのあるグリッドコントロール。<br/>
-[[/images/GridControlShowHidePropertiesDialog.jpg|width=216px]]
+::プロパティの表示、非表示を設定するチェックボックスのあるグリッドコントロール。<br/>
+:::[[/images/GridControlShowHidePropertiesDialog.jpg|width=216px]]
 
 ==== <code>HoverBase</code> ====
-アイテム上にマウスポインタを移動したときに表示される、ツールチップの基底クラス。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]で使用されています。<br/>
-[[/images/HoverBase.jpg|width=216px]]
+::アイテム上にマウスポインタを移動したときに表示される、ツールチップの基底クラス。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]で使用されています。<br/>
+:::[[/images/HoverBase.jpg|width=216px]]
 
 ==== <code>HoverLabel</code> ====
-アイテム上にマウスポインタを移動したときに表示される文字列のコントロール。<code>HoverBase</code> から派生します。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]、[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]、および [[ATF State Chart Editor Sample_j|ATF StatechartEditor サンプル]]で使用されています。<br/>[[/images/HoverLabel.jpg|width=216px]]
+::アイテム上にマウスポインタを移動したときに表示される文字列のコントロール。<code>HoverBase</code> から派生します。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]、[[ATF Fsm Editor Sample_j|ATF FsmEditor サンプル]]、および [[ATF State Chart Editor Sample_j|ATF StatechartEditor サンプル]]で使用されています。<br/>
+:::[[/images/HoverLabel.jpg|width=150px]]
 
 ==== <code>NestedCollectionEditorForm</code> ====
-ネストされたコレクションのエディターフォーム。<code>NestedCollectionEditor</code> エディタークラスに使用されます。<br/>[[/images/NestedCollectionEditorForm.jpg|width=216px]]
+::ネストされたコレクションのエディターフォーム。<code>NestedCollectionEditor</code> エディタークラスに使用されます。<br/>
+:::[[/images/NestedCollectionEditorForm.jpg|width=216px]]
 
 ==== <code>OscDialog</code> ====
-デバイスが C# オブジェクトのプロパティを、取得もしくは設定するための Open Sound Control (OSC)。<code>OscService</code> コンポーネントのユーザーにメニューコマンドを提供する <code>OscCommands</code> に使用されます。<br/>[[/images/OscDialog2.png|width=216px]]
+::デバイスが C# オブジェクトのプロパティを、取得もしくは設定するための Open Sound Control (OSC)。<code>OscService</code> コンポーネントのユーザーにメニューコマンドを提供する <code>OscCommands</code> に使用されます。<br/>
+:::[[/images/OscDialog2.png|width=216px]]
 
 ==== <code>RenameCommandDialog</code> ====
-名前の変更をまとめて行うコマンドを定義するコンポーネント <code>RenameCommand</code> が提供する操作を実行するための、名前の変更コマンドダイアログ。<br/>[[/images/RenameCommandDialog.jpg|width=216px]]
+::名前の変更をまとめて行うコマンドを定義するコンポーネント <code>RenameCommand</code> が提供する操作を実行するための、名前の変更コマンドダイアログ。<br/>
+:::[[/images/RenameCommandDialog.jpg|width=216px]]
 
 ==== <code>TabbedControlSelectorDialog</code> ====
-<code>TabbedControlSelector</code> コンポーネントが表示するダイアログ。指定した <code>IControlHostService</code> がアクセスできるコントロール間のフォーカスを、ユーザーが切り替えられるようにします。<code>TabbedControlSelector</code> は[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]] や [[ATF Code Editor Sample_j|ATF CodeEditor サンプル]] などの、いくつかのサンプルで使用されています。<br/>[[/images/TabbedControlSelectorDialog.jpg|width=216px]] 
+::<code>TabbedControlSelector</code> コンポーネントが表示するダイアログ。指定した <code>IControlHostService</code> がアクセスできるコントロール間のフォーカスを、ユーザーが切り替えられるようにします。<code>TabbedControlSelector</code> は[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]] や [[ATF Code Editor Sample_j|ATF CodeEditor サンプル]] などの、いくつかのサンプルで使用されています。<br/>
+:::[[/images/TabbedControlSelectorDialog.jpg|width=216px]] 
 
 === ターゲット処理のダイアログクラス === 
 ==== <code>TargetDialog</code> ====
-PS4&trade; コントローラーなどのターゲットデバイスを追加、編集するダイアログ。<code>TargetService</code> コンポーネントで使用されます。 
+::PS4&trade; コントローラーなどのターゲットデバイスを追加、編集するダイアログ。<code>TargetService</code> コンポーネントで使用されます。 
 
 ==== <code>TargetEditDialog</code> ====
-ターゲットデバイスを編集するフォーム。<br/>[[/images/TargetEditDialog.jpg|width=216px]] 
+::ターゲットデバイスを編集するフォーム。<br/>
+:::[[/images/TargetEditDialog.jpg|width=216px]] 
 
 === ウィンドウレイアウトのダイアログクラス ===
 ==== <code>WindowLayoutManageDialog</code> ====
-ウィンドウのレイアウトを管理するダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。<br/>[[/images/WindowLayoutManageDialog.jpg|width=216px]]
+::ウィンドウのレイアウトを管理するダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。<br/>
+:::[[/images/WindowLayoutManageDialog.jpg|width=216px]]
 
 ==== <code>WindowLayoutNewDialog</code> ====
-新しいウィンドウレイアウトのダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、
-[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。<br/>[[/images/WindowLayoutNewDialog.jpg|width=216px]] 
+::新しいウィンドウレイアウトのダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、
+[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。<br/>
+:::[[/images/WindowLayoutNewDialog.jpg|width=216px]] 
 
 == ダイアログ の使用 ==
 
