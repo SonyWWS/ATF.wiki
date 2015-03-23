@@ -56,7 +56,7 @@ In some cases, though the interface name is the same in WinForms and WPF, the tw
 * <code>IStatusService</code>: For service that manages a status display. Rather different interfaces. Both show status and monitor progress, but do it differently. The WinForms version has more capability.
 * <code>ITarget</code>: Although both interfaces deal with targets, the WinForms one deals with devices available via Deci4p. The WPF one is more generic and offers more members.
 * <code>ITargetService</code>: Both work with targets, but differ substantially. The WinForms version is larger and manages various targets; the WPF one deals only with <code>ITarget</code>s.
-* <code>IThumbnailResolver</code>: For thumbnail resolvers. They are both simple but their Resolve() methods differ. 
+* <code>IThumbnailResolver</code>: For thumbnail resolvers. They are both simple but their <code>Resolve()</code> methods differ. 
 * <code>IViewingContext</code>: Both are for contexts where items can be viewed, but offer very different capabilities. The WinForms version is concerned about framing objects and ensuring their visibility, but the WPF one is about getting adapters and layout constraints.
 
 == Topics in this Section ==
