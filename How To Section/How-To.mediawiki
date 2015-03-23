@@ -232,8 +232,11 @@ WinForms application
 * [[WinForms Application|Create WinForms application.]]
 WPF application
 * [[WPF Application|Create WPF application.]]
-* [[Simple DOM Editor WPF Programming Discussion|Program SimpleDOMEditorWPF sample.]]
 * [[Converting from WinForms to WPF|How to convert a WinForms ATF-based application to WPF.]]
+* [[Simple DOM Editor WPF Programming Discussion|Program SimpleDOMEditorWPF sample.]]
+* [[Simple DOM Editor WPF Programming Discussion#wiki-Behaviors|Use Behaviors.]]
+* [[WPF Markup Extensions in ATF|Use Markup Extensions.]]
+* [[WPF ViewModels in ATF|Use WPF ViewModels.]]
 
 == X ==
 XML schema
