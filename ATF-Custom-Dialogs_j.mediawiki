@@ -156,7 +156,7 @@ ATF には、次に示される WinForms アプリケーション用のさまざ
 
 === ウィンドウレイアウトのダイアログクラス ===
 ==== <code>WindowLayoutManageDialog</code> ====
-::ウィンドウのレイアウトを管理するダイアログ。<code>WindowLayoutServiceCommands</code> コンポーネントが使用し、[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。<br/>
+::ウィンドウのレイアウトを管理するダイアログ。[[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされている <code>WindowLayoutServiceCommands</code> コンポーネントが使用します。<br/>
 :::[[/images/WindowLayoutManageDialog.jpg|width=216px]]
 
 ==== <code>WindowLayoutNewDialog</code> ====
