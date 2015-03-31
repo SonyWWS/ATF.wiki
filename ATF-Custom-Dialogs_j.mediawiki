@@ -164,7 +164,7 @@ ATF には、次の表に示される WinForms アプリケーション用のさ
 [[ATF Circuit Editor Sample_j|ATF CircuitEditor サンプル]]などの多くのサンプルにインポートされています。<br/>
 :::[[/images/WindowLayoutNewDialog.jpg|width=216px]] 
 
-== ダイアログ の使用 ==
+== ダイアログの使用 ==
 
 ダイアログは、コンポーネントを通じて間接的に使用するか、もしくは直接ダイアログクラスを構築して使用する 2 つの方法があります。
 
