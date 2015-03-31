@@ -2,7 +2,7 @@
 
 __TOC__
 
-ATF には、次の表に示される WinForms アプリケーション用のさまざまな標準ダイアログがあります。WinForms ダイアログは WPF アプリケーションで使用可能です。詳細は [[Using WinForms Controls in WPF]] (英語) を参照してください。WPF には、[[WPF Dialogs in ATF]] (英語) で説明される独自のダイアログがあります。
+ATF には、次に示される WinForms アプリケーション用のさまざまな標準ダイアログがあります。WinForms ダイアログは WPF アプリケーションで使用可能です。詳細は [[Using WinForms Controls in WPF]] (英語) を参照してください。WPF には、[[WPF Dialogs in ATF]] (英語) で説明される独自のダイアログがあります。
 
 ダイアログの使用に関する詳細は、[[ATF Custom Dialogs_j#wiki-ダイアログの使用|ダイアログの使用]]を参照してください。
 
@@ -61,7 +61,7 @@ ATF には、次の表に示される WinForms アプリケーション用のさ
 |System.Windows.Forms.OpenFileDialog]] をラッピングし、Vista 形式のダイアログを表示します。
 
 ==== <code>OpenFilteredFileDialog</code> ==== 
-::<code>FilteredFileDialogBase</code> から派生した、フィルター機能のあるファイルを開くダイアログ。このクラスは <code>System.Windows.Forms.OpenFileDialog</code> クラスと同様の振る舞いをしますが、ダイアログの <code>ListView</code> のファイルからファイルを除外するカスタムフィルターを追加することが可能です。アセットのインポートなどに使用します。 <br/>
+::<code>FilteredFileDialogBase</code> から派生した、フィルター機能のあるファイルを開くダイアログ。このクラスは <code>System.Windows.Forms.OpenFileDialog</code> クラスと同様の振る舞いをしますが、ダイアログのファイルの <code>ListView</code> からファイルを除外するカスタムフィルターを追加することが可能です。アセットのインポートなどに使用します。 <br/>
 :::[[/images/FilteredFileDialogBase.jpg|width=216px]]
 
 === Perforce のダイアログクラス ===
