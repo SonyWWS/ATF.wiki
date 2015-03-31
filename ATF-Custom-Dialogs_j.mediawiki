@@ -27,7 +27,7 @@ ATF には、次に示される WinForms アプリケーション用のさまざ
 :::[[/images/ErrorDialog.jpg|width=216px]] 
 
 ==== <code>UnhandledExceptionDialog</code> ====
-::[[ATF Diagram Editor Sample_j|DiagramEditor サンプル]]など、いくつかのサンプルで使用されている <code>UnhandledExceptionService</code> コンポーネントが使用する未処理例外のダイアログ。<br/>
+::[[ATF Diagram Editor Sample_j|ATF DiagramEditor サンプル]]など、いくつかのサンプルで使用されている <code>UnhandledExceptionService</code> コンポーネントが使用する未処理例外のダイアログ。<br/>
 :::[[/images/UnhandledExceptionDialog.jpg|width=216px]] 
 
 === ファイル処理のダイアログクラス === 
