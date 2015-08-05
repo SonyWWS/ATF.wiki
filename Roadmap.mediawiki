@@ -1,5 +1,10 @@
 ﻿<a href="Roadmap_j"><img src="images/view_in_jp.gif"/></a>
 
+'''ATF 3.10''' was released on Tuesday, August 4, 2015. ([[Authoring Tools Framework 3.10 RELEASED|Release notes]].)
+* Authoring Tools Framework (ATF) is in maintenance mode, with only bug fixes and minor client-requested features being put in by Sony Computer Entertainment's Worldwide Studios. Our open source users are encouraged to contribute on GitHub.
+* WPF Property Editor – this is a small new sample application designed to demonstrate the use of Windows Presentation Foundation and ATF's two-column property editor, Sce.Atf.Wpf.Controls.PropertyEditing.PropertyGridView. See the ReadMe.txt in the project file.
+* LocalizableStringExtractor – this tool for extracting localizable strings from source code now supports Windows Presentation Foundation's XAML files.
+
 '''ATF 3.9''' was released on Thursday, January 29, 2015. ([[Authoring Tools Framework 3.9 RELEASED|Release notes]].)
 * Added SimpleDomEditorWpf, a new WPF sample app that demonstrates WPF commands, docking, document handling, property editing, and a palette. See our [[ATF Simple DOM Editor WPF Sample|overview]] and [[Simple DOM Editor WPF Programming Discussion|programming discussion]] for more information.
 * ICommandClient implementors can now avoid being continually polled by the WinForms CommandService if they wish. This can be a large performance boost if the ICommandClient's CanDoCommand() method is expensive. Many of ATF's components now support this non-polling mechanism. See CommandInfo's EnableCheckCanDoEvent and OnCheckCanDo() methods.
