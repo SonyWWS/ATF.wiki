@@ -98,8 +98,8 @@ Changes that have previously been pushed to GitHub are in _italics_.
 ## Timelines
 
 - TimelineRenderer: the method PrioritizeHits() now has two additional parameters that allow this method to know the picking rectangle that was used and to know the bounding rectangles of all timeline objects. This change solves the problem where the user might pick a timeline interval that is very close to another timeline interval and the wrong interval could be chosen by PrioritizeHits(). This is a minor breaking change. If a client has overridden this protected virtual method, then please add the two parameters and then ignore them.
-- D2dTimelineControl: added the TimelineStart property, so that the starting value of the timeline can be specified. The default value is zer Previously, the starting value was always zero and could not easily be changed.
-- D2dScrubberManipulator: made the initial position be the same as D2dTimelineControl's TimelineStart, rather than always starting at zer
+- D2dTimelineControl: added the TimelineStart property, so that the starting value of the timeline can be specified. The default value is zero. Previously, the starting value was always zero and could not easily be changed.
+- D2dScrubberManipulator: made the initial position be the same as D2dTimelineControl's TimelineStart, rather than always starting at zero.
 
 ## WPF
 
@@ -118,8 +118,8 @@ Changes that have previously been pushed to GitHub are in _italics_.
 - _Added a new property to ControlInfo called UnregisterOnClose, which is a nullable boolean. If UnregisterOnClose has a value, then that value will specify whether or not a Control is unregistered when the user clicks the close button._
 - In the Windows menu, the listed commands are supposed to have a check mark if the corresponding window is visible. This synchronization was broken and has now been fixed.
 - Fixed a crash when closing document windows and switching back and forth between Windows layouts (using the WindowLayoutService).
-- Added the new ControlInfDisplayName property, to let the Control's display name be different than the ID that is saved in the windows layout. This change will allow the user's windows layout to be consistent if the language is changed.
-- Added the MenuGroupTag property to ControlInf This lets client code specify how menu commands are organized in the Windows drop-down menu.
+- Added the new ControlInfo.DisplayName property, to let the Control's display name be different than the ID that is saved in the windows layout. This change will allow the user's windows layout to be consistent if the language is changed.
+- Added the MenuGroupTag property to ControlInfo. This lets client code specify how menu commands are organized in the Windows drop-down menu.
 - ComboBoxes that allow text editing will no longer have the text input interpreted as commands.
 - _Fixed a bug where the context menu on a panel's tab might not be displayed when the user right-clicks on the tab, until the user had changed focus to another tab and then back again._
 - _DockPanelSuite: fixed a problem where a floating panel did not always receive focus._
@@ -175,7 +175,7 @@ Changes that have previously been pushed to GitHub are in _italics_.
 - SettingsService: made the user settings dialog title be customizable.
 - StringEnumRule: added a getter, to retrieve the string values that were passed into the constructor.
 - PropertyEditingControl: fixed a problem where the drop-down property editing control could appear on the wrong monitor.
-- DomGen: 1) updated the pre-compiled DomGen.exe and Atf.Core.dll to fix a problem with how XSD elements that are arrays of simple types are handled -- a ChildInfo should have been generated instead of an AttributeInf 2) Fixed a bug where certain schemas, like the collada.xsd, could cause multiple duplicate AttributeInfos in a DomNodeType. 3) Re-ran all of our GenSchemaDef.bat files, to use the latest DomGen.exe, and fixed a couple more minor problems. 4) Added some unit tests.
+- DomGen: 1) updated the pre-compiled DomGen.exe and Atf.Core.dll to fix a problem with how XSD elements that are arrays of simple types are handled -- a ChildInfo should have been generated instead of an AttributeInfo. 2) Fixed a bug where certain schemas, like the collada.xsd, could cause multiple duplicate AttributeInfos in a DomNodeType. 3) Re-ran all of our GenSchemaDef.bat files, to use the latest DomGen.exe, and fixed a couple more minor problems. 4) Added some unit tests.
 - Direct2D:
   - D2dBitmap: added checks for being disposed.
   - D2dBitmap: added methods for copying from integer arrays.
