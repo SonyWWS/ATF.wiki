@@ -1,3 +1,5 @@
+[[Authoring-Tools-Framework-3.10-RELEASED#japanese|日本語訳]]は、英語に続く後半をご覧ください。
+
 Authoring Tools Framework (ATF) is in maintenance mode, with only bug fixes and minor client-requested features being put in by Sony Computer Entertainment's Worldwide Studios. Our open source users are encouraged to contribute on GitHub.
 
 ## Top New Features
@@ -195,3 +197,204 @@ Changes that have previously been pushed to GitHub are in _italics_.
 - _FormNcRenderer: fixed a crash that could happen if an app used multiple GUI threads._
 - TargetCommands and TargetEnumerationService: made the command names be localizable.
 - Added support for Visual Studio 2015 to the build scripts.
+
+<a name="japanese">
+== Authoring Tools Framework 3.10 をリリース ==
+
+オーサリングツールフレームワーク (Authoring Tools Framework, ATF) は、主要な開発を終えています。ソニー・コンピュータエンタテインメントのワールドワイド・スタジオは、1 個のバグ修正と、マイナーなクライアント関連の機能を含めました。オープンソースのユーザーによる、GitHub への投稿を歓迎します。
+
+## 主要な新機能
+
+WPF PropertyEditor: 小型の新しいサンプルアプリケーションで、Windows Presentation Foundation (WPF) および ATF の 2 カラムのプロパティエディター「Sce.Atf.Wpf.Controls.PropertyEditing.PropertyGridView」の使用例を示すものです。プロジェクトファイル内の ReadMe.txt を参照してください。
+
+LocalizableStringExtractor: ローカライズ可能な文字列をソースコードから抽出するツールが、WPF の XAML ファイルをサポートするようになりました。詳細は、以下を参照してください。
+
+## 互換性に影響する変更点
+
+- TimelineRenderer: メソッド「PrioritizeHits()」に追加された 2 つのパラメーターにより、選択に使用された矩形およびすべてのタイムラインオブジェクトの境界を示す矩形の情報がメソッドでわかるようになりました。この変更により、ほかのタイムライン間隔に非常に接近したタイムライン間隔を選択した場合に、PrioritizeHits() が誤った方のタイムライン間隔を選択する可能性があるという問題が解決しました。これは、互換性に影響する細かい変更点です。クライアントがこの保護された仮想メソッドをオーバーライドした場合は、2 つのパラメーターを追加して、無視してください。
+-  「uint」を返す User32.SendMessage() オーバーロードメソッドは、廃止とマークされています。これは、Windows メッセージによっては返り値が 32 ビットに収まらないことがあるためです。パラメーターおよび返り値に IntPtr を使用する、その他の SendMessage オーバーロードを使用してください。IntPtr 型変換を使用すると、整数を IntPtr に変換できます。
+- Atf.Gui.OpenGL プロジェクトは、x86 プロセッサのみをターゲットとするようになりました。従来は AnyCPU でしたが、サードパーティの DDSUtil が x86 であったため、この依存関係により、実際は、x86 のみでしか実行できませんでした。
+
+## カテゴリ別変更点の詳細なリスト
+
+GitHub にプッシュ済みの変更は斜体表記しています。
+
+## 回路
+
+- CircuitElementInfo:IsValid プロパティを追加。D2dCircuitRenderer は、IsValid が false の場合に、新規の D2dDiagramTheme.ErrorBrush を使用して、回路要素を描画するようになりました。
+
+- CircuitEditor:
+  - Element から派生するクラスが、カスタムの CircuitElementInfo オブジェクトを返す手段を追加。
+  - D2dCircuitRenderer の Theme を変更しても、イベントハンドラーが 再アタッチされないバグを修正。
+  - ドラッグ中の展開されたグループが、ほかの展開されたグループの配下に表示される可能性がある問題を修正。選択されたノードが、選択されていないノード上に描画されるようになりました。
+  - 各回路要素のクライアント固有のプロパティに基づいた、要素ごとのカスタムレンダリングのデモを追加。
+  - 廃止された typeRef 属性をスキーマから削除。この属性は、ATF 3.8 で廃止されました。
+  - CircuitEditor ドキュメントが、LINQ to XML を使用した、古いバージョンから新しいバージョンへの変換の例を示すようになった。CircuitEditor1to2 クラスおよび Migrator クラスを参照してください。
+  - サブ回路関連の型を、スキーマおよびソースコードより削除。変換機能が備わったため、廃止されました。
+
+- CircuitElementInfo: 保護された仮想メソッド、OnPropertyChanged() を追加。派生クラスが発生させられるようにするためです。
+- DrawEdgePolicy.AllFirst 列挙の使用時に、展開したグループに接続したワイヤーが展開したグループの後で描画されるようになりました。この結果、ワイヤーがグループによって隠されるという問題が解決しました。
+- グループ内のワイヤーが、子要素が展開したグループでない限り、子要素の前に描画されるようになりました。
+
+## Direct2D
+
+- D2dGraphAdapter:回路エディターなどで、選択されたノードが、選択されていないノード上に描画されるようになった。
+- CanvasControl: SetZoom(float xZoom, float yZoom) を public にし、ScrollPosition とズーム値を個別に設定できるようにした。
+
+## DllImports
+
+- ATF の DllImports すべてと、DllImports が使用する構造体が Unicode を使用するようにし、クライアントへの対応を向上。
+- Sce.Atf.BITMAP は、WinGDI.h のネイティブバージョンをミラーするように設計された構造体です。C++ の long は 32 ビットですが、C# では 64 ビットであるため、これらは一致しませんでしたが、この問題は修正されました。この構造体は、ATF 内では使用されていませんでした。
+- User32.MSG は、x86 プロセッサのみで正しく使用できていました。これは ATF では、x86 である Atf.Gui.OpenGL のみで使用されていました。MSG は、x86 と x64 の両方で正しく使用できるように、修正されました。 
+- User32.WindowsHookCallback は、返り値 wParam および lParam に、IntPtr を使用する必要がありました。メモリは破損していませんでしたが (Win32 関数に渡す最初の 4 つのパラメーターは、必要に応じて先頭の空白ビットに 0 を設定して 64 ビットのレジスタを使用して渡されたため)、ポインターである返り値は、切り詰められる可能性がありました。この現象は実際には、発生していないものと思われます。SetWindowsHookEx および CallNextHookEx のパラメーター型も修正されました。
+- FormsNcRenderer に、クラス「User32」から複製された構造体、または最初から User32 に配置されるべきであった構造体がありました。FormsNcRenderer の構造体、WINDOWPOS、MINMAXINFO、RECT および POINT は、廃止とマークされました。
+- FormsNcRenderer の構造体 NCCALCSIZE\_PARAMS は不正でした。4 番目のフィールドは、WINDOWPOS ではなく、正しくは IntPtr です。この問題は修正されました。これは ATF では使用されていませんでした。
+- CustomFileDialog の OPENFILENAME 構造体は、64 ビット用に結合すると、4 バイト短くなっていました。この構造体は、ATF 内では使用されていませんでした。この問題は修正され、Unicode を使用するように変更されています。
+- AutomationService: SendMessage が、ints ではなく IntPtrs を使用するように変更。こうすることで、よりクリーンになりましたが、メモリの安全性には影響がありません。
+- C++/CLI プロジェクト「NativeTestHelpers」を追加し、DllImport / Pinvoke 使用の正確性検証を支援。マーシャリングされた構造体はすべて 64 ビットでテストされ、全体のサイズおよび各フィールドのオフセットともに、ネイティブバージョンのものと一致することが確認されました。
+- Samples.vs2010.sln および Everything.vs2010.sln のプラットフォームソリューションを変更。32 ビットと 64 ビットから選択する際に、64 ビットが優先されるようにするためです。たとえば、CodeEditor.vs2010.csproj は AnyCPU ですが、x86 または x64 でコンパイルする必要がある Atf.Perforce.vs2010.csproj への依存性があります。CodeEditor.vs2010.csproj は、x86 ソリューションプラットフォーム用にはビルドしなくなりました。これは、64 ビット Windows 上で実行する可能性が高いためです。
+
+## ローカライゼーション:
+
+- LocalizableStringExtractor ツール: 
+  - アセンブリではなく、\*.csproj ファイル (\*.cs ファイルおよび \*.xaml ファイルを参照する) を含むソースコードのディレクトリを処理するように、書き直されました。Loc 拡張子を検出するための XAML ファイルの解析に対応するようになりました。MSIL 逆アセンブラー (ildasm.exe) をコンピューターにインストールしておく必要がなくなりました。結果の XML ファイルには、ローカライズ可能な文字列が、アルファベット順にリストされます。ツールの速度も向上しました。ユニットテストが追加され、ドキュメントがアップデートされました。
+  - Localization.xml ファイル内の既存の翻訳は保持されます。
+  - ファイルパスではなく、ストリームを使用するように、入力および出力メソッドをリファクタリングし、柔軟性を向上。
+  - 設定ファイル内のファイルパスはすべて、ATF ディレクトリのルートからではなく、実行ファイルからの相対。
+  - 文字列の抽出は、非同期に実行。GUI からのキャンセルも可能。
+  - 進捗バーが正しく動作するようになりました。
+  - WPF の DescriptionAttribute を使用する文字列のローカライズへの対応を追加。LocalizedDescriptionAttribute を参照してください。
+  - Extractor.ExtractMethodFromCs() にデリゲートを指定する引数を追加。このデリゲートを使用して、一致した各メソッドの呼び出しから、ローカライズ済みの文字列を取得します。これにより、各メソッドが検索対象となり、どの引数から文字列リテラルを取得するのかを指定できるようになります。
+  - Extractor である、GetMatchingCloseParen()、GetNextArgTerminator()、TryParseArgFromBeginning() に、public の静的メソッドを追加。 
+  - Extractor.ParseMethodCallOnStringLiterals() は、Extractor.TryParseStringLiteralFromBeginning() ではなく Extractor.TryParseArgFromBeginning() を使用するようになりました。この変更により、paramStrings 引数が、解析されたメソッドの引数の数とサイズが一致する配列に設定可能になりました。解析されたメソッドの各引数が文字列リテラルである場合は、paramStrings の対応するエントリに文字列が存在します。文字列リテラルでない場合は、エントリは空の文字列です。ブール値の結果が返された場合は、文字列リテラルが見つかったかどうかではなく、メソッド呼び出し全体が正しく解析されたことを示すようになりました。
+  - Extractor.TryParseForStringLiteral() を作成。正規表現を使用して C# コードの文字列を解析し、1 つまたは「+」で結合された複数の文字列リテラルのシーケンスを検出します。マッチが見つかった場合は、一致した文字列リテラルすべてを一つに連結した文字列を結果として返します。Extractor.TryParseStringLiteralFromBeginning() の使用を、 Extractor.TryParseForStringLiteral() で置き換えています。
+  - コードのクリーンアップ。コメントの追加、使用されていないコードの削除、メソッドの改名、+= 文字列演算子ではなく StringBuilder を使用した最適化。
+  - TryParseForStringLiteral() への処理の追加。 連結された文字列リテラルのセクション間にかっこが存在する場合に対応。また、検出されたリテラル文字列内のエスケープ引用符を普通の引用符に変換するため。
+  - 分離したソリューションファイルを削除し、プロジェクトファイルを Everything.vs2010.sln に追加。
+  - エスケープした二重引用符を含み、拡張メソッド構文とともに使用される逐語的な文字列が、正しく解析されるようになりました。例@"Pat said ""Yes""".Localize();
+  - 2 つのコマンドラインオプションを追加。これは、使用する設定ファイルを指定するもの、およびユーザーの介入なしにツールを実行させるためのものです。
+  - プロジェクトファイルの出力ディレクトリを、その他のプロジェクトファイルのものと一致するように変更。
+
+- ATF の ローカライゼーション可能文字列の XML ファイルを、最近書き直された LocalizableStringExtractor ツールを使用してアップデート。
+- EmbeddedResourceStringLocalizer: 
+  - 言語が「en」の場合に、ローカライズ済みのリソース読み込みをスキップする最適化を削除。この最適化のため、クライアントコードがローカライズ済みの英語のリソースを必要時に使用できませんでした。
+  - Visual Studio のプロジェクトフォルダー名に「-」が含まれている場合に、埋め込まれたリソースが見つからない可能性がある問題を修正。
+
+- PathUtil:ローカライズ可能なアセットのパスを英語に翻訳しない最適化を削除。これは、プロジェクトのルートにあるローカライズ可能なアセットが英語であり、サブディレクトリがその他の言語であるとは限らないためです。
+- LocalizableStringExtractor 開発ツールを使用して、文字列引数を抽出可能な、クラス「LocalizedDescriptionAttribute」および「LocalizedNameAttribute」を追加。
+ 
+- AboutDialog:ATF のクレジット文字列を、正しくローカライズできるように修正。
+- TargetManager サンプルアプリケーションの大部分を日本語にローカライズ。
+
+## プロパティ編集
+
+- PropertyGrid が、プロパティの説明内の記述子のハイパーリンクをサポートするようになりました。構文は、「[open source software|https://github.com/SonyWWS]」です。デフォルトでは、URL はオペレーティングシステムによって開かれ、デフォルトのブラウザーが使用されます。カスタムのリンク処理の振る舞いを使用するには、新規の LinkClicked(string url) メソッドをオーバーライドします。 
+- DOMPropertyEditor サンプルアプリケーション: プロパティ記述子の説明に、URL を追加。
+- EmbeddedCollectionEditor: レイアウトのバグを修正。
+-  PropertyGrid: PropertyGridMode.DisplayToolTips 列挙オプションのサポートを修正。これは、プロパティの説明がツールヒントとして表示されないようにするためです。[_https://github.com/SonyWWS/ATF/issues/37_](https://github.com/SonyWWS/ATF/issues/37)
+- FloatDataEditor: ShowSlider が false の場合に発生する問題を修正。
+
+## スキニング
+
+- SkinService: 単純型でない C# プロパティにスキンを適用する際の問題を修正。
+
+## タイムライン
+
+- TimelineRenderer: メソッド「PrioritizeHits()」に追加された 2 つのパラメーターにより、選択に使用された矩形およびすべてのタイムラインオブジェクトの境界を示す矩形の情報がメソッドでわかるようになりました。この変更により、ほかのタイムライン間隔に非常に接近したタイムライン間隔を選択した場合に、PrioritizeHits() が誤った方のタイムライン間隔を選択する可能性があるという問題が解決しました。これは、互換性に影響する細かい変更点です。クライアントがこの保護された仮想メソッドをオーバーライドした場合は、2 つのパラメーターを追加して、無視してください。
+- D2dTimelineControl: タイムラインの開始値を指定できるように、TimelineStart プロパティを追加。デフォルト値は 0 です。従来は、開始値は常に 0 で、変更は容易ではありませんでした。
+- D2dScrubberManipulator: 初期位置が、常に 0 ではなく、D2dTimelineControl の TimelineStart と同じになった。
+
+## WPF
+
+- SimpleDomEditorWpf sample:XAML ファイルにローカライゼーションマークアップを追加し、また埋め込まれたリソースを使用可能にすることで、ローカライゼーションのサポートを追加。日本語の About.rtf および 2、3 の暫定的な日本語訳を追加。
+- WPF ドッキングフレームワークの、浮動ウィンドウがショートカットキーを処理しない問題を修正。
+- WPF ドッキングフレームワークの問題を修正。最大化された浮動ウィンドウをドラッグして元のサイズに戻すと、ウィンドウが画面の外に表示されていました。この原因は、ウィンドウが元のサイズであったときの場所に対してドラッグが適用されていたためです。修正後は、最大化されたウィンドウをドラッグすると、ウィンドウが元のサイズに戻り、現在のマウスポインターの位置からドラッグされるようになりました。
+- WPF のレイアウトの問題を修正。アプリケーションをセカンダリモニターに表示して実行した後で再起動すると、プライマリモニターに表示されていました。この問題は、セカンダリモニターが、プライマリモニターの上または左に位置している場合にのみ発生していました。
+- WpfPropertyEditor サンプルアプリケーションを追加。カスタムエディターの使用例および、ATF の WPF PropertyGrid の CommandService を使用しない単純なユーズケースを紹介します。
+- PropertyGridView: PropertyFactory プロパティを追加。このプロパティを通じ、PropertyNode に対し、カスタムタイプのエディター (ValueEditor のサブクラス) をセットアップします。
+- PropertyNode: SetCustomEditor() を追加。
+- SliderValueEditor: SetRange() を追加。プロパティ記述子の属性から範囲を抽出する必要がなくなりました。
+- SliderBox: 最小/最大データバインディングを追加。従来は、[0,1] にハードコードされていました。
+
+## WinForms ControlHostService
+
+- 新規のプロパティ UnregisterOnClose を ControlInfo に追加。プロパティはブール値で、null 値を取ることが可能です。UnregisterOnClose に値が設定されている場合は、閉じるボタンの押下時に、Control が登録解除されているかどうかを示します。
+- Windows メニューでは、リストされているコマンドは、対応するウィンドウが可視である場合は、そのチェックマークがオンになっています。この同期が壊れていましたが、修正されました。
+- ドキュメントウィンドウのクローズ時、およびウィンドウレイアウト間の WindowLayoutService を使用した切り替え時のクラッシュを修正。
+- 新規の ControlInfo.DisplayName プロパティを追加。Control の表示名を、ウィンドウレイアウトに保存された ID と異なる名前に指定できます。この変更により、言語変更時もウィンドウレイアウトの一貫性が保たれるようになりました。
+- MenuGroupTag プロパティを ControlInfo に追加。これにより、Windows ドロップダウンメニューのメニューコマンドの整理方法をクライアントコードで指定できるようになりました。
+- テキスト編集が可能な ComboBox では、テキスト入力がコマンドとして解釈されなくなりました。
+- 一旦ほかのタブをクリックしてからでないと、パネルタブを右クリックしてもコンテキストメニューが表示されない可能性があるバグを修正。
+- DockPanelSuite: 浮動パネルにフォーカスしないことがある問題を修正。
+
+
+
+## ツリーコントロール
+
+- DomTreeEditor/TreeView.cs のバグ修正:1 つのコードパスが、Label プロパティを割り当てずに ItemInfo を返していました。
+- TreeControl:新規の public イベント ItemRendererChanged を追加。 
+- フィルタリングがオンの場合に、TreeControl に視覚的なキューをさらに追加。フィルターに一致する非表示ノードが最低 1 つある場合、ツリーノード展開コントロールが、視覚的なキューを表示するようになりました。
+- TreeItemRenderer:
+  - メソッド DrawLabel() のクラッシュを修正。node.Label プロパティは、null かどうかのチェックなしに使用されていました。Label が null のノードが少なくとも 1 つあるツリーの検索時に、クラッシュしていました。
+  - 新規の public プロパティを 2 つ追加。ツリーのフィルタリングで、マッチしたノードとマッチしないノードの背景をハイライト表示するために使用するブラシを公開します。
+
+- DomTreeEditor:TreeControlEditor を FilteredTreeControlEditor に置き換え、FilteredTreeControlEditor コードの例を示し、実行。
+- TreeListControl:ブール値プロパティを表示する BoolDataEditor を追加。
+
+## その他
+
+- VS2012 または VS2013 のいずれかが使用可能であれば、\Test 内のスクリプトには、VS2010 のインストールが不要になりました。
+- UniquePathIdValidator:
+  - DomNode を削除して別の親に追加した場合に、その ID チェックがスキップされるバグを修正。 
+  - DOM ツリーのルートである適合された DomNode の ID が変更された際にクラッシュするバグを修正。
+
+- StringUtil:文字列に、拡張メソッド SplitAndKeepDelimiters() を追加。
+- PaletteService:CategoryComparer プロパティを追加。パレットのカテゴリを並べ替えるための、カスタムの比較ロジックをクライアントが提供できるようになりました。
+- FilteredTreeControlEditor のパフォーマンスを大幅に改良。ツリーノードキャッシュの使用過多によるメモリフットプリントを削減しました。
+- ErrorDialogService:メインの GUI スレッド以外からエラーまたは警告メッセージが送信された場合に発生する可能性があったクラッシュを修正。
+- WinFormsUtil:InvokeIfRequired および CheckForIllegalCrossThreadCall 拡張メソッドを作成し、その Control パラメーターに null を使用可能にした。
+- ThumbnailService: Initialize() が仮想になった。
+- GdiUtil:描画展開コントロールに新規メソッドを追加。
+- FloatDataEditor: Windows オペレーティングシステムで、仮想スタイルが無効にされた場合に発生するクラッシュを修正。これにより、クラッシュが未然に防がれます。
+- FsmEditor: 
+  - 新規の子「triggerType」を transitionType に追加。EmbeddedCollectionEditor のテストに使用します。
+  - PropertyGridView.CustomizeAttributes を使用して、Triggers プロパティの水平スペースを節減。
+  - FSM\_customized.xsd の transitionType の trigger 要素で、minOccurs の値を 2 から 0 に変更。
+  - スキンサービスを追加。
+
+- CommandServiceBase:
+  - InvalidOperatorException メッセージ内のプロパティのリスト順が誤っていたため修正。
+  - テストコードを配置し、メニュー内でコマンドを正しく並べ替えられることを確認。テストコードは、#if を使用して無効にしています。
+
+- Open Sound Control: OSC ダイアログボックスで、マイナーなレイアウトの改良。
+- AutoDocumentService:
+  - 初期化のために、IMainWindow.Loading ではなく、IMainWindow.Loaded イベントを購読。
+  - 仮想メソッド CreateNewDocuments() を追加。新規ドキュメントを自動的に作成する方法の振る舞いを、派生クラスでカスタム化できるようになりました。
+
+- MainForm.OnLoad() にロジックを追加。Loading イベントおよび Loaded イベントが正しい順序で処理されるようにします。 
+- MsBuildUtils ライブラリおよびそのユニットテストを追加。この新規のライブラリにより、\*.cs ファイルおよび \*.xaml ファイルの検索で、Visual Studio プロジェクトファイルおよびソリューションファイルが検出されるようになりました。
+- LiveConnectService: エラーメッセージの最後に改行を追加し、Outputs コンポーネントからのメッセージを見やすくしました。
+- SettingsService: 派生クラスに対し、カスタマイズポイントを追加。クラス「SettingsLoadSaveDialog」が public になりました。
+- SettingsService: ユーザー設定ダイアログのタイトルがカスタム化可能になった。
+- StringEnumRule: getter を追加。コンストラクターに渡された文字列値を取得します。
+- PropertyEditingControl: ドロップダウンプロパティ編集コントロールが、正しくないモニター上に表示される可能性がある問題を修正。
+- DomGen:1) 事前コンパイルされた DomGen.exe および Atf.Core.dll をアップデートし、単純型の配列である XSD 要素の処理方法に関する問題を修正。AttributeInfo ではなく、ChildInfo が生成されるようにしました。2) collada.xsd などの、特定のスキーマが、DomNodeType に複数の重複した AttributeInfos を発生させる可能性があるバグを修正。3) GenSchemaDef.bat ファイルをすべて、最新の DomGen.exe が使用されるように再実行し、マイナーな問題点をいくつか修正。4) ユニットテストをいくつか追加。
+- Direct2D:
+  - D2dBitmap: 破棄されているかどうかのチェックを追加。
+  - D2dBitmap: 整数配列からコピーするメソッドを追加。
+  - D2dFactory: CreateBitmap() にオプションのパラメーターを追加。D2dBitmap の変更または復元に、GDI ビットマップではなく、整数配列をクライアントが使用するように指定できます。
+  - D2dTextFormat.cs:Trimming プロパティの getter の null 参照例外バグを修正。
+  - D2dFactory.CreateTextLayout(): テキストの下線および取り消し線への対応を追加。
+  - D2dGraphics.DrawText(string text, D2dTextFormat textFormat,PointF upperLeft, …): D2dTextFormat オブジェクトでの配置プロパティの使用を削除。これは、ある地点でのテキストの描画には、配置は使用されないためです。
+
+- XmlSchemaTypeLoader: 注釈の private 辞書を、保護されたプロパティとして公開。
+- NumericMaxRule and NumericMinRule:両者の max 値および min 値と、境界値を含めるかどうかを公開。
+- _DomXmlWriter:SubstitutionGroupChildRule がある非抽象要素を書き出す際の例外を修正。実際上は、要素の置換を DomXmlWriter が要求していましたが、標準によると、元の要素の使用も許容されます (抽象でない限り)。_ [_https://github.com/SonyWWS/ATF/pull/40_](https://github.com/SonyWWS/ATF/pull/40)
+- FileWatcherService: FileWatcherService がファイルを監視し始める前にファイルへ変更を加えると、FileChanged イベントが発生する可能性がある問題を修正。この振る舞いは、Windows 8 コンピューターで、ファイルが変更され (ストリームもフラッシュされ)、その直後に FileWatcherService を使用してそのファイルを監視した場合に見られます。ウィルススキャンかハードディスクの暗号化が、このコンピューターで、オペレーティングシステムのファイル変更通知を長時間遅延させていたものと思われます。ファイルの最後の変更以降のタイムスタンプをチェックするように修正しました。
+- WinFormsUtil.GetFocusedControl() は、フォーカスされたコントロールがネイティブのみの場合は常に null を返すのではなく、フォーカスされた NET コントロールに最も近い先祖を検索するようになりました。
+- User32: GetParent() を追加。
+- DefaultTabCommands および RecentDocumentCommands の 2 つのコンポーネントにより、不要なファイル I/O を削減。いずれのコンポーネントも、自身の ICommandClient.CanDoCommand() メソッドにファイルが存在するかどうかをチェックしなくなりました。.
+- DefaultTabCommands: よりカスタム化しやすさの向上。たとえば、タブコントロールに表示される不要なコンテキストメニューコマンドを、クライアントコードで削除できるようになりました。また、ドキュメントの Control から判断して、ドキュメントのパスをどのように計算するかも選択できるようになりました。
+- FormNcRenderer: アプリケーションが複数の GUI スレッドを使用した場合に発生する可能性があるクラッシュを修正。
+- TargetCommands および TargetEnumerationService: コマンド名がローカライゼーション可能になった。
+- ビルドスクリプトが Visual Studio 2015 対応。
