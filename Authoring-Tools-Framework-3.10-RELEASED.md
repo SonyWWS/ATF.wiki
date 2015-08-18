@@ -257,7 +257,7 @@ GitHub にプッシュ済みの変更は太字表記しています。
 ## ローカライゼーション:
 
 - LocalizableStringExtractor ツール: 
-  - *アセンブリではなく、\*.csproj ファイル (\*.cs ファイルおよび \*.xaml ファイルを参照する) を含むソースコードのディレクトリを処理するように、書き直されました。Loc 拡張子を検出するための XAML ファイルの解析に対応するようになりました。MSIL 逆アセンブラー (ildasm.exe) をコンピューターにインストールしておく必要がなくなりました。結果の XML ファイルには、ローカライズ可能な文字列が、アルファベット順にリストされます。ツールの速度も向上しました。ユニットテストが追加され、ドキュメントがアップデートされました。*
+  - **アセンブリではなく、\*.csproj ファイル (\*.cs ファイルおよび \*.xaml ファイルを参照する) を含むソースコードのディレクトリを処理するように、書き直されました。Loc 拡張子を検出するための XAML ファイルの解析に対応するようになりました。MSIL 逆アセンブラー (ildasm.exe) をコンピューターにインストールしておく必要がなくなりました。結果の XML ファイルには、ローカライズ可能な文字列が、アルファベット順にリストされます。ツールの速度も向上しました。ユニットテストが追加され、ドキュメントがアップデートされました。**
   - Localization.xml ファイル内の既存の翻訳は保持されます。
   - ファイルパスではなく、ストリームを使用するように、入力および出力メソッドをリファクタリングし、柔軟性を向上。
   - 設定ファイル内のファイルパスはすべて、ATF ディレクトリのルートからではなく、実行ファイルからの相対。
@@ -278,7 +278,7 @@ GitHub にプッシュ済みの変更は太字表記しています。
 - ATF の ローカライゼーション可能文字列の XML ファイルを、最近書き直された LocalizableStringExtractor ツールを使用してアップデート。
 - EmbeddedResourceStringLocalizer: 
   - 言語が「en」の場合に、ローカライズ済みのリソース読み込みをスキップする最適化を削除。この最適化のため、クライアントコードがローカライズ済みの英語のリソースを必要時に使用できませんでした。
-  - Visual Studio のプロジェクトフォルダー名に「-」が含まれている場合に、埋め込まれたリソースが見つからない可能性がある問題を修正。
+  - **Visual Studio のプロジェクトフォルダー名に「-」が含まれている場合に、埋め込まれたリソースが見つからない可能性がある問題を修正。**
 
 - PathUtil:ローカライズ可能なアセットのパスを英語に翻訳しない最適化を削除。これは、プロジェクトのルートにあるローカライズ可能なアセットが英語であり、サブディレクトリがその他の言語であるとは限らないためです。
 - LocalizableStringExtractor 開発ツールを使用して、文字列引数を抽出可能な、クラス「LocalizedDescriptionAttribute」および「LocalizedNameAttribute」を追加。
@@ -291,12 +291,12 @@ GitHub にプッシュ済みの変更は太字表記しています。
 - PropertyGrid が、プロパティの説明内の記述子のハイパーリンクをサポートするようになりました。構文は、「[open source software|https://github.com/SonyWWS]」です。デフォルトでは、URL はオペレーティングシステムによって開かれ、デフォルトのブラウザーが使用されます。カスタムのリンク処理の振る舞いを使用するには、新規の LinkClicked(string url) メソッドをオーバーライドします。 
 - DOMPropertyEditor サンプルアプリケーション: プロパティ記述子の説明に、URL を追加。
 - EmbeddedCollectionEditor: レイアウトのバグを修正。
--  PropertyGrid: PropertyGridMode.DisplayToolTips 列挙オプションのサポートを修正。これは、プロパティの説明がツールヒントとして表示されないようにするためです。[_https://github.com/SonyWWS/ATF/issues/37_](https://github.com/SonyWWS/ATF/issues/37)
+-  **PropertyGrid: PropertyGridMode.DisplayToolTips 列挙オプションのサポートを修正。これは、プロパティの説明がツールヒントとして表示されないようにするためです。[_https://github.com/SonyWWS/ATF/issues/37_](https://github.com/SonyWWS/ATF/issues/37)**
 - FloatDataEditor: ShowSlider が false の場合に発生する問題を修正。
 
 ## スキニング
 
-- SkinService: 単純型でない C# プロパティにスキンを適用する際の問題を修正。
+- **SkinService: 単純型でない C# プロパティにスキンを適用する際の問題を修正。**
 
 ## タイムライン
 
@@ -318,16 +318,14 @@ GitHub にプッシュ済みの変更は太字表記しています。
 
 ## WinForms ControlHostService
 
-- 新規のプロパティ UnregisterOnClose を ControlInfo に追加。プロパティはブール値で、null 値を取ることが可能です。UnregisterOnClose に値が設定されている場合は、閉じるボタンの押下時に、Control が登録解除されているかどうかを示します。
+- **新規のプロパティ UnregisterOnClose を ControlInfo に追加。プロパティはブール値で、null 値を取ることが可能です。UnregisterOnClose に値が設定されている場合は、閉じるボタンの押下時に、Control が登録解除されているかどうかを示します。**
 - Windows メニューでは、リストされているコマンドは、対応するウィンドウが可視である場合は、そのチェックマークがオンになっています。この同期が壊れていましたが、修正されました。
 - ドキュメントウィンドウのクローズ時、およびウィンドウレイアウト間の WindowLayoutService を使用した切り替え時のクラッシュを修正。
 - 新規の ControlInfo.DisplayName プロパティを追加。Control の表示名を、ウィンドウレイアウトに保存された ID と異なる名前に指定できます。この変更により、言語変更時もウィンドウレイアウトの一貫性が保たれるようになりました。
 - MenuGroupTag プロパティを ControlInfo に追加。これにより、Windows ドロップダウンメニューのメニューコマンドの整理方法をクライアントコードで指定できるようになりました。
 - テキスト編集が可能な ComboBox では、テキスト入力がコマンドとして解釈されなくなりました。
-- 一旦ほかのタブをクリックしてからでないと、パネルタブを右クリックしてもコンテキストメニューが表示されない可能性があるバグを修正。
-- DockPanelSuite: 浮動パネルにフォーカスしないことがある問題を修正。
-
-
+- **一旦ほかのタブをクリックしてからでないと、パネルタブを右クリックしてもコンテキストメニューが表示されない可能性があるバグを修正。**
+- **DockPanelSuite: 浮動パネルにフォーカスしないことがある問題を修正。**
 
 ## ツリーコントロール
 
@@ -382,19 +380,19 @@ GitHub にプッシュ済みの変更は太字表記しています。
 - Direct2D:
   - D2dBitmap: 破棄されているかどうかのチェックを追加。
   - D2dBitmap: 整数配列からコピーするメソッドを追加。
-  - D2dFactory: CreateBitmap() にオプションのパラメーターを追加。D2dBitmap の変更または復元に、GDI ビットマップではなく、整数配列をクライアントが使用するように指定できます。
+  - **D2dFactory: CreateBitmap() にオプションのパラメーターを追加。D2dBitmap の変更または復元に、GDI ビットマップではなく、整数配列をクライアントが使用するように指定できます。**
   - D2dTextFormat.cs:Trimming プロパティの getter の null 参照例外バグを修正。
-  - D2dFactory.CreateTextLayout(): テキストの下線および取り消し線への対応を追加。
-  - D2dGraphics.DrawText(string text, D2dTextFormat textFormat,PointF upperLeft, …): D2dTextFormat オブジェクトでの配置プロパティの使用を削除。これは、ある地点でのテキストの描画には、配置は使用されないためです。
+  - **D2dFactory.CreateTextLayout(): テキストの下線および取り消し線への対応を追加。**
+  - **D2dGraphics.DrawText(string text, D2dTextFormat textFormat,PointF upperLeft, …): D2dTextFormat オブジェクトでの配置プロパティの使用を削除。これは、ある地点でのテキストの描画には、配置は使用されないためです。**
 
 - XmlSchemaTypeLoader: 注釈の private 辞書を、保護されたプロパティとして公開。
 - NumericMaxRule and NumericMinRule:両者の max 値および min 値と、境界値を含めるかどうかを公開。
-- _DomXmlWriter:SubstitutionGroupChildRule がある非抽象要素を書き出す際の例外を修正。実際上は、要素の置換を DomXmlWriter が要求していましたが、標準によると、元の要素の使用も許容されます (抽象でない限り)。_ [_https://github.com/SonyWWS/ATF/pull/40_](https://github.com/SonyWWS/ATF/pull/40)
+- **DomXmlWriter: SubstitutionGroupChildRule がある非抽象要素を書き出す際の例外を修正。実際上は、要素の置換を DomXmlWriter が要求していましたが、標準によると、元の要素の使用も許容されます (抽象でない限り)。 [https://github.com/SonyWWS/ATF/pull/40](https://github.com/SonyWWS/ATF/pull/40)**
 - FileWatcherService: FileWatcherService がファイルを監視し始める前にファイルへ変更を加えると、FileChanged イベントが発生する可能性がある問題を修正。この振る舞いは、Windows 8 コンピューターで、ファイルが変更され (ストリームもフラッシュされ)、その直後に FileWatcherService を使用してそのファイルを監視した場合に見られます。ウィルススキャンかハードディスクの暗号化が、このコンピューターで、オペレーティングシステムのファイル変更通知を長時間遅延させていたものと思われます。ファイルの最後の変更以降のタイムスタンプをチェックするように修正しました。
 - WinFormsUtil.GetFocusedControl() は、フォーカスされたコントロールがネイティブのみの場合は常に null を返すのではなく、フォーカスされた NET コントロールに最も近い先祖を検索するようになりました。
 - User32: GetParent() を追加。
 - DefaultTabCommands および RecentDocumentCommands の 2 つのコンポーネントにより、不要なファイル I/O を削減。いずれのコンポーネントも、自身の ICommandClient.CanDoCommand() メソッドにファイルが存在するかどうかをチェックしなくなりました。.
 - DefaultTabCommands: よりカスタム化しやすさの向上。たとえば、タブコントロールに表示される不要なコンテキストメニューコマンドを、クライアントコードで削除できるようになりました。また、ドキュメントの Control から判断して、ドキュメントのパスをどのように計算するかも選択できるようになりました。
-- FormNcRenderer: アプリケーションが複数の GUI スレッドを使用した場合に発生する可能性があるクラッシュを修正。
+- **FormNcRenderer: アプリケーションが複数の GUI スレッドを使用した場合に発生する可能性があるクラッシュを修正。**
 - TargetCommands および TargetEnumerationService: コマンド名がローカライゼーション可能になった。
 - ビルドスクリプトが Visual Studio 2015 対応。
