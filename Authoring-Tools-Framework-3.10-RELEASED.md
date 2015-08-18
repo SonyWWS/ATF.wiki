@@ -377,10 +377,12 @@ GitHub にプッシュ済みの変更は**太字**表記しています。
 - StringEnumRule: getter を追加。コンストラクターに渡された文字列値を取得します。
 - PropertyEditingControl: ドロップダウンプロパティ編集コントロールが、正しくないモニター上に表示される可能性がある問題を修正。
 - DomGen
+
 1. 事前コンパイルされた DomGen.exe および Atf.Core.dll をアップデートし、単純型の配列である XSD 要素の処理方法に関する問題を修正。AttributeInfo ではなく、ChildInfo が生成されるようにしました。
 1. collada.xsd などの、特定のスキーマが、DomNodeType に複数の重複した AttributeInfos を発生させる可能性があるバグを修正。
 1. GenSchemaDef.bat ファイルをすべて、最新の DomGen.exe が使用されるように再実行し、マイナーな問題点をいくつか修正。
 1. ユニットテストをいくつか追加。
+
 - Direct2D:
   - D2dBitmap: 破棄されているかどうかのチェックを追加。
   - D2dBitmap: 整数配列からコピーするメソッドを追加。
@@ -391,7 +393,7 @@ GitHub にプッシュ済みの変更は**太字**表記しています。
 
 - XmlSchemaTypeLoader: 注釈の private 辞書を、保護されたプロパティとして公開。
 - NumericMaxRule and NumericMinRule:両者の max 値および min 値と、境界値を含めるかどうかを公開。
-- **DomXmlWriter: SubstitutionGroupChildRule がある非抽象要素を書き出す際の例外を修正。実際上は、要素の置換を DomXmlWriter が要求していましたが、標準によると、元の要素の使用も許容されます (抽象でない限り)。 [https://github.com/SonyWWS/ATF/pull/40](https://github.com/SonyWWS/ATF/pull/40)**
+- **DomXmlWriter: SubstitutionGroupChildRule がある非抽象要素を書き出す際の例外を修正。実際上は、要素の置換を DomXmlWriter が要求していましたが、標準によると、元の要素の使用も許容されます (抽象でない限り)。([https://github.com/SonyWWS/ATF/pull/40](https://github.com/SonyWWS/ATF/pull/40) を参照)**
 - FileWatcherService: FileWatcherService がファイルを監視し始める前にファイルへ変更を加えると、FileChanged イベントが発生する可能性がある問題を修正。この振る舞いは、Windows 8 コンピューターで、ファイルが変更され (ストリームもフラッシュされ)、その直後に FileWatcherService を使用してそのファイルを監視した場合に見られます。ウィルススキャンかハードディスクの暗号化が、このコンピューターで、オペレーティングシステムのファイル変更通知を長時間遅延させていたものと思われます。ファイルの最後の変更以降のタイムスタンプをチェックするように修正しました。
 - WinFormsUtil.GetFocusedControl() は、フォーカスされたコントロールがネイティブのみの場合は常に null を返すのではなく、フォーカスされた NET コントロールに最も近い先祖を検索するようになりました。
 - User32: GetParent() を追加。
