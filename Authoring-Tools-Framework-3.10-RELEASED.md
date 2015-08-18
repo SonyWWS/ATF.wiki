@@ -271,7 +271,7 @@ GitHub にプッシュ済みの変更は**太字**表記しています。
   - コードのクリーンアップ。コメントの追加、使用されていないコードの削除、メソッドの改名、+= 文字列演算子ではなく StringBuilder を使用した最適化。
   - TryParseForStringLiteral() への処理の追加。 連結された文字列リテラルのセクション間にかっこが存在する場合に対応。また、検出されたリテラル文字列内のエスケープ引用符を普通の引用符に変換するため。
   - 分離したソリューションファイルを削除し、プロジェクトファイルを Everything.vs2010.sln に追加。
-  - エスケープした二重引用符を含み、拡張メソッド構文とともに使用される逐語的な文字列が、正しく解析されるようになりました。例@"Pat said ""Yes""".Localize();
+  - エスケープした二重引用符を含み、拡張メソッド構文とともに使用される逐語的な文字列が、正しく解析されるようになりました。(例: @"Pat said ""Yes""".Localize();)
   - 2 つのコマンドラインオプションを追加。これは、使用する設定ファイルを指定するもの、およびユーザーの介入なしにツールを実行させるためのものです。
   - プロジェクトファイルの出力ディレクトリを、その他のプロジェクトファイルのものと一致するように変更。
 
@@ -288,10 +288,10 @@ GitHub にプッシュ済みの変更は**太字**表記しています。
 
 ## プロパティ編集
 
-- PropertyGrid が、プロパティの説明内の記述子のハイパーリンクをサポートするようになりました。構文は、「[open source software|https://github.com/SonyWWS]」です。デフォルトでは、URL はオペレーティングシステムによって開かれ、デフォルトのブラウザーが使用されます。カスタムのリンク処理の振る舞いを使用するには、新規の LinkClicked(string url) メソッドをオーバーライドします。 
+- PropertyGrid が、プロパティの説明内の記述子のハイパーリンクをサポートするようになりました。構文は、「[open source software|https://github.com/SonyWWS]」 です。デフォルトでは、URL はオペレーティングシステムによって開かれ、デフォルトのブラウザーが使用されます。カスタムのリンク処理の振る舞いを使用するには、新規の LinkClicked(string url) メソッドをオーバーライドします。 
 - DOMPropertyEditor サンプルアプリケーション: プロパティ記述子の説明に、URL を追加。
 - EmbeddedCollectionEditor: レイアウトのバグを修正。
--  **PropertyGrid: PropertyGridMode.DisplayToolTips 列挙オプションのサポートを修正。これは、プロパティの説明がツールヒントとして表示されないようにするためです。[_https://github.com/SonyWWS/ATF/issues/37_](https://github.com/SonyWWS/ATF/issues/37)**
+-  **PropertyGrid: PropertyGridMode.DisplayToolTips 列挙オプションのサポートを修正。これは、プロパティの説明がツールヒントとして表示されないようにするためです。([https://github.com/SonyWWS/ATF/issues/37](https://github.com/SonyWWS/ATF/issues/37) を参照)**
 - FloatDataEditor: ShowSlider が false の場合に発生する問題を修正。
 
 ## スキニング
@@ -376,7 +376,11 @@ GitHub にプッシュ済みの変更は**太字**表記しています。
 - SettingsService: ユーザー設定ダイアログのタイトルがカスタム化可能になった。
 - StringEnumRule: getter を追加。コンストラクターに渡された文字列値を取得します。
 - PropertyEditingControl: ドロップダウンプロパティ編集コントロールが、正しくないモニター上に表示される可能性がある問題を修正。
-- DomGen:1) 事前コンパイルされた DomGen.exe および Atf.Core.dll をアップデートし、単純型の配列である XSD 要素の処理方法に関する問題を修正。AttributeInfo ではなく、ChildInfo が生成されるようにしました。2) collada.xsd などの、特定のスキーマが、DomNodeType に複数の重複した AttributeInfos を発生させる可能性があるバグを修正。3) GenSchemaDef.bat ファイルをすべて、最新の DomGen.exe が使用されるように再実行し、マイナーな問題点をいくつか修正。4) ユニットテストをいくつか追加。
+- DomGen
+1. 1) 事前コンパイルされた DomGen.exe および Atf.Core.dll をアップデートし、単純型の配列である XSD 要素の処理方法に関する問題を修正。AttributeInfo ではなく、ChildInfo が生成されるようにしました。
+2. 2) collada.xsd などの、特定のスキーマが、DomNodeType に複数の重複した AttributeInfos を発生させる可能性があるバグを修正。
+3. 3) GenSchemaDef.bat ファイルをすべて、最新の DomGen.exe が使用されるように再実行し、マイナーな問題点をいくつか修正。
+4. 4) ユニットテストをいくつか追加。
 - Direct2D:
   - D2dBitmap: 破棄されているかどうかのチェックを追加。
   - D2dBitmap: 整数配列からコピーするメソッドを追加。
