@@ -377,11 +377,10 @@ GitHub にプッシュ済みの変更は**太字**表記しています。
 - StringEnumRule: getter を追加。コンストラクターに渡された文字列値を取得します。
 - PropertyEditingControl: ドロップダウンプロパティ編集コントロールが、正しくないモニター上に表示される可能性がある問題を修正。
 - DomGen
-
-1) 事前コンパイルされた DomGen.exe および Atf.Core.dll をアップデートし、単純型の配列である XSD 要素の処理方法に関する問題を修正。AttributeInfo ではなく、ChildInfo が生成されるようにしました。
-2) collada.xsd などの、特定のスキーマが、DomNodeType に複数の重複した AttributeInfos を発生させる可能性があるバグを修正。
-3) GenSchemaDef.bat ファイルをすべて、最新の DomGen.exe が使用されるように再実行し、マイナーな問題点をいくつか修正。
-4) ユニットテストをいくつか追加。
+1. 事前コンパイルされた DomGen.exe および Atf.Core.dll をアップデートし、単純型の配列である XSD 要素の処理方法に関する問題を修正。AttributeInfo ではなく、ChildInfo が生成されるようにしました。
+1. collada.xsd などの、特定のスキーマが、DomNodeType に複数の重複した AttributeInfos を発生させる可能性があるバグを修正。
+1. GenSchemaDef.bat ファイルをすべて、最新の DomGen.exe が使用されるように再実行し、マイナーな問題点をいくつか修正。
+1. ユニットテストをいくつか追加。
 - Direct2D:
   - D2dBitmap: 破棄されているかどうかのチェックを追加。
   - D2dBitmap: 整数配列からコピーするメソッドを追加。
