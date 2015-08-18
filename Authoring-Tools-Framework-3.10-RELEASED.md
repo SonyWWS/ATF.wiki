@@ -1,4 +1,4 @@
-[[Authoring-Tools-Framework-3.10-RELEASED#japanese|日本語訳]]は、英語に続く後半をご覧ください。
+[日本語訳](#japanese)は、英語に続く後半をご覧ください。
 
 Authoring Tools Framework (ATF) is in maintenance mode, with only bug fixes and minor client-requested features being put in by Sony Computer Entertainment's Worldwide Studios. Our open source users are encouraged to contribute on GitHub.
 
@@ -199,7 +199,7 @@ Changes that have previously been pushed to GitHub are in _italics_.
 - Added support for Visual Studio 2015 to the build scripts.
 
 <a name="japanese">
-== Authoring Tools Framework 3.10 をリリース ==
+# Authoring Tools Framework 3.10 をリリース #
 
 オーサリングツールフレームワーク (Authoring Tools Framework, ATF) は、主要な開発を終えています。ソニー・コンピュータエンタテインメントのワールドワイド・スタジオは、1 個のバグ修正と、マイナーなクライアント関連の機能を含めました。オープンソースのユーザーによる、GitHub への投稿を歓迎します。
 
