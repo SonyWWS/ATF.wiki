@@ -380,7 +380,7 @@ GitHub にプッシュ済みの変更は**太字**表記しています。
 - DomGen
 
 1. 事前コンパイルされた DomGen.exe および Atf.Core.dll をアップデートし、単純型の配列である XSD 要素の処理方法に関する問題を修正。AttributeInfo ではなく、ChildInfo が生成されるようにしました。
-1. collada.xsd などの、特定のスキーマが、DomNodeType に複数の重複した AttributeInfos を発生させる可能性があるバグを修正。
+1. collada.xsd などの、特定のスキーマが、DomNodeType に複数の重複した AttributeInfo を発生させる可能性があるバグを修正。
 1. GenSchemaDef.bat ファイルをすべて、最新の DomGen.exe が使用されるように再実行し、マイナーな問題点をいくつか修正。
 1. ユニットテストをいくつか追加。
 
