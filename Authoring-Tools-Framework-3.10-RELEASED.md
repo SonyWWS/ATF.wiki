@@ -197,6 +197,7 @@ Changes that have previously been pushed to GitHub are in _italics_.
 - _FormNcRenderer: fixed a crash that could happen if an app used multiple GUI threads._
 - TargetCommands and TargetEnumerationService: made the command names be localizable.
 - Added support for Visual Studio 2015 to the build scripts.
+- System Info dialog (in Help > About > System Info): fixed a problem in the list of dlls where if a loaded dll did not exist on disk, no further dlls would be listed.
 
 <a name="japanese">
 # Authoring Tools Framework 3.10 をリリース #
@@ -402,3 +403,4 @@ GitHub にプッシュ済みの変更は**太字**表記しています。
 - **FormNcRenderer: アプリケーションが複数の GUI スレッドを使用した場合に発生する可能性があるクラッシュを修正。**
 - TargetCommands および TargetEnumerationService: コマンド名がローカライゼーション可能になった。
 - ビルドスクリプトが Visual Studio 2015 対応。
+- ［システム情報］ ダイアログ ([ヘルプ] > [バージョン情報] > ［システム情報］): dll リストの表示で、ディスク上に存在しない dll が見つかると、リストの残りが表示されない問題を修正。
